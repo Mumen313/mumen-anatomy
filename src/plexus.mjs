@@ -47,7 +47,7 @@ export async function loadPlexuses(root, warn = () => {}) {
     const P = await readJson(path.join(dir, f));
     const ids = new Set(P.structures.map((s) => s.id));
     for (const s of P.structures) {
-      if (!LEVELS.has(s.level)) warn(`plexus ${f}: ${s.id} has unknown level ${s.level}`);
+      if (!LEVELS.has(s.level) && !(P.levels && P.levels[s.level])) warn(`plexus ${f}: ${s.id} has unknown level ${s.level}`);
       for (const p of s.parents || []) if (!ids.has(p)) warn(`plexus ${f}: ${s.id} has unknown parent ${p}`);
       if (!s.answers || !s.answers.length) warn(`plexus ${f}: ${s.id} has no answers`);
       const figs = {};

@@ -1,0 +1,841 @@
+{
+ "slug": "cervicalis",
+ "title": "Plexus cervicalis",
+ "en": "Cervical plexus",
+ "segments": "C1–C4",
+ "intro": "The Plexus cervicalis is formed by the Rami anteriores of C1–C4, which join in loops lying on M. levator scapulae and M. scalenus medius, under cover of M. sternocleidomastoideus. It has a sensory part – four skin nerves that all appear at the Punctum nervosum (Erb's point) at the middle of the posterior border of M. sternocleidomastoideus – and a motor part: the Ansa cervicalis for the infrahyoid muscles, the N. phrenicus for the diaphragm and short branches to the deep neck muscles.",
+ "viewBox": "0 0 1260 790",
+ "quizLevels": {
+  "1": "Radices, N. phrenicus, Ansa cervicalis, Punctum nervosum nerves",
+  "2": "Radix superior / inferior and the four skin nerves",
+  "3": "C1 branches with the N. hypoglossus and the muscular branches",
+  "0": "All structures mixed"
+ },
+ "columns": [
+  {
+   "level": "radix",
+   "label": "Radices",
+   "x": 120
+  },
+  {
+   "level": "ansa",
+   "label": "Ansa cervicalis (motor)",
+   "x": 470
+  },
+  {
+   "level": "cutaneus",
+   "label": "Rami cutanei (sensory)",
+   "x": 1010
+  }
+ ],
+ "landmarks": [
+  {
+   "type": "dot",
+   "x": 644,
+   "y": 444,
+   "r": 34,
+   "label": "Punctum nervosum\n(Erb's point)",
+   "lx": 600,
+   "ly": 504,
+   "anchor": "end"
+  },
+  {
+   "type": "note",
+   "x": 622,
+   "y": 652,
+   "text": "→ Mm. infrahyoidei:\nsternohyoideus, sternothyroideus,\nomohyoideus",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 24,
+   "y": 662,
+   "text": "C5 also → Plexus brachialis",
+   "anchor": "start"
+  }
+ ],
+ "levels": {
+  "radix": {
+   "label": "Radices C1–C4 (Rami anteriores)",
+   "color": "#3b82c4",
+   "word": "a Radix (anterior ramus)"
+  },
+  "loop": {
+   "label": "Loops between the roots",
+   "color": "#3b82c4",
+   "hideLegend": true,
+   "word": "a loop between two roots"
+  },
+  "ansa": {
+   "label": "Ansa cervicalis and C1 branches – motor, infrahyoid muscles",
+   "color": "#2e9e6b",
+   "word": "part of the motor loop for the infrahyoid muscles"
+  },
+  "phrenicus": {
+   "label": "N. phrenicus – motor to the diaphragm",
+   "color": "#d64f6b",
+   "word": "the nerve of the diaphragm"
+  },
+  "cutaneus": {
+   "label": "Rami cutanei – sensory, via the Punctum nervosum",
+   "color": "#e0632b",
+   "word": "a skin (sensory) nerve"
+  },
+  "muscularis": {
+   "label": "Rr. musculares – deep neck muscles",
+   "color": "#8a63c7",
+   "word": "a group of short muscular branches"
+  },
+  "context": {
+   "label": "Neighbouring cranial nerve (not part of the plexus)",
+   "color": "#7d8b99",
+   "word": "a neighbouring cranial nerve"
+  }
+ },
+ "structures": [
+  {
+   "id": "C1",
+   "level": "radix",
+   "short": "C1",
+   "circle": [
+    56,
+    130
+   ],
+   "name": "Radix C1 – Ramus anterior nervi spinalis C1",
+   "answers": [
+    "C1",
+    "Radix C1",
+    "Ramus anterior C1"
+   ],
+   "en": [
+    "root C1"
+   ],
+   "parents": [],
+   "roots": [
+    "C1"
+   ],
+   "rootText": "C1",
+   "origin": "Ramus anterior of the 1st cervical spinal nerve (runs between atlas and occipital bone)",
+   "course": "Almost purely motor. Its fibres join the N. hypoglossus for a short way and leave it again as the Radix superior ansae cervicalis, the R. thyrohyoideus and the R. geniohyoideus.",
+   "facts": [
+    "No skin branch – C1 has (almost) no dermatome",
+    "Supplies M. rectus capitis anterior and M. rectus capitis lateralis"
+   ],
+   "clinical": null,
+   "diff": 1,
+   "d": "M80,130 L180,130"
+  },
+  {
+   "id": "C2",
+   "level": "radix",
+   "short": "C2",
+   "circle": [
+    56,
+    250
+   ],
+   "name": "Radix C2 – Ramus anterior nervi spinalis C2",
+   "answers": [
+    "C2",
+    "Radix C2",
+    "Ramus anterior C2"
+   ],
+   "en": [
+    "root C2"
+   ],
+   "parents": [],
+   "roots": [
+    "C2"
+   ],
+   "rootText": "C2",
+   "origin": "Ramus anterior of the 2nd cervical spinal nerve",
+   "course": "Forms loops with C1 and C3.",
+   "facts": [
+    "Main source of N. occipitalis minor; with C3 of N. auricularis magnus and N. transversus colli",
+    "Dermatome: back of the head and angle of the mandible"
+   ],
+   "clinical": null,
+   "diff": 1,
+   "d": "M80,250 L180,250"
+  },
+  {
+   "id": "C3",
+   "level": "radix",
+   "short": "C3",
+   "circle": [
+    56,
+    370
+   ],
+   "name": "Radix C3 – Ramus anterior nervi spinalis C3",
+   "answers": [
+    "C3",
+    "Radix C3",
+    "Ramus anterior C3"
+   ],
+   "en": [
+    "root C3"
+   ],
+   "parents": [],
+   "roots": [
+    "C3"
+   ],
+   "rootText": "C3",
+   "origin": "Ramus anterior of the 3rd cervical spinal nerve",
+   "course": "Forms loops with C2 and C4.",
+   "facts": [
+    "Contributes to the Radix inferior ansae cervicalis, the skin nerves and the N. phrenicus",
+    "Dermatome: neck"
+   ],
+   "clinical": null,
+   "diff": 1,
+   "d": "M80,370 L180,370"
+  },
+  {
+   "id": "C4",
+   "level": "radix",
+   "short": "C4",
+   "circle": [
+    56,
+    490
+   ],
+   "name": "Radix C4 – Ramus anterior nervi spinalis C4",
+   "answers": [
+    "C4",
+    "Radix C4",
+    "Ramus anterior C4"
+   ],
+   "en": [
+    "root C4"
+   ],
+   "parents": [],
+   "roots": [
+    "C4"
+   ],
+   "rootText": "C4",
+   "origin": "Ramus anterior of the 4th cervical spinal nerve",
+   "course": "Forms a loop with C3 and sends a twig to C5 (Plexus brachialis).",
+   "facts": [
+    "Main root of the N. phrenicus",
+    "Nn. supraclaviculares (with C3)",
+    "Dermatome: over the clavicle and shoulder top"
+   ],
+   "clinical": "Shoulder-tip pain can be referred pain from the diaphragm (C4 – N. phrenicus and Nn. supraclaviculares share the segment).",
+   "diff": 1,
+   "d": "M80,490 L180,490"
+  },
+  {
+   "id": "C5",
+   "level": "radix",
+   "short": "C5",
+   "circle": [
+    56,
+    610
+   ],
+   "name": "Radix C5 – Ramus anterior nervi spinalis C5",
+   "answers": [
+    "C5",
+    "Radix C5",
+    "Ramus anterior C5"
+   ],
+   "en": [
+    "root C5"
+   ],
+   "parents": [],
+   "roots": [
+    "C5"
+   ],
+   "rootText": "C5",
+   "origin": "Ramus anterior of the 5th cervical spinal nerve – belongs to the Plexus brachialis",
+   "course": "Shown here only because it gives a small root to the N. phrenicus.",
+   "facts": [
+    "Memory: C3, 4, 5 keeps the diaphragm alive"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "d": "M80,610 L180,610"
+  },
+  {
+   "id": "loop-c1c2",
+   "level": "loop",
+   "short": "",
+   "nolabel": true,
+   "noquiz": true,
+   "name": "Loop between C1 and C2",
+   "answers": [
+    "Ansa C1–C2"
+   ],
+   "parents": [
+    "C1",
+    "C2"
+   ],
+   "roots": [
+    "C1",
+    "C2"
+   ],
+   "rootText": "C1–C2",
+   "origin": "Ascending and descending branches of the Rami anteriores C1 and C2",
+   "course": "The roots of the Plexus cervicalis are joined by loops (ansae) – the branches leave from these loops.",
+   "diff": 1,
+   "d": "M180,130 C214,140 214,240 180,250"
+  },
+  {
+   "id": "loop-c2c3",
+   "level": "loop",
+   "short": "",
+   "nolabel": true,
+   "noquiz": true,
+   "name": "Loop between C2 and C3",
+   "answers": [
+    "Ansa C2–C3"
+   ],
+   "parents": [
+    "C2",
+    "C3"
+   ],
+   "roots": [
+    "C2",
+    "C3"
+   ],
+   "rootText": "C2–C3",
+   "origin": "Branches of the Rami anteriores C2 and C3",
+   "course": "Source of N. auricularis magnus, N. transversus colli and the Radix inferior ansae cervicalis.",
+   "diff": 1,
+   "d": "M180,250 C214,260 214,360 180,370"
+  },
+  {
+   "id": "loop-c3c4",
+   "level": "loop",
+   "short": "",
+   "nolabel": true,
+   "noquiz": true,
+   "name": "Loop between C3 and C4",
+   "answers": [
+    "Ansa C3–C4"
+   ],
+   "parents": [
+    "C3",
+    "C4"
+   ],
+   "roots": [
+    "C3",
+    "C4"
+   ],
+   "rootText": "C3–C4",
+   "origin": "Branches of the Rami anteriores C3 and C4",
+   "course": "Source of the Nn. supraclaviculares.",
+   "diff": 1,
+   "d": "M180,370 C214,380 214,480 180,490"
+  },
+  {
+   "id": "c1-xii",
+   "level": "loop",
+   "short": "",
+   "nolabel": true,
+   "noquiz": true,
+   "name": "C1 fibres joining the N. hypoglossus",
+   "answers": [
+    "C1 fibres"
+   ],
+   "parents": [
+    "C1"
+   ],
+   "roots": [
+    "C1"
+   ],
+   "rootText": "C1",
+   "origin": "Radix C1",
+   "course": "The motor fibres of C1 run a short way inside the sheath of the N. hypoglossus – they are not hypoglossal fibres.",
+   "diff": 3,
+   "d": "M150,130 C150,100 166,72 196,60"
+  },
+  {
+   "id": "hypoglossus",
+   "level": "context",
+   "short": "N. hypoglossus (XII)",
+   "name": "Nervus hypoglossus (N. XII)",
+   "answers": [
+    "N. hypoglossus",
+    "Nervus hypoglossus",
+    "XII",
+    "N. XII"
+   ],
+   "en": [
+    "hypoglossal nerve"
+   ],
+   "parents": [
+    "c1-xii"
+   ],
+   "roots": [
+    "C1"
+   ],
+   "rootText": "Cranial nerve XII (carries hitch-hiking C1 fibres)",
+   "origin": "Nucleus n. hypoglossi in the medulla oblongata – a cranial nerve, NOT part of the plexus",
+   "muscles": [
+    "Inner and outer tongue muscles (except M. palatoglossus)"
+   ],
+   "course": "Leaves the skull through the Canalis n. hypoglossi, runs down lateral to the carotid arteries and then forward to the tongue. C1 fibres travel with it for a short way.",
+   "facts": [
+    "Shown because the Radix superior ansae cervicalis, R. thyrohyoideus and R. geniohyoideus leave from it – their fibres are C1, not XII"
+   ],
+   "clinical": "Lesion → the tongue deviates to the injured side when stuck out.",
+   "diff": 3,
+   "width": 7,
+   "d": "M150,58 C400,58 700,64 1060,72",
+   "label": {
+    "x": 1070,
+    "y": 77,
+    "anchor": "start"
+   },
+   "noquiz": true
+  },
+  {
+   "id": "radix-superior",
+   "level": "ansa",
+   "short": "Radix superior",
+   "name": "Radix superior ansae cervicalis",
+   "answers": [
+    "Radix superior ansae cervicalis",
+    "Radix superior",
+    "Radix superior ansae"
+   ],
+   "en": [
+    "superior root of ansa cervicalis",
+    "superior root"
+   ],
+   "parents": [
+    "hypoglossus"
+   ],
+   "roots": [
+    "C1"
+   ],
+   "rootText": "C1 (C2)",
+   "origin": "C1 fibres leaving the N. hypoglossus",
+   "muscles": [
+    "M. omohyoideus (venter superior)"
+   ],
+   "course": "Descends on the front of the carotid sheath (A. carotis communis / interna) to join the Radix inferior.",
+   "facts": [
+    "Old name: R. descendens n. hypoglossi"
+   ],
+   "clinical": "Can be used to re-innervate a paralysed N. recurrens / vocal cord.",
+   "diff": 2,
+   "width": 6,
+   "under": false,
+   "d": "M430,59 L430,600 C430,640 445,652 470,652",
+   "label": {
+    "x": 438,
+    "y": 160,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "radix-inferior",
+   "level": "ansa",
+   "short": "Radix inferior",
+   "name": "Radix inferior ansae cervicalis",
+   "answers": [
+    "Radix inferior ansae cervicalis",
+    "Radix inferior",
+    "Radix inferior ansae"
+   ],
+   "en": [
+    "inferior root of ansa cervicalis",
+    "inferior root"
+   ],
+   "parents": [
+    "loop-c2c3"
+   ],
+   "roots": [
+    "C2",
+    "C3"
+   ],
+   "rootText": "C2–C3",
+   "origin": "Loop between C2 and C3",
+   "course": "Winds around the V. jugularis interna (usually laterally) and joins the Radix superior in front of the carotid sheath.",
+   "facts": [
+    "Old name: N. cervicalis descendens"
+   ],
+   "clinical": null,
+   "diff": 2,
+   "width": 6,
+   "d": "M207,312 C255,340 300,430 330,520 C352,600 400,652 470,652",
+   "label": {
+    "x": 322,
+    "y": 600,
+    "anchor": "end"
+   }
+  },
+  {
+   "id": "ansa-cervicalis",
+   "level": "ansa",
+   "short": "Ansa cervicalis",
+   "name": "Ansa cervicalis (profunda)",
+   "answers": [
+    "Ansa cervicalis",
+    "Ansa cervicalis profunda"
+   ],
+   "en": [
+    "ansa cervicalis",
+    "cervical loop"
+   ],
+   "parents": [
+    "radix-superior",
+    "radix-inferior"
+   ],
+   "roots": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "rootText": "C1–C3",
+   "origin": "Union of Radix superior (C1) and Radix inferior (C2–C3)",
+   "muscles": [
+    "M. sternohyoideus",
+    "M. sternothyroideus",
+    "M. omohyoideus"
+   ],
+   "course": "A U-shaped loop on the front of the carotid sheath, at the level of the larynx; its branches enter the infrahyoid muscles from lateral.",
+   "facts": [
+    "Supplies the infrahyoid muscles except M. thyrohyoideus (own C1 branch)",
+    "Infrahyoid muscles lower the hyoid and larynx (swallowing, speaking)"
+   ],
+   "clinical": "Thyroid surgery: cut the infrahyoid muscles high up so their nerve supply (entering from below and lateral) is spared.",
+   "diff": 1,
+   "width": 6,
+   "d": "M470,652 C520,652 570,640 608,618 M470,652 C530,654 575,660 612,662 M470,652 C520,668 560,690 604,704",
+   "label": {
+    "x": 470,
+    "y": 690,
+    "anchor": "end"
+   }
+  },
+  {
+   "id": "thyrohyoideus",
+   "level": "ansa",
+   "short": "R. thyrohyoideus",
+   "name": "Ramus thyrohyoideus (ansae cervicalis)",
+   "answers": [
+    "R. thyrohyoideus",
+    "Ramus thyrohyoideus",
+    "N. thyrohyoideus"
+   ],
+   "en": [
+    "nerve to thyrohyoid",
+    "thyrohyoid branch"
+   ],
+   "parents": [
+    "hypoglossus"
+   ],
+   "roots": [
+    "C1"
+   ],
+   "rootText": "C1",
+   "origin": "C1 fibres leaving the N. hypoglossus (after the Radix superior)",
+   "muscles": [
+    "M. thyrohyoideus"
+   ],
+   "course": "Leaves the N. hypoglossus near the greater horn of the hyoid bone.",
+   "facts": [
+    "The only infrahyoid muscle NOT supplied by the Ansa cervicalis itself"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "width": 4,
+   "d": "M620,62 C624,92 640,110 664,122",
+   "label": {
+    "x": 672,
+    "y": 126,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "geniohyoideus",
+   "level": "ansa",
+   "short": "R. geniohyoideus",
+   "name": "Ramus geniohyoideus",
+   "answers": [
+    "R. geniohyoideus",
+    "Ramus geniohyoideus",
+    "N. geniohyoideus"
+   ],
+   "en": [
+    "nerve to geniohyoid",
+    "geniohyoid branch"
+   ],
+   "parents": [
+    "hypoglossus"
+   ],
+   "roots": [
+    "C1"
+   ],
+   "rootText": "C1",
+   "origin": "C1 fibres leaving the N. hypoglossus (in the floor of the mouth)",
+   "muscles": [
+    "M. geniohyoideus"
+   ],
+   "course": "Leaves the N. hypoglossus above the hyoid bone.",
+   "facts": [
+    "M. geniohyoideus is a suprahyoid muscle – the other suprahyoid muscles are supplied by cranial nerves V3 and VII"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "width": 4,
+   "d": "M820,66 C824,92 836,106 858,114",
+   "label": {
+    "x": 866,
+    "y": 118,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "occipitalis-minor",
+   "level": "cutaneus",
+   "short": "N. occipitalis minor",
+   "name": "Nervus occipitalis minor",
+   "answers": [
+    "N. occipitalis minor",
+    "Nervus occipitalis minor"
+   ],
+   "en": [
+    "lesser occipital nerve"
+   ],
+   "parents": [
+    "C2"
+   ],
+   "roots": [
+    "C2"
+   ],
+   "rootText": "C2 (C3)",
+   "origin": "Radix C2",
+   "muscles": [],
+   "skin": "Behind the ear and the lateral back of the head",
+   "course": "Appears at the Punctum nervosum (highest of the four) and runs up along the posterior border of M. sternocleidomastoideus to the occiput.",
+   "facts": [
+    "Not to confuse with N. occipitalis major (Ramus posterior C2 – not plexus)"
+   ],
+   "clinical": null,
+   "diff": 2,
+   "width": 6,
+   "d": "M180,252 C400,252 440,420 644,420 C700,420 722,320 742,210",
+   "label": {
+    "x": 752,
+    "y": 206,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "auricularis-magnus",
+   "level": "cutaneus",
+   "short": "N. auricularis magnus",
+   "name": "Nervus auricularis magnus",
+   "answers": [
+    "N. auricularis magnus",
+    "Nervus auricularis magnus"
+   ],
+   "en": [
+    "great auricular nerve"
+   ],
+   "parents": [
+    "loop-c2c3"
+   ],
+   "roots": [
+    "C2",
+    "C3"
+   ],
+   "rootText": "C2–C3",
+   "origin": "Loop between C2 and C3",
+   "muscles": [],
+   "skin": "Ear lobe and auricle, skin over the parotid gland and the angle of the mandible",
+   "course": "Appears at the Punctum nervosum and runs vertically upward over M. sternocleidomastoideus, parallel to the V. jugularis externa, towards the ear.",
+   "facts": [
+    "Largest ascending skin branch"
+   ],
+   "clinical": "Can be injured in parotid surgery → numb ear lobe; used as a nerve graft.",
+   "diff": 2,
+   "width": 6,
+   "d": "M207,314 C420,314 440,436 644,436 C780,436 860,290 1060,252",
+   "label": {
+    "x": 1070,
+    "y": 258,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "transversus-colli",
+   "level": "cutaneus",
+   "short": "N. transversus colli",
+   "name": "Nervus transversus colli",
+   "answers": [
+    "N. transversus colli",
+    "Nervus transversus colli",
+    "N. transversus cervicalis",
+    "Nervus transversus cervicalis"
+   ],
+   "en": [
+    "transverse cervical nerve",
+    "transverse nerve of the neck"
+   ],
+   "parents": [
+    "loop-c2c3"
+   ],
+   "roots": [
+    "C2",
+    "C3"
+   ],
+   "rootText": "C2–C3",
+   "origin": "Loop between C2 and C3",
+   "muscles": [],
+   "skin": "Front of the neck",
+   "course": "Appears at the Punctum nervosum and runs horizontally forward across M. sternocleidomastoideus, deep to the Platysma.",
+   "facts": [
+    "Forms a loop with the R. colli of the N. facialis (VII), which supplies the Platysma"
+   ],
+   "clinical": null,
+   "diff": 2,
+   "width": 6,
+   "d": "M207,320 C420,320 440,452 644,452 C800,452 900,432 1060,432",
+   "label": {
+    "x": 1070,
+    "y": 438,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "supraclaviculares",
+   "level": "cutaneus",
+   "short": "Nn. supraclaviculares",
+   "name": "Nervi supraclaviculares (mediales, intermedii, laterales)",
+   "answers": [
+    "Nn. supraclaviculares",
+    "Nervi supraclaviculares",
+    "N. supraclavicularis"
+   ],
+   "en": [
+    "supraclavicular nerves"
+   ],
+   "parents": [
+    "loop-c3c4"
+   ],
+   "roots": [
+    "C3",
+    "C4"
+   ],
+   "rootText": "C3–C4",
+   "origin": "Loop between C3 and C4",
+   "muscles": [],
+   "skin": "Over the clavicle, the upper chest down to the 2nd rib, and the shoulder top",
+   "course": "Appear at the Punctum nervosum as one trunk that fans out into medial, intermediate and lateral branches crossing the clavicle.",
+   "facts": [
+    "Lowest of the four Punctum-nervosum nerves"
+   ],
+   "clinical": "Referred shoulder pain from the diaphragm (C4) is felt in their area.",
+   "diff": 2,
+   "width": 6,
+   "d": "M207,432 C420,432 440,468 644,468 C780,468 880,590 1060,612",
+   "label": {
+    "x": 1070,
+    "y": 618,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "phrenicus",
+   "level": "phrenicus",
+   "short": "N. phrenicus",
+   "name": "Nervus phrenicus",
+   "answers": [
+    "N. phrenicus",
+    "Nervus phrenicus"
+   ],
+   "en": [
+    "phrenic nerve"
+   ],
+   "parents": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "roots": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "rootText": "C3–C5 (mainly C4)",
+   "origin": "Radices C3, C4 and C5",
+   "muscles": [
+    "Diaphragma"
+   ],
+   "skin": "Sensory to Pericardium, Pleura mediastinalis and diaphragmatica, and the peritoneum under the diaphragm",
+   "course": "Runs down on the front of M. scalenus anterior (lateral → medial), enters the thorax between A. and V. subclavia, then passes in front of the lung root between Pericardium and Pleura mediastinalis to the diaphragm.",
+   "facts": [
+    "Memory: C3, 4, 5 keeps the diaphragm alive",
+    "The only motor nerve of the diaphragm",
+    "Often an accessory phrenic nerve from C5 (via N. subclavius)"
+   ],
+   "clinical": "Injury (neck surgery, tumour, high spinal cord injury above C3) → paralysed half of the diaphragm that rises on X-ray and moves paradoxically. Irritation of the diaphragm (gallbladder, spleen – Kehr sign) → referred pain to the shoulder (C4). Hiccups = reflex contraction.",
+   "diff": 1,
+   "width": 10,
+   "d": "M150,370 C158,420 170,470 176,492 M180,490 C198,505 198,540 190,562 M150,610 C162,592 176,578 190,562 M190,562 C200,620 250,700 330,756",
+   "label": {
+    "x": 340,
+    "y": 762,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "rr-musculares",
+   "level": "muscularis",
+   "short": "Rr. musculares",
+   "name": "Rami musculares plexus cervicalis",
+   "answers": [
+    "Rr. musculares",
+    "Rami musculares",
+    "R. muscularis"
+   ],
+   "en": [
+    "muscular branches"
+   ],
+   "parents": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "roots": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "rootText": "C1–C4",
+   "origin": "Directly from the roots",
+   "muscles": [
+    "M. rectus capitis anterior",
+    "M. rectus capitis lateralis",
+    "M. longus capitis",
+    "M. longus colli",
+    "M. scalenus medius",
+    "M. levator scapulae"
+   ],
+   "course": "Short twigs straight into the deep (prevertebral and lateral) neck muscles. Twigs from C2–C4 also reach M. sternocleidomastoideus and M. trapezius.",
+   "facts": [
+    "M. longus colli, M. scalenus medius and M. levator scapulae get further segments from lower roots (and N. dorsalis scapulae for levator)",
+    "The twigs to M. sternocleidomastoideus (C2–C3) and M. trapezius (C3–C4) are mainly proprioceptive – the motor nerve of both is the N. accessorius (XI)"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "width": 3,
+   "d": "M112,130 L122,164 M112,250 L122,284 M112,370 L122,404 M112,490 L122,524",
+   "label": {
+    "x": 20,
+    "y": 96,
+    "anchor": "start",
+    "lead": true,
+    "t": 0.12
+   }
+  }
+ ]
+}

@@ -1,0 +1,805 @@
+{
+ "slug": "sacralis",
+ "title": "Plexus sacralis",
+ "en": "Sacral plexus",
+ "segments": "L4–S4",
+ "intro": "The Plexus sacralis is formed by the Truncus lumbosacralis (L4–L5) and the Rami anteriores of S1–S4 on the front of M. piriformis. Its nerves leave the pelvis through the Foramen ischiadicum majus – only the N. gluteus superior runs above M. piriformis (Foramen suprapiriforme), all others below it (Foramen infrapiriforme). S4 also gives fibres to the small Plexus coccygeus.",
+ "viewBox": "0 0 1260 790",
+ "quizLevels": {
+  "1": "Radices, Truncus lumbosacralis, N. ischiadicus, N. tibialis, N. fibularis communis",
+  "2": "Gluteal nerves and N. pudendus",
+  "3": "N. cutaneus femoris posterior, Nn. splanchnici pelvici, muscular branches, S4",
+  "0": "All structures mixed"
+ },
+ "columns": [
+  {
+   "level": "radix",
+   "label": "Radices",
+   "x": 110
+  },
+  {
+   "level": "truncus",
+   "label": "Foramen ischiadicum majus",
+   "x": 560
+  },
+  {
+   "level": "terminalis",
+   "label": "Nerves of the plexus",
+   "x": 1100
+  }
+ ],
+ "landmarks": [
+  {
+   "type": "band",
+   "x": 238,
+   "y": 226,
+   "w": 62,
+   "h": 414,
+   "label": "",
+   "lx": 269,
+   "ly": 660
+  },
+  {
+   "type": "band",
+   "x": 482,
+   "y": 262,
+   "w": 156,
+   "h": 64,
+   "label": "M. piriformis",
+   "lx": 560,
+   "ly": 299
+  },
+  {
+   "type": "note",
+   "x": 560,
+   "y": 245,
+   "text": "Foramen suprapiriforme",
+   "anchor": "middle"
+  },
+  {
+   "type": "note",
+   "x": 560,
+   "y": 392,
+   "text": "Foramen infrapiriforme",
+   "anchor": "middle"
+  },
+  {
+   "type": "note",
+   "x": 900,
+   "y": 480,
+   "text": "splits at the Fossa poplitea",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 640,
+   "y": 742,
+   "text": "→ Foramen ischiadicum minus → Canalis pudendalis (Alcock)",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 312,
+   "y": 238,
+   "text": "L4–S1",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 312,
+   "y": 333,
+   "text": "L5–S2",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 312,
+   "y": 420,
+   "text": "L4–S3",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 312,
+   "y": 512,
+   "text": "S1–S3",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 312,
+   "y": 594,
+   "text": "S2–S4",
+   "anchor": "start"
+  }
+ ],
+ "levels": {
+  "radix": {
+   "label": "Radices L4–S4 (Rami anteriores)",
+   "color": "#3b82c4",
+   "word": "a Radix (anterior ramus)"
+  },
+  "truncus": {
+   "label": "Truncus lumbosacralis (L4–L5)",
+   "color": "#2e9e6b",
+   "word": "the trunk coming from the Plexus lumbalis"
+  },
+  "terminalis": {
+   "label": "Nerves of the plexus",
+   "color": "#e0632b",
+   "word": "a main nerve of the plexus"
+  },
+  "visceralis": {
+   "label": "Nn. splanchnici pelvici – parasympathetic",
+   "color": "#2bb3b1",
+   "word": "a group of autonomic (parasympathetic) nerves"
+  },
+  "muscularis": {
+   "label": "Rr. musculares – short pelvic and hip muscles",
+   "color": "#8a63c7",
+   "word": "a group of short muscular branches"
+  }
+ },
+ "structures": [
+  {
+   "id": "L4",
+   "level": "radix",
+   "short": "L4",
+   "circle": [
+    56,
+    100
+   ],
+   "name": "Radix L4 – Ramus anterior nervi spinalis L4",
+   "answers": [
+    "L4",
+    "Radix L4",
+    "Ramus anterior L4"
+   ],
+   "en": [
+    "root L4"
+   ],
+   "parents": [],
+   "roots": [
+    "L4"
+   ],
+   "rootText": "L4",
+   "origin": "Ramus anterior of the 4th lumbar spinal nerve – only its lower part joins the Truncus lumbosacralis (the rest belongs to the Plexus lumbalis)",
+   "course": "Joins L5 to form the Truncus lumbosacralis.",
+   "facts": [
+    "Myotome: ankle dorsiflexion (M. tibialis anterior)",
+    "Dermatome: medial leg"
+   ],
+   "clinical": null,
+   "diff": 1,
+   "d": "M80,100 C140,100 170,140 200,148"
+  },
+  {
+   "id": "L5",
+   "level": "radix",
+   "short": "L5",
+   "circle": [
+    56,
+    190
+   ],
+   "name": "Radix L5 – Ramus anterior nervi spinalis L5",
+   "answers": [
+    "L5",
+    "Radix L5",
+    "Ramus anterior L5"
+   ],
+   "en": [
+    "root L5"
+   ],
+   "parents": [],
+   "roots": [
+    "L5"
+   ],
+   "rootText": "L5",
+   "origin": "Ramus anterior of the 5th lumbar spinal nerve",
+   "course": "Joins part of L4 to form the Truncus lumbosacralis.",
+   "facts": [
+    "Myotome: big toe extension (M. extensor hallucis longus), hip abduction",
+    "Dermatome: dorsum of foot and big toe"
+   ],
+   "clinical": "Disc herniation L4/L5 compresses the L5 root → weak big toe extension and heel walking, numb dorsum of foot.",
+   "diff": 1,
+   "d": "M80,190 C140,190 170,156 200,148"
+  },
+  {
+   "id": "S1",
+   "level": "radix",
+   "short": "S1",
+   "circle": [
+    56,
+    300
+   ],
+   "name": "Radix S1 – Ramus anterior nervi spinalis S1",
+   "answers": [
+    "S1",
+    "Radix S1",
+    "Ramus anterior S1"
+   ],
+   "en": [
+    "root S1"
+   ],
+   "parents": [],
+   "roots": [
+    "S1"
+   ],
+   "rootText": "S1",
+   "origin": "Ramus anterior of the 1st sacral spinal nerve (leaves the Foramen sacrale anterius)",
+   "course": "Largest sacral root; joins the Truncus lumbosacralis on M. piriformis.",
+   "facts": [
+    "Myotome: plantar flexion, standing on tiptoe",
+    "Dermatome: lateral foot and sole",
+    "Achilles reflex S1(–S2)"
+   ],
+   "clinical": "Disc herniation L5/S1 compresses the S1 root → weak plantar flexion, lost Achilles reflex, numb lateral foot.",
+   "diff": 1,
+   "d": "M80,300 L238,300"
+  },
+  {
+   "id": "S2",
+   "level": "radix",
+   "short": "S2",
+   "circle": [
+    56,
+    400
+   ],
+   "name": "Radix S2 – Ramus anterior nervi spinalis S2",
+   "answers": [
+    "S2",
+    "Radix S2",
+    "Ramus anterior S2"
+   ],
+   "en": [
+    "root S2"
+   ],
+   "parents": [],
+   "roots": [
+    "S2"
+   ],
+   "rootText": "S2",
+   "origin": "Ramus anterior of the 2nd sacral spinal nerve",
+   "course": "Contributes to most nerves of the plexus and to the Nn. splanchnici pelvici.",
+   "facts": [
+    "Dermatome: back of the thigh",
+    "S2–S4: bladder, bowel and erection (parasympathetic)"
+   ],
+   "clinical": null,
+   "diff": 1,
+   "d": "M80,400 L238,400"
+  },
+  {
+   "id": "S3",
+   "level": "radix",
+   "short": "S3",
+   "circle": [
+    56,
+    500
+   ],
+   "name": "Radix S3 – Ramus anterior nervi spinalis S3",
+   "answers": [
+    "S3",
+    "Radix S3",
+    "Ramus anterior S3"
+   ],
+   "en": [
+    "root S3"
+   ],
+   "parents": [],
+   "roots": [
+    "S3"
+   ],
+   "rootText": "S3",
+   "origin": "Ramus anterior of the 3rd sacral spinal nerve",
+   "course": "Contributes to N. ischiadicus, N. cutaneus femoris posterior, N. pudendus and the Nn. splanchnici pelvici.",
+   "facts": [
+    "Dermatome: buttock / perianal ring (\"saddle\")"
+   ],
+   "clinical": "Cauda equina syndrome (S2–S5) → saddle anaesthesia, urinary retention, faecal incontinence – emergency.",
+   "diff": 1,
+   "d": "M80,500 L238,500"
+  },
+  {
+   "id": "S4",
+   "level": "radix",
+   "short": "S4",
+   "circle": [
+    56,
+    600
+   ],
+   "name": "Radix S4 – Ramus anterior nervi spinalis S4",
+   "answers": [
+    "S4",
+    "Radix S4",
+    "Ramus anterior S4"
+   ],
+   "en": [
+    "root S4"
+   ],
+   "parents": [],
+   "roots": [
+    "S4"
+   ],
+   "rootText": "S4",
+   "origin": "Ramus anterior of the 4th sacral spinal nerve",
+   "course": "Contributes to the N. pudendus, the pelvic floor and the Plexus coccygeus.",
+   "facts": [
+    "Dermatome: perianal skin"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "d": "M80,600 L238,600"
+  },
+  {
+   "id": "truncus-lumbosacralis",
+   "level": "truncus",
+   "short": "Truncus\nlumbosacralis",
+   "name": "Truncus lumbosacralis",
+   "answers": [
+    "Truncus lumbosacralis"
+   ],
+   "en": [
+    "lumbosacral trunk"
+   ],
+   "parents": [
+    "L4",
+    "L5"
+   ],
+   "roots": [
+    "L4",
+    "L5"
+   ],
+   "rootText": "L4–L5",
+   "origin": "Part of L4 + all of L5 (from the Plexus lumbalis side)",
+   "course": "Descends over the Ala ossis sacri into the pelvis and joins S1 on the front of M. piriformis.",
+   "facts": [
+    "Links the Plexus lumbalis with the Plexus sacralis"
+   ],
+   "clinical": "Can be compressed by the fetal head during labour (rare) → foot drop.",
+   "diff": 1,
+   "width": 13,
+   "d": "M200,148 C242,150 264,200 268,232",
+   "label": {
+    "x": 290,
+    "y": 150,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "rr-musculares",
+   "level": "muscularis",
+   "short": "Rr. musculares",
+   "name": "Rami musculares plexus sacralis (short direct branches)",
+   "answers": [
+    "Rr. musculares",
+    "Rami musculares"
+   ],
+   "en": [
+    "muscular branches"
+   ],
+   "parents": [
+    "L4",
+    "L5",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "roots": [
+    "L4",
+    "L5",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "rootText": "L4–S4",
+   "origin": "Directly from the roots / plexus",
+   "muscles": [
+    "M. piriformis",
+    "M. obturatorius internus",
+    "M. gemellus superior",
+    "M. gemellus inferior",
+    "M. quadratus femoris",
+    "M. levator ani",
+    "M. coccygeus"
+   ],
+   "course": "Short named nerves to the deep hip rotators and the pelvic floor.",
+   "facts": [
+    "N. musculi piriformis (S1–S2) → M. piriformis",
+    "N. musculi obturatorii interni (L5–S2) → M. obturatorius internus + M. gemellus superior",
+    "N. musculi quadrati femoris (L4–S1) → M. quadratus femoris + M. gemellus inferior",
+    "N. musculi levatoris ani (S3–S4) → M. levator ani, M. coccygeus"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "width": 3,
+   "d": "M120,100 L128,124 M120,190 L128,166 M120,300 L128,324 M120,400 L128,424 M120,500 L128,524 M120,600 L128,624",
+   "label": {
+    "x": 14,
+    "y": 668,
+    "anchor": "start",
+    "lead": true,
+    "t": 0.97
+   }
+  },
+  {
+   "id": "gluteus-superior",
+   "level": "terminalis",
+   "short": "N. gluteus superior",
+   "name": "Nervus gluteus superior",
+   "answers": [
+    "N. gluteus superior",
+    "Nervus gluteus superior",
+    "N. gluteal superior"
+   ],
+   "en": [
+    "superior gluteal nerve"
+   ],
+   "parents": [
+    "truncus-lumbosacralis",
+    "S1"
+   ],
+   "roots": [
+    "L4",
+    "L5",
+    "S1"
+   ],
+   "rootText": "L4–S1",
+   "origin": "Truncus lumbosacralis and S1 (posterior parts)",
+   "muscles": [
+    "M. gluteus medius",
+    "M. gluteus minimus",
+    "M. tensor fasciae latae"
+   ],
+   "course": "The only nerve that leaves ABOVE M. piriformis (Foramen suprapiriforme), with the A. and V. glutea superior; runs between M. gluteus medius and minimus.",
+   "facts": [
+    "The three muscles abduct and stabilise the pelvis when you stand on one leg"
+   ],
+   "clinical": "Lesion (hip surgery, wrong intramuscular injection) → positive Trendelenburg sign: standing on the affected leg, the pelvis drops on the opposite (unsupported) side; Duchenne limp – the trunk leans over the affected side. Safe injection: upper outer quadrant / ventrogluteal site.",
+   "diff": 2,
+   "width": 9,
+   "d": "M300,250 C400,250 430,214 500,211 C700,207 850,180 1000,172",
+   "label": {
+    "x": 1010,
+    "y": 178,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "gluteus-inferior",
+   "level": "terminalis",
+   "short": "N. gluteus inferior",
+   "name": "Nervus gluteus inferior",
+   "answers": [
+    "N. gluteus inferior",
+    "Nervus gluteus inferior"
+   ],
+   "en": [
+    "inferior gluteal nerve"
+   ],
+   "parents": [
+    "truncus-lumbosacralis",
+    "S1",
+    "S2"
+   ],
+   "roots": [
+    "L5",
+    "S1",
+    "S2"
+   ],
+   "rootText": "L5–S2",
+   "origin": "Truncus lumbosacralis (L5), S1 and S2 (posterior parts)",
+   "muscles": [
+    "M. gluteus maximus"
+   ],
+   "course": "Leaves below M. piriformis (Foramen infrapiriforme) and enters the deep surface of M. gluteus maximus.",
+   "facts": [
+    "M. gluteus maximus = strongest hip extensor"
+   ],
+   "clinical": "Lesion → difficulty rising from a chair, climbing stairs and jumping; walking on flat ground is almost normal.",
+   "diff": 2,
+   "width": 9,
+   "d": "M300,345 C420,350 480,356 560,357 C750,359 850,292 1000,266",
+   "label": {
+    "x": 1010,
+    "y": 272,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "ischiadicus",
+   "level": "terminalis",
+   "short": "N. ischiadicus",
+   "name": "Nervus ischiadicus",
+   "answers": [
+    "N. ischiadicus",
+    "Nervus ischiadicus"
+   ],
+   "en": [
+    "sciatic nerve"
+   ],
+   "parents": [
+    "truncus-lumbosacralis",
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "roots": [
+    "L4",
+    "L5",
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "rootText": "L4–S3",
+   "origin": "Truncus lumbosacralis and S1–S3 – the thickest nerve of the body",
+   "muscles": [
+    "M. semitendinosus",
+    "M. semimembranosus",
+    "M. biceps femoris (caput longum)",
+    "M. biceps femoris (caput breve)",
+    "M. adductor magnus (hamstring part)"
+   ],
+   "course": "Leaves below M. piriformis (Foramen infrapiriforme), runs under M. gluteus maximus midway between Trochanter major and Tuber ischiadicum, then on M. adductor magnus down the back of the thigh. Usually splits at the top of the Fossa poplitea.",
+   "facts": [
+    "It is really two nerves in one sheath: the tibial part (all hamstrings except the short head of biceps) and the fibular part (short head of M. biceps femoris)",
+    "The split can happen higher – the fibular part may even pierce M. piriformis"
+   ],
+   "clinical": "Injury by intramuscular injection in the wrong (lower or medial) quadrant, posterior hip dislocation or hip surgery; compression by M. piriformis (piriformis syndrome). Disc herniation L4–S1 causes \"sciatica\" – pain along its course from the root.",
+   "diff": 1,
+   "width": 16,
+   "d": "M300,434 C420,437 600,442 820,442",
+   "label": {
+    "x": 600,
+    "y": 474,
+    "anchor": "middle",
+    "big": true
+   }
+  },
+  {
+   "id": "fibularis-communis",
+   "level": "terminalis",
+   "short": "N. fibularis communis",
+   "name": "Nervus fibularis (peroneus) communis",
+   "answers": [
+    "N. fibularis communis",
+    "Nervus fibularis communis",
+    "N. peroneus communis",
+    "Nervus peroneus communis"
+   ],
+   "en": [
+    "common fibular nerve",
+    "common peroneal nerve"
+   ],
+   "parents": [
+    "ischiadicus"
+   ],
+   "roots": [
+    "L4",
+    "L5",
+    "S1",
+    "S2"
+   ],
+   "rootText": "L4–S2",
+   "origin": "N. ischiadicus (fibular part = posterior parts of the plexus)",
+   "muscles": [
+    "M. biceps femoris (caput breve)",
+    "M. fibularis longus",
+    "M. fibularis brevis",
+    "M. tibialis anterior",
+    "M. extensor digitorum longus",
+    "M. extensor hallucis longus",
+    "M. fibularis tertius",
+    "M. extensor digitorum brevis",
+    "M. extensor hallucis brevis"
+   ],
+   "skin": "Lateral leg (N. cutaneus surae lateralis), dorsum of the foot (N. fibularis superficialis), first web space (N. fibularis profundus)",
+   "course": "Follows the tendon of M. biceps femoris along the lateral border of the Fossa poplitea and winds around the Collum fibulae (just under the skin), where it splits into N. fibularis superficialis (lateral compartment: fibular muscles) and N. fibularis profundus (anterior compartment: extensors).",
+   "facts": [
+    "Superficial branch → eversion; deep branch → dorsiflexion and toe extension"
+   ],
+   "clinical": "Most often injured nerve of the leg: fracture of the fibular neck, tight plaster cast, crossed legs → foot drop with steppage gait, weak eversion, numb dorsum of the foot.",
+   "diff": 1,
+   "width": 11,
+   "d": "M820,438 C900,430 950,402 1000,400",
+   "label": {
+    "x": 1010,
+    "y": 406,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "tibialis",
+   "level": "terminalis",
+   "short": "N. tibialis",
+   "name": "Nervus tibialis",
+   "answers": [
+    "N. tibialis",
+    "Nervus tibialis"
+   ],
+   "en": [
+    "tibial nerve"
+   ],
+   "parents": [
+    "ischiadicus"
+   ],
+   "roots": [
+    "L4",
+    "L5",
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "rootText": "L4–S3",
+   "origin": "N. ischiadicus (tibial part = anterior parts of the plexus)",
+   "muscles": [
+    "M. semitendinosus",
+    "M. semimembranosus",
+    "M. biceps femoris (caput longum)",
+    "M. gastrocnemius",
+    "M. soleus",
+    "M. plantaris",
+    "M. popliteus",
+    "M. tibialis posterior",
+    "M. flexor digitorum longus",
+    "M. flexor hallucis longus",
+    "Muscles of the sole (via Nn. plantares medialis et lateralis)"
+   ],
+   "skin": "Sole of the foot (Nn. plantares), heel (Rr. calcanei), lateral foot (N. suralis, together with a fibular branch)",
+   "course": "Runs straight down the middle of the Fossa poplitea, under the tendinous arch of M. soleus, between the superficial and deep calf muscles and behind the Malleolus medialis through the tarsal tunnel, where it splits into the Nn. plantares medialis et lateralis.",
+   "facts": [
+    "Supplies all muscles of the back of the leg and the sole"
+   ],
+   "clinical": "Tarsal tunnel syndrome → burning and numb sole. A high lesion → no plantar flexion, cannot stand on tiptoe, lost Achilles reflex.",
+   "diff": 1,
+   "width": 11,
+   "d": "M820,446 C900,454 950,500 1000,506",
+   "label": {
+    "x": 1010,
+    "y": 512,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "cutaneus-femoris-posterior",
+   "level": "terminalis",
+   "short": "N. cutaneus femoris posterior",
+   "name": "Nervus cutaneus femoris posterior",
+   "answers": [
+    "N. cutaneus femoris posterior",
+    "Nervus cutaneus femoris posterior"
+   ],
+   "en": [
+    "posterior cutaneous nerve of thigh",
+    "posterior femoral cutaneous nerve"
+   ],
+   "parents": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "roots": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "rootText": "S1–S3",
+   "origin": "Radices S1–S3",
+   "muscles": [],
+   "skin": "Back of the thigh and the Fossa poplitea; lower buttock (Nn. clunium inferiores); part of the perineum (Rr. perineales)",
+   "course": "Leaves below M. piriformis (Foramen infrapiriforme) next to the N. ischiadicus, runs under M. gluteus maximus and down the back of the thigh under the fascia lata.",
+   "facts": [
+    "Purely sensory",
+    "Not to confuse with the Nn. clunium superiores (Rr. posteriores L1–L3) and medii (Rr. posteriores S1–S3)"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "width": 6,
+   "d": "M300,522 C450,540 700,582 1000,592",
+   "label": {
+    "x": 1010,
+    "y": 598,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "pudendus",
+   "level": "terminalis",
+   "short": "N. pudendus",
+   "name": "Nervus pudendus",
+   "answers": [
+    "N. pudendus",
+    "Nervus pudendus"
+   ],
+   "en": [
+    "pudendal nerve"
+   ],
+   "parents": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "roots": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "rootText": "S2–S4",
+   "origin": "Radices S2–S4 (sometimes described as a separate Plexus pudendus)",
+   "muscles": [
+    "M. sphincter ani externus",
+    "M. sphincter urethrae externus",
+    "M. bulbospongiosus",
+    "M. ischiocavernosus",
+    "M. transversus perinei superficialis",
+    "M. transversus perinei profundus"
+   ],
+   "skin": "Perineum, anal region and external genitalia (N. dorsalis penis / clitoridis)",
+   "course": "Leaves below M. piriformis, curves around the Spina ischiadica / Lig. sacrospinale, re-enters through the Foramen ischiadicum minus and runs in the Canalis pudendalis (Alcock's canal) on the fascia of M. obturatorius internus with the A. and V. pudenda interna.",
+   "facts": [
+    "Branches: Nn. anales (rectales) inferiores, Nn. perineales, N. dorsalis penis / clitoridis",
+    "Voluntary control of urinary and anal continence"
+   ],
+   "clinical": "Pudendal nerve block at the Spina ischiadica for childbirth. Stretch injury during vaginal delivery → stress incontinence; compression in long-distance cyclists → numb perineum.",
+   "diff": 2,
+   "width": 9,
+   "d": "M300,602 C430,662 700,704 1000,704",
+   "label": {
+    "x": 1010,
+    "y": 710,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "splanchnici-pelvici",
+   "level": "visceralis",
+   "short": "Nn. splanchnici pelvici",
+   "name": "Nervi splanchnici pelvici",
+   "answers": [
+    "Nn. splanchnici pelvici",
+    "Nervi splanchnici pelvici",
+    "N. splanchnicus pelvicus"
+   ],
+   "en": [
+    "pelvic splanchnic nerves",
+    "nervi erigentes"
+   ],
+   "parents": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "roots": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "rootText": "S2–S4",
+   "origin": "Radices S2–S4 – preganglionic parasympathetic fibres",
+   "muscles": [],
+   "course": "Join the Plexus hypogastricus inferior and reach the pelvic organs and the colon from the left colic flexure onward.",
+   "facts": [
+    "Parasympathetic: bladder emptying (M. detrusor vesicae), erection, defecation",
+    "Old name: Nn. erigentes",
+    "The only parasympathetic fibres that do NOT come from a cranial nerve"
+   ],
+   "clinical": "Injury in rectal or prostate surgery → urinary retention and erectile dysfunction.",
+   "diff": 3,
+   "width": 4,
+   "d": "M252,636 C248,680 236,720 214,752",
+   "label": {
+    "x": 226,
+    "y": 768,
+    "anchor": "start"
+   }
+  }
+ ]
+}

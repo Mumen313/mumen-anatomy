@@ -15,8 +15,8 @@
     if (parent) parent.appendChild(e);
     return e;
   };
-  const WIDTH = { radix: 14, truncus: 14, divisio: 9, fasciculus: 12, terminalis: 10, ramus: 4 };
-  const LEVEL_WORD = { radix: 'a Radix (root)', truncus: 'a Truncus (trunk)', divisio: 'a Divisio (division)', fasciculus: 'a Fasciculus (cord)', terminalis: 'a terminal nerve', ramus: 'a branch' };
+  const WIDTH = { radix: 14, truncus: 14, divisio: 9, fasciculus: 12, terminalis: 10, ramus: 4, context: 6 };
+  const LEVEL_WORD = { radix: 'a Radix (root)', truncus: 'a Truncus (trunk)', divisio: 'a Divisio (division)', fasciculus: 'a Fasciculus (cord)', terminalis: 'a main nerve of the plexus', ramus: 'a branch', context: 'a neighbouring nerve' };
 
   let P, byId, svg, layers;
   let selected = null, rootHl = null, mode = 'explore';
@@ -24,7 +24,7 @@
 
   // ---------- text matching (Latin abbreviations are treated as equal to the full word) ----------
   const ABBR = [
-    [/\b(nervus|nervi|n)\b/g, 'n'], [/\b(nn)\b/g, 'nn'], [/\b(musculus|musculi|m)\b/g, 'm'], [/\bmm\b/g, 'm'],
+    [/\b(nervus|nervi|n)\b/g, 'n'], [/\b(nn)\b/g, 'n'], [/\b(musculus|musculi|m)\b/g, 'm'], [/\bmm\b/g, 'm'],
     [/\b(fasciculus|fasc|fas)\b/g, 'fasc'], [/\b(divisio|divisiones|div)\b/g, 'div'], [/\b(truncus|trunci|tr)\b/g, 'tr'],
     [/\b(radix|radices|rad)\b/g, 'rad'], [/\b(ramus|rami|rr|r)\b/g, 'r'],
     [/\b(anterior|ant)\b/g, 'ant'], [/\b(posterior|post)\b/g, 'post'], [/\b(superior|superioris|sup)\b/g, 'sup'],
@@ -75,7 +75,7 @@
   function chain(n) {
     // readable pathway, e.g. "C6–C8 → Truncus superior + medius + inferior → Divisiones posteriores → Fasciculus posterior → N. thoracodorsalis"
     const up = upstream(n);
-    const order = ['radix', 'truncus', 'divisio', 'fasciculus', 'ramus', 'terminalis'];
+    const order = ['radix', 'context', 'truncus', 'divisio', 'fasciculus', 'ramus', 'terminalis'];
     const merge = (names) => {
       const w = names.map((x) => x.split(' '));
       if (names.length > 1 && w.every((x) => x[0] === w[0][0] && x.length === 2)) return w[0][0] + ' ' + w.map((x) => x[1]).join(' + ');
@@ -115,9 +115,12 @@
       t.textContent = c.label;
     }
     for (const L of P.landmarks || []) {
-      if (L.type === 'band') {
+      if (L.type === 'dot') {
+        el('circle', { cx: L.x, cy: L.y, r: L.r || 9, class: 'px-dot' }, layers.bg);
+        if (L.label) { const t = el('text', { x: L.lx ?? L.x, y: L.ly ?? L.y - 16, class: 'px-landmark', 'text-anchor': L.anchor || 'middle' }, layers.bg); (L.label.split('\n')).forEach((ln, i) => { const s2 = el('tspan', { x: L.lx ?? L.x, dy: i ? 15 : 0 }, t); s2.textContent = ln; }); }
+      } else if (L.type === 'band') {
         el('rect', { x: L.x, y: L.y, width: L.w, height: L.h, rx: L.w / 2, class: 'px-band' }, layers.bg);
-        const t = el('text', { x: L.lx, y: L.ly, class: 'px-landmark', 'text-anchor': 'middle' }, layers.bg); t.textContent = L.label;
+        const t = el('text', { x: L.lx, y: L.ly, class: 'px-landmark', 'text-anchor': L.anchor || 'middle' }, layers.bg); L.label.split('\n').forEach((ln, i) => { const s2 = el('tspan', { x: L.lx, dy: i ? 15 : 0 }, t); s2.textContent = ln; });
       } else {
         const lines = L.text.split('\n');
         const t = el('text', { x: L.x, y: L.y, class: L.type === 'note' ? 'px-note' : 'px-landmark', 'text-anchor': L.anchor || 'start' }, layers.bg);
@@ -127,7 +130,7 @@
     for (const n of P.structures) {
       const layer = n.under ? layers.under : n.posterior || ['subscapularis-superior', 'thoracodorsalis', 'subscapularis-inferior'].includes(n.id) ? layers.post : layers.front;
       const g = el('g', { class: `px-n lv-${n.level}${n.posterior ? ' is-post' : ''}`, 'data-id': n.id }, layer);
-      const w = WIDTH[n.level];
+      const w = n.width || WIDTH[n.level] || 6;
       el('path', { d: n.d, class: 'px-halo', 'stroke-width': w + 7 }, g);
       el('path', { d: n.d, class: 'px-stroke', stroke: colorOf(n), 'stroke-width': w, 'stroke-dasharray': n.level === 'divisio' && n.posterior ? '14 7' : null }, g);
       el('path', { d: n.d, class: 'px-hit', 'data-id': n.id, 'stroke-width': Math.max(22, w + 12) }, layers.hit);
@@ -139,7 +142,7 @@
         const t = el('text', { x: n.circle[0], y: n.circle[1] + 7, 'text-anchor': 'middle', class: 'px-root-t' }, cg);
         t.textContent = n.short;
         n._lbl = cg; n._lblText = t;
-      } else {
+      } else if (!n.nolabel) {
         drawLabel(n);
       }
     }
@@ -201,7 +204,7 @@
     svg.classList.toggle('dim', !!on);
     for (const n of P.structures) {
       const st = asking ? (n.id === Q.cur.id ? 'focus' : '') : !on ? '' : on.has(n.id) ? (focus && n.id === focus.id ? 'focus' : 'on') : mid && mid.has(n.id) ? 'mid' : 'off';
-      [n._g, n._lbl].forEach((e) => { e.classList.remove('focus', 'on', 'mid', 'off'); if (st) e.classList.add(st); });
+      [n._g, n._lbl].filter(Boolean).forEach((e) => { e.classList.remove('focus', 'on', 'mid', 'off'); if (st) e.classList.add(st); });
     }
     root.querySelectorAll('[data-root]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.root === rootHl)));
   }
@@ -222,7 +225,7 @@
     const lv = P.levels[n.level === 'ramus' ? n.of : n.level];
     const muscles = n.muscles || [];
     const withFig = muscles.filter((m) => n.figs && n.figs[m]);
-    const levelName = n.level === 'ramus' ? `Branch of the ${lv.label.split(' (')[0].replace(/s$/, '').replace('Radice', 'Radix').replace('Trunci', 'Truncus').replace('Fasciculi', 'Fasciculus')} level` : lv.label;
+    const levelName = n.levelName || (n.level === 'ramus' ? `Branch – ${(P.levels[n.of] && P.levels[n.of].single) || 'side branch'}` : lv.label);
     const quizHidden = mode === 'quiz' && Q.cur && Q.cur.id === n.id && !Q.cur._answered;
     if (quizHidden) { box.innerHTML = `<div class="px-info-empty"><strong>Name the highlighted structure first.</strong><span>Its facts appear here after you answer.</span></div>`; return; }
     box.innerHTML = `
@@ -283,7 +286,8 @@
   // ---------- quiz ----------
   function pool(level) {
     const s = P.structures;
-    return level === 0 ? s : s.filter((n) => n.diff === level);
+    const ok = s.filter((n) => !n.noquiz && n._lbl);
+    return level === 0 ? ok : ok.filter((n) => n.diff === level);
   }
   function startQuiz(level, only) {
     Q.level = level;
@@ -389,7 +393,7 @@
     Q.hint++;
     const a = n.answers[0];
     const msg = $('#pxMsg');
-    if (Q.hint === 1) msg.innerHTML = `💡 It is ${LEVEL_WORD[n.level]}${n.level === 'ramus' ? ` of the ${n.of === 'radix' ? 'roots' : n.of === 'truncus' ? 'Truncus superior' : esc(byId[n.parents[0]].name)}` : ''} · root values <strong>${esc(n.rootText)}</strong>${n.muscles && n.muscles.length ? ` · supplies <strong>${esc(n.muscles[0])}</strong>` : ''}. (A correct answer now gives half a point.)`;
+    if (Q.hint === 1) msg.innerHTML = `💡 It is ${(LEVEL_WORD[n.level] || (P.levels[n.level] && P.levels[n.level].word) || 'a structure')}${n.level === 'ramus' && n.parents.length ? ` of ${n.parents.every((p) => byId[p].level === 'radix') ? 'the roots' : esc(byId[n.parents[0]].answers[0])}` : ''} · root values <strong>${esc(n.rootText)}</strong>${n.muscles && n.muscles.length ? ` · supplies <strong>${esc(n.muscles[0])}</strong>` : ''}. (A correct answer now gives half a point.)`;
     else msg.innerHTML = `💡 Starts with: <strong>${esc(a.slice(0, Math.ceil(a.length / 2)))}…</strong>`;
   }
   function showAnswer() {
@@ -457,8 +461,10 @@
     byId = Object.fromEntries(P.structures.map((s) => [s.id, s]));
     $('#pxTitle').textContent = P.title;
     $('#pxIntro').textContent = P.intro;
-    $('#pxLegend').innerHTML = Object.entries(P.levels).filter(([, v]) => v.color).map(([, v]) => `<span><i style="background:${v.color}"></i>${esc(v.label)}</span>`).join('') +
-      `<span><i class="dash"></i>Divisio posterior → extensor side</span><span><i class="thin"></i>Thin line = collateral branch, coloured by where it leaves</span>`;
+    $('#pxLegend').innerHTML = Object.entries(P.levels).filter(([, v]) => v.color && !v.hideLegend).map(([, v]) => `<span><i style="background:${v.color}"></i>${esc(v.label)}</span>`).join('') +
+      (P.legendExtra || []).map((x) => `<span><i class="${esc(x.type)}"></i>${esc(x.text)}</span>`).join('');
+    const QL = P.quizLevels || {};
+    root.querySelectorAll('[data-level]').forEach((b) => { const t = QL[b.dataset.level]; if (t) b.querySelector('small').textContent = t; });
     $('#pxRoots').innerHTML = `<span>Show the fibres of:</span>` + P.structures.filter((s) => s.level === 'radix').map((s) => `<button type="button" data-root="${s.id}" aria-pressed="false" style="--c:${colorOf(s)}">${s.short}</button>`).join('') + `<button type="button" data-root="" class="clear">Clear</button>`;
     draw();
     paint(); showInfo(null); paintBest();
@@ -499,8 +505,15 @@
   $('#pxQuit').addEventListener('click', () => setMode('quiz'));
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('#pxNext').hidden && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } });
   if ($('#pxSound')) G.sound($('#pxSound'));
-  root.querySelectorAll('[data-plexus]').forEach((b) => b.addEventListener('click', () => { if (!b.disabled) load(b.dataset.plexus); }));
+  root.querySelectorAll('[data-plexus]').forEach((b) => b.addEventListener('click', () => {
+    if (b.disabled) return;
+    load(b.dataset.plexus);
+    root.querySelectorAll('[data-plexus]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    try { history.replaceState(null, '', '?plexus=' + b.dataset.plexus); } catch {}
+    setMode(mode);
+  }));
   const params = new URLSearchParams(location.search);
   load(params.get('plexus') || ALL[0].slug);
+  root.querySelectorAll('[data-plexus]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.plexus === P.slug)));
   setMode(params.get('mode') === 'quiz' ? 'quiz' : 'explore');
 })();

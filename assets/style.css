@@ -527,7 +527,9 @@ kbd{font:inherit;font-size:.72rem;border:1px solid var(--line);border-radius:4px
 .px-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:18px 0 6px}
 .px-plexi,.px-modes{display:flex;flex-wrap:wrap;gap:6px}
 .px-plexus,.px-modes button,.px-roots button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 14px;line-height:1.2}
-.px-plexus[aria-current],.px-plexus:not(.soon){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.px-plexus[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.px-plexus:not(.soon):not([aria-pressed="true"]):hover{border-color:var(--nerve)}
+.px-dot{fill:none;stroke:#e8eef5;stroke-width:2;stroke-dasharray:4 3;opacity:.7}
 .px-plexus.soon{opacity:.55;cursor:not-allowed}
 .px-plexus small{font-weight:400;opacity:.8}
 .px-modes button.on{background:var(--nerve);border-color:var(--nerve);color:#16202c}

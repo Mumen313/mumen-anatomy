@@ -1,0 +1,778 @@
+{
+ "slug": "lumbalis",
+ "title": "Plexus lumbalis",
+ "en": "Lumbar plexus",
+ "segments": "(T12) L1–L4",
+ "intro": "The Plexus lumbalis is formed by the Rami anteriores of L1–L4 (with a twig from T12) inside M. psoas major. Where a nerve leaves the muscle is the key to learning it: most leave at its lateral border, the N. genitofemoralis pierces its front, and the N. obturatorius and the Truncus lumbosacralis leave at its medial border.",
+ "viewBox": "0 0 1260 790",
+ "quizLevels": {
+  "1": "Radices, N. femoralis, N. obturatorius, Truncus lumbosacralis",
+  "2": "The other main nerves (iliohypogastricus, ilioinguinalis, genitofemoralis, cutaneus femoris lateralis)",
+  "3": "R. genitalis, R. femoralis, N. saphenus, muscular branches",
+  "0": "All structures mixed"
+ },
+ "columns": [
+  {
+   "level": "radix",
+   "label": "Radices",
+   "x": 110
+  },
+  {
+   "level": "muscularis",
+   "label": "in M. psoas major",
+   "x": 285
+  },
+  {
+   "level": "terminalis",
+   "label": "Nerves of the plexus",
+   "x": 1100
+  }
+ ],
+ "landmarks": [
+  {
+   "type": "band",
+   "x": 232,
+   "y": 76,
+   "w": 106,
+   "h": 600,
+   "label": "",
+   "lx": 285,
+   "ly": 700
+  },
+  {
+   "type": "dot",
+   "x": 262,
+   "y": 300,
+   "r": 14,
+   "label": "pierces the front\nof M. psoas",
+   "lx": 360,
+   "ly": 282,
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 352,
+   "y": 92,
+   "text": "lateral border of M. psoas →",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 236,
+   "y": 772,
+   "text": "← medial border",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 560,
+   "y": 760,
+   "text": "through the Canalis obturatorius → adductors",
+   "anchor": "start"
+  },
+  {
+   "type": "note",
+   "x": 400,
+   "y": 600,
+   "text": "under the Lig. inguinale through the Lacuna musculorum, lateral to the A. femoralis",
+   "anchor": "start"
+  }
+ ],
+ "levels": {
+  "radix": {
+   "label": "Radices T12–L4 (Rami anteriores)",
+   "color": "#3b82c4",
+   "word": "a Radix (anterior ramus)"
+  },
+  "terminalis": {
+   "label": "Nerves of the plexus (femoral group from the posterior parts)",
+   "color": "#e0632b",
+   "word": "a main nerve of the plexus"
+  },
+  "anterior": {
+   "label": "N. obturatorius – anterior parts of L2–L4 (adductors)",
+   "color": "#d9a400",
+   "word": "a main nerve from the anterior parts of the roots"
+  },
+  "ramus": {
+   "label": "Branches of these nerves – thin",
+   "color": null,
+   "single": "branch of a main nerve"
+  },
+  "truncus": {
+   "label": "Truncus lumbosacralis → Plexus sacralis",
+   "color": "#2e9e6b",
+   "word": "the connection to the next plexus"
+  },
+  "muscularis": {
+   "label": "Rr. musculares – M. psoas, M. quadratus lumborum",
+   "color": "#8a63c7",
+   "word": "a group of short muscular branches"
+  }
+ },
+ "structures": [
+  {
+   "id": "T12",
+   "level": "radix",
+   "short": "T12",
+   "circle": [
+    56,
+    110
+   ],
+   "name": "Radix T12 – Ramus anterior nervi spinalis T12",
+   "answers": [
+    "T12",
+    "Th12",
+    "Radix T12",
+    "Ramus anterior T12"
+   ],
+   "en": [
+    "root T12"
+   ],
+   "parents": [],
+   "roots": [
+    "T12"
+   ],
+   "rootText": "T12",
+   "origin": "Ramus anterior of the 12th thoracic spinal nerve (N. subcostalis)",
+   "course": "Most of it runs on as the N. subcostalis below the 12th rib; a small twig joins L1.",
+   "facts": [
+    "Contributes to the N. iliohypogastricus",
+    "Dermatome: just above the inguinal region"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "d": "M80,110 L170,110"
+  },
+  {
+   "id": "L1",
+   "level": "radix",
+   "short": "L1",
+   "circle": [
+    56,
+    220
+   ],
+   "name": "Radix L1 – Ramus anterior nervi spinalis L1",
+   "answers": [
+    "L1",
+    "Radix L1",
+    "Ramus anterior L1"
+   ],
+   "en": [
+    "root L1"
+   ],
+   "parents": [],
+   "roots": [
+    "L1"
+   ],
+   "rootText": "L1",
+   "origin": "Ramus anterior of the 1st lumbar spinal nerve",
+   "course": "Splits into an upper branch (N. iliohypogastricus, N. ilioinguinalis) and a lower branch that joins L2 (N. genitofemoralis).",
+   "facts": [
+    "Dermatome: inguinal region",
+    "Cremaster reflex L1–L2"
+   ],
+   "clinical": null,
+   "diff": 1,
+   "d": "M80,220 L170,220"
+  },
+  {
+   "id": "L2",
+   "level": "radix",
+   "short": "L2",
+   "circle": [
+    56,
+    340
+   ],
+   "name": "Radix L2 – Ramus anterior nervi spinalis L2",
+   "answers": [
+    "L2",
+    "Radix L2",
+    "Ramus anterior L2"
+   ],
+   "en": [
+    "root L2"
+   ],
+   "parents": [],
+   "roots": [
+    "L2"
+   ],
+   "rootText": "L2",
+   "origin": "Ramus anterior of the 2nd lumbar spinal nerve",
+   "course": "Splits into anterior parts (N. obturatorius, N. genitofemoralis) and posterior parts (N. femoralis, N. cutaneus femoris lateralis).",
+   "facts": [
+    "Myotome: hip flexion",
+    "Dermatome: upper anterior thigh"
+   ],
+   "clinical": null,
+   "diff": 1,
+   "d": "M80,340 L170,340"
+  },
+  {
+   "id": "L3",
+   "level": "radix",
+   "short": "L3",
+   "circle": [
+    56,
+    460
+   ],
+   "name": "Radix L3 – Ramus anterior nervi spinalis L3",
+   "answers": [
+    "L3",
+    "Radix L3",
+    "Ramus anterior L3"
+   ],
+   "en": [
+    "root L3"
+   ],
+   "parents": [],
+   "roots": [
+    "L3"
+   ],
+   "rootText": "L3",
+   "origin": "Ramus anterior of the 3rd lumbar spinal nerve",
+   "course": "Anterior part → N. obturatorius, posterior part → N. femoralis and N. cutaneus femoris lateralis.",
+   "facts": [
+    "Myotome: knee extension",
+    "Dermatome: lower thigh and medial knee",
+    "Patellar reflex L3–L4"
+   ],
+   "clinical": null,
+   "diff": 1,
+   "d": "M80,460 L170,460"
+  },
+  {
+   "id": "L4",
+   "level": "radix",
+   "short": "L4",
+   "circle": [
+    56,
+    580
+   ],
+   "name": "Radix L4 – Ramus anterior nervi spinalis L4",
+   "answers": [
+    "L4",
+    "Radix L4",
+    "Ramus anterior L4"
+   ],
+   "en": [
+    "root L4"
+   ],
+   "parents": [],
+   "roots": [
+    "L4"
+   ],
+   "rootText": "L4",
+   "origin": "Ramus anterior of the 4th lumbar spinal nerve",
+   "course": "Split between the Plexus lumbalis (N. femoralis, N. obturatorius) and the Plexus sacralis (via the Truncus lumbosacralis).",
+   "facts": [
+    "Myotome: knee extension, ankle dorsiflexion",
+    "Dermatome: medial leg",
+    "Patellar reflex L3–L4"
+   ],
+   "clinical": "Disc herniation L3/L4 compresses the L4 root → weak quadriceps, reduced patellar reflex, numb medial leg.",
+   "diff": 1,
+   "d": "M80,580 L170,580"
+  },
+  {
+   "id": "L5",
+   "level": "radix",
+   "short": "L5",
+   "circle": [
+    56,
+    690
+   ],
+   "name": "Radix L5 – Ramus anterior nervi spinalis L5",
+   "answers": [
+    "L5",
+    "Radix L5",
+    "Ramus anterior L5"
+   ],
+   "en": [
+    "root L5"
+   ],
+   "parents": [],
+   "roots": [
+    "L5"
+   ],
+   "rootText": "L5",
+   "origin": "Ramus anterior of the 5th lumbar spinal nerve – belongs to the Plexus sacralis",
+   "course": "Shown here because it joins part of L4 to form the Truncus lumbosacralis.",
+   "facts": [
+    "Dermatome: dorsum of foot and big toe"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "d": "M80,690 C110,690 128,694 140,702"
+  },
+  {
+   "id": "rr-musculares",
+   "level": "muscularis",
+   "short": "Rr. musculares",
+   "name": "Rami musculares plexus lumbalis",
+   "answers": [
+    "Rr. musculares",
+    "Rami musculares"
+   ],
+   "en": [
+    "muscular branches"
+   ],
+   "parents": [
+    "T12",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "roots": [
+    "T12",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "rootText": "T12–L4",
+   "origin": "Directly from the roots, inside the muscle",
+   "muscles": [
+    "M. psoas major",
+    "M. psoas minor",
+    "M. quadratus lumborum"
+   ],
+   "course": "Short twigs into the muscles of the posterior abdominal wall.",
+   "facts": [
+    "M. psoas major: L1–L3",
+    "M. psoas minor: L1",
+    "M. quadratus lumborum: T12–L4",
+    "M. iliacus is supplied by the N. femoralis"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "width": 3,
+   "d": "M118,110 L130,88 M118,220 L130,198 M118,340 L130,318 M118,460 L130,438 M118,580 L130,558",
+   "label": {
+    "x": 22,
+    "y": 66,
+    "anchor": "start",
+    "lead": true,
+    "t": 0.08
+   }
+  },
+  {
+   "id": "iliohypogastricus",
+   "level": "terminalis",
+   "short": "N. iliohypogastricus",
+   "name": "Nervus iliohypogastricus",
+   "answers": [
+    "N. iliohypogastricus",
+    "Nervus iliohypogastricus"
+   ],
+   "en": [
+    "iliohypogastric nerve"
+   ],
+   "parents": [
+    "T12",
+    "L1"
+   ],
+   "roots": [
+    "T12",
+    "L1"
+   ],
+   "rootText": "L1 (T12)",
+   "origin": "Radix L1 (with a twig from T12)",
+   "muscles": [
+    "M. transversus abdominis",
+    "M. obliquus internus abdominis"
+   ],
+   "skin": "Upper lateral buttock (R. cutaneus lateralis) and the skin above the pubis (R. cutaneus anterior)",
+   "course": "Leaves the lateral border of M. psoas, runs behind the kidney across M. quadratus lumborum, pierces M. transversus abdominis and runs between it and M. obliquus internus.",
+   "facts": [
+    "Highest nerve leaving the lateral border of M. psoas"
+   ],
+   "clinical": "Can be cut in lower abdominal incisions (appendectomy, Pfannenstiel) → numb suprapubic skin; weak lower abdominal wall muscles can favour an inguinal hernia.",
+   "diff": 2,
+   "width": 8,
+   "d": "M170,110 C210,110 226,140 250,150 M170,220 C210,220 228,164 250,150 M250,150 C330,150 470,130 1000,110",
+   "label": {
+    "x": 1010,
+    "y": 116,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "ilioinguinalis",
+   "level": "terminalis",
+   "short": "N. ilioinguinalis",
+   "name": "Nervus ilioinguinalis",
+   "answers": [
+    "N. ilioinguinalis",
+    "Nervus ilioinguinalis"
+   ],
+   "en": [
+    "ilioinguinal nerve"
+   ],
+   "parents": [
+    "L1"
+   ],
+   "roots": [
+    "L1"
+   ],
+   "rootText": "L1",
+   "origin": "Radix L1",
+   "muscles": [
+    "M. transversus abdominis",
+    "M. obliquus internus abdominis"
+   ],
+   "skin": "Upper medial thigh, root of the penis and front of the scrotum / mons pubis and labium majus",
+   "course": "Leaves the lateral border of M. psoas below the N. iliohypogastricus, runs on M. quadratus lumborum and M. iliacus, then through the Canalis inguinalis and out of the Anulus inguinalis superficialis (it does NOT pass the deep ring).",
+   "facts": [
+    "Lies in the inguinal canal in front of the Funiculus spermaticus / Lig. teres uteri"
+   ],
+   "clinical": "Injury or entrapment in inguinal hernia repair → chronic groin pain and numbness of the upper medial thigh and scrotum / labium.",
+   "diff": 2,
+   "width": 8,
+   "d": "M170,224 C232,226 282,236 338,240 C500,248 700,226 1000,214",
+   "label": {
+    "x": 1010,
+    "y": 220,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "genitofemoralis",
+   "level": "terminalis",
+   "short": "N. genitofemoralis",
+   "name": "Nervus genitofemoralis",
+   "answers": [
+    "N. genitofemoralis",
+    "Nervus genitofemoralis"
+   ],
+   "en": [
+    "genitofemoral nerve"
+   ],
+   "parents": [
+    "L1",
+    "L2"
+   ],
+   "roots": [
+    "L1",
+    "L2"
+   ],
+   "rootText": "L1–L2",
+   "origin": "Radices L1 and L2",
+   "muscles": [
+    "M. cremaster"
+   ],
+   "skin": "Scrotum / labium majus (R. genitalis) and the skin over the Trigonum femorale (R. femoralis)",
+   "course": "The only nerve that pierces the FRONT of M. psoas major. It runs down on the muscle and splits above the Lig. inguinale into the R. genitalis and the R. femoralis.",
+   "facts": [
+    "Cremaster reflex (L1–L2): stroking the upper medial thigh → the testis rises. Afferent: R. femoralis (and N. ilioinguinalis), efferent: R. genitalis"
+   ],
+   "clinical": "Can be irritated by psoas abscess or surgery → groin pain; absent cremaster reflex can point to an L1–L2 lesion (or testicular torsion).",
+   "diff": 2,
+   "width": 8,
+   "d": "M170,228 C200,240 232,290 262,300 M170,340 C200,340 234,306 262,300 M262,300 C320,300 420,332 680,342",
+   "label": {
+    "t": 0.84,
+    "dx": 0,
+    "dy": -16,
+    "anchor": "middle"
+   }
+  },
+  {
+   "id": "r-genitalis",
+   "level": "ramus",
+   "of": "terminalis",
+   "short": "R. genitalis",
+   "name": "Ramus genitalis nervi genitofemoralis",
+   "answers": [
+    "R. genitalis",
+    "Ramus genitalis",
+    "Ramus genitalis nervi genitofemoralis"
+   ],
+   "en": [
+    "genital branch"
+   ],
+   "parents": [
+    "genitofemoralis"
+   ],
+   "roots": [
+    "L1",
+    "L2"
+   ],
+   "rootText": "L1–L2",
+   "origin": "N. genitofemoralis",
+   "muscles": [
+    "M. cremaster"
+   ],
+   "skin": "Scrotum / labium majus",
+   "course": "Enters the Canalis inguinalis through the Anulus inguinalis profundus and runs with the Funiculus spermaticus (or Lig. teres uteri).",
+   "facts": [
+    "Efferent limb of the cremaster reflex"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "width": 5,
+   "d": "M680,342 C760,342 840,302 1000,300",
+   "label": {
+    "x": 1010,
+    "y": 306,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "r-femoralis",
+   "level": "ramus",
+   "of": "terminalis",
+   "short": "R. femoralis",
+   "name": "Ramus femoralis nervi genitofemoralis",
+   "answers": [
+    "R. femoralis",
+    "Ramus femoralis",
+    "Ramus femoralis nervi genitofemoralis"
+   ],
+   "en": [
+    "femoral branch"
+   ],
+   "parents": [
+    "genitofemoralis"
+   ],
+   "roots": [
+    "L1",
+    "L2"
+   ],
+   "rootText": "L1–L2",
+   "origin": "N. genitofemoralis",
+   "muscles": [],
+   "skin": "Skin over the upper Trigonum femorale",
+   "course": "Passes under the Lig. inguinale through the Lacuna vasorum, lateral to the A. femoralis.",
+   "facts": [
+    "Not to confuse with the N. femoralis",
+    "Afferent limb of the cremaster reflex"
+   ],
+   "clinical": null,
+   "diff": 3,
+   "width": 5,
+   "d": "M680,342 C760,342 840,372 1000,372",
+   "label": {
+    "x": 1010,
+    "y": 378,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "cutaneus-femoris-lateralis",
+   "level": "terminalis",
+   "short": "N. cutaneus femoris lateralis",
+   "name": "Nervus cutaneus femoris lateralis",
+   "answers": [
+    "N. cutaneus femoris lateralis",
+    "Nervus cutaneus femoris lateralis"
+   ],
+   "en": [
+    "lateral cutaneous nerve of thigh",
+    "lateral femoral cutaneous nerve"
+   ],
+   "parents": [
+    "L2",
+    "L3"
+   ],
+   "roots": [
+    "L2",
+    "L3"
+   ],
+   "rootText": "L2–L3",
+   "origin": "Radices L2 and L3 (posterior parts)",
+   "muscles": [],
+   "skin": "Lateral side of the thigh",
+   "course": "Leaves the lateral border of M. psoas, crosses M. iliacus towards the Spina iliaca anterior superior and passes under (or through) the Lig. inguinale just medial to it.",
+   "facts": [
+    "Purely sensory"
+   ],
+   "clinical": "Meralgia paraesthetica: compression under the Lig. inguinale (tight belt or trousers, obesity, pregnancy) → burning, numb lateral thigh – no weakness.",
+   "diff": 2,
+   "width": 7,
+   "d": "M170,342 C232,342 270,400 310,410 M170,458 C232,458 270,420 310,410 M310,410 C430,410 700,450 1000,460",
+   "label": {
+    "x": 1010,
+    "y": 466,
+    "anchor": "start",
+    "big": false
+   }
+  },
+  {
+   "id": "femoralis",
+   "level": "terminalis",
+   "short": "N. femoralis",
+   "name": "Nervus femoralis",
+   "answers": [
+    "N. femoralis",
+    "Nervus femoralis"
+   ],
+   "en": [
+    "femoral nerve"
+   ],
+   "parents": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "roots": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "rootText": "L2–L4",
+   "origin": "Radices L2–L4 (posterior parts) – largest branch of the plexus",
+   "muscles": [
+    "M. iliacus",
+    "M. pectineus",
+    "M. sartorius",
+    "M. rectus femoris",
+    "M. vastus lateralis",
+    "M. vastus medialis",
+    "M. vastus intermedius"
+   ],
+   "skin": "Front and medial side of the thigh (Rr. cutanei anteriores); medial leg and foot (N. saphenus)",
+   "course": "Leaves the lateral border of M. psoas, runs in the groove between M. psoas and M. iliacus, and passes under the Lig. inguinale through the Lacuna musculorum – lateral to the A. femoralis (lateral → medial: Nerve, Artery, Vein). Fans out in the Trigonum femorale.",
+   "facts": [
+    "M. quadriceps femoris = rectus femoris + vastus lateralis, medialis, intermedius",
+    "M. pectineus is often also supplied by the N. obturatorius"
+   ],
+   "clinical": "Lesion (psoas haematoma, hip or hernia surgery) → weak hip flexion and knee extension (the knee gives way), absent patellar reflex, numb front of the thigh and medial leg. Femoral nerve block for hip and knee surgery.",
+   "diff": 1,
+   "width": 12,
+   "d": "M170,346 C240,350 272,500 320,526 M170,464 C230,466 280,515 320,526 M170,580 C230,580 280,540 320,526 M320,526 C450,526 700,546 1000,556",
+   "label": {
+    "x": 1010,
+    "y": 566,
+    "anchor": "start",
+    "big": true
+   }
+  },
+  {
+   "id": "saphenus",
+   "level": "ramus",
+   "of": "terminalis",
+   "short": "N. saphenus",
+   "name": "Nervus saphenus",
+   "answers": [
+    "N. saphenus",
+    "Nervus saphenus"
+   ],
+   "en": [
+    "saphenous nerve"
+   ],
+   "parents": [
+    "femoralis"
+   ],
+   "roots": [
+    "L3",
+    "L4"
+   ],
+   "rootText": "L3–L4",
+   "origin": "N. femoralis – its longest, purely sensory end branch",
+   "muscles": [],
+   "skin": "Medial side of the knee, leg and foot (to the big toe)",
+   "course": "Runs with the A. femoralis through the Canalis adductorius, leaves it through the Membrana vastoadductoria and then follows the V. saphena magna down the medial leg.",
+   "facts": [
+    "Purely sensory",
+    "R. infrapatellaris → skin below the patella"
+   ],
+   "clinical": "Can be injured in varicose vein surgery (V. saphena magna) or medial knee arthroscopy → numb medial leg.",
+   "diff": 3,
+   "width": 5,
+   "d": "M820,552 C870,580 930,632 1000,642",
+   "label": {
+    "x": 1010,
+    "y": 648,
+    "anchor": "start"
+   }
+  },
+  {
+   "id": "obturatorius",
+   "level": "anterior",
+   "short": "N. obturatorius",
+   "name": "Nervus obturatorius",
+   "answers": [
+    "N. obturatorius",
+    "Nervus obturatorius"
+   ],
+   "en": [
+    "obturator nerve"
+   ],
+   "parents": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "roots": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "rootText": "L2–L4",
+   "origin": "Radices L2–L4 (anterior parts)",
+   "muscles": [
+    "M. obturatorius externus",
+    "M. adductor longus",
+    "M. adductor brevis",
+    "M. adductor magnus",
+    "M. gracilis"
+   ],
+   "skin": "A small area on the medial thigh",
+   "course": "Leaves the MEDIAL border of M. psoas, runs along the lateral pelvic wall and through the Canalis obturatorius into the thigh, where it splits around M. adductor brevis into a R. anterior and a R. posterior.",
+   "facts": [
+    "Supplies the adductor group (M. adductor magnus only its adductor part – the hamstring part is N. tibialis)",
+    "Also supplies hip and knee joint – hip disease can be felt as knee pain"
+   ],
+   "clinical": "Injury in pelvic surgery or by an obturator hernia (Howship–Romberg sign: pain down the medial thigh to the knee) → weak adduction, the leg swings outward when walking.",
+   "diff": 1,
+   "width": 10,
+   "d": "M170,352 C186,420 196,560 206,618 M170,468 C186,520 198,580 206,618 M170,584 C186,596 198,606 206,618 M206,618 C220,700 400,730 1000,732",
+   "label": {
+    "x": 1010,
+    "y": 738,
+    "anchor": "start",
+    "big": true
+   },
+   "under": true
+  },
+  {
+   "id": "truncus-lumbosacralis",
+   "level": "truncus",
+   "short": "Truncus lumbosacralis",
+   "name": "Truncus lumbosacralis",
+   "answers": [
+    "Truncus lumbosacralis"
+   ],
+   "en": [
+    "lumbosacral trunk"
+   ],
+   "parents": [
+    "L4",
+    "L5"
+   ],
+   "roots": [
+    "L4",
+    "L5"
+   ],
+   "rootText": "L4–L5",
+   "origin": "Part of L4 + all of L5",
+   "course": "Leaves the medial border of M. psoas, crosses the Ala ossis sacri into the pelvis and joins S1 – it links the Plexus lumbalis with the Plexus sacralis.",
+   "facts": [
+    "Continue in the Plexus sacralis →"
+   ],
+   "clinical": "Can be compressed by the fetal head during labour (rare) → weak dorsiflexion (foot drop).",
+   "diff": 1,
+   "width": 12,
+   "d": "M168,586 C150,620 142,660 140,702 L140,770",
+   "label": {
+    "x": 156,
+    "y": 745,
+    "anchor": "start"
+   }
+  }
+ ]
+}

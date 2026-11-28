@@ -83,11 +83,13 @@
  "levels": {
   "radix": {
    "label": "Radices (roots)",
-   "color": "#3b82c4"
+   "color": "#3b82c4",
+   "single": "leaves a root directly (Pars supraclavicularis)"
   },
   "truncus": {
    "label": "Trunci (trunks)",
-   "color": "#2e9e6b"
+   "color": "#2e9e6b",
+   "single": "leaves a Truncus (Pars supraclavicularis)"
   },
   "divisio": {
    "label": "Divisiones (divisions)",
@@ -95,7 +97,8 @@
   },
   "fasciculus": {
    "label": "Fasciculi (cords)",
-   "color": "#d9a400"
+   "color": "#d9a400",
+   "single": "leaves a Fasciculus (Pars infraclavicularis)"
   },
   "terminalis": {
    "label": "Nervi terminales (terminal branches)",
@@ -1479,6 +1482,22 @@
     "anchor": "start",
     "big": true
    }
+  }
+ ],
+ "quizLevels": {
+  "1": "Radices, Trunci, Divisiones, Fasciculi",
+  "2": "Terminal nerves and main branches",
+  "3": "Small branches and the roots of the N. medianus",
+  "0": "All structures mixed"
+ },
+ "legendExtra": [
+  {
+   "type": "dash",
+   "text": "Divisio posterior → extensor side"
+  },
+  {
+   "type": "thin",
+   "text": "Thin line = collateral branch, coloured by where it leaves"
   }
  ]
 }
