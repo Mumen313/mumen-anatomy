@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { buildMuscle3d } from './src/m3d.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, plexusPage, cranialPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, plexusPage, cranialPage, clipCoachPage } from './src/templates.mjs';
+import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -315,7 +316,13 @@ ${qs}
       cranial = JSON.parse(await readFile(path.join(ROOT, 'games', 'cranial', 'nerves.json'), 'utf8'));
       await write('games/cranial-nerves/index.html', layout({ site, title: 'Cranial Nerve Metro – routes, foramina and clinic of the 12 cranial nerves', active: 'games', description: 'Learn the 12 cranial nerves as metro lines: nuclei, route, foramina, muscles, tests and clinical cases – with spaced repetition.', body: cranialPage({ site, data: cranial }) }));
     } catch (e) { cranial = null; stats.warnings.push('cranial nerve metro skipped: ' + e.message); }
-    await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d, plexus, cranial }) }));
+    // ---- Clip Test Coach: every clippable structure from pins, cadaver photos, plexus schematics and spaces ----
+    let clipcoach = null;
+    try {
+      clipcoach = await buildClipTest(ROOT, (w) => stats.warnings.push(w));
+      await write('games/clip-test-coach/index.html', layout({ site, title: 'Clip Test Coach – are you ready for the practical test?', active: 'games', description: 'Step-by-step path through every structure of the anatomy clip test with Latin spelling, a 60-second simulation and a readiness score.', body: clipCoachPage({ site, data: clipcoach }) }));
+    } catch (e) { clipcoach = null; stats.warnings.push('clip test coach skipped: ' + e.message); }
+    await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d, plexus, cranial, clipcoach }) }));
     await write('games/name-it/index.html', layout({ site, title: 'Name it! – anatomy spelling game', active: 'games', description: 'Read the clue, type the anatomical term.', body: nameItPage({ site, decks }) }));
     await write('games/pin-test/index.html', layout({ site, title: 'Pin test – clip-test practice', active: 'games', description: 'Name the pinned muscle – practise for the anatomy clip test.', body: pinTestPage({ site, plates }) }));
     // ---- private Cadaver Atlas: encrypted files in games/atlas (AES-GCM, unlocked in the browser by password) ----
@@ -346,7 +353,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'games/', 'games/learn-the-plexus/', 'games/cranial-nerves/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
+    const urls = ['', 'games/', 'games/learn-the-plexus/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

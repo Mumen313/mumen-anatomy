@@ -334,6 +334,7 @@ export function notFoundPage({ site }) {
 
 
 const GAME_ICONS = {
+  'clip-test-coach': `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" class="ln"/><path d="M32 34V18M32 34l10 8" class="ln"/><circle cx="32" cy="34" r="4" class="hl"/><path d="M26 6h12" class="ln"/></svg>`,
   'cranial-nerves': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16h48M8 32h48M8 48h48" class="ln"/><rect x="27" y="10" width="10" height="44" rx="5" class="hl"/><circle cx="14" cy="16" r="4"/><circle cx="14" cy="32" r="4"/><circle cx="14" cy="48" r="4"/></svg>`,
   'learn-the-plexus': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h14l10 10h12M6 26h14l10-2M6 38h14l10 6h12M6 50h14l10-6M42 24l14-8M42 24l14 6M42 44l14-4M42 44l14 10" class="ln"/><circle cx="30" cy="24" r="5" class="hl"/><circle cx="30" cy="44" r="4"/></svg>`,
   'name-it': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="12" height="16" rx="3"/><rect x="21" y="22" width="12" height="16" rx="3"/><rect x="36" y="22" width="12" height="16" rx="3" class="hl"/><rect x="51" y="22" width="8" height="16" rx="3" class="dim"/><path d="M10 46h44" class="ln"/></svg>`,
@@ -346,7 +347,7 @@ function gameShellTop(title, eyebrow, lede) {
   return `<div class="g-head"><a class="g-back" href="__BASE__games/">‹ All games</a><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="lede">${lede}</p></div>`;
 }
 
-export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null }) {
+export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null }) {
   const terms = decks.reduce((n, d) => n + d.items.length, 0);
   const pins = plates.reduce((n, p) => n + p.pins.length, 0);
   const card = (id, title, text, meta, tag, ids) => `
@@ -363,6 +364,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
 <h1>Learn anatomy by playing.</h1>
 <p class="lede">Short rounds, instant feedback, best scores saved in your browser. Pick a game.</p>
 <div class="g-cards">
+  ${clipcoach ? card('clip-test-coach', 'Clip Test Coach', 'Are you ready for the practical test? One step-by-step path through every structure that can be clipped – atlas paintings, real cadaver photos, schematics and spaces – with Latin spelling, a real 60-second simulation and your readiness score.', `${clipcoach.items.length} structures · ${clipcoach.regions.length} regions`, 'New · readiness & 60 s simulation', ['cliptest-sim']) : ''}
   ${cranial ? card('cranial-nerves', 'Cranial Nerve Metro', 'Every cranial nerve is a metro line – from the brainstem through its foramen to its target. Ride the lines, solve clinical cases and keep the facts with spaced repetition.', `12 nerves · ${cranial.interchanges.length} foramina & stations · ${cranial.cases.length} cases`, 'New · map, clinic & quiz', ['cranial-clinic', 'cranial-quick']) : ''}
   ${plexus.length ? card('learn-the-plexus', 'Learn the Plexus', `Large interactive schematics of the ${plexus.map((p) => p.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}: tap a nerve to see its roots, pathway and muscles – then find the hidden label.`, `${plexus.length} plexus${plexus.length > 1 ? 'es' : ''} · ${plexus.reduce((n, p) => n + p.structures.length, 0)} structures`, 'New · schematic & quiz', plexus.flatMap((p) => [1, 2, 3, 0].map((l) => `plexus-${p.slug}-${l}`))) : ''}
   ${m3d.length ? card('muscle-3d', '3D muscles', 'Turn a real 3D model of the body, name the yellow muscle in Latin and learn its origin, insertion and nerve.', `${m3d.length} regions · ${m3d.reduce((n, r) => n + r.n, 0)} muscles`, 'New · interactive 3D', m3d.map((r) => 'm3d-' + r.slug)) : ''}
@@ -656,4 +658,17 @@ ${gameShellTop('Cranial Nerve Metro', 'Games · cranial nerves', 'Every cranial 
 <script type="application/json" id="cnData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cranial.js" defer></script>`;
+}
+
+export function clipCoachPage({ site, data }) {
+  return `
+${gameShellTop('Clip Test Coach', 'Games · practical test', 'How ready are you for the next clip test? Go through every structure that can be clipped – step by step, most asked first – then test yourself with 60 seconds per clip.')}
+<div class="ct" id="ct" data-base="__BASE__">
+  <div class="px-top"><p class="ct-exam">📅 Practical test: back, head, neck, thorax, abdomen and pelvis – the path follows your seminar plan.</p><button type="button" id="ctSound" class="px-sound" aria-label="Sound on or off">🔊</button></div>
+  <div id="ctMain"></div>
+  <p class="px-credit">Atlas paintings: Sobotta, Atlas and Text-book of Human Anatomy (1909), public domain. Cadaver photos: Bassett Collection, © Stanford University, CC BY-SA 4.0 (pins added by Mumen Anatomy). Schematics and questions: Mumen Anatomy. Progress is saved only in this browser.</p>
+</div>
+<script type="application/json" id="ctData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/cliptest.js" defer></script>`;
 }
