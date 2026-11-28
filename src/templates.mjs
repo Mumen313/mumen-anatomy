@@ -334,6 +334,7 @@ export function notFoundPage({ site }) {
 
 
 const GAME_ICONS = {
+  'cranial-nerves': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16h48M8 32h48M8 48h48" class="ln"/><rect x="27" y="10" width="10" height="44" rx="5" class="hl"/><circle cx="14" cy="16" r="4"/><circle cx="14" cy="32" r="4"/><circle cx="14" cy="48" r="4"/></svg>`,
   'learn-the-plexus': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h14l10 10h12M6 26h14l10-2M6 38h14l10 6h12M6 50h14l10-6M42 24l14-8M42 24l14 6M42 44l14-4M42 44l14 10" class="ln"/><circle cx="30" cy="24" r="5" class="hl"/><circle cx="30" cy="44" r="4"/></svg>`,
   'name-it': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="12" height="16" rx="3"/><rect x="21" y="22" width="12" height="16" rx="3"/><rect x="36" y="22" width="12" height="16" rx="3" class="hl"/><rect x="51" y="22" width="8" height="16" rx="3" class="dim"/><path d="M10 46h44" class="ln"/></svg>`,
   'cadaver-clip-test': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="40" rx="6"/><path d="M18 44l10-14 8 9 6-7 6 12" class="ln"/><circle cx="40" cy="24" r="5" class="hl"/></svg>`,
@@ -345,7 +346,7 @@ function gameShellTop(title, eyebrow, lede) {
   return `<div class="g-head"><a class="g-back" href="__BASE__games/">‹ All games</a><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="lede">${lede}</p></div>`;
 }
 
-export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [] }) {
+export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null }) {
   const terms = decks.reduce((n, d) => n + d.items.length, 0);
   const pins = plates.reduce((n, p) => n + p.pins.length, 0);
   const card = (id, title, text, meta, tag, ids) => `
@@ -362,6 +363,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
 <h1>Learn anatomy by playing.</h1>
 <p class="lede">Short rounds, instant feedback, best scores saved in your browser. Pick a game.</p>
 <div class="g-cards">
+  ${cranial ? card('cranial-nerves', 'Cranial Nerve Metro', 'Every cranial nerve is a metro line – from the brainstem through its foramen to its target. Ride the lines, solve clinical cases and keep the facts with spaced repetition.', `12 nerves · ${cranial.interchanges.length} foramina & stations · ${cranial.cases.length} cases`, 'New · map, clinic & quiz', ['cranial-clinic', 'cranial-quick']) : ''}
   ${plexus.length ? card('learn-the-plexus', 'Learn the Plexus', `Large interactive schematics of the ${plexus.map((p) => p.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}: tap a nerve to see its roots, pathway and muscles – then find the hidden label.`, `${plexus.length} plexus${plexus.length > 1 ? 'es' : ''} · ${plexus.reduce((n, p) => n + p.structures.length, 0)} structures`, 'New · schematic & quiz', plexus.flatMap((p) => [1, 2, 3, 0].map((l) => `plexus-${p.slug}-${l}`))) : ''}
   ${m3d.length ? card('muscle-3d', '3D muscles', 'Turn a real 3D model of the body, name the yellow muscle in Latin and learn its origin, insertion and nerve.', `${m3d.length} regions · ${m3d.reduce((n, r) => n + r.n, 0)} muscles`, 'New · interactive 3D', m3d.map((r) => 'm3d-' + r.slug)) : ''}
   ${card('name-it', 'Name it!', 'Read the clue and spell the term letter by letter. Keep your hearts, build a streak, collect stars.', `${decks.length} decks · ${terms} terms`, 'Spelling & recall', decks.map((d) => d.id))}
@@ -628,4 +630,30 @@ ${gameShellTop('Learn the Plexus', 'Games · interactive schematic', 'Understand
 <script type="application/json" id="pxData">${JSON.stringify(plexuses).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/plexus.js" defer></script>`;
+}
+
+export function cranialPage({ site, data }) {
+  return `
+${gameShellTop('Cranial Nerve Metro', 'Games · cranial nerves', 'Every cranial nerve is a metro line. It starts in the brain, stops inside the skull, leaves through its foramen and ends at its target. Learn the route once – and the functions, muscles and clinical signs hang on it.')}
+<div class="cn" id="cn">
+  <div class="px-top">
+    <div class="px-modes" role="group" aria-label="Mode">
+      <button type="button" data-mode="explore" class="on">🗺️ Explore the map</button>
+      <button type="button" data-mode="ride">🚇 Ride the line</button>
+      <button type="button" data-mode="clinic">🩺 Clinic</button>
+      <button type="button" data-mode="quiz">⚡ Quick quiz</button>
+      <button type="button" id="cnSound" class="px-sound" aria-label="Sound on or off">🔊</button>
+    </div>
+  </div>
+  <div class="px-wide">
+    <div class="px-stage cn-stage" id="cnStage"></div>
+    <p class="cn-help">White capsules = interchange stations (foramina, sinus, ganglion) that several nerves share. Lines always run the same way: brain → inside the skull → skull exit → outside → target.</p>
+    <section class="cn-panel" id="cnPanel" hidden></section>
+    <section class="px-info cn-info" id="cnInfo" aria-live="polite"></section>
+  </div>
+  <p class="px-credit">Map, texts and cases: Mumen Anatomy (Latin terminology after the Terminologia Anatomica). The map is a schematic “metro” map – distances are not to scale. Progress is saved only in this browser.</p>
+</div>
+<script type="application/json" id="cnData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/cranial.js" defer></script>`;
 }

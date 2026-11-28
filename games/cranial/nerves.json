@@ -1,0 +1,1272 @@
+{
+ "_help": "Cranial Nerve Metro. lines = the 14 metro lines (V split into V1–V3), each with a route of stations from the brain outwards. A station is either {ic: interchange id} or {col, label, note}. nerves = the 12 nerves with all facts. interchanges = shared stations (foramina, sinus, ganglion). cases = clinical cases for the Clinic mode. q = quick-quiz prompts whose answer is that nerve.",
+ "viewBox": "0 0 1320 860",
+ "cols": {
+  "O": 92,
+  "C1": 262,
+  "C2": 430,
+  "C3": 608,
+  "C4": 790,
+  "C5": 962,
+  "END": 1108
+ },
+ "headers": [
+  {
+   "x": 92,
+   "text": "Brain"
+  },
+  {
+   "x": 346,
+   "text": "Inside the skull"
+  },
+  {
+   "x": 608,
+   "text": "Skull exit"
+  },
+  {
+   "x": 876,
+   "text": "Outside the skull"
+  },
+  {
+   "x": 1190,
+   "text": "Target"
+  }
+ ],
+ "regions": [
+  {
+   "label": "Telencephalon",
+   "y1": 68,
+   "y2": 112
+  },
+  {
+   "label": "Diencephalon",
+   "y1": 118,
+   "y2": 162
+  },
+  {
+   "label": "Mesencephalon",
+   "y1": 178,
+   "y2": 272
+  },
+  {
+   "label": "Pons",
+   "y1": 280,
+   "y2": 592
+  },
+  {
+   "label": "Medulla oblongata",
+   "y1": 618,
+   "y2": 822
+  }
+ ],
+ "interchanges": [
+  {
+   "id": "cribrosa",
+   "col": "C3",
+   "lines": [
+    "I"
+   ],
+   "label": "Lamina cribrosa",
+   "name": "Lamina cribrosa ossis ethmoidalis",
+   "bone": "Os ethmoidale – Fossa cranii anterior",
+   "contents": [
+    "Fila olfactoria (N. I)",
+    "A., V. et N. ethmoidalis anterior"
+   ],
+   "clinical": "Fracture of the anterior skull base → anosmia and CSF leaking from the nose (rhinoliquorrhoea)."
+  },
+  {
+   "id": "opticus",
+   "col": "C3",
+   "lines": [
+    "II"
+   ],
+   "label": "Canalis opticus",
+   "name": "Canalis opticus",
+   "bone": "Ala minor ossis sphenoidalis",
+   "contents": [
+    "N. opticus (N. II) with its meninges",
+    "A. ophthalmica (below the nerve)"
+   ],
+   "clinical": "Fracture through the canal can blind the eye; the A. ophthalmica runs with the nerve."
+  },
+  {
+   "id": "fos",
+   "col": "C3",
+   "lines": [
+    "III",
+    "IV",
+    "VI",
+    "V1"
+   ],
+   "label": "Fissura orbitalis superior",
+   "name": "Fissura orbitalis superior",
+   "bone": "Between Ala major and Ala minor ossis sphenoidalis",
+   "contents": [
+    "N. oculomotorius (III) – R. superior and R. inferior, inside the Anulus tendineus communis",
+    "N. nasociliaris (V1) – inside the ring",
+    "N. abducens (VI) – inside the ring",
+    "N. trochlearis (IV) – outside the ring",
+    "N. frontalis and N. lacrimalis (V1) – outside the ring",
+    "V. ophthalmica superior"
+   ],
+   "hook": "Top to bottom: “Lazy French Tarts Sit Naked In Anticipation” – Lacrimal, Frontal, Trochlear (outside the ring), Superior division III, Nasociliary, Inferior division III, Abducens (inside the ring).",
+   "clinical": "Superior orbital fissure syndrome: III, IV, VI and V1 fail together → frozen eye, ptosis, dilated pupil, numb forehead."
+  },
+  {
+   "id": "rotundum",
+   "col": "C3",
+   "lines": [
+    "V2"
+   ],
+   "label": "Foramen rotundum",
+   "name": "Foramen rotundum",
+   "bone": "Ala major ossis sphenoidalis",
+   "contents": [
+    "N. maxillaris (V2)"
+   ],
+   "hook": "V1-V2-V3 leave through “Standing Room Only”: Superior orbital fissure, Rotundum, Ovale.",
+   "clinical": "Opens into the Fossa pterygopalatina."
+  },
+  {
+   "id": "ovale",
+   "col": "C3",
+   "lines": [
+    "V3"
+   ],
+   "label": "Foramen ovale",
+   "name": "Foramen ovale",
+   "bone": "Ala major ossis sphenoidalis",
+   "contents": [
+    "N. mandibularis (V3)",
+    "N. petrosus minor (often)",
+    "A. meningea accessoria",
+    "Emissary veins"
+   ],
+   "hook": "OVALE: Otic ganglion just below, V3, Accessory meningeal artery, Lesser petrosal nerve, Emissary veins.",
+   "clinical": "Route for needle treatment of trigeminal neuralgia (percutaneous rhizotomy)."
+  },
+  {
+   "id": "jugulare",
+   "col": "C3",
+   "lines": [
+    "IX",
+    "X",
+    "XI"
+   ],
+   "label": "Foramen jugulare",
+   "name": "Foramen jugulare",
+   "bone": "Between Pars petrosa ossis temporalis and Os occipitale",
+   "contents": [
+    "N. glossopharyngeus (IX)",
+    "N. vagus (X)",
+    "N. accessorius (XI)",
+    "V. jugularis interna (from the Sinus sigmoideus)",
+    "Sinus petrosus inferior"
+   ],
+   "hook": "9, 10, 11 leave together – one hole for three neighbours.",
+   "clinical": "Jugular foramen (Vernet) syndrome, e.g. glomus tumour: lost gag reflex, hoarseness, dysphagia, weak M. sternocleidomastoideus and M. trapezius on one side."
+  },
+  {
+   "id": "hypoglossi",
+   "col": "C3",
+   "lines": [
+    "XII"
+   ],
+   "label": "Canalis n. hypoglossi",
+   "name": "Canalis nervi hypoglossi",
+   "bone": "Os occipitale, above the Condylus occipitalis",
+   "contents": [
+    "N. hypoglossus (XII)",
+    "venous plexus"
+   ],
+   "clinical": "Lies just above the Condylus occipitalis – condyle fractures or skull base tumours can catch XII here."
+  },
+  {
+   "id": "sinus",
+   "col": "C2",
+   "lines": [
+    "III",
+    "IV",
+    "VI",
+    "V1",
+    "V2"
+   ],
+   "label": "Sinus cavernosus",
+   "name": "Sinus cavernosus",
+   "bone": "Beside the Sella turcica (Os sphenoidale)",
+   "contents": [
+    "Inside the sinus: A. carotis interna and N. abducens (VI)",
+    "In the lateral wall, top to bottom: N. oculomotorius (III), N. trochlearis (IV), N. ophthalmicus (V1), N. maxillaris (V2)"
+   ],
+   "hook": "“O TOM CAT”: O-T-O-M sit in the lateral wall (Oculomotor, Trochlear, Ophthalmic, Maxillary), C-A float inside (Carotid, Abducens).",
+   "clinical": "Cavernous sinus thrombosis (spread of infection from the “danger triangle” of the face) → painful ophthalmoplegia, numb forehead and cheek, proptosis. VI is usually affected first because it lies free next to the artery."
+  },
+  {
+   "id": "trigeminale",
+   "col": "C1",
+   "lines": [
+    "V1",
+    "V2",
+    "V3"
+   ],
+   "label": "Ganglion trigeminale",
+   "name": "Ganglion trigeminale (Gasseri)",
+   "bone": "Cavum trigeminale (Meckel) on the apex of the Pars petrosa ossis temporalis",
+   "contents": [
+    "Cell bodies of the sensory fibres of V",
+    "Gives off V1, V2 and V3",
+    "The motor root passes underneath and joins only V3"
+   ],
+   "clinical": "Sensory ganglion – like a dorsal root ganglion; no synapse. Herpes zoster can sleep here and wake up in one division."
+  },
+  {
+   "id": "mai",
+   "col": "C2",
+   "lines": [
+    "VII",
+    "VIII"
+   ],
+   "label": "Meatus acusticus internus",
+   "name": "Meatus acusticus internus",
+   "bone": "Pars petrosa ossis temporalis",
+   "contents": [
+    "N. facialis (VII) with N. intermedius",
+    "N. vestibulocochlearis (VIII)",
+    "A. et V. labyrinthi"
+   ],
+   "hook": "“Seven Up, Coke Down”: at the bottom of the meatus VII lies antero-superior, the cochlear nerve antero-inferior.",
+   "clinical": "Vestibular schwannoma grows here and in the cerebellopontine angle → hearing loss and tinnitus first, later VII and V."
+  },
+  {
+   "id": "stylomastoideum",
+   "col": "C4",
+   "lines": [
+    "VII"
+   ],
+   "label": "Foramen stylomastoideum",
+   "name": "Foramen stylomastoideum",
+   "bone": "Os temporale, between Proc. styloideus and Proc. mastoideus",
+   "contents": [
+    "N. facialis (VII) – motor part only",
+    "A. stylomastoidea"
+   ],
+   "clinical": "In babies the mastoid is not yet developed – the nerve is superficial here and can be hurt by forceps."
+  },
+  {
+   "id": "magnum",
+   "col": "C1",
+   "lines": [
+    "XI"
+   ],
+   "label": "Foramen magnum",
+   "name": "Foramen magnum",
+   "bone": "Os occipitale",
+   "contents": [
+    "Medulla oblongata / spinal cord with meninges",
+    "Aa. vertebrales",
+    "Radices spinales n. accessorii (XI) – going UP into the skull"
+   ],
+   "clinical": "XI is the only cranial nerve that enters the skull before it leaves it."
+  }
+ ],
+ "lines": [
+  {
+   "key": "I",
+   "nerve": "I",
+   "y": 90,
+   "color": "#9b8cf0",
+   "route": [
+    {
+     "col": "O",
+     "label": "Bulbus olfactorius",
+     "note": "The bulb lies on the Lamina cribrosa; its neurons pass the smell on through the Tractus olfactorius."
+    },
+    {
+     "ic": "cribrosa",
+     "note": "About 20 Fila olfactoria pierce the little holes of the cribriform plate."
+    },
+    {
+     "col": "C4",
+     "label": "Fila olfactoria",
+     "note": "The Fila ARE the N. olfactorius – axons of the receptor cells."
+    }
+   ],
+   "end": "Regio olfactoria – smell"
+  },
+  {
+   "key": "II",
+   "nerve": "II",
+   "y": 140,
+   "color": "#5aa9e6",
+   "route": [
+    {
+     "col": "O",
+     "label": "Chiasma opticum",
+     "note": "Fibres from the nasal half of each retina cross here; temporal fibres stay on their side."
+    },
+    {
+     "ic": "opticus",
+     "note": "Runs with the A. ophthalmica (below it)."
+    },
+    {
+     "col": "C4",
+     "label": "Orbita (dural sheath)",
+     "note": "Wrapped in dura, arachnoid and pia – raised brain pressure reaches the eye → papilloedema."
+    }
+   ],
+   "end": "Retina – vision"
+  },
+  {
+   "key": "III",
+   "nerve": "III",
+   "y": 200,
+   "color": "#e4572e",
+   "route": [
+    {
+     "col": "O",
+     "label": "Fossa interpeduncularis",
+     "note": "Nucleus n. oculomotorii and Nucleus accessorius (Edinger–Westphal) in the Mesencephalon."
+    },
+    {
+     "col": "C1",
+     "label": "between A. cerebri post. + A. cerebellaris sup.",
+     "short": "between the arteries",
+     "note": "Runs next to the A. communicans posterior – an aneurysm here presses on III."
+    },
+    {
+     "ic": "sinus",
+     "note": "Highest nerve in the lateral wall."
+    },
+    {
+     "ic": "fos",
+     "note": "Splits into R. superior and R. inferior; both pass INSIDE the Anulus tendineus communis."
+    },
+    {
+     "col": "C4",
+     "label": "Ganglion ciliare",
+     "note": "Parasympathetic synapse → Nn. ciliares breves → M. sphincter pupillae, M. ciliaris."
+    }
+   ],
+   "end": "4 eye muscles, lid, pupil"
+  },
+  {
+   "key": "IV",
+   "nerve": "IV",
+   "y": 250,
+   "color": "#f2a541",
+   "route": [
+    {
+     "col": "O",
+     "label": "Dorsal mesencephalon",
+     "note": "Only nerve leaving the brainstem at the back – below the Colliculus inferior; its fibres cross."
+    },
+    {
+     "col": "C1",
+     "label": "around Pedunculus cerebri",
+     "short": "around the peduncle",
+     "note": "Longest intracranial course, thinnest nerve → easily hurt in head trauma."
+    },
+    {
+     "ic": "sinus",
+     "note": "Lateral wall, below III."
+    },
+    {
+     "ic": "fos",
+     "note": "Passes OUTSIDE the Anulus tendineus communis."
+    }
+   ],
+   "end": "M. obliquus superior"
+  },
+  {
+   "key": "VI",
+   "nerve": "VI",
+   "y": 300,
+   "color": "#c44569",
+   "route": [
+    {
+     "col": "O",
+     "label": "Sulcus bulbopontinus",
+     "note": "Leaves near the midline; its nucleus lies under the Colliculus facialis (VII loops around it)."
+    },
+    {
+     "col": "C1",
+     "label": "Clivus – Dorello's canal",
+     "short": "Clivus (Dorello)",
+     "note": "Climbs the clivus and bends over the petrous apex – stretched when brain pressure rises.",
+     "above": true
+    },
+    {
+     "ic": "sinus",
+     "note": "Lies free INSIDE the sinus, next to the A. carotis interna."
+    },
+    {
+     "ic": "fos",
+     "note": "Inside the Anulus tendineus communis."
+    }
+   ],
+   "end": "M. rectus lateralis"
+  },
+  {
+   "key": "V1",
+   "nerve": "V",
+   "y": 350,
+   "color": "#2a9d8f",
+   "sub": "V1 – N. ophthalmicus",
+   "route": [
+    {
+     "col": "O",
+     "label": "Lateral pons",
+     "note": "Big sensory root + small motor root leave the middle of the pons laterally."
+    },
+    {
+     "ic": "trigeminale",
+     "note": "Sensory cell bodies – V1 leaves the ganglion on top."
+    },
+    {
+     "ic": "sinus",
+     "note": "Lateral wall, below IV."
+    },
+    {
+     "ic": "fos",
+     "note": "Splits: N. frontalis and N. lacrimalis outside the ring, N. nasociliaris inside."
+    },
+    {
+     "col": "C4",
+     "label": "N. frontalis / lacrimalis / nasociliaris",
+     "short": "3 branches",
+     "note": "Nasociliaris → cornea (Nn. ciliares longi) and tip of the nose."
+    }
+   ],
+   "end": "Forehead, upper lid, cornea, nose"
+  },
+  {
+   "key": "V2",
+   "nerve": "V",
+   "y": 400,
+   "color": "#3cb4a5",
+   "sub": "V2 – N. maxillaris",
+   "route": [
+    {
+     "col": "O",
+     "label": "Lateral pons",
+     "note": "Same root as V1 and V3."
+    },
+    {
+     "ic": "trigeminale",
+     "note": "Middle division."
+    },
+    {
+     "ic": "sinus",
+     "note": "Lowest nerve in the lateral wall."
+    },
+    {
+     "ic": "rotundum",
+     "note": "Into the Fossa pterygopalatina."
+    },
+    {
+     "col": "C4",
+     "label": "Fossa pterygopalatina",
+     "note": "The Ganglion pterygopalatinum (parasympathetic of VII) hangs on V2 here."
+    },
+    {
+     "col": "C5",
+     "label": "N. infraorbitalis",
+     "note": "Through the Fissura orbitalis inferior and the Canalis infraorbitalis to the Foramen infraorbitale."
+    }
+   ],
+   "end": "Cheek, upper lip, upper teeth, palate"
+  },
+  {
+   "key": "V3",
+   "nerve": "V",
+   "y": 450,
+   "color": "#52c7b8",
+   "sub": "V3 – N. mandibularis",
+   "route": [
+    {
+     "col": "O",
+     "label": "Lateral pons",
+     "note": "The motor root joins only V3."
+    },
+    {
+     "ic": "trigeminale",
+     "note": "Lowest division; motor root runs underneath the ganglion."
+    },
+    {
+     "ic": "ovale",
+     "note": "V3 does NOT pass through the cavernous sinus."
+    },
+    {
+     "col": "C4",
+     "label": "Fossa infratemporalis",
+     "note": "Ganglion oticum (parasympathetic of IX) lies medial to V3 here."
+    },
+    {
+     "col": "C5",
+     "label": "N. lingualis / alveolaris inf. / auriculotemporalis / buccalis",
+     "short": "4 sensory branches",
+     "note": "Chorda tympani (VII) joins the N. lingualis."
+    }
+   ],
+   "end": "Chewing muscles; lower face, teeth, tongue"
+  },
+  {
+   "key": "VII",
+   "nerve": "VII",
+   "y": 520,
+   "color": "#e76f51",
+   "route": [
+    {
+     "col": "O",
+     "label": "Cerebellopontine angle",
+     "note": "Motor root + N. intermedius (taste, parasympathetic) leave at the Sulcus bulbopontinus."
+    },
+    {
+     "ic": "mai",
+     "note": "With VIII and the A. labyrinthi."
+    },
+    {
+     "col": "C3",
+     "label": "Ganglion geniculi (Canalis n. facialis)",
+     "short": "Ganglion geniculi",
+     "note": "Here leaves the N. petrosus major (→ Ggl. pterygopalatinum → lacrimal gland). Later in the canal: N. stapedius and Chorda tympani."
+    },
+    {
+     "ic": "stylomastoideum",
+     "note": "Only the motor fibres are left now."
+    },
+    {
+     "col": "C5",
+     "label": "Plexus intraparotideus",
+     "short": "Gl. parotidea",
+     "note": "Runs through the parotid gland but does NOT supply it. 5 branches: To Zanzibar By Motor Car."
+    }
+   ],
+   "end": "Muscles of facial expression"
+  },
+  {
+   "key": "VIII",
+   "nerve": "VIII",
+   "y": 570,
+   "color": "#8ab17d",
+   "route": [
+    {
+     "col": "O",
+     "label": "Cerebellopontine angle",
+     "note": "Lateral to VII at the pontomedullary junction."
+    },
+    {
+     "ic": "mai",
+     "note": "Splits into Pars cochlearis and Pars vestibularis."
+    },
+    {
+     "col": "C3",
+     "label": "Ganglion spirale + vestibulare",
+     "short": "Ggl. spirale / vestibulare",
+     "note": "Ganglion spirale in the cochlea; Ganglion vestibulare (Scarpa) in the meatus."
+    }
+   ],
+   "end": "Cochlea + vestibular organ"
+  },
+  {
+   "key": "IX",
+   "nerve": "IX",
+   "y": 640,
+   "color": "#6d6875",
+   "route": [
+    {
+     "col": "O",
+     "label": "Sulcus retroolivaris",
+     "note": "Highest rootlets behind the olive."
+    },
+    {
+     "ic": "jugulare",
+     "note": "Most anterior nerve in the foramen."
+    },
+    {
+     "col": "C4",
+     "label": "Ganglion superius + inferius",
+     "short": "its 2 ganglia",
+     "note": "N. tympanicus → N. petrosus minor → Ggl. oticum → parotid gland."
+    },
+    {
+     "col": "C5",
+     "label": "between A. carotis int. + ext.",
+     "short": "between the carotids",
+     "note": "Winds around M. stylopharyngeus to the tongue base and pharynx."
+    }
+   ],
+   "end": "M. stylopharyngeus; pharynx, back of tongue, carotid sinus, parotid"
+  },
+  {
+   "key": "X",
+   "nerve": "X",
+   "y": 690,
+   "color": "#b56576",
+   "route": [
+    {
+     "col": "O",
+     "label": "Sulcus retroolivaris",
+     "note": "Rootlets below IX, behind the olive."
+    },
+    {
+     "ic": "jugulare",
+     "note": "With XI and the V. jugularis interna."
+    },
+    {
+     "col": "C4",
+     "label": "Vagina carotica",
+     "note": "Between A. carotis and V. jugularis interna, behind them."
+    },
+    {
+     "col": "C5",
+     "label": "N. laryngeus recurrens",
+     "note": "Left: hooks under the Arcus aortae. Right: under the A. subclavia. Then up between trachea and oesophagus."
+    }
+   ],
+   "end": "Larynx, pharynx, palate; heart, lungs, gut"
+  },
+  {
+   "key": "XI",
+   "nerve": "XI",
+   "y": 740,
+   "color": "#457b9d",
+   "route": [
+    {
+     "col": "O",
+     "label": "Spinal cord C1–C5",
+     "note": "Nucleus n. accessorii in the cervical cord."
+    },
+    {
+     "ic": "magnum",
+     "note": "Climbs UP into the skull."
+    },
+    {
+     "ic": "jugulare",
+     "note": "Leaves again with IX and X."
+    },
+    {
+     "col": "C4",
+     "label": "M. sternocleidomastoideus",
+     "short": "M. SCM",
+     "note": "Pierces and supplies M. sternocleidomastoideus."
+    },
+    {
+     "col": "C5",
+     "label": "Trigonum cervicale laterale",
+     "short": "posterior triangle",
+     "note": "Lies very superficially here – easily cut in lymph node biopsy."
+    }
+   ],
+   "end": "M. trapezius"
+  },
+  {
+   "key": "XII",
+   "nerve": "XII",
+   "y": 800,
+   "color": "#1d3557",
+   "route": [
+    {
+     "col": "O",
+     "label": "Sulcus anterolateralis",
+     "note": "Leaves between Pyramis and Oliva."
+    },
+    {
+     "ic": "hypoglossi",
+     "note": "Its own canal in the occipital bone."
+    },
+    {
+     "col": "C4",
+     "label": "lateral to the carotids, above Os hyoideum",
+     "short": "above the hyoid",
+     "note": "Crosses A. carotis externa and A. lingualis; C1 fibres travel with it (Ansa cervicalis)."
+    }
+   ],
+   "end": "All tongue muscles except M. palatoglossus"
+  }
+ ],
+ "nerves": [
+  {
+   "n": "I",
+   "la": "N. olfactorius",
+   "en": "Olfactory nerve",
+   "type": "Sensory – special sense (smell)",
+   "nuclei": "No brainstem nucleus – receptor cells in the nasal mucosa synapse in the Bulbus olfactorius",
+   "does": [
+    "Smell"
+   ],
+   "muscles": [],
+   "glands": [],
+   "test": "Each nostril separately, eyes closed, with a mild smell (coffee, soap). Not ammonia – that stimulates V.",
+   "lesion": "Anosmia (loss of smell) – often noticed as loss of “taste”.",
+   "clinical": [
+    "Fracture of the Lamina cribrosa → anosmia + CSF from the nose",
+    "Early sign in Parkinson and Alzheimer disease; after viral infections (e.g. COVID-19)",
+    "Olfactory groove meningioma"
+   ],
+   "hook": "I = one nose."
+  },
+  {
+   "n": "II",
+   "la": "N. opticus",
+   "en": "Optic nerve",
+   "type": "Sensory – special sense (vision)",
+   "nuclei": "Retinal ganglion cells → Corpus geniculatum laterale (and Area pretectalis for the light reflex)",
+   "does": [
+    "Vision",
+    "Afferent limb of the pupillary light reflex"
+   ],
+   "muscles": [],
+   "glands": [],
+   "test": "Visual acuity, visual fields (confrontation), fundoscopy (Papilla nervi optici), pupillary light reflex (afferent II, efferent III).",
+   "lesion": "Nerve: blind eye + relative afferent pupillary defect. Chiasma: bitemporal hemianopia. Behind the chiasma: homonymous hemianopia.",
+   "clinical": [
+    "Pituitary adenoma presses on the chiasma → bitemporal hemianopia",
+    "Raised intracranial pressure → papilloedema",
+    "Optic neuritis – often the first sign of multiple sclerosis"
+   ],
+   "hook": "II = two eyes. Really a brain tract (oligodendrocytes, meninges) – it cannot regenerate."
+  },
+  {
+   "n": "III",
+   "la": "N. oculomotorius",
+   "en": "Oculomotor nerve",
+   "type": "Motor + parasympathetic",
+   "nuclei": "Nucleus n. oculomotorii (motor), Nucleus accessorius n. oculomotorii – Edinger–Westphal (parasympathetic)",
+   "does": [
+    "Moves the eye up, down and in",
+    "Lifts the upper lid",
+    "Constricts the pupil",
+    "Accommodation (near vision)"
+   ],
+   "muscles": [
+    "M. levator palpebrae superioris",
+    "M. rectus superior",
+    "M. rectus medialis",
+    "M. rectus inferior",
+    "M. obliquus inferior"
+   ],
+   "glands": [
+    "Via Ganglion ciliare: M. sphincter pupillae, M. ciliaris"
+   ],
+   "test": "Follow a finger in an “H”; look at lid and pupil; light reflex and accommodation.",
+   "lesion": "Eye “down and out” (IV and VI unopposed), ptosis, wide pupil not reacting to light, no accommodation, double vision.",
+   "clinical": [
+    "Aneurysm of the A. communicans posterior or uncal herniation → pupil involved FIRST (parasympathetic fibres lie on the outside)",
+    "Diabetic (ischaemic) palsy → pupil usually spared"
+   ],
+   "hook": "LR6 SO4, all the rest 3. Parasympathetic nerves: 3, 7, 9, 10 – “1973”."
+  },
+  {
+   "n": "IV",
+   "la": "N. trochlearis",
+   "en": "Trochlear nerve",
+   "type": "Motor",
+   "nuclei": "Nucleus n. trochlearis (Mesencephalon, level of Colliculus inferior)",
+   "does": [
+    "Moves the eye down when it looks in (reading, walking downstairs)",
+    "Intorsion"
+   ],
+   "muscles": [
+    "M. obliquus superior"
+   ],
+   "glands": [],
+   "test": "Look down and in (towards the nose).",
+   "lesion": "Vertical double vision, worse reading or going downstairs; head tilted to the healthy side to compensate.",
+   "clinical": [
+    "Most often after head trauma (long, thin course)",
+    "Only nerve that leaves dorsally and crosses – a nucleus lesion causes palsy on the OTHER side"
+   ],
+   "hook": "SO4 – the Superior Oblique goes through a pulley (trochlea)."
+  },
+  {
+   "n": "V",
+   "la": "N. trigeminus",
+   "en": "Trigeminal nerve",
+   "type": "Mixed: sensory face + motor chewing",
+   "nuclei": "Nucleus mesencephalicus, Nucleus principalis (pontinus) and Nucleus spinalis n. trigemini (sensory); Nucleus motorius n. trigemini",
+   "does": [
+    "Sensation of face, scalp front, cornea, mouth, nose, teeth, anterior 2/3 of tongue (touch)",
+    "Chewing (V3)",
+    "Afferent limb of the corneal reflex (V1)",
+    "Jaw jerk (V3 afferent + efferent)"
+   ],
+   "muscles": [
+    "M. masseter",
+    "M. temporalis",
+    "M. pterygoideus medialis",
+    "M. pterygoideus lateralis",
+    "M. mylohyoideus",
+    "M. digastricus (venter anterior)",
+    "M. tensor tympani",
+    "M. tensor veli palatini"
+   ],
+   "glands": [
+    "None of its own – its branches carry the parasympathetic fibres of VII and IX to the glands"
+   ],
+   "test": "Light touch on forehead, cheek and chin; corneal reflex; clench teeth and feel masseter + temporalis; open the jaw against resistance; jaw jerk.",
+   "lesion": "Numb area of one division; weak chewing; jaw deviates TO the side of the lesion on opening (M. pterygoideus lateralis); lost corneal reflex.",
+   "clinical": [
+    "Trigeminal neuralgia – seconds of electric pain in V2/V3, triggered by chewing, shaving, cold air",
+    "Herpes zoster ophthalmicus – vesicles on the tip of the nose (Hutchinson sign, N. nasociliaris) warn of eye involvement",
+    "Dental anaesthesia: inferior alveolar block at the Foramen mandibulae",
+    "Blow-out fracture of the orbital floor → numb cheek (N. infraorbitalis)"
+   ],
+   "hook": "V1-V2-V3 exit through “Standing Room Only”: Superior orbital fissure, Rotundum, Ovale. Only V3 is motor."
+  },
+  {
+   "n": "VI",
+   "la": "N. abducens",
+   "en": "Abducens nerve",
+   "type": "Motor",
+   "nuclei": "Nucleus n. abducentis (Pons, under the Colliculus facialis)",
+   "does": [
+    "Moves the eye outward (abduction)"
+   ],
+   "muscles": [
+    "M. rectus lateralis"
+   ],
+   "glands": [],
+   "test": "Look to the side.",
+   "lesion": "Eye cannot move outward, turns inward (convergent squint); horizontal double vision worse looking to the side of the lesion.",
+   "clinical": [
+    "Raised intracranial pressure stretches it over the petrous apex → “false localising sign”",
+    "Cavernous sinus thrombosis or carotid aneurysm hits VI first (it lies free in the sinus)",
+    "Nucleus lesion also hits the VII fibres looping around it"
+   ],
+   "hook": "LR6 – Lateral Rectus, 6."
+  },
+  {
+   "n": "VII",
+   "la": "N. facialis (with N. intermedius)",
+   "en": "Facial nerve",
+   "type": "Mixed: motor face + taste + parasympathetic",
+   "nuclei": "Nucleus n. facialis (motor), Nucleus salivatorius superior (parasympathetic), Nucleus tractus solitarii (taste)",
+   "does": [
+    "Facial expression, closing the eye",
+    "Taste of the anterior 2/3 of the tongue (Chorda tympani)",
+    "Tears, nasal and palatal glands (N. petrosus major → Ggl. pterygopalatinum)",
+    "Submandibular and sublingual glands (Chorda tympani → Ggl. submandibulare)",
+    "Damps loud sounds (M. stapedius)",
+    "Efferent limb of the corneal reflex"
+   ],
+   "muscles": [
+    "Mimic muscles (M. orbicularis oculi, M. orbicularis oris, M. buccinator, M. frontalis …)",
+    "Platysma",
+    "M. stapedius",
+    "M. digastricus (venter posterior)",
+    "M. stylohyoideus"
+   ],
+   "glands": [
+    "Glandula lacrimalis",
+    "Glandula submandibularis",
+    "Glandula sublingualis",
+    "Nasal and palatal glands"
+   ],
+   "test": "Raise eyebrows, close eyes tight, show teeth, puff cheeks; taste on the front of the tongue; Schirmer test for tears.",
+   "lesion": "Peripheral (Bell's palsy): the WHOLE half of the face incl. forehead, eye does not close, maybe hyperacusis, dry eye, lost taste. Central (stroke): only the LOWER face – the forehead is spared (it gets cortex fibres from both sides).",
+   "clinical": [
+    "Bell's palsy – idiopathic, the most common facial palsy",
+    "Ramsay Hunt syndrome – herpes zoster of the Ganglion geniculi: palsy + vesicles in the ear canal",
+    "Parotid tumour or surgery",
+    "Level of the lesion: dry eye → at or above the Ganglion geniculi; hyperacusis → above the N. stapedius; lost taste → above the Chorda tympani; only the face weak → at the Foramen stylomastoideum or in the parotid"
+   ],
+   "hook": "5 branches: “To Zanzibar By Motor Car” – Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical."
+  },
+  {
+   "n": "VIII",
+   "la": "N. vestibulocochlearis",
+   "en": "Vestibulocochlear nerve",
+   "type": "Sensory – special sense (hearing + balance)",
+   "nuclei": "Nuclei cochleares, Nuclei vestibulares",
+   "does": [
+    "Hearing (Pars cochlearis)",
+    "Balance and head position (Pars vestibularis)"
+   ],
+   "muscles": [],
+   "glands": [],
+   "test": "Whisper test, Rinne and Weber tuning fork tests; nystagmus, head impulse test, Romberg.",
+   "lesion": "Sensorineural hearing loss, tinnitus, vertigo, nystagmus, unsteadiness.",
+   "clinical": [
+    "Vestibular schwannoma (acoustic neuroma) in the cerebellopontine angle – one-sided hearing loss and tinnitus; later VII and V (lost corneal reflex); bilateral in NF2",
+    "Ménière disease",
+    "Ototoxic drugs (aminoglycosides)"
+   ],
+   "hook": "VIII = hear and balance – it never leaves the temporal bone."
+  },
+  {
+   "n": "IX",
+   "la": "N. glossopharyngeus",
+   "en": "Glossopharyngeal nerve",
+   "type": "Mixed: sensory + taste + one muscle + parasympathetic",
+   "nuclei": "Nucleus ambiguus (motor), Nucleus salivatorius inferior (parasympathetic), Nucleus tractus solitarii (taste, carotid sinus), Nucleus spinalis n. trigemini",
+   "does": [
+    "Taste AND touch of the posterior 1/3 of the tongue",
+    "Sensation of the pharynx – afferent limb of the gag reflex",
+    "Carotid sinus (blood pressure) and carotid body (O₂)",
+    "Parotid gland (via N. petrosus minor → Ggl. oticum)",
+    "Middle ear sensation (N. tympanicus)"
+   ],
+   "muscles": [
+    "M. stylopharyngeus (its only muscle)"
+   ],
+   "glands": [
+    "Glandula parotidea"
+   ],
+   "test": "Gag reflex (afferent IX, efferent X); taste on the back of the tongue.",
+   "lesion": "Lost gag reflex on that side, lost taste and touch of the posterior tongue; rarely alone – usually with X and XI.",
+   "clinical": [
+    "Jugular foramen syndrome with X and XI",
+    "Glossopharyngeal neuralgia – stabbing pain in throat and ear when swallowing",
+    "Can be injured in tonsillectomy"
+   ],
+   "hook": "IX = gloss (tongue) + pharynx. One muscle only: stylopharyngeus."
+  },
+  {
+   "n": "X",
+   "la": "N. vagus",
+   "en": "Vagus nerve",
+   "type": "Mixed: motor larynx/pharynx + parasympathetic organs + sensory",
+   "nuclei": "Nucleus ambiguus (motor), Nucleus dorsalis n. vagi (parasympathetic), Nucleus tractus solitarii (visceral sensory, taste), Nucleus spinalis n. trigemini",
+   "does": [
+    "Swallowing and speaking – pharynx, soft palate, larynx",
+    "Parasympathetic to heart, lungs and gut up to the left colic flexure",
+    "Sensation of larynx, part of the ear canal (R. auricularis) and dura of the posterior fossa",
+    "Efferent limb of the gag reflex"
+   ],
+   "muscles": [
+    "Pharyngeal constrictors",
+    "Muscles of the soft palate (except M. tensor veli palatini – V3)",
+    "M. palatoglossus",
+    "M. cricothyroideus (N. laryngeus superior)",
+    "All other larynx muscles (N. laryngeus recurrens)"
+   ],
+   "glands": [
+    "Heart, bronchi, oesophagus, stomach, intestine to the left colic flexure (Cannon–Böhm point)"
+   ],
+   "test": "Say “ah” – watch the uvula; gag reflex; voice and cough; swallowing.",
+   "lesion": "Uvula deviates to the HEALTHY side, nasal voice and regurgitation, swallowing problems, hoarseness.",
+   "clinical": [
+    "N. laryngeus recurrens injured in thyroid surgery → hoarseness (both sides → breathing problem)",
+    "Left recurrent compressed by aortic aneurysm, lung cancer at the hilum or a big left atrium",
+    "Vasovagal syncope"
+   ],
+   "hook": "X = the wanderer – the only cranial nerve that leaves the head and neck."
+  },
+  {
+   "n": "XI",
+   "la": "N. accessorius",
+   "en": "Accessory nerve",
+   "type": "Motor",
+   "nuclei": "Nucleus n. accessorii (spinal cord C1–C5)",
+   "does": [
+    "Turns the head to the OPPOSITE side (SCM)",
+    "Lifts and shrugs the shoulder (trapezius)"
+   ],
+   "muscles": [
+    "M. sternocleidomastoideus",
+    "M. trapezius"
+   ],
+   "glands": [],
+   "test": "Shrug the shoulders against resistance; turn the head against your hand.",
+   "lesion": "Shoulder droops, weak shrug, weak head turning to the other side, lateral winging of the scapula.",
+   "clinical": [
+    "Cut during lymph node biopsy in the posterior triangle of the neck (lies just under the skin)",
+    "Older books describe a cranial root – today it is counted as part of X"
+   ],
+   "hook": "XI enters the skull through the Foramen magnum before it leaves through the Foramen jugulare."
+  },
+  {
+   "n": "XII",
+   "la": "N. hypoglossus",
+   "en": "Hypoglossal nerve",
+   "type": "Motor",
+   "nuclei": "Nucleus n. hypoglossi (Medulla oblongata, Trigonum n. hypoglossi)",
+   "does": [
+    "Moves the tongue (speaking, swallowing)"
+   ],
+   "muscles": [
+    "M. genioglossus",
+    "M. hyoglossus",
+    "M. styloglossus",
+    "Inner tongue muscles"
+   ],
+   "glands": [],
+   "test": "Stick the tongue out; look for wasting and fasciculations.",
+   "lesion": "Tongue deviates TO the side of the lesion (the healthy genioglossus pushes it over); wasting and fasciculations with a lower motor neuron lesion.",
+   "clinical": [
+    "Injured in carotid endarterectomy or neck surgery",
+    "Fasciculations of the tongue in ALS",
+    "Medial medullary syndrome"
+   ],
+   "hook": "XII = under (hypo) the tongue (glossa). The tongue “licks the lesion”."
+  }
+ ],
+ "q": {
+  "I": [
+   "Its fibres pass the Lamina cribrosa",
+   "Sense of smell",
+   "Tested with coffee in each nostril separately",
+   "Anosmia after a fracture of the anterior skull base",
+   "Made of axons of receptor cells in the roof of the nose"
+  ],
+  "II": [
+   "Leaves the orbit through the Canalis opticus with the A. ophthalmica",
+   "Afferent limb of the pupillary light reflex",
+   "Its crossing is pressed by a pituitary adenoma → bitemporal hemianopia",
+   "Its head (papilla) is seen with the ophthalmoscope",
+   "Really a brain tract wrapped in meninges"
+  ],
+  "III": [
+   "Supplies M. levator palpebrae superioris",
+   "Constricts the pupil via the Ganglion ciliare",
+   "Eye “down and out” with ptosis",
+   "Leaves the brainstem in the Fossa interpeduncularis",
+   "Pressed by an aneurysm of the A. communicans posterior",
+   "Supplies M. obliquus inferior",
+   "Efferent limb of the pupillary light reflex",
+   "Supplies M. rectus medialis"
+  ],
+  "IV": [
+   "Only nerve that leaves the brainstem on its back side",
+   "Supplies M. obliquus superior",
+   "Double vision when walking downstairs",
+   "Its fibres cross before they leave the brainstem",
+   "Thinnest cranial nerve with the longest course inside the skull"
+  ],
+  "V": [
+   "Leaves through the Foramen rotundum",
+   "Leaves through the Foramen ovale",
+   "Supplies the muscles of mastication",
+   "Afferent limb of the corneal reflex",
+   "Its ganglion lies in the Cavum trigeminale (Meckel)",
+   "Vesicles on the tip of the nose in herpes zoster (Hutchinson sign)",
+   "Supplies M. tensor tympani and M. tensor veli palatini",
+   "Afferent AND efferent limb of the jaw jerk",
+   "Electric attacks of facial pain when chewing or shaving"
+  ],
+  "VI": [
+   "Supplies M. rectus lateralis",
+   "Lies free inside the cavernous sinus next to the A. carotis interna",
+   "Climbs the clivus through Dorello's canal",
+   "Often affected by raised intracranial pressure (false localising sign)",
+   "The eye cannot move outward – convergent squint"
+  ],
+  "VII": [
+   "Leaves the skull through the Foramen stylomastoideum",
+   "Taste of the anterior 2/3 of the tongue (Chorda tympani)",
+   "Supplies M. stapedius – a lesion causes hyperacusis",
+   "Bell's palsy",
+   "Supplies M. orbicularis oculi – efferent limb of the corneal reflex",
+   "Tears via the N. petrosus major and Ggl. pterygopalatinum",
+   "Runs through the parotid gland but does not supply it",
+   "Saliva from the submandibular and sublingual glands",
+   "Supplies M. buccinator"
+  ],
+  "VIII": [
+   "Hearing and balance",
+   "Tested with Rinne and Weber",
+   "Vestibular schwannoma in the cerebellopontine angle",
+   "Its Ganglion spirale lies in the cochlea",
+   "Damaged by aminoglycoside antibiotics"
+  ],
+  "IX": [
+   "The only muscle it supplies is M. stylopharyngeus",
+   "Taste of the posterior 1/3 of the tongue",
+   "Afferent limb of the gag reflex",
+   "Nerve of the carotid sinus (blood pressure sensor)",
+   "Saliva of the parotid gland via the Ggl. oticum",
+   "Its N. tympanicus supplies the middle ear"
+  ],
+  "X": [
+   "Its recurrent branch hooks under the Arcus aortae on the left",
+   "Hoarseness after thyroid surgery",
+   "Uvula deviates to the healthy side",
+   "Supplies M. palatoglossus – the only tongue muscle not from XII",
+   "Parasympathetic to the gut up to the left colic flexure",
+   "Supplies M. cricothyroideus via its superior laryngeal branch",
+   "Touching the ear canal can make you cough (R. auricularis)",
+   "Efferent limb of the gag reflex"
+  ],
+  "XI": [
+   "Supplies M. sternocleidomastoideus and M. trapezius",
+   "Its roots come from the spinal cord C1–C5 and enter through the Foramen magnum",
+   "Cut in the posterior triangle during lymph node biopsy – the shoulder droops",
+   "Tested by shrugging the shoulders against resistance"
+  ],
+  "XII": [
+   "Leaves the skull through its own canal in the occipital bone",
+   "The tongue deviates to the side of the lesion",
+   "Supplies M. genioglossus",
+   "Leaves between pyramid and olive",
+   "Its C1 hitch-hikers form the Radix superior of the Ansa cervicalis"
+  ]
+ },
+ "cases": [
+  {
+   "id": "c1",
+   "story": "A 52-year-old woman has the worst headache of her life. Her right eye looks down and out, the lid hangs, and the pupil is wide and does not react to light.",
+   "ask": "nerve",
+   "answer": "III",
+   "site": "III:1",
+   "explain": "N. oculomotorius. A wide pupil means the outer parasympathetic fibres are pressed – think of an aneurysm of the A. communicans posterior next to III between A. cerebri posterior and A. cerebellaris superior. Emergency imaging!"
+  },
+  {
+   "id": "c2",
+   "story": "A 64-year-old diabetic suddenly sees double. His left eye is down and out with ptosis, but the pupil reacts normally.",
+   "ask": "nerve",
+   "answer": "III",
+   "site": "III",
+   "explain": "N. oculomotorius – “pupil-sparing” III palsy is typical for diabetic (ischaemic) damage of the inner fibres; the outer pupil fibres survive."
+  },
+  {
+   "id": "c3",
+   "story": "After a bicycle crash a student sees double when going downstairs or reading. He tilts his head to the healthy side.",
+   "ask": "nerve",
+   "answer": "IV",
+   "site": "IV:1",
+   "explain": "N. trochlearis – M. obliquus superior moves the adducted eye down. Its long thin course makes it vulnerable in head trauma."
+  },
+  {
+   "id": "c4",
+   "story": "A patient with a brain tumour and raised intracranial pressure cannot move his right eye outward and sees double when looking right.",
+   "ask": "nerve",
+   "answer": "VI",
+   "site": "VI:1",
+   "explain": "N. abducens – stretched over the petrous apex / clivus (Dorello's canal). A “false localising sign”: the tumour may be far away."
+  },
+  {
+   "id": "c5",
+   "story": "A week after squeezing a boil next to her nose, a woman has a painful, bulging right eye that cannot move, ptosis and a numb forehead and cheek.",
+   "ask": "site",
+   "answer": "sinus",
+   "explain": "Sinus cavernosus thrombosis – infection spreads from the facial veins. III, IV, V1, V2 and VI all pass the sinus. V3 is spared because it leaves through the Foramen ovale."
+  },
+  {
+   "id": "c6",
+   "story": "A man wakes up with his whole left face drooping – including the forehead. His left eye does not close, loud sounds hurt, and food tastes strange on the left front of his tongue.",
+   "ask": "nerve",
+   "answer": "VII",
+   "site": "VII:2",
+   "explain": "Peripheral N. facialis palsy (Bell's palsy). Forehead involved = lower motor neuron. Hyperacusis and lost taste put the lesion in the Canalis n. facialis above the N. stapedius and the Chorda tympani."
+  },
+  {
+   "id": "c7",
+   "story": "A stroke patient cannot lift the right corner of his mouth, but he can wrinkle his forehead on both sides normally.",
+   "ask": "nerve",
+   "answer": "VII",
+   "site": "VII:0",
+   "explain": "Central (upper motor neuron) facial palsy – the forehead is spared because its motor neurons get fibres from both hemispheres."
+  },
+  {
+   "id": "c8",
+   "story": "A 45-year-old has slowly lost hearing in the left ear with ringing. Now his left corneal reflex is weak and his face starts to droop.",
+   "ask": "site",
+   "answer": "mai",
+   "explain": "Vestibular schwannoma in the Meatus acusticus internus / cerebellopontine angle – VIII first, then VII and V as it grows."
+  },
+  {
+   "id": "c9",
+   "story": "The day after a thyroidectomy the patient's voice is hoarse and breathy.",
+   "ask": "nerve",
+   "answer": "X",
+   "site": "X:3",
+   "explain": "N. laryngeus recurrens (branch of N. vagus) runs between trachea and oesophagus right behind the thyroid."
+  },
+  {
+   "id": "c10",
+   "story": "When the patient says “ah”, the uvula moves to the right. Drinks come back through her nose.",
+   "ask": "nerve",
+   "answer": "X",
+   "site": "X",
+   "explain": "Left N. vagus lesion – the healthy right side pulls the uvula towards itself (to the healthy side)."
+  },
+  {
+   "id": "c11",
+   "story": "When asked to stick out his tongue, it points to the left. The left half is thin and twitching.",
+   "ask": "nerve",
+   "answer": "XII",
+   "site": "XII",
+   "explain": "Left N. hypoglossus (lower motor neuron) – the healthy right M. genioglossus pushes the tongue to the weak side. “The tongue licks the lesion.”"
+  },
+  {
+   "id": "c12",
+   "story": "After a lymph node biopsy in the side of the neck, a man cannot lift his right shoulder well and the shoulder hangs lower.",
+   "ask": "nerve",
+   "answer": "XI",
+   "site": "XI:4",
+   "explain": "N. accessorius in the Trigonum cervicale laterale – it lies directly under the skin there. M. trapezius is weak; M. sternocleidomastoideus was already supplied higher up."
+  },
+  {
+   "id": "c13",
+   "story": "A patient with a tumour at the skull base has no gag reflex on the left, a hoarse voice, difficulty swallowing and a weak left M. trapezius and M. sternocleidomastoideus.",
+   "ask": "site",
+   "answer": "jugulare",
+   "explain": "Foramen jugulare syndrome (Vernet) – IX, X and XI leave the skull together through it."
+  },
+  {
+   "id": "c14",
+   "story": "A boxer is hit on the eye. His cheek, side of the nose and upper lip are numb, and he sees double when looking up.",
+   "ask": "nerve",
+   "answer": "V",
+   "site": "V2:5",
+   "explain": "Blow-out fracture of the orbital floor – the N. infraorbitalis (V2) runs in the floor; M. rectus inferior can get trapped (double vision looking up)."
+  },
+  {
+   "id": "c15",
+   "story": "A 60-year-old has seconds-long electric shocks in the right cheek and jaw when he brushes his teeth or feels cold wind. The neurological exam is normal.",
+   "ask": "nerve",
+   "answer": "V",
+   "site": "V2",
+   "explain": "Trigeminal neuralgia (V2/V3) – often a blood vessel pressing on the root at the pons. First choice: carbamazepine."
+  },
+  {
+   "id": "c16",
+   "story": "A patient with a tumour at the skull base has a numb left lower lip and chin, and his jaw deviates to the left when he opens his mouth.",
+   "ask": "nerve",
+   "answer": "V",
+   "site": "V3",
+   "explain": "V3: N. alveolaris inferior → N. mentalis (lip and chin). Weak left M. pterygoideus lateralis → jaw deviates to the weak (left) side."
+  },
+  {
+   "id": "c17",
+   "story": "After falling on his forehead a man has clear fluid dripping from his nose and cannot smell his coffee any more.",
+   "ask": "site",
+   "answer": "cribrosa",
+   "explain": "Fracture of the Lamina cribrosa – tears the Fila olfactoria (I) and the dura → CSF rhinorrhoea."
+  },
+  {
+   "id": "c18",
+   "story": "A young woman has headaches, milk from the breasts and keeps bumping into door frames on both sides. The outer halves of both visual fields are missing.",
+   "ask": "nerve",
+   "answer": "II",
+   "site": "II:0",
+   "explain": "Pituitary adenoma (prolactinoma) pressing on the Chiasma opticum – the crossing nasal fibres carry the temporal visual fields."
+  },
+  {
+   "id": "c19",
+   "story": "An old man has painful shingles on the forehead – and vesicles on the tip of his nose.",
+   "ask": "nerve",
+   "answer": "V",
+   "site": "V1:4",
+   "explain": "Herpes zoster ophthalmicus (V1). Hutchinson sign: the tip of the nose is supplied by the N. nasociliaris – which also supplies the cornea. Send to ophthalmology!"
+  },
+  {
+   "id": "c20",
+   "story": "A woman has a painful right ear with vesicles in the ear canal and a complete right facial palsy.",
+   "ask": "nerve",
+   "answer": "VII",
+   "site": "VII:2",
+   "explain": "Ramsay Hunt syndrome – varicella zoster reactivated in the Ganglion geniculi of the N. facialis."
+  },
+  {
+   "id": "c21",
+   "story": "After a tonsillectomy the patient has no gag reflex when the left back of the throat is touched, and the back of the tongue tastes nothing on the left.",
+   "ask": "nerve",
+   "answer": "IX",
+   "site": "IX:3",
+   "explain": "N. glossopharyngeus – it runs right under the tonsil bed. It is the afferent limb of the gag reflex and carries taste from the posterior third."
+  }
+ ]
+}
