@@ -801,5 +801,47 @@
     "anchor": "start"
    }
   }
+ ],
+ "build": [
+  {
+   "title": "1 · Radices and trunk",
+   "ids": [
+    "L4",
+    "L5",
+    "truncus-lumbosacralis",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "hook": "L4 + L5 join into the Truncus lumbosacralis, then add S1–S4 below it – all of them flow into one plexus plate on M. piriformis."
+  },
+  {
+   "title": "2 · Above piriformis",
+   "ids": [
+    "gluteus-superior"
+   ],
+   "hook": "Only ONE nerve goes above M. piriformis: the N. gluteus superior (L4–S1)."
+  },
+  {
+   "title": "3 · Below piriformis",
+   "ids": [
+    "gluteus-inferior",
+    "ischiadicus",
+    "fibularis-communis",
+    "tibialis",
+    "cutaneus-femoris-posterior",
+    "pudendus"
+   ],
+   "hook": "Top to bottom, each nerve slides one segment down: Gluteus inferior L5–S2 → Ischiadicus L4–S3 (splits: Fibularis up, Tibialis down) → Cutaneus femoris posterior S1–S3 → Pudendus S2–S4."
+  },
+  {
+   "title": "4 · Pelvis",
+   "ids": [
+    "splanchnici-pelvici",
+    "rr-musculares"
+   ],
+   "hook": "S2–S4 also send the parasympathetic Nn. splanchnici pelvici (bladder, erection). Finish with the short muscle twigs."
+  }
  ]
 }

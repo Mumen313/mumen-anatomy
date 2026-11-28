@@ -774,5 +774,54 @@
     "anchor": "start"
    }
   }
+ ],
+ "build": [
+  {
+   "title": "1 · Radices",
+   "ids": [
+    "T12",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "hook": "Six circles: T12, L1–L4 for the plexus, L5 only for the trunk at the bottom. Then draw M. psoas over them in your mind – the plexus lies inside it."
+  },
+  {
+   "title": "2 · Two from one root",
+   "ids": [
+    "iliohypogastricus",
+    "ilioinguinalis"
+   ],
+   "hook": "Pattern 2 – 2 – 2: two nerves from ONE root, two from TWO roots, two from THREE roots. Start: L1 (+T12) gives Iliohypogastricus on top, Ilioinguinalis just below."
+  },
+  {
+   "title": "3 · Two from two roots",
+   "ids": [
+    "genitofemoralis",
+    "r-genitalis",
+    "r-femoralis",
+    "cutaneus-femoris-lateralis"
+   ],
+   "hook": "Genitofemoralis L1–L2 pierces the front of the psoas and forks (genitalis / femoralis). Cutaneus femoris lateralis L2–L3 leaves the lateral border."
+  },
+  {
+   "title": "4 · Two from three roots",
+   "ids": [
+    "femoralis",
+    "saphenus",
+    "obturatorius"
+   ],
+   "hook": "L2–L4 twice: Femoralis (posterior parts, lateral border) with its long N. saphenus, then Obturatorius (anterior parts, medial border)."
+  },
+  {
+   "title": "5 · To the next plexus",
+   "ids": [
+    "truncus-lumbosacralis",
+    "rr-musculares"
+   ],
+   "hook": "L4 + L5 = Truncus lumbosacralis going down into the pelvis. Finish with the twigs into psoas and quadratus lumborum."
+  }
  ]
 }

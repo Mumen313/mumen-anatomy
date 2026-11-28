@@ -585,6 +585,7 @@ ${gameShellTop('Learn the Plexus', 'Games · interactive schematic', 'Understand
     <div class="px-modes" role="group" aria-label="Mode">
       <button type="button" data-mode="explore" class="on">🔍 Explore</button>
       <button type="button" data-mode="quiz">❓ Guess the missing label</button>
+      <button type="button" data-mode="build">✏️ Build from scratch</button>
       <button type="button" id="pxSound" class="px-sound" aria-label="Sound on or off">🔊</button>
     </div>
   </div>
@@ -619,6 +620,7 @@ ${gameShellTop('Learn the Plexus', 'Games · interactive schematic', 'Understand
       <button class="btn primary" type="button" id="pxNext" hidden>Next ›</button>
     </section>
     <section class="px-end" id="pxEnd" hidden></section>
+    <section class="px-build" id="pxBuild" hidden></section>
     <section class="px-info" id="pxInfo" aria-live="polite"></section>
   </div>
   <p class="px-credit">Schematic, texts and clinical notes: Mumen Anatomy (Latin terminology after the Terminologia Anatomica). Muscle pictures: Sobotta, <i>Atlas and Text-book of Human Anatomy</i> (1909), public domain via Wikimedia Commons. Abbreviations: N. = Nervus, Nn. = Nervi, M. = Musculus, Mm. = Musculi, A. = Arteria, V. = Vena, R. = Ramus, Rr. = Rami, Fasc. = Fasciculus, Div. = Divisio.</p>

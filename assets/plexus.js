@@ -442,17 +442,276 @@
     });
   }
 
+  // ---------- build from scratch ----------
+  // Same fixed drawing order every time (chaining), help that fades stage by stage (scaffolding),
+  // recall instead of rereading (testing effect) and reviews at growing gaps (spacing).
+  const BSTAGES = [
+    { n: 1, t: 'Watch', d: 'The schematic draws itself in the fixed order. Say every name out loud as it appears.' },
+    { n: 2, t: 'Trace', d: 'The next piece is shown as a faint outline – tap the box with its name.' },
+    { n: 3, t: 'Recall', d: 'No outline any more – tap the box that comes next in the order.' },
+    { n: 4, t: 'From memory', d: 'Empty board – type each name in the right order. This is the real test.' },
+  ];
+  const B = { stage: 1, chunks: [], steps: [], i: 0, errors: 0, playing: false, timer: null, missed: new Set(), ghost: false, tries: 0, tray: null, trayFor: -1, last: null, done: false };
+  const BKEY = 'ma-plexus-build';
+  const DAY = 864e5, GAPS = [1, 3, 7, 14, 30, 60];
+  const bLoad = () => { try { return JSON.parse(localStorage.getItem(BKEY)) || {}; } catch { return {}; } };
+  const bSave = (all) => { try { localStorage.setItem(BKEY, JSON.stringify(all)); } catch {} };
+  const nameOf = (n) => n.answers[0];
+  function recipe() {
+    if (P.build) return P.build.map((c) => ({ ...c, ids: c.ids.filter((id) => byId[id]) }));
+    const lv = ['radix', 'loop', 'truncus', 'divisio', 'fasciculus', 'terminalis', 'anterior', 'ramus'];
+    const groups = [];
+    for (const l of lv) { const ids = P.structures.filter((s) => s.level === l).map((s) => s.id); if (ids.length) groups.push({ title: (P.levels[l] && P.levels[l].label) || l, ids }); }
+    const rest = P.structures.filter((s) => !groups.some((g) => g.ids.includes(s.id))).map((s) => s.id);
+    if (rest.length) groups.push({ title: 'Other branches', ids: rest });
+    return groups;
+  }
+  const els = (n) => [n._g, n._lbl].filter(Boolean);
+  function bHideAll() { P.structures.forEach((n) => els(n).forEach((e) => { e.classList.add('bh'); e.classList.remove('ghost', 'drawn', 'fresh'); })); }
+  function bShowAll() { if (!P) return; P.structures.forEach((n) => els(n).forEach((e) => e.classList.remove('bh', 'ghost', 'drawn', 'fresh'))); svg && svg.classList.remove('building'); }
+  function bDraw(n) {
+    els(n).forEach((e) => { e.classList.remove('bh', 'ghost'); e.classList.add('drawn', 'fresh'); });
+    setTimeout(() => els(n).forEach((e) => e.classList.remove('fresh')), 1100);
+    const p = n._path;
+    try {
+      const len = p.getTotalLength();
+      p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+      p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset .75s ease-out'; p.style.strokeDashoffset = '0';
+      setTimeout(() => { p.style.transition = ''; p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; }, 800);
+    } catch {}
+  }
+  function bUndraw(n) { els(n).forEach((e) => { e.classList.add('bh'); e.classList.remove('drawn', 'ghost', 'fresh'); }); }
+  function bGhost(on) {
+    P.structures.forEach((n) => { if (n._g.classList.contains('ghost')) { n._g.classList.remove('ghost'); if (!n._g.classList.contains('drawn')) n._g.classList.add('bh'); } });
+    const s = B.steps[B.i];
+    if (on && s) { s.n._g.classList.remove('bh'); s.n._g.classList.add('ghost'); }
+  }
+  function enterBuild() {
+    B.chunks = recipe();
+    B.steps = [];
+    B.chunks.forEach((c, ci) => c.ids.forEach((id) => { const n = byId[id]; B.steps.push({ n, ci, auto: !!(n.nolabel || n.noquiz) }); }));
+    const rec = bLoad()[P.slug] || {};
+    B.stage = Math.min(4, (rec.level || 0) + 1);
+    bStart();
+  }
+  function bStart() {
+    bStop();
+    Object.assign(B, { i: 0, errors: 0, missed: new Set(), ghost: false, tries: 0, tray: null, trayFor: -1, last: null, done: false });
+    svg.classList.add('building');
+    bHideAll();
+    if (B.stage !== 1) bAuto();
+    bRender();
+    if (B.stage === 1) { B.playing = true; B.timer = setTimeout(bTick, 700); bRender(); }
+  }
+  function bStop() { clearTimeout(B.timer); B.playing = false; }
+  function bAuto() { while (B.i < B.steps.length && B.steps[B.i].auto) { bDraw(B.steps[B.i].n); B.last = B.steps[B.i]; B.i++; } }
+  function bAdvance() {
+    const s = B.steps[B.i];
+    if (!s) return;
+    bDraw(s.n); B.last = s; B.i++;
+    B.ghost = false; B.tries = 0;
+    if (B.stage !== 1) bAuto();
+    if (B.i >= B.steps.length) return bFinish();
+    bRender();
+  }
+  function bTick() {
+    if (!B.playing || mode !== 'build' || B.stage !== 1) return;
+    if (B.i >= B.steps.length) return bFinish();
+    bAdvance();
+    if (B.i < B.steps.length) B.timer = setTimeout(bTick, B.steps[B.i - 1] && B.steps[B.i - 1].auto ? 500 : 2300);
+  }
+  function bBack() {
+    bStop();
+    if (B.i <= 0) return;
+    B.i--; bUndraw(B.steps[B.i].n);
+    while (B.i > 0 && B.steps[B.i].auto) { B.i--; bUndraw(B.steps[B.i].n); }
+    B.last = B.i > 0 ? B.steps[B.i - 1] : null;
+    B.done = false;
+    bRender();
+  }
+  function trayFor(s) {
+    if (B.trayFor === B.i && B.tray) return B.tray;
+    const want = nameOf(s.n);
+    const later = B.steps.slice(B.i + 1).filter((x) => !x.auto).map((x) => nameOf(x.n));
+    const pool = P.structures.filter((x) => !x.noquiz && !x.nolabel).map(nameOf);
+    let opts;
+    if (B.stage === 3) {
+      const same = B.steps.slice(B.i).filter((x) => !x.auto && x.ci === s.ci).map((x) => nameOf(x.n));
+      opts = [...new Set([want, ...same])].slice(0, 5);
+      for (const x of G.shuffle([...new Set(later)])) { if (opts.length >= Math.max(4, Math.min(6, opts.length + 2))) break; if (!opts.includes(x)) opts.push(x); }
+    } else {
+      opts = [want];
+      for (const x of G.shuffle([...new Set(later.length > 3 ? later : pool)])) { if (opts.length >= 4) break; if (!opts.includes(x)) opts.push(x); }
+      for (const x of G.shuffle(pool)) { if (opts.length >= 4) break; if (!opts.includes(x)) opts.push(x); }
+    }
+    B.tray = G.shuffle(opts); B.trayFor = B.i;
+    return B.tray;
+  }
+  const colorByName = (nm) => { const n = P.structures.find((x) => nameOf(x) === nm); return n ? colorOf(n) : '#888'; };
+  function reviewLine() {
+    const rec = bLoad()[P.slug];
+    if (!rec) return `New here: start with stage 1 and do one stage after another.`;
+    const lvl = `Stages mastered: <strong>${rec.level || 0} / 4</strong>`;
+    if (!rec.due) return lvl;
+    const days = Math.ceil((rec.due - Date.now()) / DAY);
+    return `${lvl} · ${days <= 0 ? '<strong class="px-due">🔔 Review due today – do “From memory” once</strong>' : `next review in <strong>${days} day${days > 1 ? 's' : ''}</strong>`}`;
+  }
+  function bRender() {
+    const box = $('#pxBuild');
+    if (!box) return;
+    const real = B.steps.filter((s) => !s.auto);
+    const doneReal = B.steps.slice(0, B.i).filter((s) => !s.auto).length;
+    const s = B.steps[B.i];
+    const ci = B.done ? B.chunks.length : B.stage === 1 ? (B.last ? B.last.ci : 0) : s ? s.ci : B.chunks.length - 1;
+    const st = BSTAGES[B.stage - 1];
+    let body = '';
+    if (B.done) body = B.summary;
+    else if (B.stage === 1) {
+      const L = B.last;
+      body = `
+        <div class="px-say">${L ? `<span class="px-say-n" style="--c:${colorOf(L.n)}">${esc(L.n.name)}</span><span class="px-say-r">${esc(L.n.rootText || '')}${L.n.origin ? ' · from ' + esc(L.n.origin) : ''}</span>` : '<span class="px-say-r">Watch the first pieces appear …</span>'}</div>
+        <div class="btns px-ctrl">
+          <button type="button" class="btn" data-b="back">◀ Back</button>
+          <button type="button" class="btn primary" data-b="play">${B.playing ? '⏸ Pause' : '▶ Play'}</button>
+          <button type="button" class="btn" data-b="next">Next ▶</button>
+        </div>`;
+    } else if (B.stage === 2 || B.stage === 3) {
+      body = `<p class="px-ask">${B.stage === 2 ? 'Which structure is the faint outline?' : 'What do you draw next?'}</p>
+        <div class="px-tray">${trayFor(s).map((nm) => `<button type="button" class="px-piece" data-piece="${esc(nm)}" style="--c:${colorByName(nm)}"><i></i>${esc(nm)}</button>`).join('')}</div>`;
+    } else {
+      body = `<p class="px-ask">Type the next structure in the order${B.ghost ? ' (its outline is shown)' : ''}:</p>
+        <form class="px-form" id="pxBForm" autocomplete="off"><input id="pxBInput" type="text" placeholder="next structure …" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Next structure">
+        <button class="btn primary" type="submit">Draw</button><button class="btn" type="button" data-b="hint">Hint</button><button class="btn" type="button" data-b="show">Show</button></form>`;
+    }
+    box.innerHTML = `
+      <div class="px-stages" role="group" aria-label="Stage">${BSTAGES.map((x) => `<button type="button" data-stage="${x.n}" class="${x.n === B.stage ? 'on' : ''}"><b>${x.n}</b> ${x.t}</button>`).join('')}</div>
+      <p class="px-review-line">${reviewLine()}</p>
+      <p class="px-stage-d">${esc(st.d)}</p>
+      <ol class="px-chunks">${B.chunks.map((c, k) => `<li class="${k < ci ? 'done' : k === ci ? 'now' : ''}">${k < ci ? '✓ ' : ''}${esc(c.title)}</li>`).join('')}</ol>
+      ${!B.done && B.chunks[ci] && B.chunks[ci].hook ? `<div class="px-hook"><strong>${esc(B.chunks[ci].title)}</strong><span>${esc(B.chunks[ci].hook)}</span></div>` : ''}
+      <div class="px-bprog"><span>${doneReal} / ${real.length} pieces</span><span class="px-progress"><i style="width:${(doneReal / real.length) * 100}%"></i></span>${B.stage > 1 ? `<span>Mistakes <strong>${B.errors}</strong></span>` : ''}</div>
+      ${body}
+      <p class="px-msg" id="pxBMsg" aria-live="polite">${B.msg || ''}</p>
+      <details class="px-why"><summary>Why this way of learning works</summary><ul>
+        <li><b>Always the same order</b> – the drawing becomes one chain; each piece is the cue for the next (like reciting).</li>
+        <li><b>Chunks with a memory hook</b> – 5–7 pieces per chunk fit into working memory.</li>
+        <li><b>Help that fades</b> – watch → trace → recall → empty board.</li>
+        <li><b>Retrieving beats rereading</b> – stage 3 and 4 make you pull it out of memory (testing effect).</li>
+        <li><b>Say it aloud and draw it on paper too</b> – speaking and moving your hand add extra memory traces.</li>
+        <li><b>Spaced reviews</b> – once you can do stage 4, come back after 1, 3, 7, 14, 30 days. Each review takes 2 minutes and keeps it for the exam.</li></ul></details>`;
+    B.msg = '';
+    bGhost(!B.done && (B.stage === 2 || B.ghost));
+    const inp = box.querySelector('#pxBInput');
+    if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 30);
+  }
+  function bWrong(text) {
+    const s = B.steps[B.i];
+    B.errors++; B.missed.add(s.n.id); B.tries++;
+    G.sfx.bad();
+    if (B.stage >= 3 && !B.ghost) { B.ghost = true; bGhost(true); }
+    const m = $('#pxBMsg'); if (m) m.innerHTML = text;
+  }
+  function bPiece(nm, btn) {
+    const s = B.steps[B.i];
+    if (!s || B.done) return;
+    if (nm === nameOf(s.n)) { G.sfx.good(); B.msg = `<span class="ok">✓ ${esc(nm)}</span>`; bAdvance(); return; }
+    btn.classList.add('no'); btn.disabled = true;
+    const other = P.structures.find((x) => nameOf(x) === nm);
+    const later = other && B.steps.slice(B.i + 1).some((x) => x.n === other);
+    bWrong(B.stage === 2 ? `<span class="bad">That is ${esc(nm)}.</span> Follow the faint line – where does it start and end?`
+      : `<span class="bad">${later ? `${esc(nm)} comes later.` : 'Not this one.'}</span> Look at the faint outline: what is drawn next in the order?`);
+  }
+  function bType(e) {
+    e.preventDefault();
+    const s = B.steps[B.i];
+    const v = $('#pxBInput').value;
+    if (!s || !v.trim()) return;
+    const r = judge(v, s.n);
+    if (r.kind === 'ok' || r.kind === 'almost') { G.sfx.good(); B.msg = r.kind === 'ok' ? `<span class="ok">✓ ${esc(nameOf(s.n))}</span>` : `<span class="almost">Almost – spelling: ${esc(nameOf(s.n))}</span>`; bAdvance(); return; }
+    if (r.kind === 'en') { G.sfx.good(); B.errors += 0.5; B.msg = `<span class="almost">Right one – in Latin: ${esc(nameOf(s.n))}</span>`; bAdvance(); return; }
+    const other = r.other && B.steps.slice(B.i + 1).some((x) => x.n === r.other);
+    bWrong(`<span class="bad">${other ? `${esc(r.other.answers[0])} comes later.` : 'Not quite.'}</span> ${B.tries >= 2 ? 'Press “Show” if you are stuck.' : 'Its outline is shown now – what is it?'}`);
+    $('#pxBInput').select();
+  }
+  function bHint() {
+    const s = B.steps[B.i]; if (!s) return;
+    if (!B.ghost) { B.ghost = true; bGhost(true); $('#pxBMsg').innerHTML = '💡 The outline of the next piece is shown.'; return; }
+    const a = nameOf(s.n);
+    $('#pxBMsg').innerHTML = `💡 ${esc(s.n.rootText || '')} · starts with <strong>${esc(a.slice(0, Math.ceil(a.length / 2)))}…</strong>`;
+  }
+  function bShowAnswer() {
+    const s = B.steps[B.i]; if (!s) return;
+    B.errors++; B.missed.add(s.n.id); G.sfx.bad();
+    B.msg = `It was <strong>${esc(nameOf(s.n))}</strong> – say it aloud once.`;
+    bAdvance();
+  }
+  function bFinish() {
+    bStop();
+    B.done = true;
+    const all = bLoad();
+    const rec = all[P.slug] || { level: 0, reps: 0, best: {} };
+    rec.best = rec.best || {};
+    const good = B.errors <= 1;
+    if (B.stage > 1) rec.best[B.stage] = Math.min(rec.best[B.stage] ?? 99, B.errors);
+    if (good) rec.level = Math.max(rec.level || 0, B.stage);
+    if (B.stage === 1) rec.level = Math.max(rec.level || 0, 1);
+    let when = '';
+    if (B.stage === 4) {
+      rec.reps = good ? (rec.reps || 0) + 1 : Math.max(0, (rec.reps || 0) - 1);
+      const gap = good ? GAPS[Math.min(rec.reps - 1, GAPS.length - 1)] : 1;
+      rec.due = Date.now() + gap * DAY;
+      when = good ? `Come back in <strong>${gap} day${gap > 1 ? 's' : ''}</strong> and draw it once more from memory – each review makes the gap longer.` : `Try “From memory” again tomorrow – the gap grows once you get it with at most one mistake.`;
+    }
+    rec.last = Date.now();
+    all[P.slug] = rec; bSave(all);
+    const missed = [...B.missed].map((id) => byId[id]);
+    if (B.stage === 1) G.sfx.good(); else if (good) { G.sfx.win(); G.confetti(); } else G.sfx.good();
+    const next = B.stage < 4 ? BSTAGES[B.stage] : null;
+    B.summary = `
+      <div class="px-bend">
+        <h3>${B.stage === 1 ? 'You watched the whole drawing.' : good ? (B.stage === 4 ? 'MashaAllah – you drew the whole plexus from memory!' : 'Alhamdulillah – stage done!') : 'Done – repeat this stage once more.'}</h3>
+        ${B.stage > 1 ? `<p>${B.errors % 1 ? B.errors.toFixed(1) : B.errors} mistake${B.errors === 1 ? '' : 's'}.${good && next ? ` You are ready for stage ${next.n}: <strong>${next.t}</strong>.` : ''}</p>` : '<p>Now draw it yourself on paper in the same order, then try stage 2.</p>'}
+        ${missed.length ? `<p class="muted">Pieces to look at again:</p><ul class="px-review">${missed.map((n) => `<li class="bad">${esc(nameOf(n))} <span class="muted">${esc(n.rootText || '')}</span></li>`).join('')}</ul>` : ''}
+        ${when ? `<p>${when}</p>` : ''}
+        <div class="btns"><button type="button" class="btn" data-b="again">Repeat stage ${B.stage}</button>${next ? `<button type="button" class="btn primary" data-b="nextstage">Stage ${next.n}: ${next.t} ›</button>` : ''}</div>
+      </div>`;
+    bRender();
+  }
+  root.addEventListener('click', (e) => {
+    if (mode !== 'build') return;
+    const st = e.target.closest('[data-stage]');
+    if (st) { B.stage = Number(st.dataset.stage); bStart(); return; }
+    const pc = e.target.closest('[data-piece]');
+    if (pc) { bPiece(pc.dataset.piece, pc); return; }
+    const b = e.target.closest('[data-b]');
+    if (!b) return;
+    const k = b.dataset.b;
+    if (k === 'play') { if (B.playing) { bStop(); bRender(); } else { B.playing = true; bRender(); bTick(); } }
+    else if (k === 'next') { bStop(); if (B.i >= B.steps.length) bFinish(); else { bAdvance(); if (B.i >= B.steps.length) bFinish(); } }
+    else if (k === 'back') bBack();
+    else if (k === 'hint') bHint();
+    else if (k === 'show') bShowAnswer();
+    else if (k === 'again') bStart();
+    else if (k === 'nextstage') { B.stage = Math.min(4, B.stage + 1); bStart(); }
+  });
+  root.addEventListener('submit', (e) => { if (e.target.id === 'pxBForm') bType(e); });
+
   // ---------- modes ----------
   function setMode(m) {
+    if (mode === 'build' || m !== 'build') { bStop(); bShowAll(); }
     mode = m;
+    $('#pxBuild').hidden = m !== 'build';
+    $('#pxInfo').hidden = m === 'build';
     root.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
     $('#pxLevels').hidden = m !== 'quiz';
-    $('#pxRoots').hidden = m === 'quiz';
+    $('#pxRoots').hidden = m !== 'explore';
     if (Q.cur) { unhide(Q.cur); Q.cur = null; }
     $('#pxPlay').hidden = true; $('#pxEnd').hidden = true;
     root.classList.remove('px-playing');
     selected = null; rootHl = null; paint(); showInfo(null);
     if (m === 'quiz') $('#pxPrompt2').hidden = false; else $('#pxPrompt2').hidden = true;
+    if (m === 'build') enterBuild();
   }
 
   // ---------- wiring ----------
@@ -476,6 +735,7 @@
     if (rb) { selected = null; rootHl = rb.dataset.root && rootHl !== rb.dataset.root ? rb.dataset.root : null; paint(); showInfo(rootHl ? byId[rootHl] : null); return; }
     const t = e.target.closest('.px-hit, .px-lbl, .px-root');
     if (t && svg.contains(t)) {
+      if (mode === 'build') return;
       const id = t.dataset.id;
       if (mode === 'quiz' && Q.cur && !Q.cur._answered) {
         if (id === Q.cur.id) return;
@@ -515,5 +775,5 @@
   const params = new URLSearchParams(location.search);
   load(params.get('plexus') || ALL[0].slug);
   root.querySelectorAll('[data-plexus]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.plexus === P.slug)));
-  setMode(params.get('mode') === 'quiz' ? 'quiz' : 'explore');
+  setMode(['quiz', 'build'].includes(params.get('mode')) ? params.get('mode') : 'explore');
 })();

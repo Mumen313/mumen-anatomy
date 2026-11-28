@@ -1499,5 +1499,102 @@
    "type": "thin",
    "text": "Thin line = collateral branch, coloured by where it leaves"
   }
+ ],
+ "build": [
+  {
+   "title": "1 · Radices",
+   "ids": [
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "T1"
+   ],
+   "hook": "Always start on the left with five circles, top to bottom: C5, C6, C7, C8, T1. The whole plexus = Read That Damn Cadaver Book: Roots → Trunks → Divisions → Cords → Branches."
+  },
+  {
+   "title": "2 · Trunci",
+   "ids": [
+    "truncus-superior",
+    "truncus-medius",
+    "truncus-inferior"
+   ],
+   "hook": "5 become 3, pattern 2 + 1 + 2: C5+C6 on top, C7 alone in the middle, C8+T1 at the bottom."
+  },
+  {
+   "title": "3 · Divisiones",
+   "ids": [
+    "div-ant-sup",
+    "div-post-sup",
+    "div-ant-med",
+    "div-post-med",
+    "div-ant-inf",
+    "div-post-inf"
+   ],
+   "hook": "Every trunk splits in two – go top to bottom, always anterior first, then posterior (dashed). They lie behind the clavicle."
+  },
+  {
+   "title": "4 · Fasciculi",
+   "ids": [
+    "fasciculus-lateralis",
+    "fasciculus-posterior",
+    "fasciculus-medialis"
+   ],
+   "hook": "6 become 3, pattern 2 – 3 – 1: two anteriors make the lateral cord, all three posteriors make the posterior cord, the last anterior alone is the medial cord."
+  },
+  {
+   "title": "5 · The big M",
+   "ids": [
+    "musculocutaneus",
+    "radix-lateralis",
+    "radix-medialis",
+    "medianus",
+    "ulnaris"
+   ],
+   "hook": "Draw a letter M on the right: Musculocutaneus – Radix lateralis – Radix medialis – Medianus – Ulnaris. M for Musculocutaneus, Medianus … and Ulnaris finishes the last leg."
+  },
+  {
+   "title": "6 · End of the posterior cord",
+   "ids": [
+    "axillaris",
+    "radialis"
+   ],
+   "hook": "“AR” – Axillaris goes up, Radialis runs straight on."
+  },
+  {
+   "title": "7 · Branches above the clavicle",
+   "ids": [
+    "dorsalis-scapulae",
+    "thoracicus-longus",
+    "suprascapularis",
+    "subclavius"
+   ],
+   "hook": "Roots give 2 (Dorsalis scapulae from C5, Thoracicus longus C5–6–7 = “wings of heaven”), the upper trunk gives 2 (Suprascapularis, Subclavius). Top-left first, then move right."
+  },
+  {
+   "title": "8 · Lateral cord branch",
+   "ids": [
+    "pectoralis-lateralis"
+   ],
+   "hook": "Lateral cord = L-M-L: Lateral pectoral, Musculocutaneus, Lateral root. Only the first L is still missing."
+  },
+  {
+   "title": "9 · Posterior cord branches",
+   "ids": [
+    "subscapularis-superior",
+    "thoracodorsalis",
+    "subscapularis-inferior"
+   ],
+   "hook": "Posterior cord = STAR: Subscapulares, Thoracodorsalis, Axillaris, Radialis. Draw upper subscapular – thoracodorsal – lower subscapular, left to right."
+  },
+  {
+   "title": "10 · Medial cord branches",
+   "ids": [
+    "pectoralis-medialis",
+    "cutaneus-brachii-medialis",
+    "cutaneus-antebrachii-medialis"
+   ],
+   "hook": "Medial cord = M4U: Medial pectoral, Medial cutaneous of arm, Medial cutaneous of forearm, Medial root, Ulnar. Arm before forearm – proximal to distal."
+  }
  ]
 }

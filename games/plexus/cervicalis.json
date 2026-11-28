@@ -837,5 +837,64 @@
     "t": 0.12
    }
   }
+ ],
+ "build": [
+  {
+   "title": "1 · Radices",
+   "ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "hook": "Five circles: C1–C4 make the plexus, C5 only helps the phrenic nerve."
+  },
+  {
+   "title": "2 · Loops",
+   "ids": [
+    "loop-c1c2",
+    "loop-c2c3",
+    "loop-c3c4"
+   ],
+   "hook": "Join neighbours with loops: 1–2, 2–3, 3–4. Every branch starts from a root or a loop."
+  },
+  {
+   "title": "3 · Skin nerves – the fan",
+   "ids": [
+    "occipitalis-minor",
+    "auricularis-magnus",
+    "transversus-colli",
+    "supraclaviculares"
+   ],
+   "hook": "All four meet at the Punctum nervosum and fan out like a clock, top to bottom: “Lazy Girls Take Sleep” – Lesser occipital (C2) goes up, Great auricular (C2–3) up to the ear, Transverse cervical (C2–3) forward, Supraclavicular (C3–4) down."
+  },
+  {
+   "title": "4 · Ansa cervicalis",
+   "ids": [
+    "c1-xii",
+    "hypoglossus",
+    "radix-superior",
+    "thyrohyoideus",
+    "geniohyoideus",
+    "radix-inferior",
+    "ansa-cervicalis"
+   ],
+   "hook": "C1 hitch-hikes on the N. hypoglossus and jumps off three times: Radix superior, R. thyrohyoideus, R. geniohyoideus. Then C2–3 send the Radix inferior to close the U – the Ansa – for the infrahyoid muscles."
+  },
+  {
+   "title": "5 · N. phrenicus",
+   "ids": [
+    "phrenicus"
+   ],
+   "hook": "“C3, 4, 5 keeps the diaphragm alive.” Draw three roots joining and running down."
+  },
+  {
+   "title": "6 · Short twigs",
+   "ids": [
+    "rr-musculares"
+   ],
+   "hook": "Last: tiny twigs from every root to the deep neck muscles."
+  }
  ]
 }

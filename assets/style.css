@@ -658,3 +658,48 @@ kbd{font:inherit;font-size:.72rem;border:1px solid var(--line);border-radius:4px
 @media (max-width:980px){.px-levels{grid-template-columns:repeat(2,1fr)}.px-info{grid-template-columns:1fr}}
 @media (max-width:640px){.px-facts{grid-template-columns:1fr;gap:2px}.px-facts dd{margin-bottom:8px}.px-name{font-size:1.7rem}.px-levels{grid-template-columns:1fr}}
 @media (max-width:760px){.px-stage{overflow-x:auto;-webkit-overflow-scrolling:touch}.px-svg{min-width:980px}}
+/* Learn the Plexus – Build from scratch */
+.px-svg.building .px-n,.px-svg.building .px-lbl,.px-svg.building .px-root{transition:opacity .45s}
+.px-svg .bh{opacity:0!important;pointer-events:none}
+.px-n.ghost .px-stroke{opacity:.32;stroke-dasharray:6 8;animation:pxPulse 1.6s ease-in-out infinite}
+.px-n.ghost .px-halo{display:none}
+.px-n.fresh .px-stroke{filter:drop-shadow(0 0 9px rgba(255,236,150,.85))}
+.px-lbl.fresh .px-pill{fill:var(--nerve);opacity:1}
+.px-lbl.fresh text{fill:#16202c!important;stroke:none}
+.px-root.fresh circle{stroke:var(--nerve);stroke-width:5}
+.px-svg.building .px-hit{pointer-events:none}
+.px-build{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.px-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.px-stages button{font:inherit;font-weight:600;cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 10px}
+.px-stages button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);margin-right:4px;font-size:.8rem}
+.px-stages button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.px-stages button.on b{background:var(--nerve);color:#16202c}
+.px-review-line{margin:12px 0 2px;font-size:.92rem;color:var(--muted)}
+.px-due{color:var(--artery)}
+.px-stage-d{margin:2px 0 10px}
+.px-chunks{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 10px;counter-reset:ch}
+.px-chunks li{font-size:.85rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.px-chunks li.done{color:var(--ok);border-color:var(--ok)}
+.px-chunks li.now{background:var(--nerve-soft);color:var(--nerve-ink);border-color:var(--nerve);font-weight:700}
+.px-hook{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:10px;background:var(--nerve-soft);border-left:4px solid var(--nerve);margin-bottom:10px}
+.px-hook strong{color:var(--nerve-ink)}
+.px-bprog{display:flex;align-items:center;gap:14px;font-size:.92rem;margin-bottom:6px}
+.px-ask{font-size:1.08rem;margin:10px 0 8px}
+.px-tray{display:flex;flex-wrap:wrap;gap:8px}
+.px-piece{font:inherit;font-weight:600;font-size:1rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:transform .12s,border-color .12s}
+.px-piece i{display:inline-block;width:26px;height:6px;border-radius:3px;background:var(--c);position:relative}
+.px-piece i:after{content:"";position:absolute;right:-6px;top:-4px;border:7px solid transparent;border-left:8px solid var(--c);border-right:0}
+.px-piece:hover{border-color:var(--c);transform:translateY(-1px)}
+.px-piece.no{opacity:.4;text-decoration:line-through;animation:pxShake .3s}
+@keyframes pxShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.px-say{display:flex;flex-direction:column;gap:2px;min-height:58px;margin:8px 0}
+.px-say-n{font-family:var(--display);font-size:1.6rem;line-height:1.15;border-left:5px solid var(--c);padding-left:10px}
+.px-say-r{color:var(--muted);font-size:.92rem;padding-left:15px}
+.px-ctrl{margin-top:4px}
+.px-bend h3{margin:6px 0}
+.px-why{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.px-why summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.px-why ul{margin:8px 0 0;padding-left:18px}.px-why li{margin-bottom:4px}
+.px-build .px-msg .ok{color:var(--ok);font-weight:700}.px-build .px-msg .almost{color:var(--nerve-ink);font-weight:700}.px-build .px-msg .bad{color:var(--artery);font-weight:700}
+@media (max-width:640px){.px-stages{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.px-n.ghost .px-stroke{animation:none}.px-piece.no{animation:none}}
