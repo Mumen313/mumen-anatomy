@@ -28,6 +28,72 @@ const catOf = (answer, plateCat) => {
   return plateCat && CAT_ORDER.includes(plateCat) ? plateCat : 'other';
 };
 
+
+// Links (not images) to the matching BlueLink Anatomy labeled-image page (University of Michigan, © B. K. Alsup & G. M. Fox).
+const BL = 'https://sites.google.com/a/umich.edu/bluelink/resources/bluelink/';
+const BLP = {
+  supback: ['Pectoral region & superficial back', 'labeled-pectoral-region-and-superficial-back-images'],
+  deepback: ['Deep back & spinal cord', 'deep-back-and-spinal-cord'],
+  postneck: ['Posterior neck', 'labeled-posterior-neck-images'],
+  antneck: ['Anterior neck', 'labeled-anterior-neck-images'],
+  root: ['Superior mediastinum & root of neck', 'superior-mediastinum-and-root-of-neck'],
+  pharynx: ['Pharynx & larynx', 'labeled-pharynx-and-larynx-images'],
+  face: ['Face', 'labeled-face-images'],
+  mast: ['Mastication', 'labeled-mastication-images'],
+  itf: ['Infratemporal fossa', 'labeled-infratemporal-fossa-images'],
+  orbit: ['Orbit & cavernous sinus', 'labeled-orbit-and-cavernous-sinus-images'],
+  parotid: ['Parotid gland & submandibular triangle', 'labeled-parotid-gland-and-submandibular-triangle-images'],
+  oral: ['Oral cavity', 'labeled-oral-cavity-images'],
+  ppf: ['Pterygopalatine fossa & palate', 'labeled-pterygopalatine-fossa-and-palate-images'],
+  cranial: ['Cranial cavity, venous sinuses & brain', 'labeled-cranial-cavity-venous-sinuses-and-brain-images'],
+  plexus: ['Brachial plexus', 'labeled-brachial-plexus-images'],
+  shoulder: ['Shoulder', 'labeled-shoulder-images'],
+  heart: ['Heart', 'heart'],
+  lungs: ['Lungs & ventilation pathway', 'labeled-lungs-and-ventilation-pathways-images'],
+  postmed: ['Posterior mediastinum', 'labeled-posterior-mediastinum'],
+  inguinal: ['Inguinal region, peritoneum & intestines', 'labeled-abdominal-wall-peritoneum-and-intestines-images'],
+  stomach: ['Stomach, liver & spleen', 'labeled-stomach-liver-and-spleen-images'],
+  aorta: ['Duodenum, pancreas & abdominal aorta', 'labeled-duodenum-pancreas-and-abdominal-aorta-images'],
+  kidney: ['Kidneys & urinary system', 'labeled-kidneys-and-urinary-system-images'],
+  pelvis: ['Pelvic cavity', 'labeled-pelvic-cavity-images'],
+  perineum: ['Perineum', 'labeled-perineum-images'],
+  hip: ['Lumbar spine, hip & knee (gluteal region)', 'labeled-lumbar-spine-hip-and-knee-images'],
+};
+const BL_RULES = [
+  [/orbit|ophthalm|oculomot|trochle|abducen|lacrimal|centralis retinae|supraorbital|cavernos|rectus (superior|inferior|medialis|lateralis)|obliquus (superior|inferior) bulbi|levator palpebrae|fissura orbitalis/, 'orbit'],
+  [/masseter|temporalis\b|pterygoideus|buccinator? ?$/, 'mast'],
+  [/maxillaris|meningea|alveolaris|mandibular|lingualis n|nervus lingualis|auriculotemporal|chorda|foramen ovale|foramen spinosum|plexus pterygoideus|infratemporal/, 'itf'],
+  [/sphenopalatin|infraorbital|foramen rotundum|pterygopalatin|palatin/, 'ppf'],
+  [/parotid|retromandibular|submandibular|digastric|stylohyoid|mylohyoid|stylomastoid|facialis (?!a)|nervus facialis/, 'parotid'],
+  [/lingualis|hyoglossus|genioglossus|geniohyoid|hypoglossus|canalis nervi hypoglossi/, 'oral'],
+  [/pharyn|larynx|laryng|constrictor|thyroidea superior/, 'pharynx'],
+  [/foramen jugulare|meatus acusticus|lamina cribrosa|canalis opticus|sinus (sagittalis|transversus|sigmoideus|rectus)/, 'cranial'],
+  [/occipitofrontalis|venter frontalis|venter occipitalis|galea|orbicularis|zygomaticus|risorius|depressor|levator (labii|anguli)|mentalis|nasalis|procerus|corrugator|platysma|facialis|angularis|temporalis superficialis|supratrochlear|auricular/, 'face'],
+  [/suboccipital|rectus capitis|obliquus capitis|semispinalis|splenius|vertebralis.*trigon|trigonum suboccipitale/, 'postneck'],
+  [/subclavia|vertebralis|thyrocervical|costocervical|thoracica interna|scalen|phrenicus|brachiocephalic|vena cava superior|arcus aortae|ductus thoracicus|interscalen|antescalen|thyroidea inferior/, 'root'],
+  [/plexus brachialis|truncus (superior|medius|inferior)$|fasciculus|radix|musculocutaneus|medianus|ulnaris|radialis|thoracodorsal|subscapularis superior|subscapularis inferior|pectoralis (lateralis|medialis)$|nervus thoracicus longus|dorsalis scapulae|suprascapularis|subclavius|cutaneus (brachii|antebrachii)|axillaris$|arteria axillaris|thoracoacromial|thoracica (superior|lateralis)|subscapularis$|^c[5-8]$|^t1$/, 'plexus'],
+  [/deltoid|supraspinatus|infraspinatus|teres|circumflex|spatium axillare|nervus axillaris|arteria subscapularis|circumflexa scapulae/, 'shoulder'],
+  [/trapezius|latissimus|rhomboid|levator scapulae|serratus posterior|trigonum auscultationis|trigonum lumbale|pectoralis|serratus anterior/, 'supback'],
+  [/erector|iliocostalis|longissimus|spinalis|multifid|rotatores|interspinal|intertransvers|quadratus lumborum|thoracolumbal/, 'deepback'],
+  [/azygos|hemiazygos|intercostal|subcostal|oesophag|esophag|aorta thoracica|truncus sympathicus|splanchnic|hiatus aorticus/, 'postmed'],
+  [/cord|ventric|atri|coronar|pericard|valva/, 'heart'],
+  [/pulmo|bronch|trachea|pleura/, 'lungs'],
+  [/coeliac|celiac|splenica|lienalis|hepatica|gastrica|gastroomental|portae|caput medusae|hepar|gaster|lien/, 'stomach'],
+  [/mesenterica|renalis sinistra|aorta abdominalis|duoden|pancrea|vena cava inferior|foramen venae cavae|diaphragma|hiatus/, 'aorta'],
+  [/renal|ren\b|ureter|psoas|iliacus|plexus lumbalis|iliohypogastric|ilioinguinal|genitofemoral|cutaneus femoris lateralis|femoralis|obturatorius|testicular|ovarica|suprarenal/, 'kidney'],
+  [/inguinal|epigastrica|circumflexa ilium|lacuna|rectus abdominis|obliquus (externus|internus) abdominis|transversus abdominis|linea alba|vagina musculi recti|cremaster/, 'inguinal'],
+  [/glute|piriform|ischiadic|suprapiriform|infrapiriform|gemell|quadratus femoris|obturatorius internus|cutaneus femoris posterior/, 'hip'],
+  [/pudend|perine|alcock/, 'perineum'],
+  [/iliaca|uterina|vesical|obturatoria|rectalis|pelv/, 'pelvis'],
+];
+const BL_REGION = { Back: 'supback', Head: 'face', Neck: 'antneck', 'Upper limb': 'plexus', Thorax: 'postmed', Abdomen: 'aorta', Pelvis: 'pelvis' };
+function bluelinkFor(it) {
+  const a = it.a.toLowerCase();
+  const hit = BL_RULES.find(([re]) => re.test(a));
+  const k = hit ? hit[1] : BL_REGION[it.region];
+  return k ? { t: BLP[k][0], u: BL + BLP[k][1] } : null;
+}
+
 export async function buildClipTest(root, warn = () => {}) {
   const rj = async (...p) => JSON.parse(await readFile(path.join(root, ...p), 'utf8'));
   const hy = ((await rj('games', 'high-yield.json').catch(() => ({}))).structures || []).map((h) => h.toLowerCase());
@@ -85,6 +151,7 @@ export async function buildClipTest(root, warn = () => {}) {
   const list = [...items.values()].filter((it) => it.views.length);
   // order: region → most asked first → muscles, nerves, arteries, veins, … → name
   list.sort((a, b) => (REGION_ORDER.indexOf(a.region) - REGION_ORDER.indexOf(b.region)) || (b.hy - a.hy) || (CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat)) || a.a.localeCompare(b.a));
+  for (const it of list) { const b = bluelinkFor(it); if (b) it.bl = b; }
   const regions = REGION_ORDER.filter((r) => list.some((it) => it.region === r));
   return { regions, items: list, schemas };
 }

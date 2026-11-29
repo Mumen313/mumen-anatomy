@@ -139,7 +139,7 @@
     const row = (i, l, t) => (t ? `<div class="fact-row"><span class="fact-ico">${i}</span><span><b>${l}</b> ${esc(t)}</span></div>` : '');
     return `<div class="fact">${row('🧭', 'Course:', f.c)}${row('⚙️', 'Function:', f.f)}${row('🩺', 'Clinic:', f.k)}</div>`;
   };
-  const nameHtml = (it) => `<b class="ct-name">${esc(title(it.a))}</b>${it.en ? ` <small class="pt-en">(${esc(it.en)})</small>` : ''}${it.hy ? ' <span class="hy-tag">⭐ often asked</span>' : ''}`;
+  const nameHtml = (it) => `<b class="ct-name">${esc(title(it.a))}</b>${it.en ? ` <small class="pt-en">(${esc(it.en)})</small>` : ''}${it.hy ? ' <span class="hy-tag">⭐ often asked</span>' : ''}${it.bl ? `<a class="ct-bl" href="${esc(it.bl.u)}" target="_blank" rel="noopener">🔗 See it on BlueLink – ${esc(it.bl.t)}</a>` : ''}`;
 
   // ---------- timer ----------
   let T = null;
