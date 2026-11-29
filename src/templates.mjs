@@ -63,9 +63,11 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 ${body.replace(/__BASE__/g, site.base)}
 </main>
 <footer>
+  <div class="wrap prayer-wrap"><div class="prayer-bar" id="prayerBar" data-href="${u('prayer-times/')}"><a href="${u('prayer-times/')}">🕌 Prayer times</a></div></div>
   <div class="wrap"><span>${esc(site.footer)}</span><span>Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a></span></div>
 </footer>
 <script src="${u('assets/site.js')}?v=${site.v || ''}" defer></script>
+<script src="${u('assets/prayer.js')}?v=${site.v || ''}" defer></script>
 </body>
 </html>`;
 }
@@ -671,4 +673,14 @@ ${gameShellTop('Clip Test Coach', 'Games · practical test', 'How ready are you 
 <script type="application/json" id="ctData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cliptest.js" defer></script>`;
+}
+
+export function prayerPage() {
+  return `
+<section class="g-head">
+  <p class="eyebrow">Prayer times · أوقات الصلاة</p>
+  <h1>Prayer times</h1>
+  <p class="lede">The five daily prayers for your city – calculated for today, with the next prayer, tomorrow's times and the Qibla direction.</p>
+</section>
+<div id="prayer" class="prayer"><p class="muted">Loading the prayer times …</p></div>`;
 }
