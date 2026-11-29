@@ -52,6 +52,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
+  <div class="prayer-top"><div class="wrap"><div class="prayer-bar" id="prayerBar" data-href="${u('prayer-times/')}"><a href="${u('prayer-times/')}">🕌 Don't forget your prayer – prayer times ›</a></div></div></div>
   <div class="wrap">
     <a class="brand" href="${u()}">${brandMark}${esc(site.name)}</a>
     <nav class="main" aria-label="Main">
@@ -63,7 +64,6 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 ${body.replace(/__BASE__/g, site.base)}
 </main>
 <footer>
-  <div class="wrap prayer-wrap"><div class="prayer-bar" id="prayerBar" data-href="${u('prayer-times/')}"><a href="${u('prayer-times/')}">🕌 Prayer times</a></div></div>
   <div class="wrap"><span>${esc(site.footer)}</span><span>Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a></span></div>
 </footer>
 <script src="${u('assets/site.js')}?v=${site.v || ''}" defer></script>

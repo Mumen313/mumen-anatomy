@@ -865,10 +865,12 @@ div.ct-big{cursor:default}
 .ct-flag:after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#ffd23f;border:2px solid #111}
 
 /* ---- Prayer times ---- */
-.prayer-wrap{padding-bottom:0!important;border:0!important}
-.prayer-bar a{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-radius:99px;background:var(--nerve-soft);color:var(--ink);text-decoration:none;font-size:.92rem}
-.prayer-bar a:hover{background:var(--nerve);color:#16202c}
-.prayer-bar span{color:var(--muted)}
+.prayer-top{background:var(--ink);color:var(--paper)}
+header.site .prayer-top .wrap{min-height:0;justify-content:flex-end;padding-top:5px;padding-bottom:5px}
+.prayer-bar a{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;color:var(--paper);text-decoration:none;font-size:.88rem;line-height:1.4}
+.prayer-bar a b{color:var(--nerve)}
+.prayer-bar a span{opacity:.75}
+.prayer-bar a:hover{text-decoration:underline;text-decoration-color:var(--nerve)}
 .prayer{margin:16px 0 30px;display:grid;gap:16px}
 .pr-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .pr-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}

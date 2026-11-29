@@ -141,9 +141,9 @@
     if (!bar) return;
     const s = settings();
     const href = bar.dataset.href;
-    if (!s.place) { bar.innerHTML = `<a href="${href}">🕌 Prayer times for your city ›</a>`; return; }
+    if (!s.place) { bar.innerHTML = `<a href="${href}">🕌 Don't forget your prayer – set your city ›</a>`; return; }
     const n = nextPrayer(s.place, s);
-    bar.innerHTML = n ? `<a href="${href}">🕌 <b>${esc(s.place.name)}</b> · next: <b>${n.en} ${fmt(n.at, s.place.tz)}</b> <span>in ${until(n.at)}</span> ›</a>` : `<a href="${href}">🕌 Prayer times – ${esc(s.place.name)} ›</a>`;
+    bar.innerHTML = n ? `<a href="${href}" title="${esc(s.place.name)} – all prayer times">🕌 Don't forget your prayer: <b>${n.en} ${fmt(n.at, s.place.tz)}</b> <span>in ${until(n.at)}</span></a>` : `<a href="${href}">🕌 Don't forget your prayer – ${esc(s.place.name)} ›</a>`;
   }
 
   // ---------- full page ----------
