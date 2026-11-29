@@ -192,30 +192,6 @@
       "scm"
      ],
      "english": "sternocleidomastoid"
-    },
-    {
-     "x": 85.2,
-     "y": 41.35,
-     "answer": "venter occipitalis musculi occipitofrontalis",
-     "also": [
-      "venter occipitalis occipitofrontalis",
-      "occipitalis",
-      "occipital belly",
-      "venter occipitalis"
-     ],
-     "note": "Occipital belly of occipitofrontalis",
-     "english": "occipitalis"
-    },
-    {
-     "x": 63.43,
-     "y": 57.32,
-     "answer": "musculus masseter",
-     "note": "Covered here by the parotideomasseteric fascia",
-     "english": "masseter",
-     "also": [
-      "m masseter",
-      "masseter"
-     ]
     }
    ],
    "category": "muscles"

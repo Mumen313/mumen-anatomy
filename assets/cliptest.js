@@ -91,7 +91,11 @@
   function viewHtml(it, v, opts = {}) {
     if (v.t === 'img') return `
       <figure class="ct-view ct-img${v.cad ? ' cad' : ''}">
-        <div class="ct-zoomwrap" title="Tap to zoom"><div class="ct-fig" style="transform-origin:${v.x}% ${v.y}%"><img src="${BASE}${esc(v.src)}" alt="Pinned structure"><span class="ct-flag" style="left:${v.x}%;top:${v.y}%"><i></i></span></div></div>
+        <div class="ct-frame" data-x="${v.x}" data-y="${v.y}" data-z="${v.cad ? 2.2 : 3.2}">
+          <img src="${BASE}${esc(v.src)}" alt="Pinned structure" draggable="false">
+          <svg class="ct-arrow" viewBox="-80 -80 90 90" aria-hidden="true"><circle cx="0" cy="0" r="9" class="ring"/><path d="M-62,-62 L-12,-12" class="shaft-o"/><path d="M-62,-62 L-12,-12" class="shaft"/><path d="M-4,-4 L-24,-10 L-10,-24 Z" class="head"/></svg>
+          <button type="button" class="ct-zoombtn" data-zoom>🔍 Whole picture</button>
+        </div>
         <figcaption><span class="ct-kind">${v.cad ? '🫀 Real cadaver' : '🎨 Atlas painting'}</span> ${esc(v.cap || '')}<small>${esc(v.cred || '')}</small></figcaption>
       </figure>`;
     if (v.t === 'schema') return `<figure class="ct-view ct-schema"><div class="ct-svgbox" data-p="${esc(v.p)}" data-id="${esc(v.id)}"></div><figcaption><span class="ct-kind">🗺️ Schematic</span> ${esc(v.cap || '')}</figcaption></figure>`;
@@ -125,9 +129,34 @@
     });
   }
   root.addEventListener('click', (e) => {
-    const z = e.target.closest('.ct-zoomwrap');
-    if (z) z.classList.toggle('zoom');
+    const z = e.target.closest('[data-zoom]');
+    if (z) { const f = z.closest('.ct-frame'); f.classList.toggle('whole'); placeFrame(f); }
   });
+
+  // zoom the picture around the pin; the arrow tip sits exactly on the structure
+  function placeFrame(f) {
+    const img = f.querySelector('img'), arrow = f.querySelector('.ct-arrow');
+    if (!img.naturalWidth) return;
+    const W = f.clientWidth, H = f.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
+    const x = Number(f.dataset.x) / 100, y = Number(f.dataset.y) / 100;
+    const whole = f.classList.contains('whole');
+    const fit = Math.min(W / nw, H / nh);
+    const s = whole ? fit : Math.min(fit * Number(f.dataset.z), Math.max(W / nw, H / nh) * 1.6, 1.25);
+    const iw = nw * s, ih = nh * s;
+    let left = whole ? (W - iw) / 2 : W / 2 - x * iw, top = whole ? (H - ih) / 2 : H / 2 - y * ih;
+    if (!whole) { left = Math.min(0, Math.max(W - iw, left)); top = Math.min(0, Math.max(H - ih, top)); if (iw < W) left = (W - iw) / 2; if (ih < H) top = (H - ih) / 2; }
+    Object.assign(img.style, { width: iw + 'px', height: ih + 'px', left: left + 'px', top: top + 'px' });
+    const px = left + x * iw, py = top + y * ih;
+    Object.assign(arrow.style, { left: px - 80 + 'px', top: py - 80 + 'px' });
+    f.querySelector('[data-zoom]').textContent = whole ? '🔍 Zoom in' : '🖼️ Whole picture';
+  }
+  function placeFrames(scope) {
+    scope.querySelectorAll('.ct-frame').forEach((f) => {
+      const img = f.querySelector('img');
+      if (img.complete) placeFrame(f); else img.addEventListener('load', () => placeFrame(f), { once: true });
+    });
+  }
+  addEventListener('resize', () => placeFrames(root), { passive: true });
   function pickView(it, used = [], prefer) {
     const vs = it.views.map((v, i) => ({ v, i })).filter((x) => !used.includes(x.i));
     const pool = vs.length ? vs : it.views.map((v, i) => ({ v, i }));
@@ -242,7 +271,7 @@
           ${it.views.length > 1 ? `<p class="muted">Seen on ${it.views.length} pictures – you will get a different one in the test.</p>` : ''}</div>
         <div class="btns"><button type="button" class="btn primary" data-learn>${X.li + 1 < X.learn.length ? 'Next new structure ›' : 'Start the test ›'}</button><button type="button" class="btn" data-skiplearn>Skip – I know these</button></div>
       </div>`;
-    drawSchemas($('#ctMain'));
+    drawSchemas($('#ctMain')); placeFrames($('#ctMain'));
     X.used[it.k] = [it.views.indexOf(v)];
   }
   function ask() {
@@ -260,7 +289,7 @@
         </form>
         <div class="ct-feedback" id="ctFb" aria-live="polite"></div>
       </div>`;
-    drawSchemas($('#ctMain'));
+    drawSchemas($('#ctMain')); placeFrames($('#ctMain'));
     $('#ctMain').scrollIntoView({ block: 'start' });
     setTimeout(() => $('#ctIn') && $('#ctIn').focus({ preventScroll: true }), 40);
     if (S.timer) startTimer(60, () => submit(true));
@@ -342,7 +371,7 @@
         <form class="ct-form" id="ctSimForm" autocomplete="off"><input id="ctIn" type="text" placeholder="Latin name – exact spelling" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Latin name"><button class="btn primary" type="submit">Next clip ›</button></form>
         <p class="muted">The tip of the pin touches the structure. No feedback until the end – like the dissection hall.</p>
       </div>`;
-    drawSchemas($('#ctMain'));
+    drawSchemas($('#ctMain')); placeFrames($('#ctMain'));
     $('#ctMain').scrollIntoView({ block: 'start' });
     setTimeout(() => $('#ctIn') && $('#ctIn').focus({ preventScroll: true }), 40);
     startTimer(60, () => simSubmit());
@@ -398,7 +427,7 @@
   function showItem(k) {
     const it = BYK[k];
     $('#ctShow').innerHTML = `<div class="ct-card learn"><div class="ct-answer">${nameHtml(it)}${factHtml(it)}</div><div class="ct-views">${it.views.map((v) => viewHtml(it, v)).join('')}</div></div>`;
-    drawSchemas($('#ctShow'));
+    drawSchemas($('#ctShow')); placeFrames($('#ctShow'));
     $('#ctShow').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
