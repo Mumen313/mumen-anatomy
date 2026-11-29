@@ -6,9 +6,10 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildMuscle3d } from './src/m3d.mjs';
+import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, plexusPage, cranialPage, clipCoachPage, prayerPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, prayerPage } from './src/templates.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -287,6 +288,7 @@ ${qs}
       if (h.trim()) aboutHtml += `<h2>${s.title}</h2>${h}`;
     }
   }
+  let explorer = null;
   // ---- games (decks in games/decks.json, pin plates in games/pins.json + games/plates/) ----
   try {
     const readJson = async (f) => JSON.parse(await readFile(path.join(ROOT, 'games', f), 'utf8'));
@@ -302,6 +304,14 @@ ${qs}
     if (cadaver.length) await cp(path.join(ROOT, 'games', 'cadaver'), path.join(outDir, 'games', 'cadaver'), { recursive: true });
     const gdesc = 'Anatomy games – spelling challenge and clip-test pin practice.';
     const m3d = await buildMuscle3d(ROOT, outDir, (w) => stats.warnings.push(w));
+    // ---- 3D Body Explorer: whole Z-Anatomy body, search by Latin name ----
+    try {
+      explorer = await buildExplorer(ROOT, outDir, (w) => stats.warnings.push(w));
+      if (explorer) {
+        await write('explore/index.html', layout({ site, title: '3D Body Explorer – search any structure in Latin', active: 'explore', description: 'Explore the whole human body in 3D: skeleton, muscles, joints and ligaments. Search a structure by its Latin name and learn the main facts and clinical pearls.', body: explorePage({ site, stats: explorer }) }));
+        log(`  ✓ 3D Body Explorer: ${explorer.structures} structures, ${explorer.withClin} with clinical notes, ${(explorer.bytes / 1e6).toFixed(1)} MB`);
+      }
+    } catch (e) { explorer = null; stats.warnings.push('3d body explorer skipped: ' + e.message); }
     if (m3d.length) await write('games/muscle-3d/index.html', layout({ site, title: '3D muscles – name it in Latin', active: 'games', description: 'Turn a 3D model, name the muscle in Latin and learn origin, insertion and innervation.', body: muscle3dPage({ site, regions: m3d }) }));
     for (const r of m3d) log(`  ✓ 3D ${r.title}: ${r.n} muscles, ${(r.bytes / 1e6).toFixed(1)} MB`);
     // ---- Learn the Plexus: one JSON per plexus in games/plexus/ ----
@@ -347,14 +357,14 @@ ${qs}
   await write('about/index.html', layout({ site, title: 'About me', active: 'about', body: aboutPage({ site, html: aboutHtml }) }));
   await write('donate/index.html', layout({ site, title: 'Donate', active: 'donate', description: 'Support Mumen Anatomy with a coffee, help women and children in Sbeineh camp, or support my studies.', body: donatePage({ site }) }));
   await write('membership/index.html', layout({ site, title: 'Donate', active: 'donate', body: membershipPage({ site }) }));
-  await write('index.html', layout({ site, active: 'home', body: homePage({ site, regions, topics, phys }) }));
+  await write('index.html', layout({ site, active: 'home', body: homePage({ site, regions, topics, phys, explorer }) }));
   await write('404.html', layout({ site, title: 'Not found', body: notFoundPage({ site }) }));
   await writeFile(path.join(outDir, '.nojekyll'), '');
 
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'games/', 'games/learn-the-plexus/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
+    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

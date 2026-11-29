@@ -1,0 +1,428 @@
+// Mumen Anatomy – 3D Body Explorer. Model: Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D.
+import * as THREE from './vendor/three.module.min.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+
+const root = document.getElementById('bx');
+const BASE = root.dataset.base;
+const $ = (s) => root.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- names & search ----------
+const ABBR = [[/\bmusculi\b/g, 'mm'], [/\bmusculus\b/g, 'm'], [/\bligamenta\b/g, 'ligg'], [/\bligamentum\b/g, 'lig'], [/\bnervus\b/g, 'n'], [/\barteria\b/g, 'a'], [/\bvena\b/g, 'v']];
+function norm(s) {
+  let t = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  t = t.replace(/[–—-]/g, ' ').replace(/[^a-z0-9\s.]/g, ' ');
+  for (const [re, r] of ABBR) t = t.replace(re, r);
+  return t.replace(/\./g, ' ').replace(/\s+/g, ' ').trim();
+}
+const bare = (s) => norm(s).replace(/^(m|mm|lig|ligg|os|ossa)\s+/, '');
+function lev(a, b, max = 3) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const short = (la) => la.replace(/^Musculus /, 'M. ').replace(/^Musculi /, 'Mm. ').replace(/^Ligamentum /, 'Lig. ').replace(/^Ligamenta /, 'Ligg. ');
+const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath' };
+const LAYER_OF_KIND = { bone: 'bones', cartilage: 'bones', tooth: 'bones', muscle: 'muscles', tendon: 'muscles', ligament: 'joints', capsule: 'joints', disc: 'joints', fascia: 'fascia', bursa: 'fascia', sheath: 'fascia' };
+
+// ---------- three.js ----------
+const canvas = $('#bxCanvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true; controls.minDistance = 0.05; controls.maxDistance = 8;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a2a24, 1.5));
+const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(1, 1.4, 2); camera.add(key);
+const fill = new THREE.DirectionalLight(0xffeedd, 0.55); fill.position.set(-2, -1, -1); camera.add(fill); scene.add(camera);
+
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
+const MAT = {
+  bone: std(0xe9dfc9, { roughness: 0.75 }), cartilage: std(0xc9dbe6, { roughness: 0.5 }), tooth: std(0xf6f2e6, { roughness: 0.35 }),
+  muscle: std(0xa8473f, { roughness: 0.55 }), tendon: std(0xe6dccb, { roughness: 0.45 }),
+  ligament: std(0xcfd9e3, { roughness: 0.45 }), capsule: std(0xbdd0e0, { transparent: true, opacity: 0.55, depthWrite: false }), disc: std(0x8fb3cf),
+  fascia: std(0xeeeeee, { transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }), bursa: std(0x7fb6e0, { transparent: true, opacity: 0.7 }), sheath: std(0x9fc7e6, { transparent: true, opacity: 0.6 }),
+  sel: std(0xf2c94c, { emissive: 0x6b4d00, roughness: 0.4 }), selPart: std(0xf7dc85, { emissive: 0x4a3600, roughness: 0.45 }),
+  hover: std(0xd9784e, { emissive: 0x3a1500, roughness: 0.5 }),
+  ghost: std(0x9aa7b4, { transparent: true, opacity: 0.08, depthWrite: false }),
+  ghostBone: std(0xe9dfc9, { transparent: true, opacity: 0.25, depthWrite: false }),
+};
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height;
+  // when the info card is open on the right, move the picture's centre into the free space on the left
+  const cardEl = root.querySelector('#bxCard');
+  const open = cardEl && !cardEl.hidden;
+  const offX = open && r.width > 760 ? Math.round((cardEl.offsetWidth + 24) / 2) : 0;
+  const offY = open && r.width <= 760 ? Math.round((cardEl.offsetHeight + 16) / 2) : 0;
+  if (offX || offY) camera.setViewOffset(r.width, r.height, offX, offY, r.width, r.height); else camera.clearViewOffset();
+  camera.updateProjectionMatrix(); dirty = true;
+}
+new ResizeObserver(resize).observe(canvas.parentElement);
+
+let fly = null;
+function frame(box, dir, pad = 1.25) {
+  const c = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const r = Math.max(size.length() / 2, 0.07); // tiny structures: keep some surroundings in view
+  const fov = (camera.fov * Math.PI) / 180;
+  const dist = (r * pad) / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
+  const d = (dir || camera.position.clone().sub(controls.target)).clone().normalize();
+  fly = { t: 0, p0: camera.position.clone(), p1: c.clone().add(d.multiplyScalar(dist)), c0: controls.target.clone(), c1: c };
+}
+let dirty = true;
+controls.addEventListener('change', () => (dirty = true));
+function tick() {
+  requestAnimationFrame(tick);
+  if (fly) {
+    fly.t = Math.min(1, fly.t + 0.045);
+    const e = 1 - Math.pow(1 - fly.t, 3);
+    camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.c0, fly.c1, e);
+    if (fly.t >= 1) fly = null;
+    dirty = true;
+  }
+  controls.update();
+  if (dirty) { renderer.render(scene, camera); dirty = false; }
+}
+
+// ---------- data ----------
+let IX = null, center = null;
+const LAYERS = {
+  bones: { label: 'Skeleton', on: true, loaded: false, loading: null, group: new THREE.Group() },
+  muscles: { label: 'Muscles', on: true, loaded: false, loading: null, group: new THREE.Group() },
+  joints: { label: 'Joints & ligaments', on: false, loaded: false, loading: null, group: new THREE.Group() },
+  fascia: { label: 'Fasciae, bursae & sheaths', on: false, loaded: false, loading: null, group: new THREE.Group() },
+};
+for (const L of Object.values(LAYERS)) scene.add(L.group);
+const STRUCTS = []; // {la,en,kind,layer,region,g,info,game,objs:[]}
+const GROUPS = [];
+const hidden = new Set(); const hiddenStack = [];
+let sel = null; // {t:'s'|'g', i}
+let hovered = null; // struct index
+let xray = false;
+
+const loadMsg = $('#bxLoading');
+function setLoading(text, frac) {
+  if (text == null) { loadMsg.hidden = true; return; }
+  loadMsg.hidden = false;
+  loadMsg.querySelector('.bx-lt').textContent = text;
+  loadMsg.querySelector('.bx-lb i').style.width = `${Math.round((frac || 0) * 100)}%`;
+}
+
+async function fetchProgress(url, total, label) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.status + ' ' + url);
+  if (!res.body || !res.body.getReader) return res.arrayBuffer();
+  const reader = res.body.getReader(); const chunks = []; let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length;
+    setLoading(`${label} … ${(got / 1e6).toFixed(1)} / ${(total / 1e6).toFixed(1)} MB`, total ? got / total : 0);
+  }
+  const buf = new Uint8Array(got); let o = 0;
+  for (const c of chunks) { buf.set(c, o); o += c.length; }
+  return buf.buffer;
+}
+
+function loadLayer(name) {
+  const L = LAYERS[name];
+  if (L.loaded) return Promise.resolve();
+  if (L.loading) return L.loading;
+  const meta = IX.layers.find((l) => l.name === name);
+  L.loading = (async () => {
+    const buf = await fetchProgress(`${BASE}explore/data/${name}.bin`, meta.bytes, `Loading ${L.label.toLowerCase()}`);
+    const G = IX.gbox, span = [G[3] - G[0], G[4] - G[1], G[5] - G[2]];
+    for (const [off, si, side] of meta.meshes) {
+      const dv = new DataView(buf, off);
+      const nv = dv.getUint32(0, true), ni = dv.getUint32(4, true), big = dv.getUint32(8, true);
+      const q = new Int16Array(buf, off + 12, nv * 3);
+      const pos = new Float32Array(nv * 3);
+      for (let i = 0; i < nv; i++) {
+        const x = G[0] + ((q[i * 3] + 32767) / 65534) * span[0];
+        const y = G[1] + ((q[i * 3 + 1] + 32767) / 65534) * span[1];
+        const z = G[2] + ((q[i * 3 + 2] + 32767) / 65534) * span[2];
+        pos[i * 3] = x - center[0]; pos[i * 3 + 1] = z - center[2]; pos[i * 3 + 2] = -(y - center[1]);
+      }
+      const ioff = off + 12 + nv * 6;
+      const idx = big ? new Uint32Array(buf.slice(ioff, ioff + ni * 4)) : new Uint16Array(buf.slice(ioff, ioff + ni * 2));
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
+      const st = STRUCTS[si];
+      const mesh = new THREE.Mesh(g, MAT[st.kind] || MAT.muscle);
+      mesh.userData = { si, side };
+      if (st.kind === 'fascia' || st.kind === 'capsule') mesh.renderOrder = 2;
+      st.objs.push(mesh); L.group.add(mesh);
+    }
+    L.loaded = true; L.group.visible = L.on;
+    setLoading(null); paint();
+  })().catch((e) => { setLoading('Could not load the model: ' + e.message, 0); throw e; });
+  return L.loading;
+}
+
+// ---------- painting ----------
+function selObjs() {
+  if (!sel) return new Set();
+  const ids = sel.t === 'g' ? GROUPS[sel.i].kids : [sel.i];
+  return new Set(ids);
+}
+function paint() {
+  const S = selObjs();
+  const focus = $('#bxFocus').checked && S.size;
+  for (const [si, st] of STRUCTS.entries()) {
+    if (!st.objs.length) continue;
+    const isSel = S.has(si);
+    const hide = hidden.has(si) && !isSel;
+    for (const o of st.objs) {
+      o.visible = !hide;
+      let m = MAT[st.kind] || MAT.muscle;
+      if (isSel) m = sel.t === 'g' ? MAT.sel : MAT.sel;
+      else if (si === hovered) m = MAT.hover;
+      else if (focus) m = st.layer === 'bones' ? MAT.ghostBone : MAT.ghost;
+      else if (xray && st.layer === 'muscles') m = MAT.ghost;
+      o.material = m;
+      o.renderOrder = isSel ? 3 : m.transparent ? 2 : 0;
+    }
+  }
+  for (const [k, L] of Object.entries(LAYERS)) L.group.visible = L.on;
+  // a selected structure is always visible, even if its layer is switched off
+  if (S.size) for (const si of S) { const L = LAYERS[STRUCTS[si].layer]; if (!L.on) { L.group.visible = true; for (const [sj, st] of STRUCTS.entries()) if (st.layer === STRUCTS[si].layer && !S.has(sj)) for (const o of st.objs) o.visible = false; } }
+  $('#bxUndo').disabled = !hiddenStack.length; $('#bxShowAll').disabled = !hidden.size;
+  $('#bxShowAll').textContent = hidden.size ? `Show all (${hidden.size})` : 'Show all';
+  dirty = true;
+}
+
+function boxOf(sis, sideFirst = true) {
+  const box = new THREE.Box3();
+  const objs = sis.flatMap((si) => STRUCTS[si].objs);
+  // paired structure: frame the side that faces the camera (default: body's right = viewer's left in front view)
+  let use = objs;
+  if (sideFirst) {
+    const camX = camera.position.x - controls.target.x;
+    const right = objs.filter((o) => o.userData.side === 2), left = objs.filter((o) => o.userData.side === 1);
+    if (right.length && left.length) use = camX > 0.15 ? left : camX < -0.15 ? right : right;
+  }
+  for (const o of use) box.expandByObject(o);
+  return box;
+}
+
+// ---------- selection & info card ----------
+const card = $('#bxCard');
+function infoOf(t, i) {
+  if (t === 'g') { const g = GROUPS[i]; return g.info || g.kids.map((k) => STRUCTS[k].info).find(Boolean) || null; }
+  return STRUCTS[i].info || null;
+}
+function row(k, v) { return v ? `<div class="bx-row"><b>${k}</b><span>${esc(v)}</span></div>` : ''; }
+function showCard() {
+  if (!sel) { card.hidden = true; resize(); return; }
+  const isG = sel.t === 'g';
+  const o = isG ? GROUPS[sel.i] : STRUCTS[sel.i];
+  const st0 = isG ? STRUCTS[o.kids[0]] : o;
+  const info = infoOf(sel.t, sel.i) || {};
+  const parent = !isG && o.g >= 0 ? GROUPS[o.g] : null;
+  const kids = isG ? o.kids : parent ? parent.kids : [];
+  const game = o.game || (parent && parent.game);
+  const chips = [KIND[st0.kind] || '', st0.region].filter(Boolean).map((c) => `<span class="bx-chip">${esc(c)}</span>`).join('');
+  let h = `<button type="button" class="bx-x" aria-label="Close">×</button>
+  <div class="bx-la">${esc(short(o.la))}</div><div class="bx-en">${esc(o.en)}${o.la !== short(o.la) ? ` · <span class="bx-full">${esc(o.la)}</span>` : ''}</div>
+  <div class="bx-chips">${chips}</div>`;
+  if (parent) h += `<div class="bx-parent">Part of <button type="button" data-g="${o.g}">${esc(short(parent.la))} ›</button></div>`;
+  if (kids.length > 1) h += `<div class="bx-parts"><span>Parts:</span>${kids.map((k) => `<button type="button" data-s="${k}" class="${!isG && k === sel.i ? 'on' : ''}">${esc(short(STRUCTS[k].la))}</button>`).join('')}</div>`;
+  h += `<div class="bx-sec">`;
+  if (info.a) h += `<p class="bx-a">${esc(info.a)}</p>`;
+  h += row('Origo', info.o) + row('Insertio', info.i) + row('Innervatio', info.n) + row('Functio', info.f);
+  if (info.x) for (const [k, v] of Object.entries(info.x)) h += row(k, v);
+  if (!info.a && !info.o && !info.f) h += `<p class="bx-a muted">No notes yet for this structure – the name and position are what to learn here.</p>`;
+  h += `</div>`;
+  if (info.k?.length) h += `<div class="bx-clin"><div class="bx-clin-h">🩺 Clinical – must know</div><ul>${info.k.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  if (info.h) h += `<div class="bx-hook">💡 ${esc(info.h)}</div>`;
+  h += `<div class="bx-acts"><button type="button" data-act="hide">Hide it</button><button type="button" data-act="frame">Zoom to it</button><button type="button" data-act="link">Copy link</button>${game ? `<a href="${BASE}games/muscle-3d/?region=${encodeURIComponent(game)}">Train in 3D game ›</a>` : ''}</div>`;
+  card.innerHTML = h; card.hidden = false; card.scrollTop = 0; resize();
+  if (innerWidth <= 760) $('.bx-panel').open = false;
+}
+card.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('bx-x')) return select(null);
+  if (b.dataset.g) return select({ t: 'g', i: +b.dataset.g }, true);
+  if (b.dataset.s) return select({ t: 's', i: +b.dataset.s }, true);
+  const act = b.dataset.act;
+  if (act === 'hide') { const ids = [...selObjs()]; hideIds(ids); select(null); }
+  if (act === 'frame') zoomSel();
+  if (act === 'link') { const u = location.href; navigator.clipboard?.writeText(u).then(() => { b.textContent = 'Copied ✓'; setTimeout(() => (b.textContent = 'Copy link'), 1500); }); }
+});
+function zoomSel() { if (!sel) return; const ids = [...selObjs()]; const box = boxOf(ids); if (!box.isEmpty()) frame(box, null, 1.6); }
+const slugOf = (la) => la.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+async function select(s, zoom = false) {
+  sel = s;
+  if (s) {
+    const ids = s.t === 'g' ? GROUPS[s.i].kids : [s.i];
+    const need = [...new Set(ids.map((i) => STRUCTS[i].layer))].filter((l) => !LAYERS[l].loaded);
+    await Promise.all(need.map(loadLayer));
+    for (const i of ids) if (hidden.has(i)) { hidden.delete(i); const k = hiddenStack.findIndex((x) => x.includes(i)); if (k >= 0) hiddenStack.splice(k, 1); }
+    const la = s.t === 'g' ? GROUPS[s.i].la : STRUCTS[s.i].la;
+    try { history.replaceState(null, '', `?s=${slugOf(la)}`); } catch {}
+    if (zoom) zoomSel();
+  } else { try { history.replaceState(null, '', location.pathname); } catch {} }
+  showCard(); paint();
+}
+function hideIds(ids) { ids = ids.filter((i) => !hidden.has(i)); if (!ids.length) return; for (const i of ids) hidden.add(i); hiddenStack.push(ids); paint(); }
+
+// ---------- picking ----------
+const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
+function pick(ev) {
+  const r = canvas.getBoundingClientRect();
+  ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const objs = [];
+  for (const L of Object.values(LAYERS)) if (L.group.visible) for (const o of L.group.children) if (o.visible && o.material !== MAT.ghost && o.material !== MAT.ghostBone) objs.push(o);
+  const hit = ray.intersectObjects(objs, false)[0];
+  return hit ? hit.object.userData.si : null;
+}
+const tip = $('#bxTip');
+let down = null, hoverT = 0, hideMode = false;
+canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) { down = null; return; }
+  down = null;
+  const si = pick(e);
+  if (si == null) { if (!hideMode) select(null); return; }
+  if (hideMode || e.altKey) { hideIds([si]); return; }
+  const st = STRUCTS[si];
+  // first click on a part of a muscle selects the whole muscle, a second click the part
+  if (st.g >= 0 && !(sel && sel.t === 'g' && sel.i === st.g)) select({ t: 'g', i: st.g });
+  else select({ t: 's', i: si });
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (e.buttons || e.pointerType === 'touch') return;
+  const now = performance.now(); if (now - hoverT < 60) return; hoverT = now;
+  const si = pick(e);
+  if (si !== hovered) { hovered = si; paint(); }
+  if (si == null) { tip.hidden = true; canvas.style.cursor = ''; return; }
+  const st = STRUCTS[si];
+  tip.innerHTML = `<b>${esc(short(st.g >= 0 ? GROUPS[st.g].la : st.la))}</b>${st.g >= 0 ? `<span>${esc(short(st.la))}</span>` : `<span>${esc(st.en)}</span>`}`;
+  const r = canvas.getBoundingClientRect();
+  tip.style.left = `${e.clientX - r.left + 14}px`; tip.style.top = `${e.clientY - r.top + 14}px`; tip.hidden = false;
+  canvas.style.cursor = hideMode ? 'crosshair' : 'pointer';
+});
+canvas.addEventListener('pointerleave', () => { tip.hidden = true; if (hovered != null) { hovered = null; paint(); } });
+
+// ---------- search ----------
+const q = $('#bxQ'), list = $('#bxList');
+let ENTRIES = [], act = -1, results = [];
+function buildEntries() {
+  ENTRIES = [];
+  GROUPS.forEach((g, i) => ENTRIES.push({ t: 'g', i, la: g.la, en: g.en, kind: STRUCTS[g.kids[0]].kind, region: STRUCTS[g.kids[0]].region, k: !!infoOf('g', i)?.k }));
+  STRUCTS.forEach((s, i) => { if (s.g >= 0 && GROUPS[s.g].la === s.la) return; ENTRIES.push({ t: 's', i, la: s.la, en: s.en, kind: s.kind, region: s.region, k: !!s.info?.k }); });
+  for (const e of ENTRIES) { e.nl = norm(e.la); e.bl = bare(e.la); e.ne = norm(e.en); }
+}
+function search(text) {
+  const x = norm(text), xb = bare(text);
+  if (!x) return [];
+  const out = [];
+  for (const e of ENTRIES) {
+    let s = 99;
+    if (e.nl === x || e.bl === xb || e.ne === x) s = 0;
+    else if (e.nl.startsWith(x) || e.bl.startsWith(xb)) s = 1;
+    else if (e.ne.startsWith(x)) s = 2;
+    else if ((' ' + e.nl).includes(' ' + xb) || (' ' + e.ne).includes(' ' + x)) s = 3;
+    else if (xb.length > 3 && (e.nl.includes(xb) || e.ne.includes(x))) s = 4;
+    else if (xb.length > 4) {
+      const words = xb.split(' '), tw = e.bl.split(' ');
+      const d = lev(xb, e.bl.slice(0, xb.length + 2), 2);
+      const allW = words.every((w) => tw.some((t) => lev(w, t.slice(0, Math.max(w.length, 3)), w.length > 6 ? 2 : 1) <= (w.length > 6 ? 2 : 1)));
+      if (d <= 2 || allW) s = 5 + (d <= 2 ? d : 2);
+    }
+    if (s < 99) out.push({ e, raw: s, s: s + (e.t === 'g' ? -0.5 : 0) + (e.k ? -0.2 : 0) + e.nl.length / 1000 });
+  }
+  return out.sort((a, b) => a.s - b.s).slice(0, 9).map((o) => ({ ...o.e, fuzzy: o.raw >= 5 }));
+}
+function renderList() {
+  if (!results.length) { list.innerHTML = q.value.trim() ? '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "cruciatum").</li>' : ''; list.hidden = !q.value.trim(); return; }
+  list.innerHTML = results.map((r, n) => `<li role="option" id="bxo${n}" data-n="${n}" class="${n === act ? 'on' : ''}" aria-selected="${n === act}"><span class="bx-l">${esc(short(r.la))}${r.k ? ' <i title="Clinical notes">🩺</i>' : ''}</span><span class="bx-s">${esc(r.en)} · ${esc(KIND[r.kind] || '')}${r.fuzzy ? ' · did you mean?' : ''}</span></li>`).join('');
+  list.hidden = false; q.setAttribute('aria-activedescendant', act >= 0 ? `bxo${act}` : '');
+}
+function choose(r) { if (!r) return; q.value = short(r.la); list.hidden = true; q.blur(); select({ t: r.t, i: r.i }, true); }
+q.addEventListener('input', () => { results = search(q.value); act = results.length ? 0 : -1; renderList(); });
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { act = Math.min(results.length - 1, act + 1); renderList(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { act = Math.max(0, act - 1); renderList(); e.preventDefault(); }
+  else if (e.key === 'Enter') { choose(results[act >= 0 ? act : 0]); e.preventDefault(); }
+  else if (e.key === 'Escape') { list.hidden = true; q.blur(); }
+});
+q.addEventListener('focus', () => { if (q.value.trim()) { results = search(q.value); renderList(); } });
+list.addEventListener('pointerdown', (e) => { const li = e.target.closest('li[data-n]'); if (li) { e.preventDefault(); choose(results[+li.dataset.n]); } });
+document.addEventListener('click', (e) => { if (!e.target.closest('.bx-search')) list.hidden = true; });
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input,textarea,select')) return;
+  if (e.key === '/') { q.focus(); q.select(); e.preventDefault(); }
+  else if (e.key === 'Escape') select(null);
+  else if (e.key.toLowerCase() === 'h' && sel) { hideIds([...selObjs()]); select(null); }
+  else if (e.key.toLowerCase() === 'u') undo();
+});
+
+// ---------- tools ----------
+const VIEWS = { front: [0, 0.05, 1], back: [0, 0.05, -1], left: [1, 0.05, 0], right: [-1, 0.05, 0], top: [0, 1, 0.001] };
+root.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+  const box = sel ? boxOf([...selObjs()], false) : bodyBox();
+  frame(box, new THREE.Vector3(...VIEWS[b.dataset.view]), sel ? 1.6 : 1.05);
+}));
+function bodyBox() { const b = new THREE.Box3(); for (const L of Object.values(LAYERS)) if (L.loaded && L.group.visible) b.expandByObject(L.group); return b.isEmpty() ? new THREE.Box3(new THREE.Vector3(-0.3, -0.85, -0.15), new THREE.Vector3(0.3, 0.85, 0.15)) : b; }
+$('#bxRegion').addEventListener('change', (e) => {
+  const v = e.target.value; e.target.value = '';
+  if (!v) return;
+  if (v === 'all') return frame(bodyBox(), new THREE.Vector3(0, 0.05, 1), 1.05);
+  const ids = STRUCTS.map((s, i) => [s, i]).filter(([s]) => (s.layer === 'bones' || s.layer === 'muscles') && s.objs.length && (v === 'Trunk' ? /^Trunk/.test(s.region) : s.region === v || s.region.startsWith(v + ' ›'))).map(([, i]) => i);
+  if (!ids.length) return;
+  const box = new THREE.Box3(); for (const i of ids) for (const o of STRUCTS[i].objs) if (o.userData.side !== 1) box.expandByObject(o);
+  frame(box, new THREE.Vector3(...(v === 'Trunk › Back' ? VIEWS.back : VIEWS.front)), 1.1);
+});
+for (const [k, L] of Object.entries(LAYERS)) {
+  const cb = $(`#bxL-${k}`);
+  cb.checked = L.on;
+  cb.addEventListener('change', async () => { L.on = cb.checked; if (L.on && !L.loaded) await loadLayer(k); paint(); });
+}
+$('#bxXray').addEventListener('change', (e) => { xray = e.target.checked; paint(); });
+$('#bxFocus').addEventListener('change', paint);
+$('#bxHide').addEventListener('click', () => { hideMode = !hideMode; $('#bxHide').classList.toggle('on', hideMode); $('#bxHide').setAttribute('aria-pressed', String(hideMode)); canvas.classList.toggle('hiding', hideMode); });
+function undo() { const ids = hiddenStack.pop(); if (ids) { for (const i of ids) hidden.delete(i); paint(); } }
+$('#bxUndo').addEventListener('click', undo);
+$('#bxShowAll').addEventListener('click', () => { hidden.clear(); hiddenStack.length = 0; paint(); });
+$('#bxRandom').addEventListener('click', () => {
+  const pool = ENTRIES.filter((e) => e.k && (LAYERS[LAYER_OF_KIND[e.kind]]?.loaded || e.kind));
+  const r = pool[(Math.random() * pool.length) | 0];
+  if (r) { q.value = short(r.la); select({ t: r.t, i: r.i }, true); }
+});
+
+// ---------- start ----------
+(async function start() {
+  if (innerWidth <= 760) $('.bx-panel').open = false;
+  resize(); tick();
+  setLoading('Loading the index …', 0.02);
+  IX = await (await fetch(`${BASE}explore/data/index.json`)).json();
+  const G = IX.gbox; center = [(G[0] + G[3]) / 2, (G[1] + G[4]) / 2, (G[2] + G[5]) / 2];
+  for (const s of IX.structs) STRUCTS.push({ ...s, objs: [] });
+  for (const g of IX.groups) GROUPS.push(g);
+  buildEntries();
+  $('#bxCount').textContent = `${ENTRIES.length} structures · ${ENTRIES.filter((e) => e.k).length} with clinical notes`;
+  camera.position.set(0, 0.05, 4.2); controls.target.set(0, 0, 0);
+  frame(new THREE.Box3(new THREE.Vector3(-0.34, -0.86, -0.14), new THREE.Vector3(0.34, 0.86, 0.14)), new THREE.Vector3(0, 0.05, 1), 1.0);
+  const p = new URLSearchParams(location.search);
+  await loadLayer('bones');
+  const want = p.get('s'), text = p.get('q');
+  let target = null;
+  if (want) target = ENTRIES.find((e) => slugOf(e.la) === want) || search(want.replace(/-/g, ' '))[0] || null;
+  if (!target && text) { q.value = text; target = search(text)[0] || null; }
+  const musclesP = loadLayer('muscles');
+  if (target) { await select({ t: target.t, i: target.i }, true); q.value = short(target.la); }
+  await musclesP;
+  if (text && !target) { results = search(text); act = 0; renderList(); q.focus(); }
+})().catch((e) => setLoading('Could not start the 3D explorer: ' + e.message, 0));

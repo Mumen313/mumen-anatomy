@@ -1,0 +1,203 @@
+// 3D Body Explorer: packs the whole Z-Anatomy body (bones, muscles, joints/ligaments, fasciae/bursae)
+// into one .bin per layer + an index with Latin names, info and clinical pearls.
+// Sources: games/za-src (Z-Anatomy, CC BY-SA 4.0), games/muscles3d.json (o/i/n/f), games/facts.json,
+// games/explorer/clinical.json (own clinical notes), games/za-src/TA2.csv (English → Latin).
+import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import path from 'node:path';
+
+export const normKey = (s) =>
+  String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/\bmusculi\b/g, 'mm').replace(/\bmusculus\b/g, 'm').replace(/\bligamentum\b/g, 'lig').replace(/\bligamenta\b/g, 'ligg')
+    .replace(/\bm\.\s*/g, 'm ').replace(/\bmm\.\s*/g, 'mm ').replace(/\blig\.\s*/g, 'lig ')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+
+const PARENT_RE = [
+  /^(?:superficial|deep|long|short|lateral|medial|oblique|transverse|humeral|ulnar|radial|humero-ulnar|clavicular|sternocostal|abdominal|inferior|superior|anterior|posterior|acromial|scapular spinal|ascending|descending|straight|orbital|palpebral|external|ary-epiglottic|thyro-epiglottic|dorsal parts of|ventral parts of) (?:head|part|belly|parts) of (.+)$/i,
+];
+const FASCIA_RE = /fascia|septum|aponeurosis|retinacul|bursa|bursae|sheath|tract|fat pad|frenula|tarsus|trochlea|fibrous sheath|common tendinous ring|arch/i;
+const TENDON_RE = /tendon|aponeurosis|linea alba|tract|inguinal ligament|ligament/i;
+const KEEP_IN_MUSCLES = /^(Iliotibial tract|Calcaneal tendon|Epicranial aponeurosis|Linea alba|Inguinal ligament|Palmar aponeurosis|Plantar aponeurosis|Intermediate tendon of digastric muscle|Tendon of extensor digitorum longus|Common tendinous ring|Iliopectineal arch|Tendinous arch of levator ani)$/;
+
+const LA_OVERRIDE = {
+  'Abdominal part of pectoralis major muscle': 'Pars abdominalis musculi pectoralis majoris',
+  'Adductor minimus': 'Musculus adductor minimus',
+  'Opponens digiti minimi muscle of foot': 'Musculus opponens digiti minimi pedis',
+  'Iliopectineal bursa': 'Bursa iliopectinea',
+  'Coracobrachial bursa': 'Bursa musculi coracobrachialis',
+  'Subcutaneous acromial bursa': 'Bursa subcutanea acromialis',
+  'Subfacial prepatellar bursa': 'Bursa subfascialis prepatellaris',
+  'Trochanteric bursa of gluteus medius muscle': 'Bursae trochantericae musculi glutei medii',
+  'Tendon sheath of extensors carpi radialis': 'Vagina tendinum musculorum extensorum carpi radialium',
+  'Cruciform part of fibrous sheath of digit of hand': 'Pars cruciformis vaginae fibrosae digitorum manus',
+  'Medial head of triceps brachii': 'Caput mediale musculi tricipitis brachii',
+  'Levatores breves costarum': 'Musculi levatores costarum breves',
+  'Levatores longi costarum': 'Musculi levatores costarum longi',
+  'External anal sphincter': 'Musculus sphincter ani externus',
+  'Inferior pharyngeal constrictor': 'Musculus constrictor pharyngis inferior',
+  'Middle pharyngeal constrictor': 'Musculus constrictor pharyngis medius',
+  'Superior pharyngeal constrictor': 'Musculus constrictor pharyngis superior',
+  'Tendon of extensor digitorum longus': 'Tendo musculi extensoris digitorum longi',
+  'Subtendinous prepatellar bursa': 'Bursa subtendinea prepatellaris',
+  'Posterior tibiotalar ligament': 'Pars tibiotalaris posterior ligamenti collateralis medialis',
+  'Tibiocalcaneal ligament': 'Pars tibiocalcanea ligamenti collateralis medialis',
+  'Tibionavicular ligament': 'Pars tibionavicularis ligamenti collateralis medialis',
+  'Atlas (C1)': 'Atlas (Vertebra cervicalis I)',
+  'Axis (C2)': 'Axis (Vertebra cervicalis II)',
+  'Subcutaneous bursa of medial malleolus': 'Bursa subcutanea malleoli medialis',
+};
+function fixLatin(la, en, kind) {
+  if (LA_OVERRIDE[en]) return LA_OVERRIDE[en];
+  let t = la;
+  t = t.replace(/thyreo/gi, (m) => (m[0] === 'T' ? 'Thyro' : 'thyro')).replace(/cricoarytendoideus/, 'cricoarytenoideus');
+  t = t.replace(/\b(\w+) \1\b/g, '$1'); // "pedis pedis"
+  t = t.replace(/^Bucinator$/, 'Musculus buccinator').replace(/metarcapi/, 'metacarpi').replace(/suprioris/, 'superioris').replace(/quatum/, 'quartum');
+  t = t.replace(/^Ligamentum decussatum posterius$/, 'Ligamentum cruciatum posterius');
+  t = t.replace(/Vertebra lumborum/, 'Vertebra lumbalis').replace(/Vertebra thoracis/, 'Vertebra thoracica');
+  // ribs and costal cartilages
+  const ORD = { first: 'I', second: 'II', third: 'III', fourth: 'IV', fifth: 'V', sixth: 'VI', seventh: 'VII', eighth: 'VIII', ninth: 'IX', tenth: 'X', eleventh: 'XI', twelfth: 'XII' };
+  let m = en.match(/^(\w+) rib$/i);
+  if (m && ORD[m[1].toLowerCase()]) t = `Costa ${ORD[m[1].toLowerCase()]}`;
+  m = en.match(/^Costal cartilage of (\w+) rib$/i);
+  if (m && ORD[m[1].toLowerCase()]) t = `Cartilago costalis ${ORD[m[1].toLowerCase()]}`;
+  m = en.match(/^(First|Second|Third|Fourth|Fifth) (metacarpal|metatarsal) bone$/i);
+  if (m) t = `Os ${m[2].toLowerCase() === 'metacarpal' ? 'metacarpi' : 'metatarsi'} ${ORD[m[1].toLowerCase()]}`;
+  m = en.match(/^(Proximal|Middle|Distal) phalanx of (\w+) finger of (hand|foot)$/i);
+  if (m) {
+    const pos = { proximal: 'proximalis', middle: 'media', distal: 'distalis' }[m[1].toLowerCase()];
+    t = `Phalanx ${pos} digiti ${ORD[m[2].toLowerCase()]} ${m[3].toLowerCase() === 'hand' ? 'manus' : 'pedis'}`;
+  }
+  // muscles: TA2 often drops "Musculus" and scrambles the word order – keep the English order if the words are the same
+  if (kind === 'muscle') {
+    const enW = en.replace(/ muscles?$/i, '').toLowerCase().split(/\s+/);
+    const laW = t.toLowerCase().split(/\s+/);
+    if (enW.length === laW.length && enW.every((w) => laW.includes(w)) && !/^musculus /i.test(t)) t = enW.join(' ');
+    if (!/^(musculus|musculi|pars|partes|caput|venter|platysma|diaphragma|tendo|centrum)\b/i.test(t)) t = (/s$|i$/.test(t.split(' ')[0]) && /muscles$/i.test(en) ? 'Musculi ' : 'Musculus ') + t.toLowerCase();
+  }
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+export async function buildExplorer(root, outDir, warn = () => {}) {
+  const src = path.join(root, 'games', 'za-src');
+  try { await access(path.join(src, 'catalog.json')); } catch { return null; }
+  const cat = JSON.parse(await readFile(path.join(src, 'catalog.json'), 'utf8'));
+  const readJ = async (f, d) => { try { return JSON.parse(await readFile(path.join(root, 'games', f), 'utf8')); } catch { return d; } };
+  const m3d = await readJ('muscles3d.json', { regions: [] });
+  const facts = await readJ('facts.json', {});
+  const clin = await readJ('explorer/clinical.json', {});
+
+  // English → Latin from TA2
+  const ta = new Map();
+  for (const line of (await readFile(path.join(src, 'TA2.csv'), 'utf8')).split('\n').slice(1)) {
+    const p = line.replace(/^﻿?"|"\r?$/g, '').split(';');
+    if (p[1] && p[2] && !ta.has(p[1].toLowerCase())) ta.set(p[1].toLowerCase(), p[2].trim());
+  }
+  const taLookup = (en) => {
+    const k = en.toLowerCase();
+    return ta.get(k) || ta.get(k + ' muscle') || ta.get(k.replace(/ muscles?$/, '')) || ta.get(k.replace(/ bone$/, '')) || null;
+  };
+
+  const sysOf = (m) => m.colls.filter((p) => p.length === 1).map((p) => p[0])[0] || '';
+  const baseOf = (n) => n.replace(/\.(l|r)$/, '').replace(/^\((.*)\)$/, '$1').trim();
+  const sideOf = (n) => (/\.l$/.test(n) ? 'l' : /\.r$/.test(n) ? 'r' : '');
+  const regionOf = (m) => {
+    const hits = m.colls.filter((p) => p[1] === 'Regions of human body' && p[2] === 'Main divisions').map((p) => p.slice(3).join(' › '));
+    const pick = hits.find((h) => /›/.test(h)) || hits[0] || '';
+    const r = pick.replace(/^(Left|Right) /, '');
+    return r ? r.charAt(0).toUpperCase() + r.slice(1) : '';
+  };
+
+  // muscles of the 3D game: part name → curated muscle
+  const gameMuscle = new Map();
+  for (const r of m3d.regions) for (const mu of r.muscles) for (const part of mu.parts) if (!gameMuscle.has(part)) gameMuscle.set(part, { ...mu, region: r.slug });
+
+  // ---------- structures ----------
+  const structs = []; const byKey = new Map();
+  const addStruct = (o) => { const i = structs.length; structs.push(o); byKey.set(o.key, i); return i; };
+  const layers = { bones: [], muscles: [], joints: [], fascia: [] };
+  for (const m of cat.meshes) {
+    const sys = sysOf(m);
+    if (sys.startsWith('2:')) continue; // origin/insertion paint – not part of the explorer
+    const en = baseOf(m.name);
+    let kind, layer;
+    if (sys.startsWith('1:')) { kind = /cartilage/i.test(en) ? 'cartilage' : /incisor|canine|molar|premolar/i.test(en) ? 'tooth' : 'bone'; layer = 'bones'; }
+    else if (sys.startsWith('3:')) { kind = /disc|meniscus|labrum|nucleus pulposus|symphysis/i.test(en) ? 'disc' : /capsule/i.test(en) ? 'capsule' : 'ligament'; layer = 'joints'; }
+    else {
+      if (KEEP_IN_MUSCLES.test(en)) { kind = 'tendon'; layer = 'muscles'; }
+      else if (FASCIA_RE.test(en)) { kind = /bursa/i.test(en) ? 'bursa' : /sheath/i.test(en) ? 'sheath' : 'fascia'; layer = 'fascia'; }
+      else { kind = TENDON_RE.test(en) ? 'tendon' : 'muscle'; layer = 'muscles'; }
+    }
+    let si = byKey.get(en);
+    if (si === undefined) {
+      const gm = gameMuscle.get(en);
+      let la = taLookup(en);
+      la = la || LA_OVERRIDE[en] ? fixLatin(la || '', en, kind) : en;
+      // parent muscle (for parts/heads/bellies)
+      let parent = null;
+      if (gm && gm.parts.length > 1) parent = { la: gm.la, en: gm.en };
+      else if (!gm) for (const re of PARENT_RE) { const mm = en.match(re); if (mm) { const pen = mm[1].replace(/ muscle$/i, ''); const pla = taLookup(pen) || taLookup(mm[1]); parent = { la: pla ? fixLatin(pla, pen, kind) : pen, en: pen.charAt(0).toUpperCase() + pen.slice(1) }; } }
+      if (gm && gm.parts.length === 1) la = gm.la;
+      si = addStruct({ key: en, en, la, kind, layer, region: regionOf(m), parent, game: gm ? { la: gm.la, region: gm.region, info: gm.info } : null, meshes: [] });
+    }
+    const st = structs[si];
+    layers[layer].push({ m, si, side: sideOf(m.name) });
+  }
+
+  // parent groups (whole muscle) so "Musculus deltoideus" selects all three parts
+  const groups = new Map();
+  for (const [i, s] of structs.entries()) if (s.parent) {
+    const k = s.parent.la;
+    if (!groups.has(k)) groups.set(k, { la: s.parent.la, en: s.parent.en, kids: [], game: s.game });
+    groups.get(k).kids.push(i);
+  }
+
+  for (const [k, g] of [...groups]) if (g.kids.length < 2) { for (const i of g.kids) { structs[i].parent = null; structs[i].game = g.game ? { la: g.game.la, region: g.game.region, info: g.game.info } : structs[i].game; } groups.delete(k); }
+
+  // ---------- info ----------
+  const clinKeys = new Map(Object.entries(clin).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [normKey(k), { v, k, used: false }]));
+  const factsN = new Map(Object.entries(facts).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [normKey(k), v]));
+  const findClin = (...names) => { for (const n of names) { const h = n && clinKeys.get(normKey(n)); if (h) { h.used = true; return h.v; } } return null; };
+  const findFact = (...names) => { for (const n of names) { const h = n && factsN.get(normKey(n)); if (h) return h; } return null; };
+  const infoFor = (o) => {
+    const c = findClin(o.la, o.en, o.game?.la);
+    const f = findFact(o.la, o.game?.la);
+    const g = o.game?.info || null;
+    const out = {};
+    if (g) Object.assign(out, { o: g.o, i: g.i, n: g.n, f: g.f });
+    if (c?.a) out.a = c.a;
+    else if (f?.c && !g) out.a = f.c;
+    if (!out.f && f?.f) out.f = f.f;
+    const k = c?.k?.length ? c.k : f?.k ? [f.k] : []; // own notes win; otherwise the learning-card clinic line
+    if (k.length) out.k = k;
+    if (c?.h) out.h = c.h;
+    if (c?.x) out.x = c.x; // extra rows e.g. blood supply
+    return Object.keys(out).length ? out : null;
+  };
+
+  const out = { structs: [], groups: [] };
+  for (const s of structs) {
+    const pin = s.parent ? null : infoFor(s);
+    const part = s.parent ? infoFor({ la: s.la, en: s.en }) : null;
+    out.structs.push({ la: s.la, en: s.en, kind: s.kind, layer: s.layer, region: s.region, g: s.parent ? [...groups.keys()].indexOf(s.parent.la) : -1, info: pin || part || null, game: s.game && !s.parent ? s.game.region : null });
+  }
+  for (const g of groups.values()) out.groups.push({ la: g.la, en: g.en, kids: g.kids, info: infoFor({ la: g.la, en: g.en, game: g.game }), game: g.game?.region || null });
+  for (const { k, used } of clinKeys.values()) if (!used) warn(`explorer: clinical note "${k}" matches no structure`);
+
+  // ---------- binaries ----------
+  await mkdir(path.join(outDir, 'explore', 'data'), { recursive: true });
+  const L = [];
+  for (const [name, list] of Object.entries(layers)) {
+    const parts = [], meshes = []; let off = 0;
+    for (const { m, si, side } of list) {
+      const buf = await readFile(path.join(src, 'm', m.id + '.bin'));
+      const pad = (4 - (buf.length % 4)) % 4;
+      meshes.push([off, si, side === 'l' ? 1 : side === 'r' ? 2 : 0]);
+      parts.push(buf, Buffer.alloc(pad)); off += buf.length + pad;
+    }
+    await writeFile(path.join(outDir, 'explore', 'data', `${name}.bin`), Buffer.concat(parts));
+    L.push({ name, bytes: off, meshes });
+  }
+  const index = { gbox: cat.bbox, layers: L, ...out };
+  await writeFile(path.join(outDir, 'explore', 'data', 'index.json'), JSON.stringify(index));
+  const withClin = out.structs.filter((s) => s.info?.k).length + out.groups.filter((g) => g.info?.k).length;
+  return { structures: out.structs.length, groups: out.groups.length, withClin, bytes: L.reduce((n, l) => n + l.bytes, 0), layers: L.map((l) => ({ name: l.name, bytes: l.bytes, n: l.meshes.length })) };
+}

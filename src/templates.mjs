@@ -23,6 +23,7 @@ export function layout({ site, title, description, body, active = '', depthBase 
   const pageTitle = title ? `${title} · ${site.name}` : site.name;
   const nav = [
     ['', 'Anatomy', 'home'],
+    ['explore/', '3D Body', 'explore'],
     ['physiology/', 'Physiology', 'physiology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
@@ -72,7 +73,7 @@ ${body.replace(/__BASE__/g, site.base)}
 </html>`;
 }
 
-export function homePage({ site, regions, topics, phys = [] }) {
+export function homePage({ site, regions, topics, phys = [], explorer = null }) {
   const u = (p = '') => site.base + p;
   const latest = [...topics].sort((a, b) => (b.lastReviewed || '').localeCompare(a.lastReviewed || '')).slice(0, 4);
   const live = topics.length;
@@ -92,6 +93,7 @@ export function homePage({ site, regions, topics, phys = [] }) {
   </div>
 </div>
 
+${explorer ? explorePromo(site, explorer) : ''}
 <section class="block" aria-labelledby="h-regions">
   <div class="section-head"><h2 id="h-regions">Anatomy regions</h2><span class="eyebrow">${regions.length} regions · ${live} topic${live === 1 ? '' : 's'} live</span></div>
   <div class="regions">
@@ -683,4 +685,67 @@ export function prayerPage() {
   <p class="lede">The five daily prayers for your city – calculated for today, with the next prayer, tomorrow's times and the Qibla direction.</p>
 </section>
 <div id="prayer" class="prayer"><p class="muted">Loading the prayer times …</p></div>`;
+}
+
+// ---------- 3D Body Explorer ----------
+function explorePromo(site, ex) {
+  const u = (p = '') => site.base + p;
+  return `<section class="block bx-promo" aria-labelledby="h-3d">
+  <div class="bx-promo-in">
+    <div class="bx-promo-text">
+      <div class="eyebrow">New · 3D Body Explorer</div>
+      <h2 id="h-3d">Explore the whole body in 3D</h2>
+      <p>The complete skeleton, every muscle, the joints and ligaments – one model you can turn, zoom and take apart. Search any structure by its Latin name and it lights up, with the main facts and the famous clinical things every good doctor knows.</p>
+      <form class="bx-promo-form" action="${u('explore/')}" method="get" role="search">
+        <label class="sr-only" for="bxHomeQ">Search a structure</label>
+        <input id="bxHomeQ" name="q" type="search" placeholder="Search in Latin – e.g. M. supraspinatus, Os scaphoideum" autocomplete="off" spellcheck="false">
+        <button class="btn primary" type="submit">Find in 3D</button>
+      </form>
+      <p class="bx-promo-meta">${ex.structures + ex.groups} structures · ${ex.withClin} with clinical notes · <a href="${u('explore/')}">Open the 3D body ›</a></p>
+    </div>
+    <a class="bx-promo-art" href="${u('explore/')}" aria-label="Open the 3D Body Explorer">${BODY_SVG}</a>
+  </div>
+</section>`;
+}
+const BODY_SVG = `<svg viewBox="0 0 200 300" aria-hidden="true"><defs><radialGradient id="bxg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#2a313b"/><stop offset="1" stop-color="#10151b"/></radialGradient></defs><rect width="200" height="300" rx="16" fill="url(#bxg)"/><g fill="#a8473f" stroke="#7d2f29" stroke-width="1"><circle cx="100" cy="42" r="17" fill="#e9dfc9" stroke="#b9ad95"/><path d="M78 66h44l14 10 6 52-10 4-6-38-4 50 4 50-6 62h-14l-4-58-2 58h-14l-6-62 4-50-4-50-6 38-10-4 6-52z"/></g><g fill="none" stroke="#e9dfc9" stroke-width="2" opacity=".9"><path d="M100 66v124M86 84c8 4 20 4 28 0M84 96c10 5 22 5 32 0M86 108c8 4 20 4 28 0"/></g><circle cx="122" cy="80" r="9" fill="#f2c94c" opacity=".95"/><path d="M131 80h34" stroke="#f2c94c" stroke-width="2"/><rect x="150" y="66" width="44" height="26" rx="6" fill="#0f141a" stroke="#f2c94c"/><text x="172" y="83" text-anchor="middle" font-size="10" fill="#f2c94c" font-family="Georgia,serif">M. delt.</text></svg>`;
+
+export function explorePage({ site, stats }) {
+  const layer = (k, label, on) => `<label><input type="checkbox" id="bxL-${k}"${on ? ' checked' : ''}> ${label}</label>`;
+  return `
+<div class="bx" id="bx" data-base="__BASE__">
+  <div class="bx-head">
+    <div>
+      <div class="eyebrow">3D Body Explorer</div>
+      <h1>Explore the human body in 3D</h1>
+      <p class="bx-sub">Search a structure in Latin (or English), click anything on the model, turn it, take it apart. Every structure has its Latin name; many have the main facts and the clinical pearls to know. <span id="bxCount" class="muted"></span></p>
+    </div>
+  </div>
+  <div class="bx-stage">
+    <canvas id="bxCanvas" aria-label="3D model of the human body"></canvas>
+    <div class="bx-search" role="search">
+      <input id="bxQ" type="search" placeholder="Search in Latin – e.g. M. deltoideus, Os scaphoideum, Lig. cruciatum anterius" autocomplete="off" spellcheck="false" autocapitalize="off" role="combobox" aria-expanded="false" aria-controls="bxList" aria-label="Search a structure">
+      <ul id="bxList" class="bx-list" role="listbox" hidden></ul>
+    </div>
+    <details class="bx-panel" open>
+      <summary>Layers & view</summary>
+      <div class="bx-layers">
+        ${layer('bones', 'Skeleton', true)}${layer('muscles', 'Muscles', true)}${layer('joints', 'Joints & ligaments', false)}${layer('fascia', 'Fasciae, bursae, sheaths', false)}
+        <hr>
+        <label><input type="checkbox" id="bxFocus" checked> Focus: dim the rest</label>
+        <label><input type="checkbox" id="bxXray"> See-through muscles</label>
+        <select id="bxRegion" aria-label="Go to a region"><option value="">Go to region…</option><option value="all">Whole body</option><option>Head</option><option>Neck</option><option value="Trunk › Thorax">Thorax</option><option value="Trunk › Abdomen">Abdomen</option><option value="Trunk › Back">Back</option><option value="Trunk › Pelvis">Pelvis</option><option>Upper limb</option><option>Hand</option><option>Lower limb</option><option>Foot</option></select>
+      </div>
+    </details>
+    <div class="bx-tools">
+      <div class="bx-views"><button type="button" data-view="front">Front</button><button type="button" data-view="back">Back</button><button type="button" data-view="left">Left</button><button type="button" data-view="right">Right</button><button type="button" data-view="top">Top</button></div>
+      <div class="bx-hidebar"><button type="button" id="bxHide" aria-pressed="false" title="Then click structures to hide them (or Alt+click)">✋ Peel away</button><button type="button" id="bxUndo" disabled title="Bring back the last one (U)">↶ Undo</button><button type="button" id="bxShowAll" disabled>Show all</button><button type="button" id="bxRandom" title="A random structure with clinical notes">🎲 Surprise me</button></div>
+    </div>
+    <aside class="bx-card" id="bxCard" hidden aria-live="polite"></aside>
+    <div class="bx-tip" id="bxTip" hidden></div>
+    <div class="bx-loading" id="bxLoading"><div><div class="bx-lt">Loading the 3D body …</div><div class="bx-lb"><i></i></div></div></div>
+  </div>
+  <p class="bx-help">Drag to turn · scroll or pinch to zoom · right-drag (two fingers) to move · click a structure to select it – a muscle first, click again for its part · <kbd>/</kbd> search · <kbd>H</kbd> hide selected · <kbd>U</kbd> undo · <kbd>Esc</kbd> clear.</p>
+  <p class="m3-credit">3D model: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a> by Lluís Vinent, based on BodyParts3D (© The Database Center for Life Science) – licensed CC BY-SA 4.0. Latin names: Terminologia Anatomica (TA2) with corrections. Notes and clinical pearls: Mumen Uthman – for learning, always check with your textbook.</p>
+</div>
+<script type="module" src="__BASE__assets/explorer.js?v=${site.v || ''}"></script>`;
 }
