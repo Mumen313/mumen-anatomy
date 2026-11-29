@@ -115,6 +115,54 @@
     return Math.round(fixAngle(b));
   }
 
+
+  // ---------- one sentence a day (same for everyone on the same date) ----------
+  // Qur'an verses: own plain English rendering of the meaning. Hadith: with the collection. Others: author as commonly cited.
+  const QUOTES = [
+    { t: 'Indeed, with hardship comes ease.', ar: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا', s: 'Qur’an 94:6' },
+    { t: 'The good physician treats the disease; the great physician treats the patient who has the disease.', s: 'William Osler' },
+    { t: 'Whoever follows a path in search of knowledge, Allah makes easy for him a path to Paradise.', s: 'Prophet Muhammad ﷺ – Sahih Muslim' },
+    { t: 'Education is the most powerful weapon which you can use to change the world.', s: 'Nelson Mandela' },
+    { t: 'My Lord, increase me in knowledge.', ar: 'رَبِّ زِدْنِي عِلْمًا', s: 'Qur’an 20:114' },
+    { t: 'Success is the sum of small efforts, repeated day in and day out.', s: 'Robert Collier' },
+    { t: 'Allah has not sent down a disease without also sending down its cure.', s: 'Prophet Muhammad ﷺ – Sahih al-Bukhari' },
+    { t: 'It always seems impossible until it is done.', s: 'Nelson Mandela' },
+    { t: 'Whoever saves one life, it is as if he had saved all of humanity.', ar: 'وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا', s: 'Qur’an 5:32' },
+    { t: 'To cure sometimes, to relieve often, to comfort always.', s: 'Traditional medical saying' },
+    { t: 'The most beloved deeds to Allah are those done regularly, even if they are small.', s: 'Prophet Muhammad ﷺ – al-Bukhari & Muslim' },
+    { t: 'Difficulties strengthen the mind, as labour does the body.', s: 'Seneca' },
+    { t: 'Allah does not burden a soul beyond what it can bear.', ar: 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا', s: 'Qur’an 2:286' },
+    { t: 'Listen to your patient – he is telling you the diagnosis.', s: 'William Osler' },
+    { t: 'Strive for what benefits you, seek help from Allah, and do not give up.', s: 'Prophet Muhammad ﷺ – Sahih Muslim' },
+    { t: 'It does not matter how slowly you go, as long as you do not stop.', s: 'Confucius' },
+    { t: 'A person gets nothing but what he strives for.', ar: 'وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ', s: 'Qur’an 53:39' },
+    { t: 'The roots of education are bitter, but the fruit is sweet.', s: 'Aristotle' },
+    { t: 'Whoever does not taste the bitterness of learning for an hour will drink the humiliation of ignorance all his life.', s: 'Imam al-Shafiʿi' },
+    { t: 'Medicine is a science of uncertainty and an art of probability.', s: 'William Osler' },
+    { t: 'Seek help through patience and prayer.', ar: 'وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ', s: 'Qur’an 2:45' },
+    { t: 'Education is the passport to the future, for tomorrow belongs to those who prepare for it today.', s: 'Malcolm X' },
+    { t: 'Allah loves that when one of you does a job, he does it with excellence.', s: 'Prophet Muhammad ﷺ – al-Bayhaqi' },
+    { t: 'We are what we repeatedly do; excellence, then, is not an act but a habit.', s: 'Will Durant, on Aristotle' },
+    { t: 'Once you have made up your mind, put your trust in Allah.', ar: 'فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ', s: 'Qur’an 3:159' },
+    { t: 'Knowledge of anything is not complete until it is known by its causes.', s: 'Ibn Sina (Avicenna), The Canon of Medicine' },
+    { t: 'Patience is light.', s: 'Prophet Muhammad ﷺ – Sahih Muslim' },
+    { t: 'Wherever the art of medicine is loved, there is also a love of humanity.', s: 'Attributed to Hippocrates' },
+    { t: 'Are those who know equal to those who do not know?', ar: 'هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ', s: 'Qur’an 39:9' },
+    { t: 'Knowledge is better than wealth: knowledge guards you, while you have to guard wealth.', s: 'ʿAli ibn Abi Talib' },
+    { t: 'The cure for not knowing is to ask.', s: 'Prophet Muhammad ﷺ – Sunan Abi Dawud' },
+    { t: 'Read! In the name of your Lord who created.', ar: 'اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ', s: 'Qur’an 96:1' },
+    { t: 'Make things easy and do not make them hard.', s: 'Prophet Muhammad ﷺ – Sahih al-Bukhari' },
+    { t: 'Truly, in the remembrance of Allah do hearts find rest.', ar: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', s: 'Qur’an 13:28' },
+    { t: 'And when I am ill, it is He who heals me.', ar: 'وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ', s: 'Qur’an 26:80' },
+    { t: 'Allah does not let the reward of those who do good be lost.', ar: 'إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ', s: 'Qur’an 9:120' },
+  ];
+  function todaysQuote(tz) {
+    const { y, m, d } = partsIn(tz || Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const day = Math.floor(Date.UTC(y, m - 1, d) / 864e5);
+    return QUOTES[((day % QUOTES.length) + QUOTES.length) % QUOTES.length];
+  }
+  const quoteHtml = (tz) => { const q = todaysQuote(tz); return `<section class="pr-quote"><span class="pr-quote-k">✨ Today's motivation</span>${q.ar ? `<p class="pr-quote-ar" lang="ar" dir="rtl">${esc(q.ar)}</p>` : ''}<blockquote>“${esc(q.t)}”</blockquote><cite>— ${esc(q.s)}</cite></section>`; };
+
   // ---------- settings ----------
   const DEFAULT = { method: 'MWL', hanafi: false, place: null };
   const settings = () => ({ ...DEFAULT, ...(load() || {}) });
@@ -166,6 +214,7 @@
         </section>`;
     }
     box.innerHTML = `
+      ${quoteHtml(P && P.tz)}
       ${table}
       <section class="pr-card pr-set">
         <h3>${P ? 'Change city' : 'Choose your city'}</h3>

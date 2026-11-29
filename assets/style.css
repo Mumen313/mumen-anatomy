@@ -898,3 +898,9 @@ header.site .prayer-top .wrap{min-height:0;justify-content:flex-end;padding-top:
 .pr-opts label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
 .pr-opts select{font:inherit;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 @media (max-width:760px){.pr-list{grid-template-columns:repeat(3,minmax(0,1fr))}.pr-next{align-items:flex-start}}
+
+.pr-quote{padding:22px 26px;border-radius:18px;background:var(--ink);color:var(--paper);text-align:center}
+.pr-quote-k{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--nerve)}
+.pr-quote-ar{font-size:1.6rem;margin:10px 0 0;line-height:1.6}
+.pr-quote blockquote{border:0;padding:0;color:var(--paper);background:none;margin:8px auto 6px;max-width:44ch;font-family:var(--display);font-size:1.6rem;line-height:1.3}
+.pr-quote cite{font-style:normal;font-size:.9rem;opacity:.8}
