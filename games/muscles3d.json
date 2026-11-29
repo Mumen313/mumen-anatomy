@@ -22,7 +22,9 @@
       "o": "Arcus zygomaticus",
       "i": "Tuberositas masseterica (lateral angle and ramus of the mandible)",
       "n": "N. massetericus (V3)",
-      "f": "Elevates the mandible – closes the jaw"
+      "f": "Elevates the mandible – closes the jaw",
+      "a": "A. masseterica (A. maxillaris), A. facialis, A. transversa faciei",
+      "v": "V. masseterica → Plexus pterygoideus → V. maxillaris → V. retromandibularis; V. facialis"
      }
     },
     {
@@ -36,7 +38,9 @@
       "o": "Fossa temporalis and fascia temporalis",
       "i": "Processus coronoideus mandibulae",
       "n": "Nn. temporales profundi (V3)",
-      "f": "Elevates the mandible; posterior fibres retract it"
+      "f": "Elevates the mandible; posterior fibres retract it",
+      "a": "Aa. temporales profundae anterior et posterior (A. maxillaris), A. temporalis media (A. temporalis superficialis)",
+      "v": "Vv. temporales profundae → Plexus pterygoideus; V. temporalis media → V. retromandibularis"
      }
     },
     {
@@ -51,7 +55,9 @@
       "o": "Upper head: crista infratemporalis of the greater wing of the sphenoid · lower head: lateral surface of the lamina lateralis processus pterygoidei",
       "i": "Fovea pterygoidea of the condylar process and the articular disc of the TMJ",
       "n": "N. pterygoideus lateralis (V3)",
-      "f": "Pulls the mandible forward, opens the mouth, grinding movement to the opposite side"
+      "f": "Pulls the mandible forward, opens the mouth, grinding movement to the opposite side",
+      "a": "Rr. pterygoidei of the A. maxillaris (it runs on or through the muscle)",
+      "v": "Plexus pterygoideus → V. maxillaris → V. retromandibularis"
      }
     },
     {
@@ -65,7 +71,9 @@
       "o": "Fossa pterygoidea (medial side of the lamina lateralis) and tuber maxillae",
       "i": "Tuberositas pterygoidea (medial side of the mandibular angle)",
       "n": "N. pterygoideus medialis (V3)",
-      "f": "Elevates and protrudes the mandible; forms a muscle sling with the masseter"
+      "f": "Elevates and protrudes the mandible; forms a muscle sling with the masseter",
+      "a": "Rr. pterygoidei of the A. maxillaris, A. facialis (R. palatinus ascendens)",
+      "v": "Plexus pterygoideus → V. maxillaris → V. retromandibularis"
      }
     },
     {
@@ -79,7 +87,9 @@
       "o": "Alveolar processes of maxilla and mandible (molar region) and raphe pterygomandibularis",
       "i": "Angulus oris, blends into M. orbicularis oris",
       "n": "N. facialis (VII) – rr. buccales",
-      "f": "Presses the cheek against the teeth (chewing, blowing)"
+      "f": "Presses the cheek against the teeth (chewing, blowing)",
+      "a": "A. buccalis (A. maxillaris), A. facialis",
+      "v": "V. buccalis → Plexus pterygoideus; V. facialis → V. jugularis interna"
      }
     },
     {
@@ -94,7 +104,9 @@
       "o": "Medial orbital margin and lig. palpebrale mediale",
       "i": "Runs in rings around the orbit; lateral palpebral raphe",
       "n": "N. facialis (VII) – rr. temporales and zygomatici",
-      "f": "Closes the eyelids (palpebral part: blinking, orbital part: squeezing). Paralysis → patient cannot close the eye (lagophthalmus)"
+      "f": "Closes the eyelids (palpebral part: blinking, orbital part: squeezing). Paralysis → patient cannot close the eye (lagophthalmus)",
+      "a": "A. angularis (A. facialis), A. supraorbitalis, A. supratrochlearis and Aa. palpebrales (A. ophthalmica), A. temporalis superficialis, A. infraorbitalis",
+      "v": "V. angularis → V. facialis → V. jugularis interna; Vv. ophthalmicae → Sinus cavernosus"
      }
     },
     {
@@ -108,7 +120,9 @@
       "o": "Fibres from the modiolus and neighbouring mimic muscles",
       "i": "Skin and mucosa of the lips",
       "n": "N. facialis (VII) – rr. buccales and marginalis mandibulae",
-      "f": "Closes and purses the lips"
+      "f": "Closes and purses the lips",
+      "a": "A. labialis superior et inferior (A. facialis), A. mentalis, A. infraorbitalis",
+      "v": "Vv. labiales superior et inferior → V. facialis → V. jugularis interna"
      }
     },
     {
@@ -125,7 +139,9 @@
       "o": "Galea aponeurotica",
       "i": "Skin of the eyebrows and forehead",
       "n": "N. facialis (VII) – rr. temporales",
-      "f": "Raises the eyebrows, wrinkles the forehead"
+      "f": "Raises the eyebrows, wrinkles the forehead",
+      "a": "A. supraorbitalis + A. supratrochlearis (A. ophthalmica), R. frontalis of the A. temporalis superficialis",
+      "v": "V. supratrochlearis / supraorbitalis → V. angularis → V. facialis; V. temporalis superficialis"
      }
     },
     {
@@ -142,7 +158,9 @@
       "o": "Linea nuchalis suprema and processus mastoideus",
       "i": "Galea aponeurotica",
       "n": "N. auricularis posterior (VII)",
-      "f": "Pulls the scalp backwards"
+      "f": "Pulls the scalp backwards",
+      "a": "A. occipitalis, A. auricularis posterior (A. carotis externa)",
+      "v": "V. occipitalis, V. auricularis posterior → V. jugularis externa"
      }
     },
     {
@@ -156,7 +174,9 @@
       "o": "Fascia temporalis above the ear",
       "i": "Galea aponeurotica",
       "n": "N. facialis (VII) – rr. temporales",
-      "f": "Tenses the scalp, moves the ear slightly"
+      "f": "Tenses the scalp, moves the ear slightly",
+      "a": "A. temporalis superficialis, A. auricularis posterior",
+      "v": "V. temporalis superficialis → V. retromandibularis"
      }
     },
     {
@@ -170,7 +190,9 @@
       "o": "Medial end of the arcus superciliaris",
       "i": "Skin of the middle of the eyebrow",
       "n": "N. facialis (VII) – rr. temporales",
-      "f": "Pulls the eyebrows medially and down (frowning)"
+      "f": "Pulls the eyebrows medially and down (frowning)",
+      "a": "A. supratrochlearis, A. supraorbitalis (A. ophthalmica)",
+      "v": "V. supratrochlearis → V. angularis → V. facialis"
      }
     },
     {
@@ -184,7 +206,9 @@
       "o": "Os nasale and upper lateral nasal cartilage",
       "i": "Skin between the eyebrows",
       "n": "N. facialis (VII)",
-      "f": "Pulls the skin between the eyebrows down – transverse wrinkles at the root of the nose"
+      "f": "Pulls the skin between the eyebrows down – transverse wrinkles at the root of the nose",
+      "a": "A. angularis (A. facialis), A. dorsalis nasi (A. ophthalmica)",
+      "v": "V. angularis → V. facialis → V. jugularis interna"
      }
     },
     {
@@ -198,7 +222,9 @@
       "o": "Maxilla above the canine and lateral incisor",
       "i": "Nasal cartilages and ala nasi",
       "n": "N. facialis (VII) – rr. buccales",
-      "f": "Narrows (pars transversa) or widens (pars alaris) the nostrils"
+      "f": "Narrows (pars transversa) or widens (pars alaris) the nostrils",
+      "a": "A. labialis superior (alar and septal branches), A. lateralis nasi (A. facialis), A. dorsalis nasi",
+      "v": "V. facialis (Vv. nasales externae) → V. jugularis interna"
      }
     },
     {
@@ -212,7 +238,9 @@
       "o": "Maxilla above the central incisor",
       "i": "Nasal septum (mobile part)",
       "n": "N. facialis (VII) – rr. buccales",
-      "f": "Pulls the tip of the nose and septum down"
+      "f": "Pulls the tip of the nose and septum down",
+      "a": "A. labialis superior (A. facialis)",
+      "v": "V. labialis superior → V. facialis → V. jugularis interna"
      }
     },
     {
@@ -226,7 +254,9 @@
       "o": "Infraorbital margin of the maxilla (above the foramen infraorbitale)",
       "i": "Skin of the upper lip",
       "n": "N. facialis (VII) – rr. zygomatici and buccales",
-      "f": "Elevates the upper lip"
+      "f": "Elevates the upper lip",
+      "a": "A. facialis, A. infraorbitalis (A. maxillaris)",
+      "v": "V. facialis → V. jugularis interna; V. infraorbitalis → Plexus pterygoideus"
      }
     },
     {
@@ -240,7 +270,9 @@
       "o": "Processus frontalis maxillae",
       "i": "Ala nasi and upper lip",
       "n": "N. facialis (VII) – rr. zygomatici",
-      "f": "Elevates the upper lip and widens the nostril"
+      "f": "Elevates the upper lip and widens the nostril",
+      "a": "A. angularis (A. facialis), A. infraorbitalis",
+      "v": "V. facialis → V. jugularis interna"
      }
     },
     {
@@ -254,7 +286,9 @@
       "o": "Fossa canina of the maxilla (below the foramen infraorbitale)",
       "i": "Angulus oris (modiolus)",
       "n": "N. facialis (VII) – rr. zygomatici and buccales",
-      "f": "Raises the corner of the mouth"
+      "f": "Raises the corner of the mouth",
+      "a": "A. facialis, A. infraorbitalis",
+      "v": "V. facialis → V. jugularis interna"
      }
     },
     {
@@ -268,7 +302,9 @@
       "o": "Lateral surface of the os zygomaticum",
       "i": "Angulus oris (modiolus)",
       "n": "N. facialis (VII) – rr. zygomatici",
-      "f": "Pulls the corner of the mouth up and out – the smiling muscle"
+      "f": "Pulls the corner of the mouth up and out – the smiling muscle",
+      "a": "A. facialis (A. labialis superior), A. transversa faciei",
+      "v": "V. facialis → V. jugularis interna"
      }
     },
     {
@@ -282,7 +318,9 @@
       "o": "Os zygomaticum, medial to zygomaticus major",
       "i": "Skin of the upper lip",
       "n": "N. facialis (VII) – rr. zygomatici",
-      "f": "Elevates the upper lip (deepens the nasolabial fold)"
+      "f": "Elevates the upper lip (deepens the nasolabial fold)",
+      "a": "A. facialis, A. infraorbitalis",
+      "v": "V. facialis → V. jugularis interna"
      }
     },
     {
@@ -296,7 +334,9 @@
       "o": "Fascia parotidea and masseterica",
       "i": "Angulus oris",
       "n": "N. facialis (VII) – rr. buccales",
-      "f": "Pulls the corner of the mouth laterally"
+      "f": "Pulls the corner of the mouth laterally",
+      "a": "A. facialis (A. labialis superior), A. transversa faciei",
+      "v": "V. facialis → V. jugularis interna"
      }
     },
     {
@@ -310,7 +350,9 @@
       "o": "Lower border of the mandible (linea obliqua)",
       "i": "Angulus oris",
       "n": "N. facialis (VII) – r. marginalis mandibulae",
-      "f": "Pulls the corner of the mouth down (sad face)"
+      "f": "Pulls the corner of the mouth down (sad face)",
+      "a": "A. labialis inferior (A. facialis), A. mentalis (A. alveolaris inferior)",
+      "v": "V. labialis inferior → V. facialis → V. jugularis interna"
      }
     },
     {
@@ -324,7 +366,9 @@
       "o": "Mandible between symphysis and foramen mentale",
       "i": "Skin of the lower lip",
       "n": "N. facialis (VII) – r. marginalis mandibulae",
-      "f": "Pulls the lower lip down and laterally"
+      "f": "Pulls the lower lip down and laterally",
+      "a": "A. labialis inferior (A. facialis), A. mentalis",
+      "v": "V. labialis inferior → V. facialis → V. jugularis interna"
      }
     },
     {
@@ -338,7 +382,9 @@
       "o": "Fossa incisiva of the mandible",
       "i": "Skin of the chin",
       "n": "N. facialis (VII) – r. marginalis mandibulae",
-      "f": "Raises and protrudes the lower lip, wrinkles the chin"
+      "f": "Raises and protrudes the lower lip, wrinkles the chin",
+      "a": "A. labialis inferior (A. facialis), A. mentalis (A. alveolaris inferior)",
+      "v": "V. labialis inferior / V. submentalis → V. facialis → V. jugularis interna"
      }
     },
     {
@@ -352,7 +398,9 @@
       "o": "Ala minor ossis sphenoidalis, above the canalis opticus",
       "i": "Upper eyelid (tarsus superior and skin)",
       "n": "N. oculomotorius (III) – r. superior; its smooth part (M. tarsalis superior) is sympathetic",
-      "f": "Elevates the upper eyelid. Lesion of III → ptosis"
+      "f": "Elevates the upper eyelid. Lesion of III → ptosis",
+      "a": "Rr. musculares of the A. ophthalmica, A. supraorbitalis",
+      "v": "V. ophthalmica superior → Sinus cavernosus"
      }
     },
     {
@@ -366,7 +414,9 @@
       "o": "Anulus tendineus communis",
       "i": "Sclera, superior side",
       "n": "N. oculomotorius (III) – r. superior",
-      "f": "Elevation (plus adduction and intorsion)"
+      "f": "Elevation (plus adduction and intorsion)",
+      "a": "R. muscularis lateralis (superior) of the A. ophthalmica",
+      "v": "Vv. ophthalmicae superior et inferior → Sinus cavernosus (also to Plexus pterygoideus)"
      }
     },
     {
@@ -380,7 +430,9 @@
       "o": "Anulus tendineus communis",
       "i": "Sclera, inferior side",
       "n": "N. oculomotorius (III) – r. inferior",
-      "f": "Depression (plus adduction and extorsion)"
+      "f": "Depression (plus adduction and extorsion)",
+      "a": "R. muscularis medialis (inferior) of the A. ophthalmica, A. infraorbitalis",
+      "v": "Vv. ophthalmicae superior et inferior → Sinus cavernosus (also to Plexus pterygoideus)"
      }
     },
     {
@@ -394,7 +446,9 @@
       "o": "Anulus tendineus communis",
       "i": "Sclera, medial side",
       "n": "N. oculomotorius (III) – r. inferior",
-      "f": "Adduction"
+      "f": "Adduction",
+      "a": "R. muscularis medialis (inferior) of the A. ophthalmica",
+      "v": "Vv. ophthalmicae superior et inferior → Sinus cavernosus (also to Plexus pterygoideus)"
      }
     },
     {
@@ -408,7 +462,9 @@
       "o": "Anulus tendineus communis",
       "i": "Sclera, lateral side",
       "n": "N. abducens (VI)",
-      "f": "Abduction. Lesion of VI → eye turned inwards (convergent squint)"
+      "f": "Abduction. Lesion of VI → eye turned inwards (convergent squint)",
+      "a": "R. muscularis lateralis of the A. ophthalmica, A. lacrimalis",
+      "v": "Vv. ophthalmicae superior et inferior → Sinus cavernosus (also to Plexus pterygoideus)"
      }
     },
     {
@@ -422,7 +478,9 @@
       "o": "Body of the sphenoid, above and medial to the canalis opticus",
       "i": "Sclera posterior-superior-lateral, after running through the trochlea",
       "n": "N. trochlearis (IV)",
-      "f": "Intorsion, depression (most in adduction) and abduction. Lesion of IV → trouble walking downstairs"
+      "f": "Intorsion, depression (most in adduction) and abduction. Lesion of IV → trouble walking downstairs",
+      "a": "R. muscularis lateralis (superior) of the A. ophthalmica, A. supraorbitalis",
+      "v": "Vv. ophthalmicae superior et inferior → Sinus cavernosus (also to Plexus pterygoideus)"
      }
     },
     {
@@ -436,7 +494,9 @@
       "o": "Floor of the orbit (maxilla, lateral to the nasolacrimal canal)",
       "i": "Sclera posterior-inferior-lateral",
       "n": "N. oculomotorius (III) – r. inferior",
-      "f": "Extorsion, elevation (most in adduction) and abduction"
+      "f": "Extorsion, elevation (most in adduction) and abduction",
+      "a": "R. muscularis medialis (inferior) of the A. ophthalmica, A. infraorbitalis",
+      "v": "Vv. ophthalmicae superior et inferior → Sinus cavernosus (also to Plexus pterygoideus)"
      }
     },
     {
@@ -450,7 +510,9 @@
       "o": "Spina mentalis superior of the mandible",
       "i": "Whole tongue (fan-shaped) and body of the hyoid",
       "n": "N. hypoglossus (XII)",
-      "f": "Protrudes the tongue. Lesion of XII → tongue deviates to the paralysed side"
+      "f": "Protrudes the tongue. Lesion of XII → tongue deviates to the paralysed side",
+      "a": "A. lingualis (A. profunda linguae, A. sublingualis), A. submentalis (A. facialis)",
+      "v": "V. lingualis (Vv. comitantes, V. profunda linguae) → V. jugularis interna"
      }
     },
     {
@@ -464,7 +526,9 @@
       "o": "Body and cornu majus of the hyoid",
       "i": "Side of the tongue",
       "n": "N. hypoglossus (XII)",
-      "f": "Depresses and retracts the tongue"
+      "f": "Depresses and retracts the tongue",
+      "a": "A. lingualis (Rr. dorsales linguae – the A. lingualis runs deep to the hyoglossus, the N. XII on its surface), A. submentalis",
+      "v": "V. lingualis (Vv. comitantes, V. profunda linguae) → V. jugularis interna"
      }
     }
    ]
@@ -491,7 +555,9 @@
       "o": "Skin and fascia of the upper chest (over pectoralis major and deltoid)",
       "i": "Lower border of the mandible, skin of the lower face and angulus oris",
       "n": "N. facialis (VII) – r. colli",
-      "f": "Tenses the skin of the neck, pulls the corner of the mouth down"
+      "f": "Tenses the skin of the neck, pulls the corner of the mouth down",
+      "a": "A. submentalis (A. facialis), A. suprascapularis, A. transversa colli, Rr. of the A. thyroidea superior",
+      "v": "V. jugularis externa and V. jugularis anterior"
      }
     },
     {
@@ -505,7 +571,9 @@
       "o": "Caput sternale: manubrium sterni · caput claviculare: medial third of the clavicle",
       "i": "Processus mastoideus and lateral linea nuchalis superior",
       "n": "N. accessorius (XI) + plexus cervicalis (C2–C3)",
-      "f": "One side: tilts the head to the same side and turns the face to the opposite side · both: extend the head, help inspiration. Shortened → torticollis"
+      "f": "One side: tilts the head to the same side and turns the face to the opposite side · both: extend the head, help inspiration. Shortened → torticollis",
+      "a": "A. occipitalis + A. auricularis posterior (upper third), A. thyroidea superior (R. sternocleidomastoideus, middle third), A. suprascapularis (Truncus thyrocervicalis, lower third)",
+      "v": "V. jugularis externa; V. thyroidea superior and Vv. sternocleidomastoideae → V. jugularis interna"
      }
     },
     {
@@ -521,7 +589,9 @@
       "o": "Venter posterior: incisura mastoidea · venter anterior: fossa digastrica of the mandible",
       "i": "Intermediate tendon, held to the hyoid by a fibrous loop",
       "n": "Venter anterior: n. mylohyoideus (V3) · venter posterior: n. facialis (VII)",
-      "f": "Elevates the hyoid, opens the mouth (depresses the mandible)"
+      "f": "Elevates the hyoid, opens the mouth (depresses the mandible)",
+      "a": "Venter anterior: A. submentalis (A. facialis) · Venter posterior: A. auricularis posterior, A. occipitalis",
+      "v": "V. submentalis → V. facialis; V. occipitalis / V. retromandibularis"
      },
      "fix": {
       "swap": true
@@ -538,7 +608,9 @@
       "o": "Processus styloideus",
       "i": "Body of the hyoid (splits around the digastric tendon)",
       "n": "N. facialis (VII)",
-      "f": "Elevates and pulls the hyoid backwards (swallowing)"
+      "f": "Elevates and pulls the hyoid backwards (swallowing)",
+      "a": "A. facialis, A. auricularis posterior, A. occipitalis",
+      "v": "V. facialis / V. retromandibularis → V. jugularis interna"
      }
     },
     {
@@ -552,7 +624,9 @@
       "o": "Linea mylohyoidea of the mandible",
       "i": "Median raphe and body of the hyoid",
       "n": "N. mylohyoideus (V3)",
-      "f": "Forms the floor of the mouth, elevates hyoid and tongue, opens the mouth"
+      "f": "Forms the floor of the mouth, elevates hyoid and tongue, opens the mouth",
+      "a": "A. submentalis (A. facialis), R. mylohyoideus of the A. alveolaris inferior",
+      "v": "V. submentalis → V. facialis → V. jugularis interna"
      }
     },
     {
@@ -566,7 +640,9 @@
       "o": "Spina mentalis inferior",
       "i": "Body of the hyoid",
       "n": "C1 fibres travelling with the n. hypoglossus",
-      "f": "Pulls the hyoid forward and up, opens the mouth"
+      "f": "Pulls the hyoid forward and up, opens the mouth",
+      "a": "A. sublingualis (A. lingualis), A. submentalis",
+      "v": "V. lingualis (Vv. comitantes, V. profunda linguae) → V. jugularis interna"
      }
     },
     {
@@ -580,7 +656,9 @@
       "o": "Back of the manubrium and medial clavicle",
       "i": "Body of the hyoid",
       "n": "Ansa cervicalis (C1–C3)",
-      "f": "Depresses the hyoid"
+      "f": "Depresses the hyoid",
+      "a": "A. thyroidea superior (R. infrahyoideus), A. thyroidea inferior (Truncus thyrocervicalis)",
+      "v": "V. thyroidea superior → V. jugularis interna; V. jugularis anterior"
      }
     },
     {
@@ -594,7 +672,9 @@
       "o": "Back of the manubrium (below sternohyoid) and 1st costal cartilage",
       "i": "Linea obliqua of the thyroid cartilage",
       "n": "Ansa cervicalis (C2–C3)",
-      "f": "Depresses the larynx"
+      "f": "Depresses the larynx",
+      "a": "A. thyroidea superior, A. thyroidea inferior",
+      "v": "V. thyroidea superior → V. jugularis interna; V. jugularis anterior; V. thyroidea inferior → V. brachiocephalica"
      }
     },
     {
@@ -608,7 +688,9 @@
       "o": "Linea obliqua of the thyroid cartilage",
       "i": "Body and cornu majus of the hyoid",
       "n": "C1 fibres travelling with the n. hypoglossus",
-      "f": "Depresses the hyoid or elevates the larynx"
+      "f": "Depresses the hyoid or elevates the larynx",
+      "a": "A. thyroidea superior (R. infrahyoideus), A. lingualis (R. suprahyoideus)",
+      "v": "V. thyroidea superior → V. jugularis interna; V. jugularis anterior"
      },
      "fix": {
       "drop": true
@@ -625,7 +707,9 @@
       "o": "Venter inferior: upper border of the scapula near the incisura scapulae",
       "i": "Venter superior: body of the hyoid (intermediate tendon tied to the clavicle)",
       "n": "Ansa cervicalis (C1–C3)",
-      "f": "Depresses the hyoid, tenses the fascia around the carotid sheath"
+      "f": "Depresses the hyoid, tenses the fascia around the carotid sheath",
+      "a": "A. thyroidea superior, A. thyroidea inferior, A. suprascapularis / A. transversa colli (inferior belly)",
+      "v": "V. thyroidea superior → V. jugularis interna; V. suprascapularis → V. jugularis externa"
      }
     },
     {
@@ -639,7 +723,9 @@
       "o": "Tubercula anteriora C3–C6",
       "i": "Tuberculum musculi scaleni anterioris of the 1st rib",
       "n": "Rr. anteriores C4–C6",
-      "f": "Elevates the 1st rib, bends the neck to the side. A. subclavia and plexus brachialis pass behind it through the scalene gap; V. subclavia passes in front"
+      "f": "Elevates the 1st rib, bends the neck to the side. A. subclavia and plexus brachialis pass behind it through the scalene gap; V. subclavia passes in front",
+      "a": "A. cervicalis ascendens (A. thyroidea inferior), A. thyroidea inferior",
+      "v": "V. cervicalis ascendens, V. vertebralis → V. brachiocephalica"
      },
      "fix": {
       "swap": true
@@ -656,7 +742,9 @@
       "o": "Tubercula posteriora C2–C7",
       "i": "1st rib, behind the sulcus arteriae subclaviae",
       "n": "Rr. anteriores C3–C8",
-      "f": "Elevates the 1st rib, bends the neck to the side; back wall of the scalene gap"
+      "f": "Elevates the 1st rib, bends the neck to the side; back wall of the scalene gap",
+      "a": "A. cervicalis ascendens, A. transversa colli (A. cervicalis superficialis), A. vertebralis",
+      "v": "V. cervicalis ascendens, V. transversa colli → V. jugularis externa / V. subclavia"
      },
      "fix": {
       "swap": true
@@ -673,7 +761,9 @@
       "o": "Tubercula posteriora C5–C7",
       "i": "Outer surface of the 2nd rib",
       "n": "Rr. anteriores C6–C8",
-      "f": "Elevates the 2nd rib, bends the neck to the side"
+      "f": "Elevates the 2nd rib, bends the neck to the side",
+      "a": "A. cervicalis ascendens, A. transversa colli, A. cervicalis profunda",
+      "v": "V. transversa colli → V. jugularis externa; V. cervicalis profunda"
      },
      "fix": {
       "swap": true
@@ -692,7 +782,9 @@
       "o": "Bodies and transverse processes C3–T3",
       "i": "Bodies and anterior tubercles C1–C6 (tuberculum anterius atlantis)",
       "n": "Rr. anteriores C2–C6",
-      "f": "Flexes the cervical spine"
+      "f": "Flexes the cervical spine",
+      "a": "A. vertebralis, A. thyroidea inferior, A. cervicalis ascendens",
+      "v": "V. vertebralis → V. brachiocephalica"
      }
     },
     {
@@ -706,7 +798,9 @@
       "o": "Tubercula anteriora C3–C6",
       "i": "Pars basilaris of the occipital bone",
       "n": "Rr. anteriores C1–C3",
-      "f": "Flexes the head and upper neck"
+      "f": "Flexes the head and upper neck",
+      "a": "A. pharyngea ascendens, A. cervicalis ascendens, A. vertebralis",
+      "v": "Plexus pharyngeus → V. jugularis interna; V. vertebralis"
      },
      "fix": {
       "swap": true
@@ -723,7 +817,9 @@
       "o": "Massa lateralis atlantis",
       "i": "Pars basilaris of the occipital bone, in front of the foramen magnum",
       "n": "Rr. anteriores C1–C2",
-      "f": "Flexes the head at the atlanto-occipital joint"
+      "f": "Flexes the head at the atlanto-occipital joint",
+      "a": "A. vertebralis, A. pharyngea ascendens",
+      "v": "V. vertebralis, Plexus venosus suboccipitalis"
      },
      "fix": {
       "swap": true
@@ -740,7 +836,9 @@
       "o": "Processus transversus atlantis",
       "i": "Processus jugularis of the occipital bone",
       "n": "Rr. anteriores C1–C2",
-      "f": "Bends the head to the side"
+      "f": "Bends the head to the side",
+      "a": "A. vertebralis, A. occipitalis, A. pharyngea ascendens",
+      "v": "V. vertebralis, Plexus venosus suboccipitalis"
      },
      "fix": {
       "drop": true
@@ -770,7 +868,9 @@
       "o": "Linea nuchalis superior, protuberantia occipitalis externa, lig. nuchae, processus spinosi C7–T12",
       "i": "Lateral third of the clavicle, acromion, spina scapulae",
       "n": "N. accessorius (XI) + plexus cervicalis (C3–C4)",
-      "f": "Pars descendens elevates, pars transversa retracts, pars ascendens depresses the scapula; together they rotate it upwards (arm above 90°). Lesion of XI → shoulder hangs down"
+      "f": "Pars descendens elevates, pars transversa retracts, pars ascendens depresses the scapula; together they rotate it upwards (arm above 90°). Lesion of XI → shoulder hangs down",
+      "a": "A. transversa colli (R. superficialis = A. cervicalis superficialis), A. occipitalis (pars descendens), A. dorsalis scapulae, Rr. dorsales of the Aa. intercostales posteriores",
+      "v": "V. transversa colli → V. jugularis externa / V. subclavia; Vv. intercostales posteriores → V. azygos / hemiazygos"
      },
      "fix": {
       "swap": true
@@ -787,7 +887,9 @@
       "o": "Processus spinosi T7–L5, fascia thoracolumbalis, crista iliaca, ribs 10–12",
       "i": "Crista tuberculi minoris humeri",
       "n": "N. thoracodorsalis (C6–C8)",
-      "f": "Adducts, extends and internally rotates the arm (climbing, \"hand in back pocket\")"
+      "f": "Adducts, extends and internally rotates the arm (climbing, \"hand in back pocket\")",
+      "a": "A. thoracodorsalis (A. subscapularis ← A. axillaris) – main pedicle; Rr. dorsales of the Aa. intercostales posteriores and Aa. lumbales",
+      "v": "V. thoracodorsalis → V. subscapularis → V. axillaris"
      },
      "fix": {
       "allAs": "o",
@@ -805,7 +907,9 @@
       "o": "Tubercula posteriora C1–C4",
       "i": "Angulus superior and upper margo medialis of the scapula",
       "n": "N. dorsalis scapulae (C4–C5)",
-      "f": "Elevates the scapula and rotates it downwards"
+      "f": "Elevates the scapula and rotates it downwards",
+      "a": "A. dorsalis scapulae (R. profundus A. transversae colli), A. cervicalis ascendens, A. transversa colli",
+      "v": "V. dorsalis scapulae / V. transversa colli → V. jugularis externa / V. subclavia"
      }
     },
     {
@@ -819,7 +923,9 @@
       "o": "Processus spinosi T2–T5",
       "i": "Margo medialis scapulae, below the spine",
       "n": "N. dorsalis scapulae (C4–C5)",
-      "f": "Retracts and elevates the scapula, fixes it to the thorax"
+      "f": "Retracts and elevates the scapula, fixes it to the thorax",
+      "a": "A. dorsalis scapulae, Rr. dorsales of the upper Aa. intercostales posteriores",
+      "v": "V. dorsalis scapulae → V. subclavia; Vv. intercostales posteriores"
      }
     },
     {
@@ -833,7 +939,9 @@
       "o": "Processus spinosi C6–T1",
       "i": "Margo medialis scapulae, at the root of the spine",
       "n": "N. dorsalis scapulae (C4–C5)",
-      "f": "Retracts and elevates the scapula"
+      "f": "Retracts and elevates the scapula",
+      "a": "A. dorsalis scapulae",
+      "v": "V. dorsalis scapulae → V. subclavia"
      }
     },
     {
@@ -847,7 +955,9 @@
       "o": "Processus spinosi C6–T2",
       "i": "Ribs 2–5, lateral to their angles",
       "n": "Nn. intercostales T2–T5",
-      "f": "Elevates the ribs (inspiration)"
+      "f": "Elevates the ribs (inspiration)",
+      "a": "Aa. intercostales posteriores (2nd–5th)",
+      "v": "Vv. intercostales posteriores → V. azygos / hemiazygos"
      }
     },
     {
@@ -861,7 +971,9 @@
       "o": "Processus spinosi T11–L2, fascia thoracolumbalis",
       "i": "Lower borders of ribs 9–12",
       "n": "Nn. intercostales T9–T11, n. subcostalis",
-      "f": "Pulls the lower ribs down"
+      "f": "Pulls the lower ribs down",
+      "a": "Aa. intercostales posteriores (9th–11th), A. subcostalis, Aa. lumbales",
+      "v": "Vv. intercostales posteriores → V. azygos / hemiazygos; Vv. lumbales"
      }
     },
     {
@@ -875,7 +987,9 @@
       "o": "Lig. nuchae, processus spinosi C7–T3",
       "i": "Processus mastoideus, lateral linea nuchalis superior",
       "n": "Rr. posteriores nn. spinalium (C1–C6)",
-      "f": "Both sides: extend the head · one side: turns and bends the head to the same side"
+      "f": "Both sides: extend the head · one side: turns and bends the head to the same side",
+      "a": "A. occipitalis (R. descendens), A. transversa colli, A. cervicalis profunda",
+      "v": "V. occipitalis, V. cervicalis profunda → V. vertebralis / V. brachiocephalica"
      }
     },
     {
@@ -891,7 +1005,9 @@
       "o": "Processus spinosi T3–T6",
       "i": "Tubercula posteriora C1–C3",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the neck, turns it to the same side"
+      "f": "Extends the neck, turns it to the same side",
+      "a": "A. occipitalis (R. descendens), A. transversa colli, A. cervicalis profunda",
+      "v": "V. cervicalis profunda → V. brachiocephalica"
      }
     },
     {
@@ -905,7 +1021,9 @@
       "o": "Sacrum, crista iliaca, fascia thoracolumbalis",
       "i": "Angles of ribs 5–12",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the spine, bends it to the same side (lateral tract of the erector spinae)"
+      "f": "Extends the spine, bends it to the same side (lateral tract of the erector spinae)",
+      "a": "Rr. dorsales of the Aa. lumbales (Aorta abdominalis), A. iliolumbalis, Aa. sacrales laterales, lower Aa. intercostales posteriores",
+      "v": "Rr. dorsales of the Vv. lumbales → V. lumbalis ascendens / V. cava inferior; V. iliolumbalis → V. iliaca interna"
      }
     },
     {
@@ -919,7 +1037,9 @@
       "o": "Angles of ribs 7–12",
       "i": "Angles of ribs 1–6 and processus transversus C7",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the thoracic spine, bends it to the same side"
+      "f": "Extends the thoracic spine, bends it to the same side",
+      "a": "Rr. dorsales of the Aa. intercostales posteriores (Aorta thoracica) and A. subcostalis",
+      "v": "Rr. dorsales of the Vv. intercostales posteriores → V. azygos / hemiazygos (via Plexus venosus vertebralis externus)"
      }
     },
     {
@@ -935,7 +1055,9 @@
       "o": "Angles of ribs 3–6",
       "i": "Tubercula posteriora C4–C6",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the neck, bends it to the same side"
+      "f": "Extends the neck, bends it to the same side",
+      "a": "A. cervicalis profunda, A. cervicalis ascendens, Rr. dorsales of the upper Aa. intercostales posteriores",
+      "v": "V. cervicalis profunda and V. vertebralis → V. brachiocephalica; V. occipitalis"
      }
     },
     {
@@ -949,7 +1071,9 @@
       "o": "Sacrum, processus spinosi of the lumbar vertebrae, lower thoracic transverse processes",
       "i": "Processus costales/transversi of lumbar and thoracic vertebrae, ribs 2–12",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the spine, bends it to the same side"
+      "f": "Extends the spine, bends it to the same side",
+      "a": "Rr. dorsales of the Aa. intercostales posteriores (Aorta thoracica) and A. subcostalis, Aa. lumbales",
+      "v": "Rr. dorsales of the Vv. intercostales posteriores → V. azygos / hemiazygos (via Plexus venosus vertebralis externus); Vv. lumbales"
      }
     },
     {
@@ -965,7 +1089,9 @@
       "o": "Processus transversi T1–T6",
       "i": "Tubercula posteriora C2–C5",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the neck, bends it to the same side"
+      "f": "Extends the neck, bends it to the same side",
+      "a": "A. cervicalis profunda, A. vertebralis, upper Aa. intercostales posteriores",
+      "v": "V. cervicalis profunda and V. vertebralis → V. brachiocephalica; V. occipitalis"
      }
     },
     {
@@ -979,7 +1105,9 @@
       "o": "Processus transversi T1–T3 and articular processes C4–C7",
       "i": "Processus mastoideus",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the head, turns and bends it to the same side"
+      "f": "Extends the head, turns and bends it to the same side",
+      "a": "A. vertebralis, A. cervicalis profunda (Truncus costocervicalis), A. occipitalis (R. descendens), A. transversa colli",
+      "v": "V. cervicalis profunda and V. vertebralis → V. brachiocephalica; V. occipitalis"
      }
     },
     {
@@ -993,7 +1121,9 @@
       "o": "Processus spinosi T10–L2",
       "i": "Processus spinosi T2–T8",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the thoracic spine (medial tract)"
+      "f": "Extends the thoracic spine (medial tract)",
+      "a": "Rr. dorsales of the Aa. intercostales posteriores (Aorta thoracica) and A. subcostalis",
+      "v": "Rr. dorsales of the Vv. intercostales posteriores → V. azygos / hemiazygos (via Plexus venosus vertebralis externus)"
      }
     },
     {
@@ -1009,7 +1139,9 @@
       "o": "Processus spinosi C6–T2",
       "i": "Processus spinosi C2–C4",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the neck"
+      "f": "Extends the neck",
+      "a": "A. cervicalis profunda, A. vertebralis",
+      "v": "V. cervicalis profunda and V. vertebralis → V. brachiocephalica; V. occipitalis"
      }
     },
     {
@@ -1023,7 +1155,9 @@
       "o": "Processus spinosi C7–T3 (inconstant)",
       "i": "Occipital bone near the protuberantia occipitalis externa",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the head"
+      "f": "Extends the head",
+      "a": "A. vertebralis, A. cervicalis profunda (Truncus costocervicalis), A. occipitalis (R. descendens), A. transversa colli",
+      "v": "V. cervicalis profunda and V. vertebralis → V. brachiocephalica; V. occipitalis"
      }
     },
     {
@@ -1037,7 +1171,9 @@
       "o": "Processus transversi T7–T12",
       "i": "Processus spinosi C6–T4 (spans 5–6 segments)",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the spine and turns it to the opposite side"
+      "f": "Extends the spine and turns it to the opposite side",
+      "a": "Rr. dorsales of the Aa. intercostales posteriores (Aorta thoracica) and A. subcostalis",
+      "v": "Rr. dorsales of the Vv. intercostales posteriores → V. azygos / hemiazygos (via Plexus venosus vertebralis externus)"
      }
     },
     {
@@ -1053,7 +1189,9 @@
       "o": "Processus transversi T1–T6",
       "i": "Processus spinosi C2–C5",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extends the neck and turns it to the opposite side"
+      "f": "Extends the neck and turns it to the opposite side",
+      "a": "A. cervicalis profunda, A. vertebralis, A. occipitalis (R. descendens)",
+      "v": "V. cervicalis profunda and V. vertebralis → V. brachiocephalica; V. occipitalis"
      }
     },
     {
@@ -1072,7 +1210,9 @@
       "o": "Sacrum, mamillary processes (lumbar), transverse processes (thoracic), articular processes C4–C7",
       "i": "Processus spinosi 2–4 segments higher, up to C2",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Stabilises the vertebrae, extends and turns the spine to the opposite side"
+      "f": "Stabilises the vertebrae, extends and turns the spine to the opposite side",
+      "a": "Segmental: A. vertebralis + A. cervicalis profunda (neck), Rr. dorsales of the Aa. intercostales posteriores (thorax), Aa. lumbales + A. iliolumbalis + Aa. sacrales laterales (lumbar/sacral)",
+      "v": "Segmental Rr. dorsales → Plexus venosus vertebralis externus → Vv. vertebrales, intercostales posteriores (azygos system), lumbales"
      }
     },
     {
@@ -1088,7 +1228,9 @@
       "o": "Processus transversi",
       "i": "Lamina and base of the spinous process 1–2 vertebrae higher",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Turn the spine to the opposite side; proprioception"
+      "f": "Turn the spine to the opposite side; proprioception",
+      "a": "Segmental Rr. dorsales of the Aa. intercostales posteriores (mainly thoracic), Aa. lumbales, A. vertebralis",
+      "v": "Plexus venosus vertebralis externus → Vv. intercostales posteriores / lumbales"
      }
     },
     {
@@ -1106,7 +1248,9 @@
       "o": "Processus spinosus of one vertebra",
       "i": "Processus spinosus of the vertebra above",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Extend the spine (mainly cervical and lumbar)"
+      "f": "Extend the spine (mainly cervical and lumbar)",
+      "a": "Segmental Rr. dorsales: A. cervicalis profunda + A. vertebralis (neck), Aa. intercostales posteriores (thorax), Aa. lumbales (lumbar)",
+      "v": "Plexus venosus vertebralis externus → V. vertebralis, Vv. intercostales posteriores, Vv. lumbales"
      }
     },
     {
@@ -1124,7 +1268,9 @@
       "o": "Processus costalis of one lumbar vertebra",
       "i": "Processus costalis of the vertebra above",
       "n": "Rr. anteriores nn. spinalium",
-      "f": "Bend the lumbar spine to the side"
+      "f": "Bend the lumbar spine to the side",
+      "a": "Aa. lumbales (Rr. dorsales)",
+      "v": "Vv. lumbales → V. lumbalis ascendens / V. cava inferior"
      }
     },
     {
@@ -1141,7 +1287,9 @@
       "o": "Processus transversi C7–T11",
       "i": "Next lower rib (breves) or the second rib below (longi)",
       "n": "Rr. posteriores nn. spinalium",
-      "f": "Elevate the ribs, bend and turn the spine"
+      "f": "Elevate the ribs, bend and turn the spine",
+      "a": "Rr. dorsales of the Aa. intercostales posteriores",
+      "v": "Vv. intercostales posteriores → V. azygos / hemiazygos"
      }
     },
     {
@@ -1155,7 +1303,9 @@
       "o": "Processus spinosus axis",
       "i": "Middle part of the linea nuchalis inferior",
       "n": "N. suboccipitalis (r. posterior C1)",
-      "f": "Extends the head and turns it to the same side"
+      "f": "Extends the head and turns it to the same side",
+      "a": "A. vertebralis (Pars atlantica), A. occipitalis (R. descendens), A. cervicalis profunda",
+      "v": "Plexus venosus suboccipitalis → V. vertebralis and V. cervicalis profunda → V. brachiocephalica"
      },
      "fix": {
       "swap": true
@@ -1172,7 +1322,9 @@
       "o": "Tuberculum posterius atlantis",
       "i": "Medial part of the linea nuchalis inferior",
       "n": "N. suboccipitalis (r. posterior C1)",
-      "f": "Extends the head"
+      "f": "Extends the head",
+      "a": "A. vertebralis (Pars atlantica), A. occipitalis (R. descendens), A. cervicalis profunda",
+      "v": "Plexus venosus suboccipitalis → V. vertebralis and V. cervicalis profunda → V. brachiocephalica"
      },
      "fix": {
       "swap": true
@@ -1189,7 +1341,9 @@
       "o": "Processus spinosus axis",
       "i": "Processus transversus atlantis",
       "n": "N. suboccipitalis (r. posterior C1)",
-      "f": "Turns atlas and head to the same side"
+      "f": "Turns atlas and head to the same side",
+      "a": "A. vertebralis (Pars atlantica), A. occipitalis (R. descendens), A. cervicalis profunda",
+      "v": "Plexus venosus suboccipitalis → V. vertebralis and V. cervicalis profunda → V. brachiocephalica"
      },
      "fix": {
       "swap": true
@@ -1206,7 +1360,9 @@
       "o": "Processus transversus atlantis",
       "i": "Lateral part of the linea nuchalis inferior",
       "n": "N. suboccipitalis (r. posterior C1)",
-      "f": "Extends the head and bends it to the same side"
+      "f": "Extends the head and bends it to the same side",
+      "a": "A. vertebralis (Pars atlantica), A. occipitalis (R. descendens), A. cervicalis profunda",
+      "v": "Plexus venosus suboccipitalis → V. vertebralis and V. cervicalis profunda → V. brachiocephalica"
      },
      "fix": {
       "swap": true
@@ -1236,7 +1392,9 @@
       "o": "Pars clavicularis: medial half of the clavicle · pars sternocostalis: sternum and costal cartilages 1–6 · pars abdominalis: rectus sheath",
       "i": "Crista tuberculi majoris humeri",
       "n": "Nn. pectorales medialis and lateralis (C5–T1)",
-      "f": "Adducts and internally rotates the arm, clavicular part flexes it; accessory inspiratory muscle"
+      "f": "Adducts and internally rotates the arm, clavicular part flexes it; accessory inspiratory muscle",
+      "a": "R. pectoralis of the A. thoracoacromialis (main), A. thoracica lateralis, Rr. perforantes of the A. thoracica interna, Aa. intercostales anteriores",
+      "v": "V. thoracoacromialis, V. thoracica lateralis → V. axillaris; Vv. thoracicae internae; V. cephalica runs in the sulcus deltoideopectoralis"
      },
      "fix": {
       "partsAs": "o"
@@ -1253,7 +1411,9 @@
       "o": "Ribs 3–5",
       "i": "Processus coracoideus",
       "n": "N. pectoralis medialis (C8–T1)",
-      "f": "Pulls the scapula forward and down; accessory inspiratory muscle"
+      "f": "Pulls the scapula forward and down; accessory inspiratory muscle",
+      "a": "R. pectoralis of the A. thoracoacromialis, A. thoracica lateralis, A. thoracica superior",
+      "v": "V. thoracoacromialis, V. thoracica lateralis → V. axillaris"
      },
      "fix": {
       "swap": true
@@ -1270,7 +1430,9 @@
       "o": "1st rib at the bone–cartilage junction",
       "i": "Lower surface of the lateral clavicle",
       "n": "N. subclavius (C5–C6)",
-      "f": "Stabilises the sternoclavicular joint, pulls the clavicle down"
+      "f": "Stabilises the sternoclavicular joint, pulls the clavicle down",
+      "a": "R. clavicularis of the A. thoracoacromialis, A. suprascapularis",
+      "v": "V. thoracoacromialis → V. axillaris; V. subclavia"
      }
     },
     {
@@ -1284,7 +1446,9 @@
       "o": "Ribs 1–9 (digitations on the outer surface)",
       "i": "Margo medialis scapulae (costal side), angulus superior and inferior",
       "n": "N. thoracicus longus (C5–C7)",
-      "f": "Pulls the scapula forward, rotates it upwards (arm above 90°), holds it against the thorax. Lesion → scapula alata"
+      "f": "Pulls the scapula forward, rotates it upwards (arm above 90°), holds it against the thorax. Lesion → scapula alata",
+      "a": "A. thoracica lateralis (upper and middle part), A. thoracodorsalis (lower part), A. thoracica superior",
+      "v": "V. thoracica lateralis, V. thoracodorsalis → V. axillaris"
      },
      "fix": {
       "swap": true
@@ -1303,7 +1467,9 @@
       "o": "Lower border of the rib above",
       "i": "Upper border of the rib below (fibres run down and forward – \"hands in pockets\")",
       "n": "Nn. intercostales",
-      "f": "Elevate the ribs – inspiration"
+      "f": "Elevate the ribs – inspiration",
+      "a": "Aa. intercostales posteriores (Aorta thoracica; 1st–2nd from the A. intercostalis suprema of the Truncus costocervicalis) and Aa. intercostales anteriores (A. thoracica interna, A. musculophrenica)",
+      "v": "Vv. intercostales posteriores → V. azygos (right) / hemiazygos (left) – the 1st → V. brachiocephalica; Vv. intercostales anteriores → V. thoracica interna"
      }
     },
     {
@@ -1319,7 +1485,9 @@
       "o": "Upper border of the rib below",
       "i": "Lower border of the rib above (fibres run down and backward)",
       "n": "Nn. intercostales",
-      "f": "Depress the ribs – expiration (parasternal part helps inspiration)"
+      "f": "Depress the ribs – expiration (parasternal part helps inspiration)",
+      "a": "Aa. intercostales posteriores and anteriores (A. thoracica interna) – the intercostal bundle runs in the Sulcus costae: Vein–Artery–Nerve from above",
+      "v": "Vv. intercostales posteriores → V. azygos / hemiazygos; Vv. intercostales anteriores → V. thoracica interna"
      }
     },
     {
@@ -1335,7 +1503,9 @@
       "o": "Upper border of the rib below",
       "i": "Lower border of the rib above (deepest layer)",
       "n": "Nn. intercostales",
-      "f": "Like the internal intercostals; the intercostal vein, artery and nerve (VAN) run between interni and intimi"
+      "f": "Like the internal intercostals; the intercostal vein, artery and nerve (VAN) run between interni and intimi",
+      "a": "Aa. intercostales posteriores and anteriores",
+      "v": "Vv. intercostales posteriores → V. azygos / hemiazygos; Vv. intercostales anteriores → V. thoracica interna"
      }
     },
     {
@@ -1349,7 +1519,9 @@
       "o": "Back of the lower sternum and processus xiphoideus",
       "i": "Costal cartilages 2–6",
       "n": "Nn. intercostales",
-      "f": "Pulls the costal cartilages down – expiration"
+      "f": "Pulls the costal cartilages down – expiration",
+      "a": "A. thoracica interna (Aa. intercostales anteriores)",
+      "v": "V. thoracica interna → V. brachiocephalica"
      }
     },
     {
@@ -1365,7 +1537,9 @@
       "o": "Pars sternalis: processus xiphoideus · pars costalis: costal cartilages 7–12 · pars lumbalis: crura on L1–L3 and ligg. arcuata",
       "i": "Centrum tendineum",
       "n": "N. phrenicus (C3–C5) – \"C3, 4, 5 keeps the diaphragm alive\"",
-      "f": "Main inspiratory muscle. Openings: V. cava T8, oesophagus T10, aorta T12"
+      "f": "Main inspiratory muscle. Openings: V. cava T8, oesophagus T10, aorta T12",
+      "a": "Aa. phrenicae inferiores (Aorta abdominalis) – main; Aa. phrenicae superiores (Aorta thoracica), A. pericardiacophrenica and A. musculophrenica (A. thoracica interna), lower Aa. intercostales posteriores",
+      "v": "Vv. phrenicae inferiores → V. cava inferior (left one also → V. suprarenalis / renalis sinistra); Vv. pericardiacophrenicae, musculophrenicae → V. thoracica interna; Vv. phrenicae superiores → V. azygos"
      }
     },
     {
@@ -1379,7 +1553,9 @@
       "o": "Crista pubica and symphysis pubica",
       "i": "Costal cartilages 5–7 and processus xiphoideus",
       "n": "Nn. intercostales T7–T11, n. subcostalis (T12)",
-      "f": "Flexes the trunk, abdominal press; tendinous intersections make the \"six-pack\""
+      "f": "Flexes the trunk, abdominal press; tendinous intersections make the \"six-pack\"",
+      "a": "A. epigastrica superior (A. thoracica interna) and A. epigastrica inferior (A. iliaca externa) – they anastomose inside the rectus sheath; lower Aa. intercostales posteriores",
+      "v": "Vv. epigastricae superiores → V. thoracica interna; Vv. epigastricae inferiores → V. iliaca externa (a cava–cava collateral pathway)"
      },
      "fix": {
       "swap": true
@@ -1396,7 +1572,9 @@
       "o": "Outer surface of ribs 5–12",
       "i": "Labium externum of the crista iliaca, lig. inguinale, aponeurosis to the linea alba",
       "n": "Nn. intercostales T5–T11, n. subcostalis, n. iliohypogastricus",
-      "f": "One side: turns the trunk to the opposite side, bends it to the same side · both: flex the trunk, abdominal press"
+      "f": "One side: turns the trunk to the opposite side, bends it to the same side · both: flex the trunk, abdominal press",
+      "a": "Lower Aa. intercostales posteriores, A. subcostalis, A. epigastrica inferior, A. circumflexa ilium profunda",
+      "v": "Vv. intercostales posteriores → azygos system; V. epigastrica inferior, V. circumflexa ilium profunda → V. iliaca externa"
      },
      "fix": {
       "zBelow": 1.0,
@@ -1414,7 +1592,9 @@
       "o": "Fascia thoracolumbalis, linea intermedia of the crista iliaca, lateral lig. inguinale",
       "i": "Lower borders of ribs 10–12, aponeurosis to the linea alba; gives the M. cremaster",
       "n": "Nn. intercostales T8–T11, n. subcostalis, nn. iliohypogastricus and ilioinguinalis",
-      "f": "One side: turns the trunk to the same side · both: flex the trunk, abdominal press"
+      "f": "One side: turns the trunk to the same side · both: flex the trunk, abdominal press",
+      "a": "A. circumflexa ilium profunda (main), lower Aa. intercostales posteriores, A. subcostalis, Aa. lumbales, A. epigastrica inferior",
+      "v": "V. circumflexa ilium profunda, V. epigastrica inferior → V. iliaca externa; Vv. lumbales, intercostales"
      }
     },
     {
@@ -1428,7 +1608,9 @@
       "o": "Inner surface of costal cartilages 7–12, fascia thoracolumbalis, labium internum of the crista iliaca, lateral lig. inguinale",
       "i": "Aponeurosis to the linea alba",
       "n": "Nn. intercostales T7–T11, n. subcostalis, nn. iliohypogastricus and ilioinguinalis",
-      "f": "Abdominal press, narrows the waist like a belt"
+      "f": "Abdominal press, narrows the waist like a belt",
+      "a": "Lower Aa. intercostales posteriores, A. subcostalis, Aa. lumbales, A. circumflexa ilium profunda, A. epigastrica superior et inferior, A. musculophrenica",
+      "v": "Corresponding veins → azygos system, Vv. lumbales, V. iliaca externa, V. thoracica interna"
      }
     },
     {
@@ -1442,7 +1624,9 @@
       "o": "Ramus superior ossis pubis, in front of rectus abdominis",
       "i": "Linea alba",
       "n": "N. subcostalis (T12)",
-      "f": "Tenses the linea alba (often absent)"
+      "f": "Tenses the linea alba (often absent)",
+      "a": "A. epigastrica inferior",
+      "v": "V. epigastrica inferior → V. iliaca externa"
      }
     },
     {
@@ -1456,7 +1640,9 @@
       "o": "Labium internum of the crista iliaca, lig. iliolumbale",
       "i": "12th rib and processus costales L1–L4",
       "n": "N. subcostalis (T12) and rr. anteriores L1–L4",
-      "f": "Bends the trunk to the side, holds the 12th rib down during inspiration"
+      "f": "Bends the trunk to the side, holds the 12th rib down during inspiration",
+      "a": "Aa. lumbales, A. subcostalis, R. lumbalis of the A. iliolumbalis",
+      "v": "Vv. lumbales → V. lumbalis ascendens / V. cava inferior; V. iliolumbalis"
      }
     },
     {
@@ -1470,7 +1656,9 @@
       "o": "Bodies and discs T12–L4, processus costales L1–L5",
       "i": "Trochanter minor (together with iliacus as M. iliopsoas)",
       "n": "Rr. musculares of the plexus lumbalis (L1–L3)",
-      "f": "Strongest hip flexor, also external rotation; bends the lumbar spine"
+      "f": "Strongest hip flexor, also external rotation; bends the lumbar spine",
+      "a": "Aa. lumbales (Aorta abdominalis), R. lumbalis of the A. iliolumbalis, A. circumflexa ilium profunda",
+      "v": "Vv. lumbales → V. cava inferior / V. lumbalis ascendens; V. iliolumbalis → V. iliaca interna"
      }
     }
    ]
@@ -1498,7 +1686,9 @@
       "o": "Lateral third of the clavicle, acromion, spina scapulae",
       "i": "Tuberositas deltoidea humeri",
       "n": "N. axillaris (C5–C6)",
-      "f": "Pars acromialis abducts the arm (15–90°), pars clavicularis flexes and rotates inwards, pars spinalis extends and rotates outwards. Fracture of the surgical neck → axillary nerve at risk"
+      "f": "Pars acromialis abducts the arm (15–90°), pars clavicularis flexes and rotates inwards, pars spinalis extends and rotates outwards. Fracture of the surgical neck → axillary nerve at risk",
+      "a": "A. circumflexa humeri posterior (main, with the N. axillaris through the quadrangular space), A. circumflexa humeri anterior, R. deltoideus of the A. thoracoacromialis, R. deltoideus of the A. profunda brachii",
+      "v": "V. circumflexa humeri posterior / anterior → V. axillaris; V. cephalica in the sulcus deltoideopectoralis"
      }
     },
     {
@@ -1512,7 +1702,9 @@
       "o": "Fossa supraspinata",
       "i": "Upper facet of the tuberculum majus",
       "n": "N. suprascapularis (C4–C6)",
-      "f": "Starts abduction (first 15°); rotator cuff. Most often torn cuff tendon (painful arc)"
+      "f": "Starts abduction (first 15°); rotator cuff. Most often torn cuff tendon (painful arc)",
+      "a": "A. suprascapularis (Truncus thyrocervicalis) – passes above the Lig. transversum scapulae superius",
+      "v": "V. suprascapularis → V. jugularis externa / V. subclavia"
      }
     },
     {
@@ -1526,7 +1718,9 @@
       "o": "Fossa infraspinata",
       "i": "Middle facet of the tuberculum majus",
       "n": "N. suprascapularis (C5–C6)",
-      "f": "External rotation; rotator cuff"
+      "f": "External rotation; rotator cuff",
+      "a": "A. suprascapularis + A. circumflexa scapulae (A. subscapularis) – they anastomose around the scapula (collateral route when the A. axillaris is blocked)",
+      "v": "V. suprascapularis → V. jugularis externa; V. circumflexa scapulae → V. subscapularis → V. axillaris"
      }
     },
     {
@@ -1540,7 +1734,9 @@
       "o": "Margo lateralis scapulae (upper part)",
       "i": "Lower facet of the tuberculum majus",
       "n": "N. axillaris (C5–C6)",
-      "f": "External rotation; rotator cuff"
+      "f": "External rotation; rotator cuff",
+      "a": "A. circumflexa scapulae, A. circumflexa humeri posterior",
+      "v": "V. circumflexa scapulae, V. circumflexa humeri posterior → V. axillaris"
      }
     },
     {
@@ -1554,7 +1750,9 @@
       "o": "Fossa subscapularis",
       "i": "Tuberculum minus",
       "n": "Nn. subscapulares (C5–C6)",
-      "f": "Internal rotation; rotator cuff"
+      "f": "Internal rotation; rotator cuff",
+      "a": "A. subscapularis, A. dorsalis scapulae, A. suprascapularis",
+      "v": "V. subscapularis → V. axillaris"
      }
     },
     {
@@ -1568,7 +1766,9 @@
       "o": "Angulus inferior scapulae",
       "i": "Crista tuberculi minoris",
       "n": "N. subscapularis inferior / n. thoracodorsalis (C5–C7)",
-      "f": "Adduction, extension and internal rotation of the arm"
+      "f": "Adduction, extension and internal rotation of the arm",
+      "a": "A. circumflexa scapulae, A. thoracodorsalis (both from the A. subscapularis)",
+      "v": "V. subscapularis → V. axillaris"
      }
     },
     {
@@ -1582,7 +1782,9 @@
       "o": "Processus coracoideus",
       "i": "Medial shaft of the humerus (middle)",
       "n": "N. musculocutaneus (C6–C7) – it pierces the muscle",
-      "f": "Flexes and adducts the arm"
+      "f": "Flexes and adducts the arm",
+      "a": "Rr. musculares of the A. axillaris / A. brachialis, A. circumflexa humeri anterior",
+      "v": "Vv. brachiales → V. axillaris"
      }
     },
     {
@@ -1597,7 +1799,9 @@
       "o": "Caput longum: tuberculum supraglenoidale · caput breve: processus coracoideus",
       "i": "Tuberositas radii and aponeurosis bicipitalis",
       "n": "N. musculocutaneus (C5–C6)",
-      "f": "Flexes the elbow, strongest supinator (elbow bent), helps flex the shoulder. Biceps reflex C5–C6"
+      "f": "Flexes the elbow, strongest supinator (elbow bent), helps flex the shoulder. Biceps reflex C5–C6",
+      "a": "Rr. musculares (R. bicipitalis) of the A. brachialis, A. circumflexa humeri anterior",
+      "v": "Vv. brachiales → V. axillaris; V. cephalica and V. basilica run superficially on both sides"
      }
     },
     {
@@ -1611,7 +1815,9 @@
       "o": "Anterior surface of the distal half of the humerus",
       "i": "Tuberositas ulnae",
       "n": "N. musculocutaneus (small lateral part: n. radialis)",
-      "f": "Pure, strongest elbow flexor"
+      "f": "Pure, strongest elbow flexor",
+      "a": "A. brachialis (Rr. musculares), A. collateralis ulnaris superior, A. recurrens radialis",
+      "v": "Vv. brachiales → V. axillaris"
      }
     },
     {
@@ -1627,7 +1833,9 @@
       "o": "Caput longum: tuberculum infraglenoidale · caput laterale: humerus above the sulcus n. radialis · caput mediale: humerus below it",
       "i": "Olecranon",
       "n": "N. radialis (C6–C8)",
-      "f": "Extends the elbow; long head also extends and adducts the arm. Triceps reflex C7"
+      "f": "Extends the elbow; long head also extends and adducts the arm. Triceps reflex C7",
+      "a": "A. profunda brachii (main, runs with the N. radialis in the Sulcus nervi radialis), A. collateralis ulnaris superior, A. circumflexa humeri posterior (Caput longum)",
+      "v": "Vv. profundae brachii → Vv. brachiales → V. axillaris"
      }
     },
     {
@@ -1641,7 +1849,9 @@
       "o": "Epicondylus lateralis humeri",
       "i": "Lateral surface of the olecranon",
       "n": "N. radialis",
-      "f": "Helps extend the elbow, tenses the joint capsule"
+      "f": "Helps extend the elbow, tenses the joint capsule",
+      "a": "A. interossea recurrens, A. collateralis media (A. profunda brachii)",
+      "v": "Vv. comitantes → Vv. interosseae / Vv. profundae brachii → Vv. brachiales"
      }
     },
     {
@@ -1656,7 +1866,9 @@
       "o": "Caput humerale: epicondylus medialis · caput ulnare: processus coronoideus ulnae",
       "i": "Lateral surface of the middle radius",
       "n": "N. medianus (C6–C7) – runs between the two heads",
-      "f": "Pronation, helps flex the elbow"
+      "f": "Pronation, helps flex the elbow",
+      "a": "A. ulnaris (A. recurrens ulnaris anterior), A. brachialis, A. radialis",
+      "v": "Vv. ulnares / radiales → Vv. brachiales"
      }
     },
     {
@@ -1670,7 +1882,9 @@
       "o": "Epicondylus medialis humeri",
       "i": "Base of the 2nd metacarpal (palmar)",
       "n": "N. medianus (C6–C7)",
-      "f": "Flexes the wrist and abducts it radially"
+      "f": "Flexes the wrist and abducts it radially",
+      "a": "Rr. musculares of the A. radialis and A. ulnaris",
+      "v": "Vv. radiales / ulnares → Vv. brachiales"
      }
     },
     {
@@ -1684,7 +1898,9 @@
       "o": "Epicondylus medialis humeri",
       "i": "Aponeurosis palmaris",
       "n": "N. medianus (C7–C8)",
-      "f": "Tenses the palmar aponeurosis, helps flex the wrist; missing in about 15 %"
+      "f": "Tenses the palmar aponeurosis, helps flex the wrist; missing in about 15 %",
+      "a": "A. ulnaris (Rr. musculares)",
+      "v": "Vv. ulnares → Vv. brachiales"
      }
     },
     {
@@ -1699,7 +1915,9 @@
       "o": "Epicondylus medialis · olecranon and posterior border of the ulna",
       "i": "Os pisiforme (→ hamulus ossis hamati, base of MC 5)",
       "n": "N. ulnaris (C7–T1)",
-      "f": "Flexes the wrist and abducts it to the ulnar side"
+      "f": "Flexes the wrist and abducts it to the ulnar side",
+      "a": "A. ulnaris (A. recurrens ulnaris posterior), A. collateralis ulnaris inferior",
+      "v": "Vv. ulnares → Vv. brachiales"
      }
     },
     {
@@ -1714,7 +1932,9 @@
       "o": "Epicondylus medialis, processus coronoideus ulnae, anterior radius",
       "i": "Middle phalanges of fingers 2–5 (split tendons)",
       "n": "N. medianus (C7–T1)",
-      "f": "Flexes the PIP joints (and MCP and wrist)"
+      "f": "Flexes the PIP joints (and MCP and wrist)",
+      "a": "A. ulnaris, A. radialis (Rr. musculares)",
+      "v": "Vv. ulnares / radiales → Vv. brachiales"
      }
     },
     {
@@ -1728,7 +1948,9 @@
       "o": "Anterior surface of the ulna and membrana interossea",
       "i": "Distal phalanges of fingers 2–5 (through the split FDS tendons)",
       "n": "Radial half (fingers 2–3): n. interosseus anterior (n. medianus) · ulnar half (4–5): n. ulnaris",
-      "f": "Flexes the DIP joints – only muscle that bends the fingertip"
+      "f": "Flexes the DIP joints – only muscle that bends the fingertip",
+      "a": "A. ulnaris, A. interossea anterior (A. interossea communis)",
+      "v": "Vv. ulnares, Vv. interosseae anteriores → Vv. brachiales"
      }
     },
     {
@@ -1742,7 +1964,9 @@
       "o": "Anterior surface of the radius and membrana interossea",
       "i": "Distal phalanx of the thumb",
       "n": "N. interosseus anterior (n. medianus, C8–T1)",
-      "f": "Flexes the thumb tip (IP joint)"
+      "f": "Flexes the thumb tip (IP joint)",
+      "a": "A. interossea anterior, A. radialis",
+      "v": "Vv. interosseae anteriores, Vv. radiales → Vv. brachiales"
      }
     },
     {
@@ -1756,7 +1980,9 @@
       "o": "Distal anterior surface of the ulna",
       "i": "Distal anterior surface of the radius",
       "n": "N. interosseus anterior (n. medianus)",
-      "f": "Main pronator"
+      "f": "Main pronator",
+      "a": "A. interossea anterior",
+      "v": "Vv. interosseae anteriores → Vv. ulnares"
      }
     },
     {
@@ -1770,7 +1996,9 @@
       "o": "Lateral supracondylar ridge of the humerus",
       "i": "Processus styloideus radii",
       "n": "N. radialis (C5–C6)",
-      "f": "Flexes the elbow in mid-position (\"beer-drinking muscle\")"
+      "f": "Flexes the elbow in mid-position (\"beer-drinking muscle\")",
+      "a": "A. recurrens radialis, A. radialis, A. collateralis radialis (A. profunda brachii)",
+      "v": "Vv. radiales → Vv. brachiales; V. cephalica superficially"
      }
     },
     {
@@ -1784,7 +2012,9 @@
       "o": "Lateral supracondylar ridge of the humerus",
       "i": "Base of the 2nd metacarpal (dorsal)",
       "n": "N. radialis (C6–C7)",
-      "f": "Extends the wrist and abducts it radially (fist clenching)"
+      "f": "Extends the wrist and abducts it radially (fist clenching)",
+      "a": "A. radialis, A. recurrens radialis, A. collateralis radialis",
+      "v": "Vv. radiales → Vv. brachiales"
      }
     },
     {
@@ -1798,7 +2028,9 @@
       "o": "Epicondylus lateralis humeri",
       "i": "Base of the 3rd metacarpal (dorsal)",
       "n": "R. profundus n. radialis (C7)",
-      "f": "Extends the wrist. Its origin is the classic site of tennis elbow"
+      "f": "Extends the wrist. Its origin is the classic site of tennis elbow",
+      "a": "A. radialis, A. recurrens radialis",
+      "v": "Vv. radiales → Vv. brachiales"
      }
     },
     {
@@ -1812,7 +2044,9 @@
       "o": "Epicondylus lateralis humeri",
       "i": "Dorsal aponeurosis of fingers 2–5",
       "n": "N. interosseus posterior (r. profundus n. radialis, C7–C8)",
-      "f": "Extends the fingers and the wrist"
+      "f": "Extends the fingers and the wrist",
+      "a": "A. interossea posterior (main), A. interossea recurrens",
+      "v": "Vv. interosseae posteriores → Vv. ulnares; superficially V. cephalica / basilica"
      }
     },
     {
@@ -1826,7 +2060,9 @@
       "o": "Epicondylus lateralis humeri",
       "i": "Dorsal aponeurosis of the little finger",
       "n": "N. interosseus posterior (r. profundus n. radialis, C7–C8)",
-      "f": "Extends the little finger"
+      "f": "Extends the little finger",
+      "a": "A. interossea posterior",
+      "v": "Vv. interosseae posteriores → Vv. ulnares"
      }
     },
     {
@@ -1841,7 +2077,9 @@
       "o": "Epicondylus lateralis · posterior border of the ulna",
       "i": "Base of the 5th metacarpal (dorsal)",
       "n": "N. interosseus posterior (r. profundus n. radialis, C7–C8)",
-      "f": "Extends the wrist and abducts it to the ulnar side"
+      "f": "Extends the wrist and abducts it to the ulnar side",
+      "a": "A. interossea posterior, A. ulnaris",
+      "v": "Vv. interosseae posteriores, Vv. ulnares → Vv. brachiales"
      }
     },
     {
@@ -1855,7 +2093,9 @@
       "o": "Epicondylus lateralis, lig. collaterale radiale and anulare, crista m. supinatoris ulnae",
       "i": "Proximal radius (around the neck and shaft)",
       "n": "R. profundus n. radialis (C6–C7) – runs through it",
-      "f": "Supination (with the elbow straight)"
+      "f": "Supination (with the elbow straight)",
+      "a": "A. recurrens radialis, A. interossea recurrens, A. interossea posterior",
+      "v": "Vv. comitantes → Vv. radiales / interosseae"
      }
     },
     {
@@ -1869,7 +2109,9 @@
       "o": "Posterior surfaces of ulna and radius, membrana interossea",
       "i": "Base of the 1st metacarpal",
       "n": "N. interosseus posterior (r. profundus n. radialis, C7–C8)",
-      "f": "Abducts the thumb, helps radial abduction of the wrist"
+      "f": "Abducts the thumb, helps radial abduction of the wrist",
+      "a": "A. interossea posterior, A. interossea anterior (distal perforating branch)",
+      "v": "Vv. interosseae → Vv. ulnares"
      }
     },
     {
@@ -1883,7 +2125,9 @@
       "o": "Posterior surface of the radius and membrana interossea",
       "i": "Proximal phalanx of the thumb",
       "n": "N. interosseus posterior (r. profundus n. radialis, C7–C8)",
-      "f": "Extends the thumb MCP joint; borders the anatomical snuffbox"
+      "f": "Extends the thumb MCP joint; borders the anatomical snuffbox",
+      "a": "A. interossea posterior, A. interossea anterior",
+      "v": "Vv. interosseae → Vv. ulnares"
      }
     },
     {
@@ -1897,7 +2141,9 @@
       "o": "Posterior surface of the ulna and membrana interossea",
       "i": "Distal phalanx of the thumb (around the tuberculum dorsale radii)",
       "n": "N. interosseus posterior (r. profundus n. radialis, C7–C8)",
-      "f": "Extends the thumb IP joint; ulnar border of the snuffbox"
+      "f": "Extends the thumb IP joint; ulnar border of the snuffbox",
+      "a": "A. interossea posterior, A. interossea anterior",
+      "v": "Vv. interosseae → Vv. ulnares"
      }
     },
     {
@@ -1911,7 +2157,9 @@
       "o": "Distal posterior surface of the ulna",
       "i": "Dorsal aponeurosis of the index finger",
       "n": "N. interosseus posterior (r. profundus n. radialis, C7–C8)",
-      "f": "Extends the index finger (pointing)"
+      "f": "Extends the index finger (pointing)",
+      "a": "A. interossea posterior, A. interossea anterior",
+      "v": "Vv. interosseae → Vv. ulnares"
      }
     },
     {
@@ -1925,7 +2173,9 @@
       "o": "Retinaculum musculorum flexorum, tuberculum ossis scaphoidei",
       "i": "Proximal phalanx of the thumb (radial sesamoid)",
       "n": "N. medianus – r. recurrens (C8–T1)",
-      "f": "Abducts the thumb. Wasting of the thenar → carpal tunnel syndrome"
+      "f": "Abducts the thumb. Wasting of the thenar → carpal tunnel syndrome",
+      "a": "R. palmaris superficialis of the A. radialis (Arcus palmaris superficialis)",
+      "v": "Vv. comitantes → Vv. radiales; dorsal veins → V. cephalica"
      }
     },
     {
@@ -1940,7 +2190,9 @@
       "o": "Caput superficiale: retinaculum flexorum · caput profundum: trapezoideum, capitatum",
       "i": "Proximal phalanx of the thumb (radial sesamoid)",
       "n": "Caput superficiale: n. medianus · caput profundum: n. ulnaris",
-      "f": "Flexes the thumb MCP joint"
+      "f": "Flexes the thumb MCP joint",
+      "a": "R. palmaris superficialis of the A. radialis, A. princeps pollicis",
+      "v": "Vv. comitantes → Vv. radiales"
      }
     },
     {
@@ -1954,7 +2206,9 @@
       "o": "Retinaculum flexorum, tuberculum ossis trapezii",
       "i": "Radial border of the 1st metacarpal",
       "n": "N. medianus – r. recurrens",
-      "f": "Opposition of the thumb"
+      "f": "Opposition of the thumb",
+      "a": "R. palmaris superficialis of the A. radialis, A. princeps pollicis",
+      "v": "Vv. comitantes → Vv. radiales"
      }
     },
     {
@@ -1969,7 +2223,9 @@
       "o": "Caput obliquum: capitatum, bases of MC 2–3 · caput transversum: palmar shaft of MC 3",
       "i": "Proximal phalanx of the thumb (ulnar sesamoid)",
       "n": "R. profundus n. ulnaris (C8–T1)",
-      "f": "Adducts the thumb. Weak → Froment sign"
+      "f": "Adducts the thumb. Weak → Froment sign",
+      "a": "Arcus palmaris profundus (A. radialis), A. princeps pollicis, Aa. metacarpales palmares",
+      "v": "Arcus venosus palmaris profundus → Vv. radiales"
      }
     },
     {
@@ -1983,7 +2239,9 @@
       "o": "Os pisiforme",
       "i": "Proximal phalanx of the little finger (ulnar side)",
       "n": "N. ulnaris – r. profundus",
-      "f": "Abducts the little finger"
+      "f": "Abducts the little finger",
+      "a": "R. palmaris profundus of the A. ulnaris, Arcus palmaris superficialis",
+      "v": "Vv. comitantes → Vv. ulnares; dorsal veins → V. basilica"
      }
     },
     {
@@ -1997,7 +2255,9 @@
       "o": "Hamulus ossis hamati, retinaculum flexorum",
       "i": "Proximal phalanx of the little finger",
       "n": "N. ulnaris – r. profundus",
-      "f": "Flexes the little finger at the MCP joint"
+      "f": "Flexes the little finger at the MCP joint",
+      "a": "R. palmaris profundus of the A. ulnaris",
+      "v": "Vv. comitantes → Vv. ulnares"
      }
     },
     {
@@ -2011,7 +2271,9 @@
       "o": "Hamulus ossis hamati, retinaculum flexorum",
       "i": "Ulnar border of the 5th metacarpal",
       "n": "N. ulnaris – r. profundus",
-      "f": "Brings the 5th metacarpal towards the thumb"
+      "f": "Brings the 5th metacarpal towards the thumb",
+      "a": "R. palmaris profundus of the A. ulnaris",
+      "v": "Vv. comitantes → Vv. ulnares"
      }
     },
     {
@@ -2025,7 +2287,9 @@
       "o": "Tendons of flexor digitorum profundus",
       "i": "Radial side of the dorsal aponeurosis of fingers 2–5",
       "n": "Lumbricals 1–2: n. medianus · 3–4: n. ulnaris",
-      "f": "Flex the MCP joints and extend the IP joints"
+      "f": "Flex the MCP joints and extend the IP joints",
+      "a": "Arcus palmaris superficialis (Aa. digitales palmares communes), Arcus palmaris profundus (Aa. metacarpales palmares), Aa. metacarpales dorsales",
+      "v": "Palmar venous arches → Vv. radiales / ulnares; Rete venosum dorsale manus"
      }
     },
     {
@@ -2039,7 +2303,9 @@
       "o": "Metacarpals 2, 4, 5 (side facing the middle finger)",
       "i": "Dorsal aponeurosis of fingers 2, 4, 5",
       "n": "R. profundus n. ulnaris",
-      "f": "Adduct the fingers (PAD), flex MCP, extend IP"
+      "f": "Adduct the fingers (PAD), flex MCP, extend IP",
+      "a": "Aa. metacarpales palmares (Arcus palmaris profundus)",
+      "v": "Vv. metacarpales palmares → Arcus venosus palmaris profundus → Vv. radiales / ulnares"
      }
     },
     {
@@ -2053,7 +2319,9 @@
       "o": "Adjacent sides of metacarpals 1–5 (two heads)",
       "i": "Proximal phalanges and dorsal aponeurosis of fingers 2–4",
       "n": "R. profundus n. ulnaris",
-      "f": "Abduct the fingers (DAB), flex MCP, extend IP"
+      "f": "Abduct the fingers (DAB), flex MCP, extend IP",
+      "a": "Aa. metacarpales dorsales and palmares (Arcus palmaris profundus, Rete carpale dorsale)",
+      "v": "Vv. metacarpales → Rete venosum dorsale manus → V. cephalica / basilica; deep palmar arch"
      }
     }
    ],
@@ -2087,7 +2355,9 @@
       "o": "Fossa iliaca",
       "i": "Trochanter minor (with psoas major as M. iliopsoas)",
       "n": "N. femoralis (L2–L4)",
-      "f": "Strongest hip flexor (as iliopsoas)"
+      "f": "Strongest hip flexor (as iliopsoas)",
+      "a": "R. iliacus of the A. iliolumbalis, A. circumflexa ilium profunda, A. obturatoria",
+      "v": "V. iliolumbalis → V. iliaca interna; V. circumflexa ilium profunda → V. iliaca externa"
      }
     },
     {
@@ -2101,7 +2371,9 @@
       "o": "Bodies and discs T12–L4, processus costales L1–L5",
       "i": "Trochanter minor",
       "n": "Rr. musculares of the plexus lumbalis (L1–L3)",
-      "f": "Flexes the hip (iliopsoas), bends the lumbar spine"
+      "f": "Flexes the hip (iliopsoas), bends the lumbar spine",
+      "a": "Aa. lumbales (Aorta abdominalis), R. lumbalis of the A. iliolumbalis, A. circumflexa ilium profunda",
+      "v": "Vv. lumbales → V. cava inferior / V. lumbalis ascendens; V. iliolumbalis → V. iliaca interna"
      }
     },
     {
@@ -2115,7 +2387,9 @@
       "o": "Posterior ilium, sacrum, coccyx, lig. sacrotuberale",
       "i": "Tuberositas glutea and tractus iliotibialis",
       "n": "N. gluteus inferior (L5–S2)",
-      "f": "Strongest hip extensor and external rotator (climbing stairs, standing up)"
+      "f": "Strongest hip extensor and external rotator (climbing stairs, standing up)",
+      "a": "A. glutea inferior (main) and A. glutea superior (A. iliaca interna), A. circumflexa femoris medialis, 1st A. perforans",
+      "v": "Vv. gluteae inferiores et superiores → V. iliaca interna"
      }
     },
     {
@@ -2129,7 +2403,9 @@
       "o": "Outer surface of the ilium between the anterior and posterior gluteal lines",
       "i": "Lateral surface of the trochanter major",
       "n": "N. gluteus superior (L4–S1)",
-      "f": "Abducts the hip and keeps the pelvis level when standing on one leg. Weak → Trendelenburg sign"
+      "f": "Abducts the hip and keeps the pelvis level when standing on one leg. Weak → Trendelenburg sign",
+      "a": "A. glutea superior (R. superficialis + R. profundus), trochanteric anastomosis",
+      "v": "Vv. gluteae superiores → V. iliaca interna"
      }
     },
     {
@@ -2143,7 +2419,9 @@
       "o": "Outer surface of the ilium between the anterior and inferior gluteal lines",
       "i": "Anterior surface of the trochanter major",
       "n": "N. gluteus superior (L4–S1)",
-      "f": "Abducts and internally rotates the hip, stabilises the pelvis"
+      "f": "Abducts and internally rotates the hip, stabilises the pelvis",
+      "a": "A. glutea superior (R. profundus), A. circumflexa femoris lateralis",
+      "v": "Vv. gluteae superiores → V. iliaca interna"
      }
     },
     {
@@ -2157,7 +2435,9 @@
       "o": "Spina iliaca anterior superior",
       "i": "Tractus iliotibialis → tuberculum of the lateral tibia (Gerdy)",
       "n": "N. gluteus superior (L4–S1)",
-      "f": "Flexes, abducts and internally rotates the hip; tenses the iliotibial tract"
+      "f": "Flexes, abducts and internally rotates the hip; tenses the iliotibial tract",
+      "a": "A. glutea superior, R. ascendens of the A. circumflexa femoris lateralis",
+      "v": "V. glutea superior → V. iliaca interna; V. circumflexa femoris lateralis → V. profunda femoris"
      }
     },
     {
@@ -2171,7 +2451,9 @@
       "o": "Anterior (pelvic) surface of the sacrum",
       "i": "Tip of the trochanter major",
       "n": "N. musculi piriformis (plexus sacralis, S1–S2)",
-      "f": "External rotation and abduction; divides the greater sciatic foramen into supra- and infrapiriform foramen"
+      "f": "External rotation and abduction; divides the greater sciatic foramen into supra- and infrapiriform foramen",
+      "a": "A. glutea superior, A. glutea inferior, Aa. sacrales laterales",
+      "v": "Vv. gluteae → V. iliaca interna"
      }
     },
     {
@@ -2187,7 +2469,9 @@
       "o": "Inner surface of the membrana obturatoria and the bone around it",
       "i": "Fossa trochanterica",
       "n": "N. musculi obturatorii interni (L5–S2)",
-      "f": "External rotation; leaves the pelvis through the lesser sciatic foramen"
+      "f": "External rotation; leaves the pelvis through the lesser sciatic foramen",
+      "a": "A. pudenda interna, A. obturatoria, A. glutea inferior",
+      "v": "Vv. pudendae internae, Vv. obturatoriae → V. iliaca interna"
      }
     },
     {
@@ -2201,7 +2485,9 @@
       "o": "Spina ischiadica",
       "i": "With the obturator internus tendon to the fossa trochanterica",
       "n": "N. musculi obturatorii interni",
-      "f": "External rotation"
+      "f": "External rotation",
+      "a": "A. glutea inferior, A. pudenda interna",
+      "v": "Vv. gluteae inferiores, V. pudenda interna → V. iliaca interna"
      }
     },
     {
@@ -2215,7 +2501,9 @@
       "o": "Tuber ischiadicum",
       "i": "With the obturator internus tendon to the fossa trochanterica",
       "n": "N. musculi quadrati femoris",
-      "f": "External rotation"
+      "f": "External rotation",
+      "a": "A. circumflexa femoris medialis, A. glutea inferior",
+      "v": "V. circumflexa femoris medialis → V. profunda femoris; Vv. gluteae inferiores"
      }
     },
     {
@@ -2229,7 +2517,9 @@
       "o": "Lateral border of the tuber ischiadicum",
       "i": "Crista intertrochanterica",
       "n": "N. musculi quadrati femoris (L4–S1)",
-      "f": "External rotation and adduction"
+      "f": "External rotation and adduction",
+      "a": "A. circumflexa femoris medialis, A. glutea inferior",
+      "v": "V. circumflexa femoris medialis → V. profunda femoris / V. femoralis"
      }
     },
     {
@@ -2245,7 +2535,9 @@
       "o": "Outer surface of the membrana obturatoria and the bone around it",
       "i": "Fossa trochanterica",
       "n": "N. obturatorius (L3–L4)",
-      "f": "External rotation and adduction"
+      "f": "External rotation and adduction",
+      "a": "A. obturatoria, A. circumflexa femoris medialis",
+      "v": "V. obturatoria → V. iliaca interna"
      }
     },
     {
@@ -2259,7 +2551,9 @@
       "o": "Spina iliaca anterior superior",
       "i": "Pes anserinus superficialis (medial tibia)",
       "n": "N. femoralis (L2–L4)",
-      "f": "Flexes, abducts and externally rotates the hip; flexes the knee (tailor’s position)"
+      "f": "Flexes, abducts and externally rotates the hip; flexes the knee (tailor’s position)",
+      "a": "Rr. musculares of the A. femoralis, A. descendens genus",
+      "v": "Vv. comitantes → V. femoralis (the V. saphena magna runs just behind it at the knee)"
      }
     },
     {
@@ -2273,7 +2567,9 @@
       "o": "Spina iliaca anterior inferior and upper rim of the acetabulum",
       "i": "Tuberositas tibiae via the patella and lig. patellae",
       "n": "N. femoralis (L2–L4)",
-      "f": "Extends the knee and flexes the hip (only two-joint head of the quadriceps). Patellar reflex L3–L4"
+      "f": "Extends the knee and flexes the hip (only two-joint head of the quadriceps). Patellar reflex L3–L4",
+      "a": "R. descendens of the A. circumflexa femoris lateralis, A. profunda femoris",
+      "v": "V. circumflexa femoris lateralis → V. profunda femoris → V. femoralis"
      }
     },
     {
@@ -2287,7 +2583,9 @@
       "o": "Trochanter major, labium laterale lineae asperae",
       "i": "Tuberositas tibiae via patella and lig. patellae, lateral retinaculum",
       "n": "N. femoralis (L2–L4)",
-      "f": "Extends the knee"
+      "f": "Extends the knee",
+      "a": "R. descendens of the A. circumflexa femoris lateralis (main), Aa. perforantes",
+      "v": "V. circumflexa femoris lateralis → V. profunda femoris → V. femoralis"
      }
     },
     {
@@ -2301,7 +2599,9 @@
       "o": "Linea intertrochanterica, labium mediale lineae asperae",
       "i": "Tuberositas tibiae via patella and lig. patellae, medial retinaculum",
       "n": "N. femoralis (L2–L4)",
-      "f": "Extends the knee, keeps the patella from slipping laterally"
+      "f": "Extends the knee, keeps the patella from slipping laterally",
+      "a": "A. femoralis (Rr. musculares), A. profunda femoris, A. descendens genus",
+      "v": "V. femoralis, V. profunda femoris"
      }
     },
     {
@@ -2315,7 +2615,9 @@
       "o": "Anterior and lateral surface of the femoral shaft",
       "i": "Tuberositas tibiae via patella and lig. patellae",
       "n": "N. femoralis (L2–L4)",
-      "f": "Extends the knee"
+      "f": "Extends the knee",
+      "a": "A. circumflexa femoris lateralis, A. profunda femoris",
+      "v": "V. profunda femoris → V. femoralis"
      }
     },
     {
@@ -2329,7 +2631,9 @@
       "o": "Pecten ossis pubis",
       "i": "Linea pectinea femoris",
       "n": "N. femoralis (± n. obturatorius)",
-      "f": "Adducts and flexes the hip"
+      "f": "Adducts and flexes the hip",
+      "a": "A. circumflexa femoris medialis, A. obturatoria, A. femoralis",
+      "v": "V. femoralis, V. obturatoria → V. iliaca interna"
      }
     },
     {
@@ -2343,7 +2647,9 @@
       "o": "Ramus superior ossis pubis, below the crista pubica",
       "i": "Middle third of the labium mediale lineae asperae",
       "n": "N. obturatorius (L2–L4)",
-      "f": "Adducts and flexes the hip"
+      "f": "Adducts and flexes the hip",
+      "a": "A. profunda femoris, A. circumflexa femoris medialis, A. obturatoria",
+      "v": "V. profunda femoris → V. femoralis; V. obturatoria"
      }
     },
     {
@@ -2357,7 +2663,9 @@
       "o": "Ramus inferior ossis pubis",
       "i": "Upper third of the linea aspera",
       "n": "N. obturatorius (L2–L4)",
-      "f": "Adducts the hip"
+      "f": "Adducts the hip",
+      "a": "A. profunda femoris, A. circumflexa femoris medialis, A. obturatoria",
+      "v": "V. profunda femoris → V. femoralis; V. obturatoria"
      }
     },
     {
@@ -2372,7 +2680,9 @@
       "o": "Ramus inferior ossis pubis, ramus ossis ischii, tuber ischiadicum",
       "i": "Linea aspera and tuberculum adductorium",
       "n": "N. obturatorius + tibial part of the n. ischiadicus (L2–L5)",
-      "f": "Strongest adductor, also extends the hip; the hiatus adductorius lets the femoral vessels into the popliteal fossa"
+      "f": "Strongest adductor, also extends the hip; the hiatus adductorius lets the femoral vessels into the popliteal fossa",
+      "a": "Aa. perforantes (A. profunda femoris), A. obturatoria, A. circumflexa femoris medialis, A. descendens genus, A. poplitea",
+      "v": "Vv. perforantes → V. profunda femoris → V. femoralis; V. obturatoria"
      }
     },
     {
@@ -2386,7 +2696,9 @@
       "o": "Ramus inferior ossis pubis",
       "i": "Pes anserinus superficialis (medial tibia)",
       "n": "N. obturatorius (L2–L4)",
-      "f": "Adducts the hip, flexes and internally rotates the knee"
+      "f": "Adducts the hip, flexes and internally rotates the knee",
+      "a": "A. circumflexa femoris medialis / A. profunda femoris (main pedicle, about 8–10 cm below the pubis), A. obturatoria",
+      "v": "Vv. comitantes → V. profunda femoris"
      }
     },
     {
@@ -2401,7 +2713,9 @@
       "o": "Caput longum: tuber ischiadicum · caput breve: labium laterale lineae asperae",
       "i": "Caput fibulae",
       "n": "Caput longum: n. tibialis part · caput breve: n. fibularis communis part of the n. ischiadicus",
-      "f": "Flexes and externally rotates the knee; long head extends the hip"
+      "f": "Flexes and externally rotates the knee; long head extends the hip",
+      "a": "Aa. perforantes (A. profunda femoris), A. glutea inferior, A. circumflexa femoris medialis, A. poplitea (Caput breve)",
+      "v": "Vv. perforantes → V. profunda femoris; V. poplitea"
      }
     },
     {
@@ -2415,7 +2729,9 @@
       "o": "Tuber ischiadicum",
       "i": "Pes anserinus superficialis (medial tibia)",
       "n": "N. tibialis part of the n. ischiadicus (L5–S2)",
-      "f": "Extends the hip, flexes and internally rotates the knee"
+      "f": "Extends the hip, flexes and internally rotates the knee",
+      "a": "Aa. perforantes (A. profunda femoris), A. glutea inferior, A. circumflexa femoris medialis, A. poplitea",
+      "v": "Vv. perforantes → V. profunda femoris; V. poplitea"
      }
     },
     {
@@ -2429,7 +2745,9 @@
       "o": "Tuber ischiadicum",
       "i": "Posterior medial condyle of the tibia (pes anserinus profundus), lig. popliteum obliquum",
       "n": "N. tibialis part of the n. ischiadicus (L5–S2)",
-      "f": "Extends the hip, flexes and internally rotates the knee"
+      "f": "Extends the hip, flexes and internally rotates the knee",
+      "a": "Aa. perforantes (A. profunda femoris), A. circumflexa femoris medialis, A. poplitea",
+      "v": "Vv. perforantes → V. profunda femoris; V. poplitea"
      }
     },
     {
@@ -2443,7 +2761,9 @@
       "o": "Lateral surface of the tibia, membrana interossea",
       "i": "Os cuneiforme mediale and base of MT 1 (plantar)",
       "n": "N. fibularis profundus (L4–L5)",
-      "f": "Dorsiflexion and inversion (supination). Paralysis → foot drop, steppage gait"
+      "f": "Dorsiflexion and inversion (supination). Paralysis → foot drop, steppage gait",
+      "a": "A. tibialis anterior (+ A. recurrens tibialis anterior)",
+      "v": "Vv. tibiales anteriores → V. poplitea"
      }
     },
     {
@@ -2457,7 +2777,9 @@
       "o": "Condylus lateralis tibiae, fibula, membrana interossea",
       "i": "Dorsal aponeurosis of toes 2–5",
       "n": "N. fibularis profundus (L4–L5)",
-      "f": "Extends the toes, dorsiflexion and eversion"
+      "f": "Extends the toes, dorsiflexion and eversion",
+      "a": "A. tibialis anterior",
+      "v": "Vv. tibiales anteriores → V. poplitea"
      }
     },
     {
@@ -2471,7 +2793,9 @@
       "o": "Medial surface of the fibula, membrana interossea",
       "i": "Distal phalanx of the big toe",
       "n": "N. fibularis profundus (L4–L5)",
-      "f": "Extends the big toe, dorsiflexion. Weak big-toe extension → L5 root"
+      "f": "Extends the big toe, dorsiflexion. Weak big-toe extension → L5 root",
+      "a": "A. tibialis anterior, R. perforans of the A. fibularis",
+      "v": "Vv. tibiales anteriores → V. poplitea"
      }
     },
     {
@@ -2487,7 +2811,9 @@
       "o": "Distal anterior fibula",
       "i": "Base of MT 5 (dorsal)",
       "n": "N. fibularis profundus (L4–L5)",
-      "f": "Dorsiflexion and eversion"
+      "f": "Dorsiflexion and eversion",
+      "a": "A. tibialis anterior, R. perforans of the A. fibularis",
+      "v": "Vv. tibiales anteriores → V. poplitea"
      }
     },
     {
@@ -2503,7 +2829,9 @@
       "o": "Caput fibulae and proximal lateral fibula",
       "i": "Os cuneiforme mediale and base of MT 1 (crosses the sole)",
       "n": "N. fibularis superficialis (L5–S1)",
-      "f": "Eversion (pronation), plantar flexion, supports the transverse arch"
+      "f": "Eversion (pronation), plantar flexion, supports the transverse arch",
+      "a": "A. fibularis (Rr. musculares through the septum), A. tibialis anterior, R. circumflexus fibularis – the lateral compartment has no artery of its own",
+      "v": "Vv. fibulares → Vv. tibiales posteriores → V. poplitea"
      }
     },
     {
@@ -2519,7 +2847,9 @@
       "o": "Distal lateral fibula",
       "i": "Tuberositas ossis metatarsi quinti",
       "n": "N. fibularis superficialis (L5–S1)",
-      "f": "Eversion and plantar flexion"
+      "f": "Eversion and plantar flexion",
+      "a": "A. fibularis, A. tibialis anterior",
+      "v": "Vv. fibulares → Vv. tibiales posteriores → V. poplitea"
      }
     },
     {
@@ -2534,7 +2864,9 @@
       "o": "Caput mediale: condylus medialis femoris · caput laterale: condylus lateralis femoris",
       "i": "Tuber calcanei via the tendo calcaneus (Achilles)",
       "n": "N. tibialis (S1–S2)",
-      "f": "Plantar flexion, flexes the knee. Achilles reflex S1"
+      "f": "Plantar flexion, flexes the knee. Achilles reflex S1",
+      "a": "Aa. surales (A. poplitea) – one for each head",
+      "v": "Vv. surales (gastrocnemius veins) → V. poplitea"
      }
     },
     {
@@ -2548,7 +2880,9 @@
       "o": "Caput and posterior fibula, linea musculi solei tibiae, arcus tendineus",
       "i": "Tuber calcanei via the tendo calcaneus",
       "n": "N. tibialis (S1–S2)",
-      "f": "Plantar flexion, keeps you upright when standing; muscle pump for the veins"
+      "f": "Plantar flexion, keeps you upright when standing; muscle pump for the veins",
+      "a": "Aa. surales (A. poplitea), A. tibialis posterior, A. fibularis",
+      "v": "Venous sinuses inside the soleus → Vv. tibiales posteriores / fibulares → V. poplitea (calf muscle pump; common start of DVT)"
      }
     },
     {
@@ -2562,7 +2896,9 @@
       "o": "Femur above the condylus lateralis",
       "i": "Tuber calcanei (medial to the Achilles tendon)",
       "n": "N. tibialis",
-      "f": "Weak plantar flexion and knee flexion"
+      "f": "Weak plantar flexion and knee flexion",
+      "a": "Aa. surales, A. poplitea",
+      "v": "V. poplitea"
      }
     },
     {
@@ -2576,7 +2912,9 @@
       "o": "Condylus lateralis femoris, lateral meniscus",
       "i": "Posterior tibia above the linea musculi solei",
       "n": "N. tibialis",
-      "f": "\"Unlocks\" the extended knee by rotating the tibia inwards"
+      "f": "\"Unlocks\" the extended knee by rotating the tibia inwards",
+      "a": "A. inferior medialis et lateralis genus, A. poplitea, A. tibialis posterior",
+      "v": "Vv. comitantes → V. poplitea"
      }
     },
     {
@@ -2590,7 +2928,9 @@
       "o": "Membrana interossea, posterior tibia and fibula",
       "i": "Tuberositas ossis navicularis, cuneiforms, bases of MT 2–4",
       "n": "N. tibialis (L4–L5)",
-      "f": "Inversion and plantar flexion; holds up the longitudinal arch"
+      "f": "Inversion and plantar flexion; holds up the longitudinal arch",
+      "a": "A. tibialis posterior, A. fibularis",
+      "v": "Vv. tibiales posteriores → V. poplitea"
      }
     },
     {
@@ -2604,7 +2944,9 @@
       "o": "Posterior surface of the tibia",
       "i": "Distal phalanges of toes 2–5",
       "n": "N. tibialis",
-      "f": "Flexes the toes, plantar flexion and inversion"
+      "f": "Flexes the toes, plantar flexion and inversion",
+      "a": "A. tibialis posterior",
+      "v": "Vv. tibiales posteriores → V. poplitea"
      }
     },
     {
@@ -2618,7 +2960,9 @@
       "o": "Posterior surface of the fibula, membrana interossea",
       "i": "Distal phalanx of the big toe",
       "n": "N. tibialis",
-      "f": "Flexes the big toe – push-off when walking"
+      "f": "Flexes the big toe – push-off when walking",
+      "a": "A. fibularis (main), A. tibialis posterior",
+      "v": "Vv. fibulares → Vv. tibiales posteriores → V. poplitea"
      }
     },
     {
@@ -2632,7 +2976,9 @@
       "o": "Dorsal surface of the calcaneus",
       "i": "Dorsal aponeurosis of toes 2–4",
       "n": "N. fibularis profundus (L4–L5)",
-      "f": "Extends toes 2–4"
+      "f": "Extends toes 2–4",
+      "a": "A. dorsalis pedis (A. tarsalis lateralis), A. arcuata, R. perforans of the A. fibularis",
+      "v": "Vv. dorsales pedis → Vv. tibiales anteriores; Arcus venosus dorsalis pedis → V. saphena magna / parva"
      }
     },
     {
@@ -2646,7 +2992,9 @@
       "o": "Dorsal surface of the calcaneus",
       "i": "Proximal phalanx of the big toe",
       "n": "N. fibularis profundus (L4–L5)",
-      "f": "Extends the big toe at the MTP joint"
+      "f": "Extends the big toe at the MTP joint",
+      "a": "A. dorsalis pedis (A. tarsalis lateralis)",
+      "v": "Vv. dorsales pedis → Vv. tibiales anteriores"
      }
     },
     {
@@ -2660,7 +3008,9 @@
       "o": "Processus medialis tuberis calcanei, retinaculum flexorum",
       "i": "Proximal phalanx of the big toe (medial sesamoid)",
       "n": "N. plantaris medialis",
-      "f": "Abducts and flexes the big toe, supports the medial arch"
+      "f": "Abducts and flexes the big toe, supports the medial arch",
+      "a": "A. plantaris medialis",
+      "v": "Vv. plantares mediales → Vv. tibiales posteriores"
      }
     },
     {
@@ -2675,7 +3025,9 @@
       "o": "Plantar surface of the cuboid and cuneiforms",
       "i": "Proximal phalanx of the big toe (both sesamoids)",
       "n": "Caput mediale: n. plantaris medialis · caput laterale: n. plantaris lateralis",
-      "f": "Flexes the big toe at the MTP joint"
+      "f": "Flexes the big toe at the MTP joint",
+      "a": "A. plantaris medialis, A. metatarsea plantaris I",
+      "v": "Vv. plantares mediales → Vv. tibiales posteriores"
      }
     },
     {
@@ -2690,7 +3042,9 @@
       "o": "Caput obliquum: bases of MT 2–4, cuboid · caput transversum: MTP joint capsules 3–5",
       "i": "Proximal phalanx of the big toe (lateral sesamoid)",
       "n": "N. plantaris lateralis – r. profundus",
-      "f": "Adducts the big toe, supports the transverse arch"
+      "f": "Adducts the big toe, supports the transverse arch",
+      "a": "Arcus plantaris profundus (A. plantaris lateralis), Aa. metatarseae plantares, A. plantaris medialis",
+      "v": "Arcus venosus plantaris → Vv. plantares laterales → Vv. tibiales posteriores"
      }
     },
     {
@@ -2704,7 +3058,9 @@
       "o": "Tuber calcanei, aponeurosis plantaris",
       "i": "Middle phalanges of toes 2–5",
       "n": "N. plantaris medialis",
-      "f": "Flexes the PIP joints of the toes"
+      "f": "Flexes the PIP joints of the toes",
+      "a": "A. plantaris medialis, A. plantaris lateralis",
+      "v": "Vv. plantares → Vv. tibiales posteriores"
      }
     },
     {
@@ -2718,7 +3074,9 @@
       "o": "Plantar surface of the calcaneus (two heads)",
       "i": "Lateral border of the flexor digitorum longus tendon",
       "n": "N. plantaris lateralis",
-      "f": "Straightens the pull of flexor digitorum longus"
+      "f": "Straightens the pull of flexor digitorum longus",
+      "a": "A. plantaris lateralis, A. plantaris medialis",
+      "v": "Vv. plantares laterales → Vv. tibiales posteriores"
      }
     },
     {
@@ -2734,7 +3092,9 @@
       "o": "Tuber calcanei",
       "i": "Proximal phalanx of the 5th toe (lateral)",
       "n": "N. plantaris lateralis",
-      "f": "Abducts and flexes the 5th toe, supports the lateral arch"
+      "f": "Abducts and flexes the 5th toe, supports the lateral arch",
+      "a": "A. plantaris lateralis",
+      "v": "Vv. plantares laterales → Vv. tibiales posteriores"
      }
     },
     {
@@ -2750,7 +3110,9 @@
       "o": "Base of MT 5, lig. plantare longum",
       "i": "Proximal phalanx of the 5th toe",
       "n": "N. plantaris lateralis",
-      "f": "Flexes the 5th toe at the MTP joint"
+      "f": "Flexes the 5th toe at the MTP joint",
+      "a": "A. plantaris lateralis (A. digitalis plantaris digiti minimi)",
+      "v": "Vv. plantares laterales → Vv. tibiales posteriores"
      }
     },
     {
@@ -2766,7 +3128,9 @@
       "o": "Tendons of flexor digitorum longus",
       "i": "Medial side of the dorsal aponeurosis of toes 2–5",
       "n": "1st: n. plantaris medialis · 2nd–4th: n. plantaris lateralis",
-      "f": "Flex the MTP joints, extend the IP joints"
+      "f": "Flex the MTP joints, extend the IP joints",
+      "a": "Arcus plantaris (Aa. metatarseae plantares), A. plantaris medialis, Aa. digitales plantares",
+      "v": "Vv. plantares → Vv. tibiales posteriores"
      }
     },
     {
@@ -2780,7 +3144,9 @@
       "o": "Medial side of MT 3–5",
       "i": "Proximal phalanges of toes 3–5 (medial)",
       "n": "N. plantaris lateralis – r. profundus",
-      "f": "Adduct toes 3–5 towards the 2nd toe"
+      "f": "Adduct toes 3–5 towards the 2nd toe",
+      "a": "Arcus plantaris, Aa. metatarseae plantares",
+      "v": "Arcus venosus plantaris → Vv. plantares laterales → Vv. tibiales posteriores"
      }
     },
     {
@@ -2796,7 +3162,9 @@
       "o": "Adjacent sides of MT 1–5 (two heads)",
       "i": "Proximal phalanges of toes 2–4",
       "n": "N. plantaris lateralis – r. profundus",
-      "f": "Abduct the toes away from the axis of the 2nd toe"
+      "f": "Abduct the toes away from the axis of the 2nd toe",
+      "a": "Aa. metatarseae dorsales (A. arcuata) and Aa. metatarseae plantares",
+      "v": "Vv. metatarseae → Arcus venosus dorsalis pedis / plantaris"
      }
     }
    ],

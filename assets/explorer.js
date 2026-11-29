@@ -219,7 +219,8 @@ function boxOf(sis, sideFirst = true) {
 const card = $('#bxCard');
 function infoOf(t, i) {
   if (t === 'g') { const g = GROUPS[i]; return g.info || g.kids.map((k) => STRUCTS[k].info).find(Boolean) || null; }
-  return STRUCTS[i].info || null;
+  const st = STRUCTS[i];
+  return st.info || (st.g >= 0 ? infoOf('g', st.g) : null);
 }
 function row(k, v) { return v ? `<div class="bx-row"><b>${k}</b><span>${esc(v)}</span></div>` : ''; }
 function showCard() {
@@ -240,8 +241,9 @@ function showCard() {
   h += `<div class="bx-sec">`;
   if (info.a) h += `<p class="bx-a">${esc(info.a)}</p>`;
   h += row('Origo', info.o) + row('Insertio', info.i) + row('Innervatio', info.n) + row('Functio', info.f);
+  if (info.ar || info.ve) h += `<div class="bx-vessels">${row('🔴 Arteria', info.ar)}${row('🔵 Vena', info.ve)}</div>`;
   if (info.x) for (const [k, v] of Object.entries(info.x)) h += row(k, v);
-  if (!info.a && !info.o && !info.f) h += `<p class="bx-a muted">No notes yet for this structure – the name and position are what to learn here.</p>`;
+  if (!info.a && !info.o && !info.f && !info.ar) h += `<p class="bx-a muted">No notes yet for this structure – the name and position are what to learn here.</p>`;
   h += `</div>`;
   if (info.k?.length) h += `<div class="bx-clin"><div class="bx-clin-h">🩺 Clinical – must know</div><ul>${info.k.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if (info.h) h += `<div class="bx-hook">💡 ${esc(info.h)}</div>`;

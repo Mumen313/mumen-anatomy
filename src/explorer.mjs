@@ -84,6 +84,7 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   const m3d = await readJ('muscles3d.json', { regions: [] });
   const facts = await readJ('facts.json', {});
   const clin = await readJ('explorer/clinical.json', {});
+  const extra = await readJ('explorer/muscles-extra.json', {});
 
   // English → Latin from TA2
   const ta = new Map();
@@ -147,7 +148,7 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   for (const [i, s] of structs.entries()) if (s.parent) {
     const k = s.parent.la;
     if (!groups.has(k)) groups.set(k, { la: s.parent.la, en: s.parent.en, kids: [], game: s.game });
-    groups.get(k).kids.push(i);
+    const gg = groups.get(k); gg.kids.push(i); if (!gg.game && s.game) gg.game = s.game;
   }
 
   for (const [k, g] of [...groups]) if (g.kids.length < 2) { for (const i of g.kids) { structs[i].parent = null; structs[i].game = g.game ? { la: g.game.la, region: g.game.region, info: g.game.info } : structs[i].game; } groups.delete(k); }
@@ -156,17 +157,19 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   const clinKeys = new Map(Object.entries(clin).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [normKey(k), { v, k, used: false }]));
   const factsN = new Map(Object.entries(facts).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [normKey(k), v]));
   const findClin = (...names) => { for (const n of names) { const h = n && clinKeys.get(normKey(n)); if (h) { h.used = true; return h.v; } } return null; };
+  const extraN = new Map(Object.entries(extra).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [normKey(k), { v, k, used: false }]));
+  const findExtra = (...names) => { for (const n of names) { const h = n && extraN.get(normKey(n)); if (h) { h.used = true; return h.v; } } return null; };
   const findFact = (...names) => { for (const n of names) { const h = n && factsN.get(normKey(n)); if (h) return h; } return null; };
   const infoFor = (o) => {
     const c = findClin(o.la, o.en, o.game?.la);
     const f = findFact(o.la, o.game?.la);
-    const g = o.game?.info || null;
+    const g = o.game?.info || findExtra(o.la, o.en) || null;
     const out = {};
-    if (g) Object.assign(out, { o: g.o, i: g.i, n: g.n, f: g.f });
+    if (g) for (const [from, to] of [['o', 'o'], ['i', 'i'], ['n', 'n'], ['f', 'f'], ['a', 'ar'], ['v', 've']]) if (g[from]) out[to] = g[from];
     if (c?.a) out.a = c.a;
     else if (f?.c && !g) out.a = f.c;
     if (!out.f && f?.f) out.f = f.f;
-    const k = c?.k?.length ? c.k : f?.k ? [f.k] : []; // own notes win; otherwise the learning-card clinic line
+    const k = c?.k?.length ? c.k : g?.k?.length ? g.k : f?.k ? [f.k] : []; // own notes win; otherwise the learning-card clinic line
     if (k.length) out.k = k;
     if (c?.h) out.h = c.h;
     if (c?.x) out.x = c.x; // extra rows e.g. blood supply
@@ -180,6 +183,7 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
     out.structs.push({ la: s.la, en: s.en, kind: s.kind, layer: s.layer, region: s.region, g: s.parent ? [...groups.keys()].indexOf(s.parent.la) : -1, info: pin || part || null, game: s.game && !s.parent ? s.game.region : null });
   }
   for (const g of groups.values()) out.groups.push({ la: g.la, en: g.en, kids: g.kids, info: infoFor({ la: g.la, en: g.en, game: g.game }), game: g.game?.region || null });
+  for (const { k, used } of extraN.values()) if (!used) warn(`explorer: muscles-extra entry "${k}" matches no structure`);
   for (const { k, used } of clinKeys.values()) if (!used) warn(`explorer: clinical note "${k}" matches no structure`);
 
   // ---------- binaries ----------

@@ -207,7 +207,7 @@ function info(st, full = true) {
   const i = st.info || {};
   const row = (k, v) => (v ? `<div><b>${k}</b> ${esc(v)}</div>` : '');
   const legend = st.marks?.length ? '<div class="m3-legend"><span class="o"></span>Origo <span class="e"></span>Insertio on the bone</div>' : '';
-  card.innerHTML = legend + `<div class="m3-la">${esc(short(st.la))}</div><div class="m3-en">${esc(st.en || '')}</div>${full ? row('Origo', i.o) + row('Insertio', i.i) + row('Innervatio', i.n) + row('Functio', i.f) : ''}`;
+  card.innerHTML = legend + `<div class="m3-la">${esc(short(st.la))}</div><div class="m3-en">${esc(st.en || '')}</div>${full ? row('Origo', i.o) + row('Insertio', i.i) + row('Innervatio', i.n) + row('Functio', i.f) + row('Arteria', i.a) + row('Vena', i.v) : ''}`;
   card.hidden = false;
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
