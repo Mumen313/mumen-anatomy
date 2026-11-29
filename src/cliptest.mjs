@@ -69,6 +69,7 @@ const BL_RULES = [
   [/pharyn|larynx|laryng|constrictor|thyroidea superior/, 'pharynx'],
   [/foramen jugulare|meatus acusticus|lamina cribrosa|canalis opticus|sinus (sagittalis|transversus|sigmoideus|rectus)/, 'cranial'],
   [/occipitofrontalis|venter frontalis|venter occipitalis|galea|orbicularis|zygomaticus|risorius|depressor|levator (labii|anguli)|mentalis|nasalis|procerus|corrugator|platysma|facialis|angularis|temporalis superficialis|supratrochlear|auricular/, 'face'],
+  [/ansae cervicalis|ansa cervicalis|thyrohyoideus|geniohyoideus r|occipitalis minor|auricularis magnus|transversus colli|supraclavicular|punctum nervosum/, 'antneck'],
   [/suboccipital|rectus capitis|obliquus capitis|semispinalis|splenius|vertebralis.*trigon|trigonum suboccipitale/, 'postneck'],
   [/subclavia|vertebralis|thyrocervical|costocervical|thoracica interna|scalen|phrenicus|brachiocephalic|vena cava superior|arcus aortae|ductus thoracicus|interscalen|antescalen|thyroidea inferior/, 'root'],
   [/plexus brachialis|truncus (superior|medius|inferior)$|fasciculus|radix|musculocutaneus|medianus|ulnaris|radialis|thoracodorsal|subscapularis superior|subscapularis inferior|pectoralis (lateralis|medialis)$|nervus thoracicus longus|dorsalis scapulae|suprascapularis|subclavius|cutaneus (brachii|antebrachii)|axillaris$|arteria axillaris|thoracoacromial|thoracica (superior|lateralis)|subscapularis$|^c[5-8]$|^t1$/, 'plexus'],
