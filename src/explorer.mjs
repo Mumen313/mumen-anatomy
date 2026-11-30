@@ -255,7 +255,9 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
     L.push({ name, bytes: off, meshes });
   }
   const index = { gbox: cat.bbox, layers: L, ...out };
-  await writeFile(path.join(outDir, 'explore', 'data', 'index.json'), JSON.stringify(index));
+  const indexJson = JSON.stringify(index);
+  await writeFile(path.join(outDir, 'explore', 'data', 'index.json'), indexJson);
+  const ver = (await import('node:crypto')).createHash('sha1').update(indexJson).update(String(L.map((l) => l.bytes))).update(await readFile(path.join(root, 'assets', 'explorer.js'))).digest('hex').slice(0, 10);
   const withClin = out.structs.filter((s) => s.info?.k).length + out.groups.filter((g) => g.info?.k).length;
-  return { structures: out.structs.length, groups: out.groups.length, withClin, bytes: L.reduce((n, l) => n + l.bytes, 0), layers: L.map((l) => ({ name: l.name, bytes: l.bytes, n: l.meshes.length })) };
+  return { ver, structures: out.structs.length, groups: out.groups.length, withClin, bytes: L.reduce((n, l) => n + l.bytes, 0), layers: L.map((l) => ({ name: l.name, bytes: l.bytes, n: l.meshes.length })) };
 }

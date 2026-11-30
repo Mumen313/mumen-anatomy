@@ -1,7 +1,7 @@
 // Mumen Anatomy – static site generator. Reads Notion, writes the website to ./dist
 // Usage:  NOTION_TOKEN=secret_xxx node build.mjs
 // No npm packages needed (Node 20+).
-import { mkdir, writeFile, readFile, copyFile, rm, cp, access } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, copyFile, rm, cp, access, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -97,7 +97,11 @@ ${qs}
 
   // ---- settings ----
   const site = { base, name: 'Mumen Anatomy', tagline: '', intro: '', footer: '', logo: '', ...config.defaults, googleVerification: config.googleVerification || '' };
-  site.v = createHash('md5').update(await readFile(path.join(ROOT, 'assets/style.css')) + await readFile(path.join(ROOT, 'assets/site.js'))).digest('hex').slice(0, 8);
+  { // cache-buster for every page: changes whenever any of our own asset files changes
+    const h = createHash('md5');
+    for (const f of (await readdir(path.join(ROOT, 'assets'))).filter((f) => /\.(js|css)$/.test(f)).sort()) h.update(await readFile(path.join(ROOT, 'assets', f)));
+    site.v = h.digest('hex').slice(0, 8);
+  }
   const settingsPage = find('child_page', config.pages.settings);
   if (settingsPage) {
     const blocks = await loadBlocks(client, settingsPage.id);

@@ -712,7 +712,7 @@ const BODY_SVG = `<svg viewBox="0 0 200 300" aria-hidden="true"><defs><radialGra
 export function explorePage({ site, stats }) {
   const layer = (k, label, on) => `<label><input type="checkbox" id="bxL-${k}"${on ? ' checked' : ''}> ${label}</label>`;
   return `
-<div class="bx" id="bx" data-base="__BASE__" data-v="${site.v || ''}">
+<div class="bx" id="bx" data-base="__BASE__" data-v="${stats.ver || site.v || ''}">
   <div class="bx-head">
     <div>
       <div class="eyebrow">3D Body Explorer</div>
@@ -747,5 +747,5 @@ export function explorePage({ site, stats }) {
   <p class="bx-help">Drag to turn · scroll or pinch to zoom · right-drag (two fingers) to move · click a structure to select it – a muscle first, click again for its part · <kbd>/</kbd> search · <kbd>H</kbd> hide selected · <kbd>U</kbd> undo · <kbd>Esc</kbd> clear.</p>
   <p class="m3-credit">3D model: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a> by Lluís Vinent, based on BodyParts3D (© The Database Center for Life Science) – licensed CC BY-SA 4.0. Vessels, nerves and brain come from the same Z-Anatomy file (curves turned into 3D tubes by our own exporter). Latin names: Terminologia Anatomica (TA2) with corrections. Notes and clinical pearls: Mumen Uthman – for learning, always check with your textbook.</p>
 </div>
-<script type="module" src="__BASE__assets/explorer.js?v=${site.v || ''}"></script>`;
+<script type="module" src="__BASE__assets/explorer.js?v=${stats.ver || site.v || ''}"></script>`;
 }
