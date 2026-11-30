@@ -339,6 +339,7 @@ export function notFoundPage({ site }) {
 
 const GAME_ICONS = {
   'clip-test-coach': `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" class="ln"/><path d="M32 34V18M32 34l10 8" class="ln"/><circle cx="32" cy="34" r="4" class="hl"/><path d="M26 6h12" class="ln"/></svg>`,
+  'arterial-tree': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32h12M20 32c8 0 8-16 16-16h6M20 32c8 0 8 16 16 16h6M42 16c6 0 6-8 12-8M42 16c6 0 6 6 12 6M42 48c6 0 6-6 12-6M42 48c6 0 6 8 12 8" class="ln"/><circle cx="12" cy="32" r="6" class="hl"/></svg>`,
   'cranial-nerves': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16h48M8 32h48M8 48h48" class="ln"/><rect x="27" y="10" width="10" height="44" rx="5" class="hl"/><circle cx="14" cy="16" r="4"/><circle cx="14" cy="32" r="4"/><circle cx="14" cy="48" r="4"/></svg>`,
   'learn-the-plexus': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h14l10 10h12M6 26h14l10-2M6 38h14l10 6h12M6 50h14l10-6M42 24l14-8M42 24l14 6M42 44l14-4M42 44l14 10" class="ln"/><circle cx="30" cy="24" r="5" class="hl"/><circle cx="30" cy="44" r="4"/></svg>`,
   'name-it': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="12" height="16" rx="3"/><rect x="21" y="22" width="12" height="16" rx="3"/><rect x="36" y="22" width="12" height="16" rx="3" class="hl"/><rect x="51" y="22" width="8" height="16" rx="3" class="dim"/><path d="M10 46h44" class="ln"/></svg>`,
@@ -351,7 +352,7 @@ function gameShellTop(title, eyebrow, lede) {
   return `<div class="g-head"><a class="g-back" href="__BASE__games/">‹ All games</a><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="lede">${lede}</p></div>`;
 }
 
-export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null }) {
+export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null, arteries = null }) {
   const terms = decks.reduce((n, d) => n + d.items.length, 0);
   const pins = plates.reduce((n, p) => n + p.pins.length, 0);
   const card = (id, title, text, meta, tag, ids) => `
@@ -368,6 +369,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
 <h1>Learn anatomy by playing.</h1>
 <p class="lede">Short rounds, instant feedback, best scores saved in your browser. Pick a game.</p>
 <div class="g-cards">
+  ${arteries ? card('arterial-tree', 'Arterial Tree', 'Draw the arteries of the whole body step by step – from the heart to the terminal branches, always in the same order. After every branch: what it supplies and why it matters. Watch, trace, recall, draw from memory – with spaced reviews.', `${arteries.chapters.length} trees · from the aorta to the toes`, 'New · draw from memory', ['arteries']) : ''}
   ${clipcoach ? card('clip-test-coach', 'Clip Test Coach', 'Are you ready for the practical test? One step-by-step path through every structure that can be clipped – atlas paintings, real cadaver photos, schematics and spaces – with Latin spelling, a real 60-second simulation and your readiness score.', `${clipcoach.items.length} structures · ${clipcoach.regions.length} regions`, 'New · readiness & 60 s simulation', ['cliptest-sim']) : ''}
   ${cranial ? card('cranial-nerves', 'Cranial Nerve Metro', 'Every cranial nerve is a metro line – from the brainstem through its foramen to its target. Ride the lines, solve clinical cases and keep the facts with spaced repetition.', `12 nerves · ${cranial.interchanges.length} foramina & stations · ${cranial.cases.length} cases`, 'New · map, clinic & quiz', ['cranial-clinic', 'cranial-quick']) : ''}
   ${plexus.length ? card('learn-the-plexus', 'Learn the Plexus', `Large interactive schematics of the ${plexus.map((p) => p.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}: tap a nerve to see its roots, pathway and muscles – then find the hidden label.`, `${plexus.length} plexus${plexus.length > 1 ? 'es' : ''} · ${plexus.reduce((n, p) => n + p.structures.length, 0)} structures`, 'New · schematic & quiz', plexus.flatMap((p) => [1, 2, 3, 0].map((l) => `plexus-${p.slug}-${l}`))) : ''}
@@ -662,6 +664,37 @@ ${gameShellTop('Cranial Nerve Metro', 'Games · cranial nerves', 'Every cranial 
 <script type="application/json" id="cnData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cranial.js" defer></script>`;
+}
+
+export function arteriesPage({ site, data }) {
+  const n = (function count(x) { return 1 + (x.kids || []).reduce((a, k) => a + count(k), 0); });
+  const total = data.chapters.reduce((a, c) => a + n(c.root), 0);
+  return `
+${gameShellTop('Arterial Tree', 'Games · arteries', `Draw the arteries of the whole body step by step – from the left ventricle to the terminal branches, always in the same order. After every branch you learn what it supplies and why it matters. Watch it grow, trace it, recall it, then draw it from memory: ${data.chapters.length} trees, ${total} arteries.`)}
+<div class="ar" id="ar" data-base="__BASE__">
+  <div class="px-top">
+    <div class="px-modes" role="group" aria-label="Mode">
+      <button type="button" data-mode="learn" class="on">👀 Watch it grow</button>
+      <button type="button" data-mode="draw">✏️ Draw it</button>
+      <button type="button" data-mode="path">🧭 Route from the heart</button>
+      <button type="button" data-mode="supply">🩺 What does it supply?</button>
+      <button type="button" id="arSound" class="px-sound" aria-label="Sound on or off">🔊</button>
+    </div>
+    <div class="ar-levels" role="group" aria-label="How much detail"><span>Detail:</span><button type="button" data-level="1" title="Only what every doctor must know">Core</button><button type="button" data-level="2" title="Core + usual exam branches">Exam</button><button type="button" data-level="3" title="Every branch">Complete</button></div>
+  </div>
+  <div class="ar-layout">
+    <nav class="ar-chapters" aria-label="Trees"><div class="ar-overall" id="arOverall"></div><div id="arChapters"></div></nav>
+    <div class="ar-main">
+      <div class="ar-title" id="arTitle"></div>
+      <div class="ar-stage" id="arStage"></div>
+      <div class="ar-bottom"><section class="ar-panel" id="arPanel" aria-live="polite"></section><section class="ar-info" id="arInfo"></section></div>
+    </div>
+  </div>
+  <p class="px-credit">Trees, texts and memory hooks: Mumen Anatomy (Latin after the Terminologia Anatomica; common variants exist – learn the textbook pattern first). Progress and review dates are saved only in this browser.</p>
+</div>
+<script type="application/json" id="arData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/arteries.js?v=${site.v || ''}" defer></script>`;
 }
 
 export function clipCoachPage({ site, data }) {

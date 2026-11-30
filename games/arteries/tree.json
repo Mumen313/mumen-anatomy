@@ -1,0 +1,1735 @@
+{
+ "_help": "Arterial Tree game data. One chapter per tree, in blood-flow order. Node: id, la (Latin, = answer), en, sup (what it supplies), why (why it matters / clinic), hook (memory aid for its branches), next (chapter where it continues), d (difficulty 1–3: 1 = must know), kids (branches in drawing order).",
+ "chapters": [
+  {
+   "id": "heart-arch",
+   "title": "1 · Aorta, heart and the arch",
+   "intro": "Everything starts at the left ventricle. Before the aorta goes anywhere it first feeds the heart itself, then turns over the left lung root as the arch and sends three big vessels to the head and arms.",
+   "region": "Thorax",
+   "root": {
+    "id": "aorta-ascendens",
+    "la": "Aorta ascendens",
+    "en": "Ascending aorta",
+    "sup": "Leaves the left ventricle through the aortic valve; inside the pericardium. Its only branches are the two coronary arteries from the aortic sinuses.",
+    "why": "Type A aortic dissection starts here – tearing chest pain to the back, unequal arm pressures, can cause tamponade or aortic regurgitation.",
+    "hook": "The aorta first feeds the heart: right and left coronary artery from the aortic sinuses. Then it becomes the arch.",
+    "kids": [
+     {
+      "id": "coronaria-dextra",
+      "la": "Arteria coronaria dextra",
+      "en": "Right coronary artery",
+      "sup": "Right atrium and ventricle, SA node (~60 %), AV node (~80 %), inferior wall of the left ventricle and posterior third of the septum.",
+      "why": "Occlusion → inferior myocardial infarction (ST ↑ in II, III, aVF) often with bradycardia or AV block.",
+      "hook": "RCA runs in the right coronary groove and gives: Sinus node branch – Marginal – Posterior interventricular (S-M-P).",
+      "kids": [
+       {
+        "id": "r-nodi-sinuatrialis",
+        "la": "Ramus nodi sinuatrialis",
+        "en": "Sinoatrial nodal branch",
+        "sup": "The sinus node – the pacemaker of the heart.",
+        "why": "Its occlusion can cause sinus bradycardia or sinus arrest.",
+        "d": 2
+       },
+       {
+        "id": "r-marginalis-dexter",
+        "la": "Ramus marginalis dexter",
+        "en": "Right marginal branch",
+        "sup": "The lateral wall of the right ventricle (acute margin).",
+        "why": "Part of right ventricular infarction.",
+        "d": 2
+       },
+       {
+        "id": "r-interventricularis-posterior",
+        "la": "Ramus interventricularis posterior",
+        "en": "Posterior interventricular artery (PDA)",
+        "sup": "Posterior third of the septum, inferior wall of both ventricles.",
+        "why": "The artery that gives the PDA decides \"dominance\" – the RCA in about 70–80 % (right-dominant heart)."
+       }
+      ]
+     },
+     {
+      "id": "coronaria-sinistra",
+      "la": "Arteria coronaria sinistra",
+      "en": "Left coronary artery (left main)",
+      "sup": "Short trunk (1–2 cm) between pulmonary trunk and left auricle; supplies via its two branches most of the left ventricle, left atrium and anterior two thirds of the septum.",
+      "why": "Left main stenosis threatens most of the left ventricle – usually treated with bypass surgery.",
+      "hook": "Left main splits at once into LAD (down the front) and Circumflex (around the left side).",
+      "kids": [
+       {
+        "id": "lad",
+        "la": "Ramus interventricularis anterior",
+        "en": "Left anterior descending artery (LAD)",
+        "sup": "Anterior wall of the left ventricle, apex, anterior two thirds of the septum (bundle branches) via diagonal and septal branches.",
+        "why": "Most often occluded coronary artery – anterior STEMI (V1–V4); proximal occlusion = \"widow-maker\". Target of the LIMA bypass."
+       },
+       {
+        "id": "circumflexus",
+        "la": "Ramus circumflexus",
+        "en": "Circumflex artery",
+        "sup": "Left atrium and lateral/posterior wall of the left ventricle; gives the left marginal branch.",
+        "why": "Occlusion → lateral infarction (I, aVL, V5–V6) – can be silent on the standard ECG.",
+        "kids": [
+         {
+          "id": "r-marginalis-sinister",
+          "la": "Ramus marginalis sinister",
+          "en": "Left marginal branch (obtuse marginal)",
+          "sup": "Lateral wall of the left ventricle.",
+          "why": "Common target of bypass grafts.",
+          "d": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "arcus-aortae",
+      "la": "Arcus aortae",
+      "en": "Aortic arch",
+      "sup": "Starts and ends at the sternal angle (T4/T5); arches over the left lung root and gives the three great vessels to head, neck and arms.",
+      "why": "Coarctation near the Lig. arteriosum (hypertension in the arms, weak femoral pulses, rib notching); the left recurrent laryngeal nerve hooks under the arch.",
+      "hook": "ABC’S: the Aortic arch gives the Brachiocephalic trunk, left Common carotid, left Subclavian – from right to left.",
+      "kids": [
+       {
+        "id": "truncus-brachiocephalicus",
+        "la": "Truncus brachiocephalicus",
+        "en": "Brachiocephalic trunk",
+        "sup": "Right arm, right side of head and neck (only on the right side!).",
+        "why": "Ends behind the right sternoclavicular joint; can be compressed by a tracheostomy tube (tracheo-innominate fistula).",
+        "hook": "Only one trunk – on the right: it splits into right subclavian + right common carotid.",
+        "kids": [
+         {
+          "id": "subclavia-dextra",
+          "la": "Arteria subclavia dextra",
+          "en": "Right subclavian artery",
+          "sup": "Right arm, brain (vertebral artery), thoracic wall and neck.",
+          "why": "Aberrant right subclavian artery (from the arch, behind the oesophagus) → dysphagia lusoria.",
+          "next": "subclavia"
+         },
+         {
+          "id": "carotis-communis-dextra",
+          "la": "Arteria carotis communis dextra",
+          "en": "Right common carotid artery",
+          "sup": "Right side of head and neck.",
+          "why": "Same course as the left one – see the carotid chapter.",
+          "next": "carotis-communis"
+         }
+        ]
+       },
+       {
+        "id": "carotis-communis-sinistra",
+        "la": "Arteria carotis communis sinistra",
+        "en": "Left common carotid artery",
+        "sup": "Left side of head and neck.",
+        "why": "Arises directly from the arch – the left side has no brachiocephalic trunk.",
+        "next": "carotis-communis"
+       },
+       {
+        "id": "subclavia-sinistra",
+        "la": "Arteria subclavia sinistra",
+        "en": "Left subclavian artery",
+        "sup": "Left arm, brain (vertebral artery), thoracic wall and neck.",
+        "why": "Last branch of the arch; a stenosis before the vertebral artery → subclavian steal syndrome.",
+        "next": "subclavia"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "carotis",
+   "title": "2 · A. carotis communis and externa",
+   "intro": "The common carotid has no branches in the neck. At the upper border of the thyroid cartilage (C4) it splits: the internal carotid goes to the brain without branches in the neck, the external carotid feeds the face, scalp, tongue, jaws and neck with eight branches.",
+   "region": "Head & neck",
+   "root": {
+    "id": "carotis-communis",
+    "la": "Arteria carotis communis",
+    "en": "Common carotid artery",
+    "sup": "Head and neck – via its two terminal branches. Runs in the carotid sheath with the internal jugular vein (lateral) and the vagus nerve (behind, between them).",
+    "why": "Carotid pulse at the anterior border of SCM; carotid sinus (baroreceptor) and carotid body (chemoreceptor) at the bifurcation; carotid sinus massage for SVT.",
+    "hook": "The common carotid gives NO branches in the neck – it simply splits at C4 into internal (to the brain) and external (to the face).",
+    "kids": [
+     {
+      "id": "carotis-interna-stub",
+      "la": "Arteria carotis interna",
+      "en": "Internal carotid artery",
+      "sup": "Brain and eye – no branches in the neck.",
+      "why": "Atherosclerotic stenosis at the bifurcation → TIA, stroke, amaurosis fugax.",
+      "next": "carotis-interna"
+     },
+     {
+      "id": "carotis-externa",
+      "la": "Arteria carotis externa",
+      "en": "External carotid artery",
+      "sup": "Face, scalp, tongue, upper and lower jaw, teeth, pharynx, thyroid gland and dura (via middle meningeal).",
+      "why": "Ligated to control bleeding from the face or nose – good collaterals from the other side.",
+      "hook": "Eight branches, from below up: Some Anatomists Like Freaking Out Poor Medical Students – Superior thyroid, Ascending pharyngeal, Lingual, Facial, Occipital, Posterior auricular, Maxillary, Superficial temporal.",
+      "kids": [
+       {
+        "id": "thyroidea-superior",
+        "la": "Arteria thyroidea superior",
+        "en": "Superior thyroid artery",
+        "sup": "Upper pole of the thyroid gland, larynx (via the superior laryngeal artery), infrahyoid muscles, SCM.",
+        "why": "Ligated close to the gland in thyroidectomy to spare the external branch of the superior laryngeal nerve (voice pitch).",
+        "kids": [
+         {
+          "id": "laryngea-superior",
+          "la": "Arteria laryngea superior",
+          "en": "Superior laryngeal artery",
+          "sup": "Inside of the larynx above the vocal folds; pierces the thyrohyoid membrane with the internal laryngeal nerve.",
+          "why": "Landmark: artery + internal branch of the superior laryngeal nerve pierce the membrane together.",
+          "d": 2
+         }
+        ]
+       },
+       {
+        "id": "pharyngea-ascendens",
+        "la": "Arteria pharyngea ascendens",
+        "en": "Ascending pharyngeal artery",
+        "sup": "Pharynx, soft palate, tonsil, prevertebral muscles, middle ear and dura of the posterior fossa.",
+        "why": "Smallest branch, the only one going medially/up from the back of the ECA.",
+        "d": 2
+       },
+       {
+        "id": "lingualis",
+        "la": "Arteria lingualis",
+        "en": "Lingual artery",
+        "sup": "Tongue, floor of the mouth, sublingual gland.",
+        "why": "Runs DEEP to the hyoglossus (the hypoglossal nerve runs on its surface) – ligated there in tongue bleeding.",
+        "kids": [
+         {
+          "id": "profunda-linguae",
+          "la": "Arteria profunda linguae",
+          "en": "Deep lingual artery",
+          "sup": "Body and tip of the tongue.",
+          "why": "Visible as a blue line on the underside of the tongue next to the frenulum (actually the vein beside it).",
+          "d": 2
+         },
+         {
+          "id": "sublingualis",
+          "la": "Arteria sublingualis",
+          "en": "Sublingual artery",
+          "sup": "Sublingual gland and floor of the mouth.",
+          "why": "Can bleed heavily in implant surgery of the lower jaw.",
+          "d": 3
+         }
+        ]
+       },
+       {
+        "id": "facialis",
+        "la": "Arteria facialis",
+        "en": "Facial artery",
+        "sup": "Face (lips, nose, cheek), submandibular gland, tonsil, soft palate.",
+        "why": "Pulse where it crosses the mandible at the anterior border of masseter; very tortuous to allow facial movement; tonsillectomy bleeding.",
+        "hook": "Facial artery: 2 in the neck (ascending palatine, submental), 3 on the face (inferior labial, superior labial, angular).",
+        "kids": [
+         {
+          "id": "palatina-ascendens",
+          "la": "Arteria palatina ascendens",
+          "en": "Ascending palatine artery",
+          "sup": "Soft palate and tonsil.",
+          "why": "Main source of bleeding after tonsillectomy, together with the tonsillar branch.",
+          "d": 3
+         },
+         {
+          "id": "submentalis",
+          "la": "Arteria submentalis",
+          "en": "Submental artery",
+          "sup": "Submandibular gland, mylohyoid, chin.",
+          "why": "Basis of the submental flap in head-and-neck reconstruction.",
+          "d": 3
+         },
+         {
+          "id": "labialis-inferior",
+          "la": "Arteria labialis inferior",
+          "en": "Inferior labial artery",
+          "sup": "Lower lip.",
+          "why": "Lip wounds bleed briskly from both sides – compress both sides.",
+          "d": 2
+         },
+         {
+          "id": "labialis-superior",
+          "la": "Arteria labialis superior",
+          "en": "Superior labial artery",
+          "sup": "Upper lip and nasal septum (septal branch).",
+          "why": "Contributes to Kiesselbach’s area – nosebleeds.",
+          "d": 2
+         },
+         {
+          "id": "angularis",
+          "la": "Arteria angularis",
+          "en": "Angular artery",
+          "sup": "Medial angle of the eye, side of the nose.",
+          "why": "Terminal branch; anastomoses with the ophthalmic artery – a link between external and internal carotid.",
+          "d": 2
+         }
+        ]
+       },
+       {
+        "id": "occipitalis",
+        "la": "Arteria occipitalis",
+        "en": "Occipital artery",
+        "sup": "Back of the scalp, SCM, upper back of the neck.",
+        "why": "Runs under the mastoid process with the greater occipital nerve region – occipital headaches.",
+        "d": 2
+       },
+       {
+        "id": "auricularis-posterior",
+        "la": "Arteria auricularis posterior",
+        "en": "Posterior auricular artery",
+        "sup": "Auricle, scalp behind the ear, stylomastoid artery to the facial canal and middle ear.",
+        "why": "Supplies the facial nerve in its canal (stylomastoid branch).",
+        "d": 3
+       },
+       {
+        "id": "maxillaris",
+        "la": "Arteria maxillaris",
+        "en": "Maxillary artery",
+        "sup": "Deep face: chewing muscles, upper and lower teeth, nasal cavity, palate, dura (middle meningeal).",
+        "why": "Larger terminal branch; runs in the infratemporal and pterygopalatine fossae – source of posterior epistaxis (sphenopalatine artery).",
+        "hook": "Maxillary artery in 3 parts: behind the mandible (middle meningeal, inferior alveolar), on the lateral pterygoid (muscles), in the pterygopalatine fossa (infraorbital, descending palatine, sphenopalatine).",
+        "kids": [
+         {
+          "id": "meningea-media",
+          "la": "Arteria meningea media",
+          "en": "Middle meningeal artery",
+          "sup": "Dura mater and skull bones; enters through the foramen spinosum.",
+          "why": "Torn by a blow to the pterion → epidural haematoma with a lucid interval – neurosurgical emergency."
+         },
+         {
+          "id": "alveolaris-inferior",
+          "la": "Arteria alveolaris inferior",
+          "en": "Inferior alveolar artery",
+          "sup": "Lower teeth and mandible, chin (mental artery).",
+          "why": "Runs with the inferior alveolar nerve in the mandibular canal – dental anaesthesia.",
+          "d": 2
+         },
+         {
+          "id": "palatina-descendens",
+          "la": "Arteria palatina descendens",
+          "en": "Descending palatine artery",
+          "sup": "Hard and soft palate (greater and lesser palatine arteries).",
+          "why": "Must be preserved in Le Fort I osteotomy.",
+          "d": 3
+         },
+         {
+          "id": "infraorbitalis",
+          "la": "Arteria infraorbitalis",
+          "en": "Infraorbital artery",
+          "sup": "Upper teeth (front), cheek, lower eyelid; exits at the infraorbital foramen.",
+          "why": "Injured in orbital floor fractures.",
+          "d": 3
+         },
+         {
+          "id": "sphenopalatina",
+          "la": "Arteria sphenopalatina",
+          "en": "Sphenopalatine artery",
+          "sup": "Nasal cavity (lateral wall and septum).",
+          "why": "\"Artery of epistaxis\" – posterior nosebleeds; endoscopic ligation.",
+          "d": 2
+         }
+        ]
+       },
+       {
+        "id": "temporalis-superficialis",
+        "la": "Arteria temporalis superficialis",
+        "en": "Superficial temporal artery",
+        "sup": "Temple and scalp, parotid gland (transverse facial artery).",
+        "why": "Pulse in front of the tragus; giant cell (temporal) arteritis in older patients → headache, jaw claudication, risk of blindness – biopsy here.",
+        "kids": [
+         {
+          "id": "transversa-faciei",
+          "la": "Arteria transversa faciei",
+          "en": "Transverse facial artery",
+          "sup": "Parotid gland and duct, masseter, skin of the cheek.",
+          "why": "Runs just above the parotid duct.",
+          "d": 3
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "carotis-interna",
+   "title": "3 · A. carotis interna and the brain",
+   "intro": "The internal carotid enters the skull through the carotid canal, curves through the cavernous sinus (carotid siphon) and gives its branches only inside the skull. Together with the vertebral–basilar system it forms the Circulus arteriosus cerebri (Willis).",
+   "region": "Head & neck",
+   "root": {
+    "id": "carotis-interna",
+    "la": "Arteria carotis interna",
+    "en": "Internal carotid artery",
+    "sup": "Brain (anterior and middle cerebral arteries), eye and orbit (ophthalmic artery).",
+    "why": "Carotid stenosis → stroke, TIA, amaurosis fugax; carotid–cavernous fistula → pulsating exophthalmos.",
+    "hook": "Inside the skull in this order: Ophthalmic – Posterior communicating – Anterior choroidal – then it splits into Anterior and Middle cerebral (O-P-A, then A + M).",
+    "kids": [
+     {
+      "id": "ophthalmica",
+      "la": "Arteria ophthalmica",
+      "en": "Ophthalmic artery",
+      "sup": "Eye and orbit, upper face, forehead, nasal cavity (ethmoidal arteries); enters the orbit through the optic canal with the optic nerve.",
+      "why": "First intracranial branch; emboli → amaurosis fugax; anastomoses with the external carotid around the eye.",
+      "kids": [
+       {
+        "id": "centralis-retinae",
+        "la": "Arteria centralis retinae",
+        "en": "Central retinal artery",
+        "sup": "Inner retina; it is an end artery.",
+        "why": "Occlusion → sudden painless blindness with a cherry-red spot – emergency."
+       }
+      ]
+     },
+     {
+      "id": "communicans-posterior",
+      "la": "Arteria communicans posterior",
+      "en": "Posterior communicating artery",
+      "sup": "Joins the internal carotid to the posterior cerebral artery (part of the circle of Willis); small branches to the thalamus and hypothalamus.",
+      "why": "Aneurysm here compresses the oculomotor nerve → ptosis, \"down and out\" eye and a dilated pupil."
+     },
+     {
+      "id": "choroidea-anterior",
+      "la": "Arteria choroidea anterior",
+      "en": "Anterior choroidal artery",
+      "sup": "Choroid plexus of the lateral ventricle, optic tract, posterior limb of the internal capsule.",
+      "why": "Infarction → contralateral hemiplegia, hemisensory loss and hemianopia.",
+      "d": 2
+     },
+     {
+      "id": "cerebri-anterior",
+      "la": "Arteria cerebri anterior",
+      "en": "Anterior cerebral artery",
+      "sup": "Medial surface of the frontal and parietal lobes (leg and foot area of the motor/sensory cortex), corpus callosum.",
+      "why": "Infarction → contralateral weakness and numbness of the LEG more than the arm, urinary incontinence, behaviour change.",
+      "kids": [
+       {
+        "id": "communicans-anterior",
+        "la": "Arteria communicans anterior",
+        "en": "Anterior communicating artery",
+        "sup": "Connects both anterior cerebral arteries – closes the circle of Willis in front.",
+        "why": "Most common site of berry aneurysms → subarachnoid haemorrhage (\"worst headache of my life\")."
+       }
+      ]
+     },
+     {
+      "id": "cerebri-media",
+      "la": "Arteria cerebri media",
+      "en": "Middle cerebral artery",
+      "sup": "Lateral surface of the hemisphere (face and arm area, Broca and Wernicke areas), basal ganglia and internal capsule (lenticulostriate arteries).",
+      "why": "Most common stroke territory: contralateral face + arm weakness, aphasia (dominant side) or neglect (non-dominant side); lenticulostriate arteries = \"arteries of stroke\" (hypertensive bleeding)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "subclavia",
+   "title": "4 · A. subclavia",
+   "intro": "The subclavian artery runs over the first rib behind the scalenus anterior, which divides it into three parts. Its branches supply the brain (vertebral), the thoracic wall (internal thoracic), the thyroid and neck and the scapular region. At the outer border of the first rib it becomes the axillary artery.",
+   "region": "Head & neck",
+   "root": {
+    "id": "subclavia",
+    "la": "Arteria subclavia",
+    "en": "Subclavian artery",
+    "sup": "Arm, brain (vertebral), thoracic and abdominal wall, neck, thyroid, scapular region.",
+    "why": "Subclavian steal syndrome; compressed in the scalene gap (thoracic outlet syndrome); pulse and pressure point above the clavicle.",
+    "hook": "VIT C, D: Vertebral, Internal thoracic, Thyrocervical, Costocervical, Dorsal scapular – then it becomes the axillary artery.",
+    "kids": [
+     {
+      "id": "vertebralis",
+      "la": "Arteria vertebralis",
+      "en": "Vertebral artery",
+      "sup": "Brainstem, cerebellum, occipital lobes (via basilar and posterior cerebral arteries), upper spinal cord.",
+      "why": "Runs up through the transverse foramina C6–C1 and the foramen magnum; dissection after neck trauma → posterior circulation stroke.",
+      "hook": "Vertebral artery: inside the skull it gives PICA and the anterior spinal artery, then both vertebrals join to form the basilar artery.",
+      "kids": [
+       {
+        "id": "cerebelli-inferior-posterior",
+        "la": "Arteria inferior posterior cerebelli",
+        "en": "Posterior inferior cerebellar artery (PICA)",
+        "sup": "Lateral medulla and the underside of the cerebellum.",
+        "why": "Occlusion → Wallenberg syndrome (lateral medullary): dysphagia, hoarseness, ipsilateral Horner and face numbness, contralateral body pain/temperature loss, ataxia."
+       },
+       {
+        "id": "spinalis-anterior",
+        "la": "Arteria spinalis anterior",
+        "en": "Anterior spinal artery",
+        "sup": "Anterior two thirds of the spinal cord.",
+        "why": "Anterior spinal artery syndrome: paraplegia + loss of pain/temperature, but touch and position sense preserved.",
+        "d": 2
+       },
+       {
+        "id": "basilaris",
+        "la": "Arteria basilaris",
+        "en": "Basilar artery",
+        "sup": "Pons, cerebellum, inner ear (labyrinthine artery), midbrain, occipital lobes – formed by both vertebral arteries.",
+        "why": "Basilar thrombosis → locked-in syndrome or coma – stroke emergency.",
+        "hook": "Basilar artery from below up: AICA – pontine arteries – superior cerebellar – posterior cerebral.",
+        "kids": [
+         {
+          "id": "cerebelli-inferior-anterior",
+          "la": "Arteria inferior anterior cerebelli",
+          "en": "Anterior inferior cerebellar artery (AICA)",
+          "sup": "Lower pons, front of the cerebellum, often the inner ear (labyrinthine artery).",
+          "why": "AICA stroke → sudden deafness and vertigo with ataxia.",
+          "d": 2
+         },
+         {
+          "id": "aa-pontis",
+          "la": "Arteriae pontis",
+          "en": "Pontine arteries",
+          "sup": "The pons.",
+          "why": "Small vessel (lacunar) strokes in the pons.",
+          "d": 3
+         },
+         {
+          "id": "cerebelli-superior",
+          "la": "Arteria superior cerebelli",
+          "en": "Superior cerebellar artery",
+          "sup": "Upper cerebellum and part of the midbrain.",
+          "why": "The oculomotor nerve passes between it and the posterior cerebral artery.",
+          "d": 2
+         },
+         {
+          "id": "cerebri-posterior",
+          "la": "Arteria cerebri posterior",
+          "en": "Posterior cerebral artery",
+          "sup": "Occipital lobe (visual cortex), lower temporal lobe, thalamus.",
+          "why": "Infarction → contralateral homonymous hemianopia with macular sparing."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "thoracica-interna",
+      "la": "Arteria thoracica interna",
+      "en": "Internal thoracic artery",
+      "sup": "Anterior thoracic wall, breast, pericardium, diaphragm and upper anterior abdominal wall.",
+      "why": "Runs 1 cm lateral to the sternum; best graft for coronary bypass (LIMA → LAD); collateral pathway in coarctation.",
+      "kids": [
+       {
+        "id": "pericardiacophrenica",
+        "la": "Arteria pericardiacophrenica",
+        "en": "Pericardiacophrenic artery",
+        "sup": "Pericardium and diaphragm; runs with the phrenic nerve.",
+        "why": "Travels with the phrenic nerve between pericardium and pleura.",
+        "d": 3
+       },
+       {
+        "id": "rr-intercostales-anteriores",
+        "la": "Rami intercostales anteriores",
+        "en": "Anterior intercostal arteries",
+        "sup": "Upper 6 intercostal spaces (front part).",
+        "why": "Anastomose with the posterior intercostal arteries from the aorta – collateral route in coarctation.",
+        "d": 2
+       },
+       {
+        "id": "musculophrenica",
+        "la": "Arteria musculophrenica",
+        "en": "Musculophrenic artery",
+        "sup": "Diaphragm and lower intercostal spaces 7–9.",
+        "why": "Lateral terminal branch.",
+        "d": 3
+       },
+       {
+        "id": "epigastrica-superior",
+        "la": "Arteria epigastrica superior",
+        "en": "Superior epigastric artery",
+        "sup": "Rectus abdominis and the upper anterior abdominal wall.",
+        "why": "Anastomoses inside the rectus sheath with the inferior epigastric artery – link between subclavian and external iliac artery."
+       }
+      ]
+     },
+     {
+      "id": "truncus-thyrocervicalis",
+      "la": "Truncus thyrocervicalis",
+      "en": "Thyrocervical trunk",
+      "sup": "Thyroid (lower part), larynx, neck muscles, scapular region.",
+      "why": "Short trunk from the first part of the subclavian.",
+      "hook": "Thyrocervical trunk = STAT: Suprascapular, Transverse cervical, Ascending cervical, Thyroid (inferior).",
+      "kids": [
+       {
+        "id": "thyroidea-inferior",
+        "la": "Arteria thyroidea inferior",
+        "en": "Inferior thyroid artery",
+        "sup": "Lower thyroid gland, parathyroid glands, larynx (inferior laryngeal), oesophagus and trachea.",
+        "why": "The recurrent laryngeal nerve crosses it close to the gland – danger in thyroidectomy; main supply of the parathyroids."
+       },
+       {
+        "id": "cervicalis-ascendens",
+        "la": "Arteria cervicalis ascendens",
+        "en": "Ascending cervical artery",
+        "sup": "Prevertebral muscles, spinal cord (spinal branches).",
+        "why": "Runs up medial to the phrenic nerve on scalenus anterior.",
+        "d": 3
+       },
+       {
+        "id": "transversa-cervicis",
+        "la": "Arteria transversa cervicis",
+        "en": "Transverse cervical artery",
+        "sup": "Trapezius (superficial branch), levator scapulae and rhomboids (deep branch = dorsal scapular).",
+        "why": "Part of the scapular anastomosis.",
+        "d": 2
+       },
+       {
+        "id": "suprascapularis",
+        "la": "Arteria suprascapularis",
+        "en": "Suprascapular artery",
+        "sup": "Supraspinatus, infraspinatus, shoulder joint.",
+        "why": "Passes ABOVE the superior transverse scapular ligament (the nerve below): \"Army over the bridge, Navy under\"."
+       }
+      ]
+     },
+     {
+      "id": "truncus-costocervicalis",
+      "la": "Truncus costocervicalis",
+      "en": "Costocervical trunk",
+      "sup": "Deep neck muscles and the first two intercostal spaces.",
+      "why": "From the second part of the subclavian (behind scalenus anterior).",
+      "d": 2,
+      "kids": [
+       {
+        "id": "cervicalis-profunda",
+        "la": "Arteria cervicalis profunda",
+        "en": "Deep cervical artery",
+        "sup": "Deep muscles of the back of the neck.",
+        "why": "Anastomoses with the occipital artery.",
+        "d": 3
+       },
+       {
+        "id": "intercostalis-suprema",
+        "la": "Arteria intercostalis suprema",
+        "en": "Supreme intercostal artery",
+        "sup": "First and second intercostal spaces (posterior intercostal arteries I–II).",
+        "why": "Explains why the aorta gives posterior intercostals only from the 3rd space down.",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "dorsalis-scapulae",
+      "la": "Arteria dorsalis scapulae",
+      "en": "Dorsal scapular artery",
+      "sup": "Rhomboids, levator scapulae, medial border of the scapula.",
+      "why": "Often from the third part of the subclavian; part of the scapular anastomosis.",
+      "d": 2
+     },
+     {
+      "id": "axillaris-stub",
+      "la": "Arteria axillaris",
+      "en": "Axillary artery",
+      "sup": "Continuation at the outer border of the first rib.",
+      "why": "See the next chapter.",
+      "next": "axillaris"
+     }
+    ]
+   }
+  },
+  {
+   "id": "axillaris",
+   "title": "5 · A. axillaris and A. brachialis",
+   "intro": "From the first rib to the teres major the vessel is the axillary artery; the pectoralis minor divides it into three parts – part 1 has 1 branch, part 2 has 2, part 3 has 3. Below the teres major it becomes the brachial artery.",
+   "region": "Upper limb",
+   "root": {
+    "id": "axillaris",
+    "la": "Arteria axillaris",
+    "en": "Axillary artery",
+    "sup": "Shoulder, axilla, lateral chest wall, breast, arm.",
+    "why": "Injured in shoulder dislocation; the scapular anastomosis protects the arm when ligated between thyrocervical trunk and subscapular artery.",
+    "hook": "1-2-3: part 1 (above pectoralis minor) 1 branch, part 2 (behind) 2 branches, part 3 (below) 3 branches – Screw The Lawyer Save A Patient: Superior thoracic, Thoracoacromial, Lateral thoracic, Subscapular, Anterior + Posterior circumflex humeral.",
+    "kids": [
+     {
+      "id": "thoracica-superior",
+      "la": "Arteria thoracica superior",
+      "en": "Superior thoracic artery",
+      "sup": "First and second intercostal spaces, upper serratus anterior and pectorals. (Part 1)",
+      "why": "The only branch of part 1.",
+      "d": 2
+     },
+     {
+      "id": "thoracoacromialis",
+      "la": "Arteria thoracoacromialis",
+      "en": "Thoracoacromial artery",
+      "sup": "Pectoral muscles, deltoid, acromion and clavicle region. (Part 2)",
+      "why": "Pierces the clavipectoral fascia; pectoral branch = pedicle of the pectoralis major flap.",
+      "hook": "Thoracoacromial artery: Pectoral – Deltoid – Acromial – Clavicular (P-DAC).",
+      "kids": [
+       {
+        "id": "rr-pectorales",
+        "la": "Rami pectorales",
+        "en": "Pectoral branches",
+        "sup": "Pectoralis major and minor.",
+        "why": "Pedicle of the pectoralis major flap.",
+        "d": 3
+       },
+       {
+        "id": "r-deltoideus",
+        "la": "Ramus deltoideus",
+        "en": "Deltoid branch",
+        "sup": "Deltoid; runs with the cephalic vein in the deltopectoral groove.",
+        "why": "Bleeds in deltopectoral approaches to the shoulder.",
+        "d": 3
+       },
+       {
+        "id": "r-acromialis",
+        "la": "Ramus acromialis",
+        "en": "Acromial branch",
+        "sup": "Acromion region (acromial network).",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "r-clavicularis",
+        "la": "Ramus clavicularis",
+        "en": "Clavicular branch",
+        "sup": "Subclavius and sternoclavicular joint.",
+        "why": "",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "thoracica-lateralis",
+      "la": "Arteria thoracica lateralis",
+      "en": "Lateral thoracic artery",
+      "sup": "Serratus anterior, lateral breast. (Part 2)",
+      "why": "Runs with the long thoracic nerve region; important in breast surgery."
+     },
+     {
+      "id": "subscapularis",
+      "la": "Arteria subscapularis",
+      "en": "Subscapular artery",
+      "sup": "Subscapularis, latissimus dorsi, teres major, scapular region. (Part 3 – the largest branch)",
+      "why": "Its branches form the scapular anastomosis; thoracodorsal artery = pedicle of the latissimus dorsi flap.",
+      "kids": [
+       {
+        "id": "circumflexa-scapulae",
+        "la": "Arteria circumflexa scapulae",
+        "en": "Circumflex scapular artery",
+        "sup": "Infraspinatus, teres muscles; passes through the triangular space.",
+        "why": "Key link in the scapular anastomosis.",
+        "d": 2
+       },
+       {
+        "id": "thoracodorsalis",
+        "la": "Arteria thoracodorsalis",
+        "en": "Thoracodorsal artery",
+        "sup": "Latissimus dorsi (with the thoracodorsal nerve).",
+        "why": "Pedicle of the latissimus dorsi flap (breast reconstruction).",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "circumflexa-humeri-anterior",
+      "la": "Arteria circumflexa humeri anterior",
+      "en": "Anterior circumflex humeral artery",
+      "sup": "Front of the surgical neck, shoulder joint, humeral head. (Part 3)",
+      "why": "Its ascending branch supplies most of the humeral head – at risk in proximal humerus fractures (avascular necrosis).",
+      "d": 2
+     },
+     {
+      "id": "circumflexa-humeri-posterior",
+      "la": "Arteria circumflexa humeri posterior",
+      "en": "Posterior circumflex humeral artery",
+      "sup": "Deltoid, teres minor, shoulder joint; passes through the quadrangular space with the axillary nerve. (Part 3)",
+      "why": "Injured with the axillary nerve in surgical neck fractures."
+     },
+     {
+      "id": "brachialis",
+      "la": "Arteria brachialis",
+      "en": "Brachial artery",
+      "sup": "Arm (flexors via direct branches, triceps via profunda brachii), elbow anastomosis, then the forearm and hand.",
+      "why": "Blood pressure is measured over it; supracondylar fracture → Volkmann ischaemic contracture; brachial pulse medial to the biceps tendon.",
+      "hook": "In the arm: Profunda brachii first (with the radial nerve), then superior and inferior ulnar collateral, and in the cubital fossa it splits into radial and ulnar artery.",
+      "kids": [
+       {
+        "id": "profunda-brachii",
+        "la": "Arteria profunda brachii",
+        "en": "Deep brachial artery",
+        "sup": "Triceps, humerus; runs with the radial nerve in the radial groove; ends as middle and radial collateral arteries.",
+        "why": "Injured with the radial nerve in midshaft humerus fractures.",
+        "kids": [
+         {
+          "id": "collateralis-media",
+          "la": "Arteria collateralis media",
+          "en": "Middle collateral artery",
+          "sup": "Triceps, elbow anastomosis (back).",
+          "why": "",
+          "d": 3
+         },
+         {
+          "id": "collateralis-radialis",
+          "la": "Arteria collateralis radialis",
+          "en": "Radial collateral artery",
+          "sup": "Lateral elbow anastomosis with the radial recurrent artery.",
+          "why": "",
+          "d": 3
+         }
+        ]
+       },
+       {
+        "id": "collateralis-ulnaris-superior",
+        "la": "Arteria collateralis ulnaris superior",
+        "en": "Superior ulnar collateral artery",
+        "sup": "Runs with the ulnar nerve behind the medial epicondyle; elbow anastomosis.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "collateralis-ulnaris-inferior",
+        "la": "Arteria collateralis ulnaris inferior",
+        "en": "Inferior ulnar collateral artery",
+        "sup": "Front of the medial epicondyle; elbow anastomosis.",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "radialis-stub",
+        "la": "Arteria radialis",
+        "en": "Radial artery",
+        "sup": "Terminal branch – see the forearm chapter.",
+        "why": "",
+        "next": "forearm"
+       },
+       {
+        "id": "ulnaris-stub",
+        "la": "Arteria ulnaris",
+        "en": "Ulnar artery",
+        "sup": "Terminal branch – see the forearm chapter.",
+        "why": "",
+        "next": "forearm"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "forearm",
+   "title": "6 · Forearm and hand",
+   "intro": "In the cubital fossa the brachial artery splits. The radial artery runs on the thumb side and mainly forms the DEEP palmar arch; the larger ulnar artery runs on the little-finger side and mainly forms the SUPERFICIAL palmar arch.",
+   "region": "Upper limb",
+   "root": {
+    "id": "forearm",
+    "la": "Arteria brachialis",
+    "en": "Brachial artery (end)",
+    "sup": "Splits in the cubital fossa at the level of the radial neck.",
+    "why": "The bifurcation can be higher (high radial artery) – a trap in arterial puncture.",
+    "hook": "Two arteries, two arches: Radial → Deep arch (R-D), Ulnar → Superficial arch (U-S).",
+    "kids": [
+     {
+      "id": "radialis",
+      "la": "Arteria radialis",
+      "en": "Radial artery",
+      "sup": "Lateral forearm muscles, wrist, thumb, index finger and the deep palmar arch.",
+      "why": "Radial pulse lateral to the FCR tendon; arterial blood gases, Allen test; coronary angiography access; bypass graft.",
+      "hook": "Radial artery: Recurrent → wrist (palmar carpal, superficial palmar, dorsal carpal) → into the palm: princeps pollicis, radialis indicis → ends as the DEEP palmar arch.",
+      "kids": [
+       {
+        "id": "recurrens-radialis",
+        "la": "Arteria recurrens radialis",
+        "en": "Radial recurrent artery",
+        "sup": "Lateral elbow anastomosis (with the radial collateral artery), brachioradialis, supinator.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "r-carpalis-palmaris",
+        "la": "Ramus carpalis palmaris arteriae radialis",
+        "en": "Palmar carpal branch",
+        "sup": "Palmar carpal network (wrist bones).",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "r-palmaris-superficialis",
+        "la": "Ramus palmaris superficialis",
+        "en": "Superficial palmar branch",
+        "sup": "Thenar muscles; completes the superficial palmar arch.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "r-carpalis-dorsalis",
+        "la": "Ramus carpalis dorsalis arteriae radialis",
+        "en": "Dorsal carpal branch",
+        "sup": "Dorsal carpal network → dorsal metacarpal arteries.",
+        "why": "Given off in the anatomical snuffbox, where the radial artery lies on the scaphoid.",
+        "d": 3
+       },
+       {
+        "id": "princeps-pollicis",
+        "la": "Arteria princeps pollicis",
+        "en": "Principal artery of the thumb",
+        "sup": "Both sides of the thumb.",
+        "why": "Thumb replantation depends on it.",
+        "d": 2
+       },
+       {
+        "id": "radialis-indicis",
+        "la": "Arteria radialis indicis",
+        "en": "Radial artery of the index finger",
+        "sup": "Radial side of the index finger.",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "arcus-palmaris-profundus",
+        "la": "Arcus palmaris profundus",
+        "en": "Deep palmar arch",
+        "sup": "Palmar metacarpal arteries to the fingers, interossei; lies on the metacarpal bases with the deep branch of the ulnar nerve.",
+        "why": "About 1 cm proximal to the superficial arch; mainly radial artery.",
+        "kids": [
+         {
+          "id": "metacarpales-palmares",
+          "la": "Arteriae metacarpales palmares",
+          "en": "Palmar metacarpal arteries",
+          "sup": "Interossei; join the common palmar digital arteries.",
+          "why": "",
+          "d": 3
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ulnaris",
+      "la": "Arteria ulnaris",
+      "en": "Ulnar artery",
+      "sup": "Medial forearm, deep forearm (via the interosseous arteries), little-finger side of the hand and the superficial palmar arch.",
+      "why": "Passes over the flexor retinaculum in Guyon’s canal with the ulnar nerve; hypothenar hammer syndrome.",
+      "hook": "Ulnar artery: Recurrent → Common interosseous (anterior + posterior) → deep palmar branch → ends as the SUPERFICIAL palmar arch → digital arteries.",
+      "kids": [
+       {
+        "id": "recurrens-ulnaris",
+        "la": "Arteria recurrens ulnaris",
+        "en": "Ulnar recurrent artery",
+        "sup": "Medial elbow anastomosis (anterior and posterior branches).",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "interossea-communis",
+        "la": "Arteria interossea communis",
+        "en": "Common interosseous artery",
+        "sup": "Deep forearm via its two branches.",
+        "why": "Short trunk right after the origin of the ulnar artery.",
+        "kids": [
+         {
+          "id": "interossea-anterior",
+          "la": "Arteria interossea anterior",
+          "en": "Anterior interosseous artery",
+          "sup": "Deep flexors (FPL, FDP), pronator quadratus, radius and ulna; runs with the anterior interosseous nerve.",
+          "why": "",
+          "d": 2
+         },
+         {
+          "id": "interossea-posterior",
+          "la": "Arteria interossea posterior",
+          "en": "Posterior interosseous artery",
+          "sup": "Extensor compartment of the forearm.",
+          "why": "Pedicle of the posterior interosseous flap.",
+          "d": 2,
+          "kids": [
+           {
+            "id": "interossea-recurrens",
+            "la": "Arteria interossea recurrens",
+            "en": "Recurrent interosseous artery",
+            "sup": "Back of the elbow anastomosis (with the middle collateral artery).",
+            "why": "",
+            "d": 3
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "r-palmaris-profundus",
+        "la": "Ramus palmaris profundus arteriae ulnaris",
+        "en": "Deep palmar branch",
+        "sup": "Hypothenar muscles; completes the deep palmar arch.",
+        "why": "Runs with the deep branch of the ulnar nerve.",
+        "d": 2
+       },
+       {
+        "id": "arcus-palmaris-superficialis",
+        "la": "Arcus palmaris superficialis",
+        "en": "Superficial palmar arch",
+        "sup": "Common and proper palmar digital arteries to the fingers.",
+        "why": "Lies under the palmar aponeurosis at the level of the outstretched thumb (Kaplan’s line) – palm wounds can cut it.",
+        "kids": [
+         {
+          "id": "digitales-palmares-communes",
+          "la": "Arteriae digitales palmares communes",
+          "en": "Common palmar digital arteries",
+          "sup": "Fingers – divide at the webs into proper digital arteries.",
+          "why": "",
+          "d": 2,
+          "kids": [
+           {
+            "id": "digitales-palmares-propriae",
+            "la": "Arteriae digitales palmares propriae",
+            "en": "Proper palmar digital arteries",
+            "sup": "Both sides of each finger to the fingertip.",
+            "why": "Digital nerve blocks are given next to them; Raynaud phenomenon is spasm of these arteries.",
+            "d": 2
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "aorta",
+   "title": "7 · Aorta descendens",
+   "intro": "The descending aorta runs in the posterior mediastinum, passes through the aortic hiatus at T12 and continues as the abdominal aorta until it divides at L4. Learn its branches by level – from the top down.",
+   "region": "Trunk",
+   "root": {
+    "id": "aorta-thoracica",
+    "la": "Aorta thoracica",
+    "en": "Thoracic (descending) aorta",
+    "sup": "Thoracic wall, oesophagus, bronchi, pericardium, upper diaphragm.",
+    "why": "Type B dissection; artery of Adamkiewicz (lower spinal cord) – paraplegia risk in aortic surgery.",
+    "hook": "The thoracic aorta gives only small branches: posterior intercostals (III–XI), subcostal, bronchial, oesophageal, superior phrenic – then it passes the hiatus at T12.",
+    "kids": [
+     {
+      "id": "intercostales-posteriores",
+      "la": "Arteriae intercostales posteriores",
+      "en": "Posterior intercostal arteries (III–XI)",
+      "sup": "Intercostal spaces 3–11, back muscles, spinal cord (spinal branches), skin of the chest.",
+      "why": "Run in the costal groove (V-A-N from above) – needles go above the rib below; dilated in coarctation (rib notching)."
+     },
+     {
+      "id": "subcostalis",
+      "la": "Arteria subcostalis",
+      "en": "Subcostal artery",
+      "sup": "Below the 12th rib, abdominal wall.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "rr-bronchiales",
+      "la": "Rami bronchiales",
+      "en": "Bronchial arteries",
+      "sup": "Bronchi, lung tissue (nutritional supply), visceral pleura.",
+      "why": "Source of massive haemoptysis (bronchiectasis, TB) – treated by bronchial artery embolisation.",
+      "d": 2
+     },
+     {
+      "id": "rr-oesophageales",
+      "la": "Rami oesophageales",
+      "en": "Oesophageal branches",
+      "sup": "Middle third of the oesophagus.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "phrenicae-superiores",
+      "la": "Arteriae phrenicae superiores",
+      "en": "Superior phrenic arteries",
+      "sup": "Upper surface of the posterior diaphragm.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "aorta-abdominalis",
+      "la": "Aorta abdominalis",
+      "en": "Abdominal aorta",
+      "sup": "All abdominal organs, kidneys, adrenals, gonads, posterior abdominal wall, pelvis and legs.",
+      "why": "Abdominal aortic aneurysm (usually below the renal arteries) – rupture is often fatal; ultrasound screening in older men.",
+      "hook": "From top to bottom by level: T12 inferior phrenics + coeliac trunk, L1 SMA + middle suprarenals + renals (L1/2), L2 gonadals, L3 IMA, L1–4 lumbars, L4 bifurcation (+ median sacral). Three unpaired to the gut at T12 – L1 – L3.",
+      "kids": [
+       {
+        "id": "phrenicae-inferiores",
+        "la": "Arteriae phrenicae inferiores",
+        "en": "Inferior phrenic arteries (T12)",
+        "sup": "Underside of the diaphragm; give the superior suprarenal arteries.",
+        "why": "First branches of the abdominal aorta.",
+        "d": 2
+       },
+       {
+        "id": "coeliacus-stub",
+        "la": "Truncus coeliacus",
+        "en": "Coeliac trunk (T12)",
+        "sup": "Foregut – see the next chapter.",
+        "why": "",
+        "next": "coeliacus"
+       },
+       {
+        "id": "mesenterica-superior-stub",
+        "la": "Arteria mesenterica superior",
+        "en": "Superior mesenteric artery (L1)",
+        "sup": "Midgut – see chapter 9.",
+        "why": "",
+        "next": "mesenterica-superior"
+       },
+       {
+        "id": "suprarenales-mediae",
+        "la": "Arteriae suprarenales mediae",
+        "en": "Middle suprarenal arteries (L1)",
+        "sup": "Adrenal glands.",
+        "why": "Adrenals get three arteries: superior (inferior phrenic), middle (aorta), inferior (renal).",
+        "d": 3
+       },
+       {
+        "id": "renales",
+        "la": "Arteriae renales",
+        "en": "Renal arteries (L1/L2)",
+        "sup": "Kidneys (end arteries – segmental), adrenal (inferior suprarenal), ureter (upper part).",
+        "why": "The right one is longer and runs behind the IVC; renal artery stenosis → renovascular hypertension."
+       },
+       {
+        "id": "gonadales",
+        "la": "Arteriae testiculares / ovaricae",
+        "en": "Gonadal arteries (L2)",
+        "sup": "Testis (through the inguinal canal) or ovary (in the suspensory ligament), ureter.",
+        "why": "Testis develops in the abdomen – that is why its artery starts so high (L2); testicular pain can be felt in the abdomen.",
+        "d": 2
+       },
+       {
+        "id": "mesenterica-inferior-stub",
+        "la": "Arteria mesenterica inferior",
+        "en": "Inferior mesenteric artery (L3)",
+        "sup": "Hindgut – see chapter 10.",
+        "why": "",
+        "next": "mesenterica-inferior"
+       },
+       {
+        "id": "lumbales",
+        "la": "Arteriae lumbales",
+        "en": "Lumbar arteries (L1–L4)",
+        "sup": "Posterior abdominal wall, back muscles, spinal cord (spinal branches).",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "sacralis-mediana",
+        "la": "Arteria sacralis mediana",
+        "en": "Median sacral artery",
+        "sup": "Sacrum and coccyx – remnant of the \"tail\" artery.",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "iliaca-communis-stub",
+        "la": "Arteriae iliacae communes",
+        "en": "Common iliac arteries (L4)",
+        "sup": "Pelvis and legs – see chapter 11.",
+        "why": "Bifurcation at L4 ≈ level of the umbilicus and the iliac crests.",
+        "next": "iliaca-communis"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "coeliacus",
+   "title": "8 · Truncus coeliacus",
+   "intro": "The coeliac trunk leaves the aorta at T12 just below the median arcuate ligament and immediately splits into three. It supplies the foregut: lower oesophagus, stomach, duodenum (to the papilla), liver, gallbladder, pancreas (part) and spleen.",
+   "region": "Trunk",
+   "root": {
+    "id": "coeliacus",
+    "la": "Truncus coeliacus",
+    "en": "Coeliac trunk",
+    "sup": "Foregut organs: stomach, liver, gallbladder, spleen, upper duodenum, pancreas (head and body partly).",
+    "why": "Median arcuate ligament syndrome; posterior duodenal ulcers erode the gastroduodenal artery.",
+    "hook": "Left Hand Side: Left gastric, Hepatic (common), Splenic – the stomach is surrounded by two arches: lesser curvature (left + right gastric) and greater curvature (left + right gastro-omental).",
+    "kids": [
+     {
+      "id": "gastrica-sinistra",
+      "la": "Arteria gastrica sinistra",
+      "en": "Left gastric artery",
+      "sup": "Lesser curvature of the stomach, lower oesophagus (oesophageal branches).",
+      "why": "Smallest branch; its vein forms oesophageal varices in portal hypertension; bleeding lesser-curvature ulcers."
+     },
+     {
+      "id": "hepatica-communis",
+      "la": "Arteria hepatica communis",
+      "en": "Common hepatic artery",
+      "sup": "Liver, gallbladder, stomach (pylorus), duodenum, pancreas head via its two branches.",
+      "why": "Runs to the right along the upper border of the pancreas.",
+      "hook": "Common hepatic splits into Gastroduodenal (down, behind the duodenum) and Hepatica propria (up to the liver) – the propria gives right gastric, then right hepatic (→ cystic) and left hepatic.",
+      "kids": [
+       {
+        "id": "gastroduodenalis",
+        "la": "Arteria gastroduodenalis",
+        "en": "Gastroduodenal artery",
+        "sup": "Pylorus, duodenum, pancreas head, greater curvature (right half).",
+        "why": "Runs behind the first part of the duodenum – a posterior duodenal ulcer can erode it → massive upper GI bleeding.",
+        "kids": [
+         {
+          "id": "gastroomentalis-dextra",
+          "la": "Arteria gastroomentalis dextra",
+          "en": "Right gastro-omental (gastro-epiploic) artery",
+          "sup": "Greater curvature (right part) and greater omentum.",
+          "why": "Sometimes used as a coronary bypass graft.",
+          "d": 2
+         },
+         {
+          "id": "pancreaticoduodenalis-superior",
+          "la": "Arteriae pancreaticoduodenales superiores (anterior et posterior)",
+          "en": "Superior pancreaticoduodenal arteries",
+          "sup": "Head of the pancreas and duodenum (upper half).",
+          "why": "Anastomose with the inferior pancreaticoduodenal (from SMA) – link between coeliac trunk and SMA.",
+          "d": 2
+         }
+        ]
+       },
+       {
+        "id": "hepatica-propria",
+        "la": "Arteria hepatica propria",
+        "en": "Proper hepatic artery",
+        "sup": "Liver and gallbladder; runs in the hepatoduodenal ligament (left of the bile duct, in front of the portal vein).",
+        "why": "Pringle manoeuvre clamps it with the portal vein.",
+        "kids": [
+         {
+          "id": "gastrica-dextra",
+          "la": "Arteria gastrica dextra",
+          "en": "Right gastric artery",
+          "sup": "Lesser curvature (right part), pylorus.",
+          "why": "Anastomoses with the left gastric artery along the lesser curvature.",
+          "d": 2
+         },
+         {
+          "id": "r-dexter-hepatica",
+          "la": "Ramus dexter arteriae hepaticae propriae",
+          "en": "Right hepatic artery",
+          "sup": "Right lobe of the liver and the gallbladder.",
+          "why": "Variants (replaced right hepatic from the SMA) matter in surgery.",
+          "kids": [
+           {
+            "id": "cystica",
+            "la": "Arteria cystica",
+            "en": "Cystic artery",
+            "sup": "Gallbladder and cystic duct.",
+            "why": "Found in Calot’s triangle (cystic duct, common hepatic duct, liver) – clipped in cholecystectomy."
+           }
+          ]
+         },
+         {
+          "id": "r-sinister-hepatica",
+          "la": "Ramus sinister arteriae hepaticae propriae",
+          "en": "Left hepatic artery",
+          "sup": "Left lobe of the liver and caudate lobe.",
+          "why": "",
+          "d": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "splenica",
+      "la": "Arteria splenica",
+      "en": "Splenic artery",
+      "sup": "Spleen, body and tail of the pancreas, fundus (short gastrics), greater curvature (left part).",
+      "why": "Largest and tortuous branch along the upper border of the pancreas; splenic artery aneurysm (most common visceral aneurysm, ruptures in pregnancy).",
+      "kids": [
+       {
+        "id": "rr-pancreatici",
+        "la": "Rami pancreatici",
+        "en": "Pancreatic branches (incl. dorsal and great pancreatic artery)",
+        "sup": "Body and tail of the pancreas.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "gastricae-breves",
+        "la": "Arteriae gastricae breves",
+        "en": "Short gastric arteries",
+        "sup": "Fundus of the stomach (in the gastrosplenic ligament).",
+        "why": "End arteries – the fundus is a watershed area after splenectomy.",
+        "d": 2
+       },
+       {
+        "id": "gastroomentalis-sinistra",
+        "la": "Arteria gastroomentalis sinistra",
+        "en": "Left gastro-omental artery",
+        "sup": "Greater curvature (left part) and greater omentum.",
+        "why": "Meets the right gastro-omental artery along the greater curvature.",
+        "d": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mesenterica-superior",
+   "title": "9 · A. mesenterica superior",
+   "intro": "The SMA leaves the aorta at L1 behind the neck of the pancreas, crosses in front of the 3rd part of the duodenum and enters the mesentery. It supplies the midgut: from the duodenal papilla to the left colic flexure (two thirds of the transverse colon).",
+   "region": "Trunk",
+   "root": {
+    "id": "mesenterica-superior",
+    "la": "Arteria mesenterica superior",
+    "en": "Superior mesenteric artery",
+    "sup": "Midgut: lower duodenum, jejunum, ileum, caecum, appendix, ascending colon, 2/3 of the transverse colon, pancreas head.",
+    "why": "Acute mesenteric ischaemia (embolus in atrial fibrillation) – pain out of proportion; SMA syndrome and nutcracker syndrome (left renal vein squeezed).",
+    "hook": "SMA from the left side: jejunal + ileal arteries (to the small bowel); from the right side in order up → down: middle colic – right colic – ileocolic (→ appendicular).",
+    "kids": [
+     {
+      "id": "pancreaticoduodenalis-inferior",
+      "la": "Arteria pancreaticoduodenalis inferior",
+      "en": "Inferior pancreaticoduodenal artery",
+      "sup": "Pancreas head and duodenum (lower half).",
+      "why": "Anastomoses with the superior pancreaticoduodenal artery (coeliac trunk).",
+      "d": 2
+     },
+     {
+      "id": "jejunales",
+      "la": "Arteriae jejunales",
+      "en": "Jejunal arteries",
+      "sup": "Jejunum – few arcades, long straight arteries (vasa recta).",
+      "why": "Long vasa recta + few arcades = jejunum; many arcades + short vasa recta = ileum (surgery and radiology sign)."
+     },
+     {
+      "id": "ileales",
+      "la": "Arteriae ileales",
+      "en": "Ileal arteries",
+      "sup": "Ileum – many arcades, short vasa recta.",
+      "why": ""
+     },
+     {
+      "id": "colica-media",
+      "la": "Arteria colica media",
+      "en": "Middle colic artery",
+      "sup": "Transverse colon (right 2/3); runs in the transverse mesocolon.",
+      "why": "Injured in pancreatic and gastric surgery → ischaemia of the transverse colon."
+     },
+     {
+      "id": "colica-dextra",
+      "la": "Arteria colica dextra",
+      "en": "Right colic artery",
+      "sup": "Ascending colon.",
+      "why": "Often absent or from the ileocolic artery.",
+      "d": 2
+     },
+     {
+      "id": "ileocolica",
+      "la": "Arteria ileocolica",
+      "en": "Ileocolic artery",
+      "sup": "Terminal ileum, caecum, appendix, beginning of the ascending colon.",
+      "why": "Last branch of the SMA.",
+      "kids": [
+       {
+        "id": "appendicularis",
+        "la": "Arteria appendicularis",
+        "en": "Appendicular artery",
+        "sup": "Appendix (in the mesoappendix).",
+        "why": "End artery – an obstructed appendix becomes gangrenous and perforates; ligated in appendectomy."
+       },
+       {
+        "id": "caecales",
+        "la": "Arteriae caecales anterior et posterior",
+        "en": "Anterior and posterior caecal arteries",
+        "sup": "Caecum.",
+        "why": "",
+        "d": 3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mesenterica-inferior",
+   "title": "10 · A. mesenterica inferior",
+   "intro": "The IMA leaves the aorta at L3 behind the 3rd part of the duodenum and supplies the hindgut: the left third of the transverse colon, descending and sigmoid colon and upper rectum.",
+   "region": "Trunk",
+   "root": {
+    "id": "mesenterica-inferior",
+    "la": "Arteria mesenterica inferior",
+    "en": "Inferior mesenteric artery",
+    "sup": "Hindgut: left 1/3 of transverse colon, descending colon, sigmoid, upper rectum.",
+    "why": "Often occluded in aortic aneurysm repair without problems thanks to collaterals (marginal artery, Riolan’s arcade).",
+    "hook": "IMA: Left colic – Sigmoid – Superior rectal (\"L-S-R\"). The marginal artery (Drummond) links SMA and IMA along the whole colon.",
+    "kids": [
+     {
+      "id": "colica-sinistra",
+      "la": "Arteria colica sinistra",
+      "en": "Left colic artery",
+      "sup": "Left colic flexure and descending colon.",
+      "why": "Griffiths’ point (left colic flexure) – watershed area → ischaemic colitis."
+     },
+     {
+      "id": "sigmoideae",
+      "la": "Arteriae sigmoideae",
+      "en": "Sigmoid arteries",
+      "sup": "Sigmoid colon (in the sigmoid mesocolon).",
+      "why": ""
+     },
+     {
+      "id": "rectalis-superior",
+      "la": "Arteria rectalis superior",
+      "en": "Superior rectal artery",
+      "sup": "Upper rectum (above the pectinate line).",
+      "why": "Its vein (superior rectal) is the portal side of the rectal portocaval anastomosis; Sudeck’s point (rectosigmoid) watershed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iliaca-communis",
+   "title": "11 · Pelvis – Aa. iliacae",
+   "intro": "The aorta divides at L4 into the common iliac arteries. At the sacroiliac joint each divides: the internal iliac artery supplies the pelvic organs, perineum and buttock; the external iliac artery runs along the pelvic brim to become the femoral artery under the inguinal ligament.",
+   "region": "Trunk",
+   "root": {
+    "id": "iliaca-communis",
+    "la": "Arteria iliaca communis",
+    "en": "Common iliac artery",
+    "sup": "Pelvis and lower limb via its two terminal branches.",
+    "why": "The ureter crosses its bifurcation – common place for stones to stick and a landmark in pelvic surgery.",
+    "hook": "At the sacroiliac joint: Interna dives into the pelvis, Externa stays on the brim and goes to the leg.",
+    "kids": [
+     {
+      "id": "iliaca-interna",
+      "la": "Arteria iliaca interna",
+      "en": "Internal iliac artery",
+      "sup": "Pelvic organs, perineum, external genitalia, gluteal region, medial thigh.",
+      "why": "Embolised or ligated in severe postpartum haemorrhage or pelvic fracture bleeding.",
+      "hook": "Posterior trunk = I Love Sex: Iliolumbar, Lateral sacral, Superior gluteal. Anterior trunk: to the bladder (umbilical, inferior vesical), uterus, rectum (middle rectal), thigh (obturator), perineum (internal pudendal), buttock (inferior gluteal).",
+      "kids": [
+       {
+        "id": "iliolumbalis",
+        "la": "Arteria iliolumbalis",
+        "en": "Iliolumbar artery",
+        "sup": "Iliacus, psoas, quadratus lumborum. (posterior trunk)",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "sacrales-laterales",
+        "la": "Arteriae sacrales laterales",
+        "en": "Lateral sacral arteries",
+        "sup": "Sacral canal (cauda equina), back muscles over the sacrum. (posterior trunk)",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "glutea-superior",
+        "la": "Arteria glutea superior",
+        "en": "Superior gluteal artery",
+        "sup": "Gluteus medius, minimus and maximus (upper part), TFL. (posterior trunk – largest branch)",
+        "why": "Leaves ABOVE the piriformis with the superior gluteal nerve; injured in pelvic fractures."
+       },
+       {
+        "id": "umbilicalis",
+        "la": "Arteria umbilicalis",
+        "en": "Umbilical artery",
+        "sup": "Upper bladder (superior vesical arteries); distal part closed = medial umbilical ligament.",
+        "why": "Carries blood from the fetus to the placenta (2 arteries, 1 vein in the cord); single umbilical artery → look for other anomalies.",
+        "d": 2
+       },
+       {
+        "id": "obturatoria",
+        "la": "Arteria obturatoria",
+        "en": "Obturator artery",
+        "sup": "Medial thigh muscles, hip joint (artery of the ligamentum teres).",
+        "why": "\"Corona mortis\" – an abnormal connection with the inferior epigastric artery over the pubic bone, bleeds badly in hernia and pelvic surgery."
+       },
+       {
+        "id": "vesicalis-inferior",
+        "la": "Arteria vesicalis inferior",
+        "en": "Inferior vesical artery (male) / Vaginal artery (female)",
+        "sup": "Bladder base, prostate, seminal vesicles (male) / vagina (female).",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "uterina",
+        "la": "Arteria uterina",
+        "en": "Uterine artery (female) / A. ductus deferentis (male)",
+        "sup": "Uterus, tube, upper vagina (female).",
+        "why": "Crosses OVER the ureter (\"water under the bridge\") 2 cm lateral to the cervix – the ureter is at risk in hysterectomy."
+       },
+       {
+        "id": "rectalis-media",
+        "la": "Arteria rectalis media",
+        "en": "Middle rectal artery",
+        "sup": "Lower rectum (muscular wall), prostate.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "pudenda-interna",
+        "la": "Arteria pudenda interna",
+        "en": "Internal pudendal artery",
+        "sup": "Perineum, anal canal (inferior rectal), external genitalia, erectile tissue.",
+        "why": "Leaves through the greater and returns through the lesser sciatic foramen; runs in Alcock’s canal with the pudendal nerve; atherosclerosis → erectile dysfunction."
+       },
+       {
+        "id": "glutea-inferior",
+        "la": "Arteria glutea inferior",
+        "en": "Inferior gluteal artery",
+        "sup": "Gluteus maximus, hamstrings (upper), sciatic nerve. (anterior trunk – largest branch)",
+        "why": "Leaves BELOW the piriformis with the sciatic nerve."
+       }
+      ]
+     },
+     {
+      "id": "iliaca-externa",
+      "la": "Arteria iliaca externa",
+      "en": "External iliac artery",
+      "sup": "Lower limb; anterior abdominal wall via its two branches.",
+      "why": "Becomes the femoral artery at the inguinal ligament; site of kidney transplant anastomosis.",
+      "kids": [
+       {
+        "id": "epigastrica-inferior",
+        "la": "Arteria epigastrica inferior",
+        "en": "Inferior epigastric artery",
+        "sup": "Rectus abdominis, lower abdominal wall; anastomoses with the superior epigastric.",
+        "why": "Divides inguinal hernias: indirect LATERAL, direct MEDIAL to it; rectus sheath haematoma; danger in laparoscopic port placement."
+       },
+       {
+        "id": "circumflexa-ilium-profunda",
+        "la": "Arteria circumflexa ilium profunda",
+        "en": "Deep circumflex iliac artery",
+        "sup": "Iliacus, lateral abdominal wall, iliac crest.",
+        "why": "Pedicle of the iliac crest bone flap (jaw reconstruction).",
+        "d": 2
+       },
+       {
+        "id": "femoralis-stub",
+        "la": "Arteria femoralis",
+        "en": "Femoral artery",
+        "sup": "Continuation below the inguinal ligament.",
+        "why": "",
+        "next": "femoralis"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "femoralis",
+   "title": "12 · A. femoralis",
+   "intro": "The femoral artery enters the thigh at the mid-inguinal point, runs through the femoral triangle and the adductor canal and passes the adductor hiatus to become the popliteal artery. Its deep branch (profunda femoris) supplies most of the thigh.",
+   "region": "Lower limb",
+   "root": {
+    "id": "femoralis",
+    "la": "Arteria femoralis",
+    "en": "Femoral artery",
+    "sup": "Thigh, groin, lower abdominal wall skin, external genitalia, then the leg via the popliteal artery.",
+    "why": "Femoral pulse at the mid-inguinal point; access for angiography; NAVEL (lateral → medial: Nerve, Artery, Vein, Empty space, Lymphatics).",
+    "hook": "Femoral artery: 3 small superficial branches (superficial epigastric, superficial circumflex iliac, external pudendal) → profunda femoris → descending genicular → through the adductor hiatus = popliteal artery.",
+    "kids": [
+     {
+      "id": "epigastrica-superficialis",
+      "la": "Arteria epigastrica superficialis",
+      "en": "Superficial epigastric artery",
+      "sup": "Skin of the lower abdominal wall.",
+      "why": "Pedicle of the SIEA flap (breast reconstruction).",
+      "d": 3
+     },
+     {
+      "id": "circumflexa-ilium-superficialis",
+      "la": "Arteria circumflexa ilium superficialis",
+      "en": "Superficial circumflex iliac artery",
+      "sup": "Skin of the groin near the ASIS.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "pudenda-externa",
+      "la": "Arteriae pudendae externae",
+      "en": "External pudendal arteries",
+      "sup": "Skin of the pubic region, scrotum/labia majora.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "profunda-femoris",
+      "la": "Arteria profunda femoris",
+      "en": "Deep femoral artery",
+      "sup": "Most of the thigh: adductors, hamstrings, quadriceps, femur, hip joint (via circumflex arteries).",
+      "why": "Arises 3–5 cm below the inguinal ligament; good collateral route when the superficial femoral artery is blocked.",
+      "hook": "Profunda femoris: Medial circumflex (to the head of the femur!) – Lateral circumflex – Perforating arteries (3–4).",
+      "kids": [
+       {
+        "id": "circumflexa-femoris-medialis",
+        "la": "Arteria circumflexa femoris medialis",
+        "en": "Medial circumflex femoral artery",
+        "sup": "Femoral head and neck (main supply via retinacular arteries), adductors.",
+        "why": "Femoral neck fracture tears its retinacular branches → avascular necrosis of the femoral head."
+       },
+       {
+        "id": "circumflexa-femoris-lateralis",
+        "la": "Arteria circumflexa femoris lateralis",
+        "en": "Lateral circumflex femoral artery",
+        "sup": "Quadriceps, hip (ascending branch), knee anastomosis (descending branch).",
+        "why": "Descending branch = pedicle of the anterolateral thigh flap.",
+        "kids": [
+         {
+          "id": "r-descendens-cfl",
+          "la": "Ramus descendens arteriae circumflexae femoris lateralis",
+          "en": "Descending branch",
+          "sup": "Vastus lateralis, knee anastomosis.",
+          "why": "Pedicle of the ALT flap.",
+          "d": 3
+         }
+        ]
+       },
+       {
+        "id": "perforantes",
+        "la": "Arteriae perforantes",
+        "en": "Perforating arteries",
+        "sup": "Hamstrings, adductor magnus, femur (nutrient artery); pierce the adductor magnus.",
+        "why": "",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "descendens-genus",
+      "la": "Arteria descendens genus",
+      "en": "Descending genicular artery",
+      "sup": "Knee anastomosis, vastus medialis, skin of the medial knee (saphenous branch).",
+      "why": "Last branch in the adductor canal.",
+      "d": 2
+     },
+     {
+      "id": "poplitea-stub",
+      "la": "Arteria poplitea",
+      "en": "Popliteal artery",
+      "sup": "Continuation behind the knee.",
+      "why": "",
+      "next": "poplitea"
+     }
+    ]
+   }
+  },
+  {
+   "id": "poplitea",
+   "title": "13 · Leg and foot",
+   "intro": "The popliteal artery is the deepest structure in the popliteal fossa. It gives the genicular arteries and divides at the lower border of the popliteus into anterior and posterior tibial arteries. The anterior tibial becomes the dorsalis pedis; the posterior tibial gives the fibular artery and ends as the two plantar arteries.",
+   "region": "Lower limb",
+   "root": {
+    "id": "poplitea",
+    "la": "Arteria poplitea",
+    "en": "Popliteal artery",
+    "sup": "Knee joint (genicular arteries), calf muscles (sural arteries), the whole leg and foot.",
+    "why": "Knee dislocation tears it (fixed above and below) – always check pulses; popliteal aneurysm is the most common peripheral aneurysm.",
+    "hook": "Popliteal: genicular + sural branches, then at the popliteus it splits into anterior tibial (→ dorsalis pedis) and posterior tibial (→ fibular + plantar arteries).",
+    "kids": [
+     {
+      "id": "genus",
+      "la": "Arteriae genus (superiores, media, inferiores)",
+      "en": "Genicular arteries",
+      "sup": "Knee joint and capsule (genicular anastomosis), cruciate ligaments (middle genicular).",
+      "why": "The genicular anastomosis keeps the leg alive for a while when the popliteal artery is slowly occluded.",
+      "d": 2
+     },
+     {
+      "id": "surales",
+      "la": "Arteriae surales",
+      "en": "Sural arteries",
+      "sup": "Gastrocnemius, soleus, plantaris.",
+      "why": "Pedicle of the medial gastrocnemius flap.",
+      "d": 3
+     },
+     {
+      "id": "tibialis-anterior",
+      "la": "Arteria tibialis anterior",
+      "en": "Anterior tibial artery",
+      "sup": "Anterior compartment muscles, ankle; continues as the dorsalis pedis.",
+      "why": "Passes forward above the interosseous membrane; anterior compartment syndrome.",
+      "hook": "Anterior tibial: recurrent branch → down the front → dorsalis pedis → lateral tarsal, arcuate, deep plantar.",
+      "kids": [
+       {
+        "id": "recurrens-tibialis-anterior",
+        "la": "Arteria recurrens tibialis anterior",
+        "en": "Anterior tibial recurrent artery",
+        "sup": "Knee anastomosis (front).",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "dorsalis-pedis",
+        "la": "Arteria dorsalis pedis",
+        "en": "Dorsalis pedis artery",
+        "sup": "Dorsum of the foot, toes; deep plantar branch joins the plantar arch.",
+        "why": "Pulse lateral to the EHL tendon; absent in a few percent – check posterior tibial too (diabetic foot examination).",
+        "kids": [
+         {
+          "id": "tarsalis-lateralis",
+          "la": "Arteria tarsalis lateralis",
+          "en": "Lateral tarsal artery",
+          "sup": "Extensor digitorum brevis, tarsal bones.",
+          "why": "",
+          "d": 3
+         },
+         {
+          "id": "arcuata",
+          "la": "Arteria arcuata",
+          "en": "Arcuate artery",
+          "sup": "Dorsal metatarsal arteries → dorsal digital arteries of toes 2–5.",
+          "why": "",
+          "d": 2
+         },
+         {
+          "id": "plantaris-profunda",
+          "la": "Arteria plantaris profunda",
+          "en": "Deep plantar artery",
+          "sup": "Completes the plantar arch between 1st and 2nd metatarsal.",
+          "why": "Link between the dorsal and plantar circulation of the foot.",
+          "d": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tibialis-posterior",
+      "la": "Arteria tibialis posterior",
+      "en": "Posterior tibial artery",
+      "sup": "Deep and superficial posterior compartment, heel, sole of the foot.",
+      "why": "Pulse behind the medial malleolus (halfway to the heel) – Tom, Dick And Very Nervous Harry; part of the diabetic foot exam.",
+      "hook": "Posterior tibial: Fibular artery first (to the lateral side), then behind the medial malleolus it ends as medial and lateral plantar (→ plantar arch).",
+      "kids": [
+       {
+        "id": "fibularis",
+        "la": "Arteria fibularis",
+        "en": "Fibular (peroneal) artery",
+        "sup": "Lateral compartment muscles (no own artery there!), fibula, lateral heel.",
+        "why": "Fibula free flap (jaw reconstruction) is based on it; often spared in diabetic arterial disease."
+       },
+       {
+        "id": "plantaris-medialis",
+        "la": "Arteria plantaris medialis",
+        "en": "Medial plantar artery",
+        "sup": "Medial sole and big toe (with the medial plantar nerve).",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "plantaris-lateralis",
+        "la": "Arteria plantaris lateralis",
+        "en": "Lateral plantar artery",
+        "sup": "Lateral sole; forms the deep plantar arch.",
+        "why": "Larger plantar artery; runs with the lateral plantar nerve.",
+        "kids": [
+         {
+          "id": "arcus-plantaris",
+          "la": "Arcus plantaris profundus",
+          "en": "Deep plantar arch",
+          "sup": "Plantar metatarsal and digital arteries to all toes.",
+          "why": "Mirror of the deep palmar arch of the hand.",
+          "d": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
