@@ -1,692 +1,1582 @@
 {
   "_help": "Own notes for the 3D Body Explorer. Key = English Z-Anatomy name or Latin name of the structure. a = main information (short), k = clinical pearls (the famous things to know), h = memory hook, x = extra rows {label: text}. Muscles of the 3D game already get Origo/Insertio/Innervatio/Functio from muscles3d.json, facts.json adds one more clinical line where it exists.",
-
   "Clavicle": {
     "a": "S-shaped strut between sternum and acromion – the only bony link of the upper limb to the trunk. First bone to ossify (week 5–6, membranous) and the last to finish (medial epiphysis around age 25).",
-    "k": ["Most often fractured bone of the body – usually the middle third (weakest point, between the two ligament attachments). The medial fragment is pulled up by M. sternocleidomastoideus, the lateral fragment down by the weight of the arm and medially by M. pectoralis major.", "A fracture can injure the A./V. subclavia and the Plexus brachialis lying just behind it.", "Cleidocranial dysplasia: clavicles missing – the patient can bring both shoulders together in front of the chest."],
+    "k": [
+      "Most often fractured bone of the body – usually the middle third (weakest point, between the two ligament attachments). The medial fragment is pulled up by M. sternocleidomastoideus, the lateral fragment down by the weight of the arm and medially by M. pectoralis major.",
+      "A fracture can injure the A./V. subclavia and the Plexus brachialis lying just behind it.",
+      "Cleidocranial dysplasia: clavicles missing – the patient can bring both shoulders together in front of the chest."
+    ],
     "h": "Fall on the outstretched hand or on the shoulder → middle third breaks."
   },
   "Scapula": {
     "a": "Flat triangular bone on the back of the thorax (ribs 2–7). Key parts: Spina scapulae, Acromion, Processus coracoideus, Cavitas glenoidalis, Fossa supra-/infraspinata, Incisura scapulae (N. suprascapularis below, A. suprascapularis above the Lig. transversum scapulae superius).",
-    "k": ["Scapula alata (winged scapula): lesion of N. thoracicus longus → M. serratus anterior fails; the medial border lifts off when the patient pushes against a wall.", "The Processus coracoideus is the 'lighthouse of the shoulder': pectoralis minor, coracobrachialis and the short head of biceps all attach to it.", "Fractures are rare (well protected by muscles) and mean high-energy trauma – look for rib and lung injuries."],
+    "k": [
+      "Scapula alata (winged scapula): lesion of N. thoracicus longus → M. serratus anterior fails; the medial border lifts off when the patient pushes against a wall.",
+      "The Processus coracoideus is the 'lighthouse of the shoulder': pectoralis minor, coracobrachialis and the short head of biceps all attach to it.",
+      "Fractures are rare (well protected by muscles) and mean high-energy trauma – look for rib and lung injuries."
+    ],
     "h": "Army → Navy → Air Force: A. suprascapularis passes over, N. suprascapularis under the ligament."
   },
   "Humerus": {
     "a": "Bone of the arm. Three nerves lie directly on it: N. axillaris at the Collum chirurgicum, N. radialis in the Sulcus nervi radialis (shaft), N. ulnaris behind the Epicondylus medialis.",
-    "k": ["Fracture of the Collum chirurgicum (elderly, falls) → N. axillaris + A. circumflexa humeri posterior: deltoid weakness and numb 'regimental badge' patch.", "Midshaft fracture → N. radialis + A. profunda brachii: wrist drop, triceps usually spared.", "Supracondylar fracture (children) → A. brachialis (Volkmann's ischaemic contracture) and N. medianus / N. interosseus anterior.", "Fracture of the Epicondylus medialis → N. ulnaris: claw hand."],
+    "k": [
+      "Fracture of the Collum chirurgicum (elderly, falls) → N. axillaris + A. circumflexa humeri posterior: deltoid weakness and numb 'regimental badge' patch.",
+      "Midshaft fracture → N. radialis + A. profunda brachii: wrist drop, triceps usually spared.",
+      "Supracondylar fracture (children) → A. brachialis (Volkmann's ischaemic contracture) and N. medianus / N. interosseus anterior.",
+      "Fracture of the Epicondylus medialis → N. ulnaris: claw hand."
+    ],
     "h": "Top to bottom: Axillary – Radial – Ulnar (A-R-U)."
   },
   "Radius": {
     "a": "Lateral bone of the forearm (thumb side). The head turns inside the Lig. anulare radii during pronation/supination; the distal end carries the wrist (Articulatio radiocarpalis) together with the scaphoid and lunate.",
-    "k": ["Colles fracture: distal radius, dorsal displacement ('dinner-fork' deformity) after a fall on the outstretched hand – the most common fracture of older women (osteoporosis). Smith fracture = palmar displacement.", "Pulled elbow (nursemaid's elbow): toddler pulled by the hand, the radial head slips out of the Lig. anulare – arm held pronated, reduced by supination + flexion.", "Galeazzi fracture: radius shaft + dislocation of the distal radioulnar joint."]
+    "k": [
+      "Colles fracture: distal radius, dorsal displacement ('dinner-fork' deformity) after a fall on the outstretched hand – the most common fracture of older women (osteoporosis). Smith fracture = palmar displacement.",
+      "Pulled elbow (nursemaid's elbow): toddler pulled by the hand, the radial head slips out of the Lig. anulare – arm held pronated, reduced by supination + flexion.",
+      "Galeazzi fracture: radius shaft + dislocation of the distal radioulnar joint."
+    ]
   },
   "Ulna": {
     "a": "Medial bone of the forearm. Proximally the Olecranon and Processus coronoideus grip the Trochlea humeri (Articulatio humeroulnaris); distally the small head is separated from the carpus by the Discus articularis (TFCC).",
-    "k": ["Monteggia fracture: proximal ulna fracture + dislocation of the radial head (N. interosseus posterior at risk).", "Olecranon fracture after a fall on the elbow – the triceps pulls the fragment up, usually needs surgery.", "Olecranon bursitis ('student's elbow') from leaning on the elbow."],
+    "k": [
+      "Monteggia fracture: proximal ulna fracture + dislocation of the radial head (N. interosseus posterior at risk).",
+      "Olecranon fracture after a fall on the elbow – the triceps pulls the fragment up, usually needs surgery.",
+      "Olecranon bursitis ('student's elbow') from leaning on the elbow."
+    ],
     "h": "MUGR: Monteggia = Ulna fracture, Galeazzi = Radius fracture."
   },
   "Scaphoid bone": {
     "a": "Os scaphoideum – largest bone of the proximal carpal row, lies in the floor of the Fovea radialis (anatomical snuffbox). Its blood (A. radialis branches) enters at the distal pole and runs backwards.",
-    "k": ["Most often fractured carpal bone (fall on the outstretched hand) – pain in the anatomical snuffbox. The first X-ray is often normal: treat as fracture and repeat imaging.", "Waist fractures cut the retrograde blood supply → avascular necrosis of the proximal pole and non-union."],
+    "k": [
+      "Most often fractured carpal bone (fall on the outstretched hand) – pain in the anatomical snuffbox. The first X-ray is often normal: treat as fracture and repeat imaging.",
+      "Waist fractures cut the retrograde blood supply → avascular necrosis of the proximal pole and non-union."
+    ],
     "h": "Snuffbox tender = scaphoid until proven otherwise."
   },
   "Lunate bone": {
     "a": "Os lunatum – moon-shaped, in the middle of the proximal carpal row, directly in front of the radius.",
-    "k": ["Most often dislocated carpal bone – it slips palmarly into the carpal tunnel and compresses N. medianus.", "Kienböck disease: avascular necrosis of the lunate."]
+    "k": [
+      "Most often dislocated carpal bone – it slips palmarly into the carpal tunnel and compresses N. medianus.",
+      "Kienböck disease: avascular necrosis of the lunate."
+    ]
   },
   "Hamate bone": {
     "a": "Os hamatum – distal carpal row, medial. Its hook (Hamulus) is the medial wall of the carpal tunnel and the lateral border of Guyon's canal.",
-    "k": ["Fracture of the hook in golfers, tennis and baseball players (the handle presses on it) – can injure the deep branch of N. ulnaris.", "Guyon's canal (between pisiform and hook of hamate): compression of N. ulnaris at the wrist, e.g. in cyclists – claw hand without loss of the dorsal skin branch."]
+    "k": [
+      "Fracture of the hook in golfers, tennis and baseball players (the handle presses on it) – can injure the deep branch of N. ulnaris.",
+      "Guyon's canal (between pisiform and hook of hamate): compression of N. ulnaris at the wrist, e.g. in cyclists – claw hand without loss of the dorsal skin branch."
+    ]
   },
   "Pisiform bone": {
     "a": "Os pisiforme – pea-shaped sesamoid bone in the tendon of M. flexor carpi ulnaris, palpable at the base of the hypothenar.",
-    "k": ["Landmark for N. ulnaris and A. ulnaris, which pass just lateral to it into Guyon's canal."]
+    "k": [
+      "Landmark for N. ulnaris and A. ulnaris, which pass just lateral to it into Guyon's canal."
+    ]
   },
   "Trapezium bone": {
     "a": "Os trapezium – distal carpal row under the thumb. Its saddle joint with the 1st metacarpal (Articulatio carpometacarpalis pollicis) allows opposition.",
-    "k": ["The thumb saddle joint is the classic site of hand osteoarthritis (rhizarthrosis), especially in older women.", "The tendon of M. flexor carpi radialis runs in a groove on the trapezium."]
+    "k": [
+      "The thumb saddle joint is the classic site of hand osteoarthritis (rhizarthrosis), especially in older women.",
+      "The tendon of M. flexor carpi radialis runs in a groove on the trapezium."
+    ]
   },
   "First metacarpal bone": {
     "a": "Os metacarpi I – short, thick metacarpal of the thumb, very mobile at its saddle joint.",
-    "k": ["Bennett fracture: intra-articular fracture-dislocation of the base (punch with a closed fist) – the M. abductor pollicis longus pulls the shaft proximally.", "Gamekeeper's / skier's thumb: tear of the ulnar collateral ligament of the thumb's MCP joint."]
+    "k": [
+      "Bennett fracture: intra-articular fracture-dislocation of the base (punch with a closed fist) – the M. abductor pollicis longus pulls the shaft proximally.",
+      "Gamekeeper's / skier's thumb: tear of the ulnar collateral ligament of the thumb's MCP joint."
+    ]
   },
   "Fifth metacarpal bone": {
     "a": "Os metacarpi V – metacarpal of the little finger.",
-    "k": ["Boxer's fracture: fracture of the neck after punching a hard object – the knuckle sinks, the head tilts palmarly."]
+    "k": [
+      "Boxer's fracture: fracture of the neck after punching a hard object – the knuckle sinks, the head tilts palmarly."
+    ]
   },
   "Hip bone": {
     "a": "Os coxae – fusion of Os ilium, Os ischii and Os pubis in the acetabulum (Y-shaped triradiate cartilage until puberty). Landmarks: Spina iliaca anterior superior (ASIS), Crista iliaca (top at L4), Tuber ischiadicum, Foramen obturatum.",
-    "k": ["The Crista iliaca is the classic site for bone-marrow biopsy and for bone grafts.", "ASIS = start of the Lig. inguinale and origin of M. sartorius; the N. cutaneus femoris lateralis passes just medial to it (meralgia paraesthetica).", "Line between the highest points of both iliac crests (Tuffier's line) = L4 → lumbar puncture at L3/L4 or L4/L5.", "Pelvic ring fractures bleed heavily (venous plexuses) – a cause of hidden shock."]
+    "k": [
+      "The Crista iliaca is the classic site for bone-marrow biopsy and for bone grafts.",
+      "ASIS = start of the Lig. inguinale and origin of M. sartorius; the N. cutaneus femoris lateralis passes just medial to it (meralgia paraesthetica).",
+      "Line between the highest points of both iliac crests (Tuffier's line) = L4 → lumbar puncture at L3/L4 or L4/L5.",
+      "Pelvic ring fractures bleed heavily (venous plexuses) – a cause of hidden shock."
+    ]
   },
   "Sacrum": {
     "a": "Os sacrum – five fused vertebrae; four pairs of Foramina sacralia anteriora/posteriora for the sacral nerves. Its Promontorium is the most anterior point of the pelvic inlet.",
-    "k": ["Hiatus sacralis (missing laminae of S5) between the Cornua sacralia: entry for caudal epidural anaesthesia.", "Sacroiliac joint inflammation is an early sign of ankylosing spondylitis (HLA-B27)."]
+    "k": [
+      "Hiatus sacralis (missing laminae of S5) between the Cornua sacralia: entry for caudal epidural anaesthesia.",
+      "Sacroiliac joint inflammation is an early sign of ankylosing spondylitis (HLA-B27)."
+    ]
   },
   "Coccyx": {
     "a": "Os coccygis – 3–5 small fused vertebrae; attachment for the Lig. anococcygeum, M. gluteus maximus and parts of the levator ani.",
-    "k": ["Coccydynia: pain after a fall on the bottom or after childbirth."]
+    "k": [
+      "Coccydynia: pain after a fall on the bottom or after childbirth."
+    ]
   },
   "Femur": {
     "a": "Longest and strongest bone. Neck–shaft angle about 125° (Caput – Collum – Trochanter major/minor). The head gets its blood mainly from the A. circumflexa femoris medialis (retinacular arteries along the neck).",
-    "k": ["Femoral neck fracture (old women, osteoporosis): the leg is shortened and externally rotated. Intracapsular (subcapital) fractures tear the retinacular arteries → avascular necrosis of the head, so often a hip replacement.", "Shaft fractures bleed up to 1–1.5 L into the thigh.", "Children: slipped capital femoral epiphysis (obese adolescents) and Legg-Calvé-Perthes disease (avascular necrosis, 4–8 years) – both may present only as knee pain."],
+    "k": [
+      "Femoral neck fracture (old women, osteoporosis): the leg is shortened and externally rotated. Intracapsular (subcapital) fractures tear the retinacular arteries → avascular necrosis of the head, so often a hip replacement.",
+      "Shaft fractures bleed up to 1–1.5 L into the thigh.",
+      "Children: slipped capital femoral epiphysis (obese adolescents) and Legg-Calvé-Perthes disease (avascular necrosis, 4–8 years) – both may present only as knee pain."
+    ],
     "h": "Hip pain can be felt in the knee (N. obturatorius supplies both)."
   },
   "Patella": {
     "a": "Largest sesamoid bone, in the tendon of M. quadriceps femoris. It lengthens the lever arm of the quadriceps; continues below as the Lig. patellae to the Tuberositas tibiae.",
-    "k": ["Lateral patellar dislocation (young people, twisting): the quadriceps pulls laterally (Q-angle); the lowest fibres of M. vastus medialis and the high lateral femoral condyle hold it back.", "Patellar reflex (L3–L4, N. femoralis).", "Bipartite patella is a normal variant – not a fracture."]
+    "k": [
+      "Lateral patellar dislocation (young people, twisting): the quadriceps pulls laterally (Q-angle); the lowest fibres of M. vastus medialis and the high lateral femoral condyle hold it back.",
+      "Patellar reflex (L3–L4, N. femoralis).",
+      "Bipartite patella is a normal variant – not a fracture."
+    ]
   },
   "Tibia": {
     "a": "Main weight-bearing bone of the leg. The anterior border and medial surface lie directly under the skin (shin). Distally the Malleolus medialis.",
-    "k": ["Most common long bone with an open fracture – the anteromedial surface has no muscle cover; also slow healing (poor blood supply of the distal third).", "Compartment syndrome after tibial fractures: pain out of proportion, pain on passive stretch – emergency fasciotomy.", "Osgood-Schlatter disease: painful Tuberositas tibiae in growing adolescents (traction of the Lig. patellae).", "The tibia is the site for intraosseous access in emergencies (just below the tuberosity, medially)."]
+    "k": [
+      "Most common long bone with an open fracture – the anteromedial surface has no muscle cover; also slow healing (poor blood supply of the distal third).",
+      "Compartment syndrome after tibial fractures: pain out of proportion, pain on passive stretch – emergency fasciotomy.",
+      "Osgood-Schlatter disease: painful Tuberositas tibiae in growing adolescents (traction of the Lig. patellae).",
+      "The tibia is the site for intraosseous access in emergencies (just below the tuberosity, medially)."
+    ]
   },
   "Fibula": {
     "a": "Thin lateral bone of the leg – carries little weight, gives attachment to muscles and forms the Malleolus lateralis.",
-    "k": ["The N. fibularis communis winds around the Collum fibulae – fracture, a tight plaster or crossing the legs → foot drop and steppage gait.", "Weber classification of ankle fractures depends on the height of the fibula fracture relative to the syndesmosis.", "A segment of the fibula is a classic free bone graft (e.g. for jaw reconstruction)."]
+    "k": [
+      "The N. fibularis communis winds around the Collum fibulae – fracture, a tight plaster or crossing the legs → foot drop and steppage gait.",
+      "Weber classification of ankle fractures depends on the height of the fibula fracture relative to the syndesmosis.",
+      "A segment of the fibula is a classic free bone graft (e.g. for jaw reconstruction)."
+    ]
   },
   "Talus": {
     "a": "Os tali – no muscle attaches to it; it transmits the body weight from the tibia to the foot. Mostly covered with cartilage, so its blood supply is fragile.",
-    "k": ["Talar neck fracture (forced dorsiflexion, e.g. pilots' feet on the pedals) → risk of avascular necrosis of the body."]
+    "k": [
+      "Talar neck fracture (forced dorsiflexion, e.g. pilots' feet on the pedals) → risk of avascular necrosis of the body."
+    ]
   },
   "Calcaneus": {
     "a": "Heel bone – the largest tarsal bone. The Tendo calcaneus inserts on the Tuber calcanei; the Sustentaculum tali supports the talus medially (the FHL tendon runs below it).",
-    "k": ["Calcaneus fracture after a fall from height onto the heels – look for a vertebral (L1) fracture too.", "Plantar fasciitis: pain at the medial tubercle in the morning first steps; heel spurs are often seen on X-ray."]
+    "k": [
+      "Calcaneus fracture after a fall from height onto the heels – look for a vertebral (L1) fracture too.",
+      "Plantar fasciitis: pain at the medial tubercle in the morning first steps; heel spurs are often seen on X-ray."
+    ]
   },
   "Navicular bone": {
     "a": "Os naviculare – medial tarsal bone in front of the talus; its tuberosity is the main insertion of M. tibialis posterior.",
-    "k": ["Stress fracture in sprinters and jumpers.", "An accessory navicular can cause medial foot pain and weaken tibialis posterior."]
+    "k": [
+      "Stress fracture in sprinters and jumpers.",
+      "An accessory navicular can cause medial foot pain and weaken tibialis posterior."
+    ]
   },
   "Fifth metatarsal bone": {
     "a": "Os metatarsi V – its tuberosity at the base receives M. fibularis brevis.",
-    "k": ["Avulsion fracture of the tuberosity after an inversion ankle sprain (pull of fibularis brevis).", "Jones fracture: at the meta-diaphyseal junction – poor blood supply, heals badly."]
+    "k": [
+      "Avulsion fracture of the tuberosity after an inversion ankle sprain (pull of fibularis brevis).",
+      "Jones fracture: at the meta-diaphyseal junction – poor blood supply, heals badly."
+    ]
   },
   "Atlas (C1)": {
     "a": "First cervical vertebra – a ring without body and without spinous process. Articulates with the occipital condyles ('yes' movement) and turns around the Dens of the axis ('no' movement). The A. vertebralis runs in a groove on its posterior arch.",
-    "k": ["Jefferson fracture: burst fracture of the ring after an axial load (diving into shallow water).", "Atlantoaxial instability in rheumatoid arthritis and Down syndrome (weak Lig. transversum atlantis) – danger during intubation."]
+    "k": [
+      "Jefferson fracture: burst fracture of the ring after an axial load (diving into shallow water).",
+      "Atlantoaxial instability in rheumatoid arthritis and Down syndrome (weak Lig. transversum atlantis) – danger during intubation."
+    ]
   },
   "Axis (C2)": {
     "a": "Second cervical vertebra with the Dens (former body of the atlas), held against the atlas by the Lig. transversum atlantis. First palpable spinous process below the occiput.",
-    "k": ["Dens fractures (types I–III) after falls in the elderly.", "Hangman's fracture: fracture of both pars interarticularis of C2 by hyperextension (hanging, car accidents)."]
+    "k": [
+      "Dens fractures (types I–III) after falls in the elderly.",
+      "Hangman's fracture: fracture of both pars interarticularis of C2 by hyperextension (hanging, car accidents)."
+    ]
   },
   "Vertebra C7": {
     "a": "Vertebra prominens – the long spinous process is the first clearly visible one at the base of the neck. Its Foramen transversarium usually transmits only veins (A. vertebralis enters at C6).",
-    "k": ["Landmark for counting the spinous processes downwards.", "A cervical rib arises from C7 in about 0.5% – it can compress the lower trunk of the Plexus brachialis or the A. subclavia (thoracic outlet syndrome)."]
+    "k": [
+      "Landmark for counting the spinous processes downwards.",
+      "A cervical rib arises from C7 in about 0.5% – it can compress the lower trunk of the Plexus brachialis or the A. subclavia (thoracic outlet syndrome)."
+    ]
   },
   "Vertebra L5": {
     "a": "Fifth lumbar vertebra – the largest body, wedge-shaped; it sits on the sacrum at the lumbosacral angle.",
-    "k": ["Spondylolysis (defect of the pars interarticularis, 'Scottie dog collar') and spondylolisthesis (slipping forward) occur most often at L5/S1.", "Sacralisation of L5 / lumbarisation of S1 – miscounting levels on X-ray."]
+    "k": [
+      "Spondylolysis (defect of the pars interarticularis, 'Scottie dog collar') and spondylolisthesis (slipping forward) occur most often at L5/S1.",
+      "Sacralisation of L5 / lumbarisation of S1 – miscounting levels on X-ray."
+    ]
   },
   "Vertebra L1": {
     "a": "First lumbar vertebra – around this level the spinal cord ends (Conus medullaris, L1/L2 in adults).",
-    "k": ["Thoracolumbar junction (T12–L1) is the most common site of vertebral fractures (falls from height, osteoporosis).", "Lumbar puncture is therefore done below L2 – at L3/L4 or L4/L5."]
+    "k": [
+      "Thoracolumbar junction (T12–L1) is the most common site of vertebral fractures (falls from height, osteoporosis).",
+      "Lumbar puncture is therefore done below L2 – at L3/L4 or L4/L5."
+    ]
   },
   "First rib": {
     "a": "Costa I – the shortest, broadest and most curved rib. On its upper surface: Tuberculum m. scaleni anterioris (Lisfranc) with the groove for the V. subclavia in front and the groove for the A. subclavia + lower trunk of the Plexus brachialis behind.",
-    "k": ["The scalene gap (between M. scalenus anterior and medius on the 1st rib) is the narrow point of the thoracic outlet syndrome.", "A fracture of the 1st rib means very high-energy trauma – check the subclavian vessels and the aorta."],
+    "k": [
+      "The scalene gap (between M. scalenus anterior and medius on the 1st rib) is the narrow point of the thoracic outlet syndrome.",
+      "A fracture of the 1st rib means very high-energy trauma – check the subclavian vessels and the aorta."
+    ],
     "h": "Vein in front, artery behind the scalenus anterior."
   },
   "Second rib": {
     "a": "Costa II – joins the sternum at the Angulus sterni (Louis), the reference point for counting ribs.",
-    "k": ["2nd intercostal space in the midclavicular line = site for needle decompression of a tension pneumothorax (newer guidelines also use the 4th–5th space in the mid-axillary line)."]
+    "k": [
+      "2nd intercostal space in the midclavicular line = site for needle decompression of a tension pneumothorax (newer guidelines also use the 4th–5th space in the mid-axillary line)."
+    ]
   },
   "Twelfth rib": {
     "a": "Costa XII – short floating rib, ends free in the muscles of the posterior abdominal wall.",
-    "k": ["Close to the kidney and pleura – in a posterior approach to the kidney the costodiaphragmatic recess can be opened by mistake (pneumothorax)."]
+    "k": [
+      "Close to the kidney and pleura – in a posterior approach to the kidney the costodiaphragmatic recess can be opened by mistake (pneumothorax)."
+    ]
   },
   "Manubrium of sternum": {
     "a": "Manubrium sterni – upper part of the sternum with the Incisura jugularis. Its joint with the body forms the Angulus sterni (level T4/T5).",
-    "k": ["Sternal angle level: 2nd costal cartilage, start and end of the aortic arch, bifurcation of the trachea, azygos vein joins the V. cava superior, border of superior and inferior mediastinum.", "The jugular notch is the landmark for the trachea and for the tip of a central venous line."]
+    "k": [
+      "Sternal angle level: 2nd costal cartilage, start and end of the aortic arch, bifurcation of the trachea, azygos vein joins the V. cava superior, border of superior and inferior mediastinum.",
+      "The jugular notch is the landmark for the trachea and for the tip of a central venous line."
+    ]
   },
   "Body of sternum": {
     "a": "Corpus sterni – middle part of the sternum, joined by the costal cartilages 2–7.",
-    "k": ["Median sternotomy (splitting the sternum) is the standard access for open heart surgery.", "Sternal fracture after a steering-wheel impact – look for a myocardial contusion.", "Bone-marrow aspiration was classically taken from the sternum."]
+    "k": [
+      "Median sternotomy (splitting the sternum) is the standard access for open heart surgery.",
+      "Sternal fracture after a steering-wheel impact – look for a myocardial contusion.",
+      "Bone-marrow aspiration was classically taken from the sternum."
+    ]
   },
   "Xiphoid process": {
     "a": "Processus xiphoideus – small, often cartilaginous tip of the sternum at the level T9.",
-    "k": ["Hand position in CPR is on the lower half of the sternum, above the xiphoid – pressure on the xiphoid can injure the liver."]
+    "k": [
+      "Hand position in CPR is on the lower half of the sternum, above the xiphoid – pressure on the xiphoid can injure the liver."
+    ]
   },
   "Frontal bone": {
     "a": "Os frontale – forehead and roof of the orbits; contains the Sinus frontalis. The Foramen/Incisura supraorbitalis transmits the N. and vessels of the same name (V1).",
-    "k": ["Pressure point of the N. supraorbitalis used to test the response to pain in unconscious patients.", "Frontal sinusitis can spread into the orbit or the anterior cranial fossa."]
+    "k": [
+      "Pressure point of the N. supraorbitalis used to test the response to pain in unconscious patients.",
+      "Frontal sinusitis can spread into the orbit or the anterior cranial fossa."
+    ]
   },
   "Parietal bone": {
     "a": "Os parietale – paired; the two meet at the Sutura sagittalis. Inside, grooves of the A. meningea media.",
-    "k": ["Pterion (meeting point of frontal, parietal, temporal and sphenoid bones) is the thinnest part of the skull: a blow here tears the A. meningea media → epidural haematoma with a lucid interval.", "Fontanelles: the anterior one (between frontal and parietals) closes at about 18 months – bulging = raised intracranial pressure, sunken = dehydration."]
+    "k": [
+      "Pterion (meeting point of frontal, parietal, temporal and sphenoid bones) is the thinnest part of the skull: a blow here tears the A. meningea media → epidural haematoma with a lucid interval.",
+      "Fontanelles: the anterior one (between frontal and parietals) closes at about 18 months – bulging = raised intracranial pressure, sunken = dehydration."
+    ]
   },
   "Temporal bone": {
     "a": "Os temporale – contains the middle and inner ear. Parts: Squama, Pars petrosa (with Meatus acusticus internus for VII and VIII), Processus mastoideus, Processus styloideus. N. facialis leaves through the Foramen stylomastoideum.",
-    "k": ["Fracture of the petrous part: CSF otorrhoea, blood behind the eardrum, Battle sign (bruising over the mastoid), facial nerve palsy, hearing loss.", "Mastoiditis can spread to the sigmoid sinus (thrombosis) or the brain.", "In infants the mastoid process is missing – the N. facialis lies superficially (danger in ear incisions)."]
+    "k": [
+      "Fracture of the petrous part: CSF otorrhoea, blood behind the eardrum, Battle sign (bruising over the mastoid), facial nerve palsy, hearing loss.",
+      "Mastoiditis can spread to the sigmoid sinus (thrombosis) or the brain.",
+      "In infants the mastoid process is missing – the N. facialis lies superficially (danger in ear incisions)."
+    ]
   },
   "Occipital bone": {
     "a": "Os occipitale – back of the skull with the Foramen magnum (Medulla oblongata, Aa. vertebrales, spinal roots of XI), the Canalis nervi hypoglossi and the occipital condyles.",
-    "k": ["Raised intracranial pressure can push the cerebellar tonsils through the Foramen magnum (tonsillar herniation) → compression of the medulla, respiratory arrest – reason not to do a lumbar puncture before excluding raised pressure.", "Chiari malformation: tonsils below the Foramen magnum."]
+    "k": [
+      "Raised intracranial pressure can push the cerebellar tonsils through the Foramen magnum (tonsillar herniation) → compression of the medulla, respiratory arrest – reason not to do a lumbar puncture before excluding raised pressure.",
+      "Chiari malformation: tonsils below the Foramen magnum."
+    ]
   },
   "Sphenoid bone": {
     "a": "Os sphenoideum – 'butterfly' in the middle of the skull base. Sella turcica (hypophysis), Canalis opticus (II, A. ophthalmica), Fissura orbitalis superior (III, IV, V1, VI), Foramen rotundum (V2), Foramen ovale (V3), Foramen spinosum (A. meningea media).",
-    "k": ["Pituitary adenoma compresses the Chiasma opticum from below → bitemporal hemianopia.", "Transsphenoidal surgery reaches the pituitary through the Sinus sphenoidalis."],
+    "k": [
+      "Pituitary adenoma compresses the Chiasma opticum from below → bitemporal hemianopia.",
+      "Transsphenoidal surgery reaches the pituitary through the Sinus sphenoidalis."
+    ],
     "h": "Standing Room Only: superior orbital fissure → foramen Rotundum → foramen Ovale (V1 – V2 – V3)."
   },
   "Ethmoid bone": {
     "a": "Os ethmoideum – between the orbits. Lamina cribrosa (Nn. olfactorii), Crista galli, Lamina perpendicularis (nasal septum), the ethmoidal cells and the thin Lamina orbitalis (lamina papyracea).",
-    "k": ["Fracture of the Lamina cribrosa: anosmia and CSF rhinorrhoea (clear fluid from the nose).", "Ethmoid sinusitis can break through the paper-thin lamina papyracea → orbital cellulitis (children)."]
+    "k": [
+      "Fracture of the Lamina cribrosa: anosmia and CSF rhinorrhoea (clear fluid from the nose).",
+      "Ethmoid sinusitis can break through the paper-thin lamina papyracea → orbital cellulitis (children)."
+    ]
   },
   "Maxilla": {
     "a": "Upper jaw – carries the upper teeth, forms the floor of the orbit, the lateral wall of the nose and most of the hard palate. Contains the largest paranasal sinus (Sinus maxillaris). N. infraorbitalis (V2) exits through the Foramen infraorbitale.",
-    "k": ["Le Fort fractures I–III of the midface.", "Orbital floor (blow-out) fracture: the inferior rectus is trapped → double vision on looking up, numb cheek (N. infraorbitalis).", "Roots of the upper molars reach the maxillary sinus – tooth infection can cause sinusitis; an extraction can open the sinus."]
+    "k": [
+      "Le Fort fractures I–III of the midface.",
+      "Orbital floor (blow-out) fracture: the inferior rectus is trapped → double vision on looking up, numb cheek (N. infraorbitalis).",
+      "Roots of the upper molars reach the maxillary sinus – tooth infection can cause sinusitis; an extraction can open the sinus."
+    ]
   },
   "Mandible": {
     "a": "Mandibula – the only movable bone of the skull (Articulatio temporomandibularis). N. alveolaris inferior (V3) enters the Foramen mandibulae and leaves as the N. mentalis through the Foramen mentale.",
-    "k": ["Usually fractures in two places (ring principle) – e.g. body on one side and condyle on the other.", "Anterior dislocation of the TMJ (yawning): the condyle slips in front of the Tuberculum articulare – reduced by pressing down and back on the molars.", "Inferior alveolar nerve block: the injection is given at the Foramen mandibulae – numb lower teeth and lip."]
+    "k": [
+      "Usually fractures in two places (ring principle) – e.g. body on one side and condyle on the other.",
+      "Anterior dislocation of the TMJ (yawning): the condyle slips in front of the Tuberculum articulare – reduced by pressing down and back on the molars.",
+      "Inferior alveolar nerve block: the injection is given at the Foramen mandibulae – numb lower teeth and lip."
+    ]
   },
   "Zygomatic bone": {
     "a": "Os zygomaticum – cheek bone; with the Processus zygomaticus of the temporal bone it forms the Arcus zygomaticus (origin of M. masseter).",
-    "k": ["Zygomatic (tripod) fracture: flattened cheek, numb cheek and upper lip (N. infraorbitalis), trouble opening the mouth if the arch presses on the coronoid process."]
+    "k": [
+      "Zygomatic (tripod) fracture: flattened cheek, numb cheek and upper lip (N. infraorbitalis), trouble opening the mouth if the arch presses on the coronoid process."
+    ]
   },
   "Nasal bone": {
     "a": "Os nasale – paired small bones of the bridge of the nose.",
-    "k": ["The most often fractured bone of the face. Always look for a septal haematoma – it must be drained to avoid septal necrosis ('saddle nose')."]
+    "k": [
+      "The most often fractured bone of the face. Always look for a septal haematoma – it must be drained to avoid septal necrosis ('saddle nose')."
+    ]
   },
   "Hyoid bone": {
     "a": "Os hyoideum – U-shaped bone at C3, not joined to any other bone; anchors the tongue, the supra- and infrahyoid muscles and the larynx (Membrana thyrohyoidea).",
-    "k": ["A fractured hyoid in a forensic autopsy suggests strangulation.", "Thyroglossal duct cyst: midline neck swelling that moves up when the patient sticks out the tongue – removal includes the middle of the hyoid (Sistrunk operation)."]
+    "k": [
+      "A fractured hyoid in a forensic autopsy suggests strangulation.",
+      "Thyroglossal duct cyst: midline neck swelling that moves up when the patient sticks out the tongue – removal includes the middle of the hyoid (Sistrunk operation)."
+    ]
   },
   "Thyroid cartilage": {
     "a": "Cartilago thyroidea – largest laryngeal cartilage; its two laminae meet in the Prominentia laryngea (Adam's apple). The vocal cords attach behind the angle.",
-    "k": ["Landmark for the Lig. cricothyroideum just below it (emergency airway).", "The thyroid gland lies below it, over tracheal rings 2–4."]
+    "k": [
+      "Landmark for the Lig. cricothyroideum just below it (emergency airway).",
+      "The thyroid gland lies below it, over tracheal rings 2–4."
+    ]
   },
   "Cricoid cartilage": {
     "a": "Cartilago cricoidea – the only complete cartilage ring of the airway, at C6 (start of the trachea and oesophagus).",
-    "k": ["C6 level: larynx → trachea, pharynx → oesophagus, M. omohyoideus crosses the carotid sheath, carotid tubercle (Chassaignac).", "Cricoid pressure (Sellick manoeuvre) closes the oesophagus behind it during rapid-sequence intubation.", "In small children the cricoid is the narrowest part of the airway."]
+    "k": [
+      "C6 level: larynx → trachea, pharynx → oesophagus, M. omohyoideus crosses the carotid sheath, carotid tubercle (Chassaignac).",
+      "Cricoid pressure (Sellick manoeuvre) closes the oesophagus behind it during rapid-sequence intubation.",
+      "In small children the cricoid is the narrowest part of the airway."
+    ]
   },
-  "Malleus": { "a": "Hammer – first ossicle; its handle is attached to the eardrum. M. tensor tympani (V3) inserts on it.", "k": ["Otosclerosis and ossicle disruption cause conductive hearing loss (Rinne negative)."] },
-  "Incus": { "a": "Anvil – middle ossicle between malleus and stapes.", "k": ["Its long process is the part most often eroded by chronic otitis media / cholesteatoma."] },
-  "Stapes": { "a": "Stirrup – smallest bone of the body; its footplate sits in the Fenestra vestibuli (oval window). M. stapedius (N. VII) damps it.", "k": ["Otosclerosis fixes the stapes footplate → conductive deafness (treated by stapedotomy).", "Facial nerve lesion above the branch to stapedius → hyperacusis."] },
-
+  "Malleus": {
+    "a": "Hammer – first ossicle; its handle is attached to the eardrum. M. tensor tympani (V3) inserts on it.",
+    "k": [
+      "Otosclerosis and ossicle disruption cause conductive hearing loss (Rinne negative)."
+    ]
+  },
+  "Incus": {
+    "a": "Anvil – middle ossicle between malleus and stapes.",
+    "k": [
+      "Its long process is the part most often eroded by chronic otitis media / cholesteatoma."
+    ]
+  },
+  "Stapes": {
+    "a": "Stirrup – smallest bone of the body; its footplate sits in the Fenestra vestibuli (oval window). M. stapedius (N. VII) damps it.",
+    "k": [
+      "Otosclerosis fixes the stapes footplate → conductive deafness (treated by stapedotomy).",
+      "Facial nerve lesion above the branch to stapedius → hyperacusis."
+    ]
+  },
   "Anterior cruciate ligament": {
     "a": "Lig. cruciatum anterius – from the anterior intercondylar area of the tibia to the inner side of the lateral femoral condyle. Stops the tibia sliding forward and controls rotation.",
-    "k": ["Tear by twisting with the foot planted (football, skiing) – often with a 'pop' and rapid swelling (haemarthrosis).", "Tests: anterior drawer and Lachman test (most sensitive).", "Unhappy triad (O'Donoghue): ACL + medial collateral ligament + medial meniscus after a blow on the lateral side of the knee."],
+    "k": [
+      "Tear by twisting with the foot planted (football, skiing) – often with a 'pop' and rapid swelling (haemarthrosis).",
+      "Tests: anterior drawer and Lachman test (most sensitive).",
+      "Unhappy triad (O'Donoghue): ACL + medial collateral ligament + medial meniscus after a blow on the lateral side of the knee."
+    ],
     "h": "LAMP: Lateral femoral condyle, Anterior tibia → ACL; Medial condyle → PCL."
   },
   "Posterior cruciate ligament": {
     "a": "Lig. cruciatum posterius – from the posterior intercondylar area of the tibia to the inner side of the medial femoral condyle; stronger than the ACL. Stops the tibia sliding backwards.",
-    "k": ["Dashboard injury: the flexed knee hits the dashboard and the tibia is pushed backwards.", "Tests: posterior drawer, posterior sag sign."]
+    "k": [
+      "Dashboard injury: the flexed knee hits the dashboard and the tibia is pushed backwards.",
+      "Tests: posterior drawer, posterior sag sign."
+    ]
   },
   "Medial meniscus": {
     "a": "Meniscus medialis – C-shaped, firmly fixed to the joint capsule and to the Lig. collaterale tibiale, so it is less mobile.",
-    "k": ["Torn much more often than the lateral meniscus (because it cannot escape) – locking, joint-line tenderness, McMurray test.", "Only the outer third (red zone) has blood supply and can be sutured."]
+    "k": [
+      "Torn much more often than the lateral meniscus (because it cannot escape) – locking, joint-line tenderness, McMurray test.",
+      "Only the outer third (red zone) has blood supply and can be sutured."
+    ]
   },
   "Lateral meniscus": {
     "a": "Meniscus lateralis – almost a ring (O-shaped), not attached to the fibular collateral ligament; the popliteus tendon separates them, so it is more mobile.",
-    "k": ["Discoid lateral meniscus is a congenital variant that tears easily in children."]
+    "k": [
+      "Discoid lateral meniscus is a congenital variant that tears easily in children."
+    ]
   },
   "Superficial part of tibial collateral ligament": {
     "a": "Medial collateral ligament of the knee – broad band from the medial femoral epicondyle to the tibia; its deep fibres are fused with the capsule and the medial meniscus.",
-    "k": ["Injured by a valgus force (blow on the lateral side of the knee) – pain on valgus stress test; part of the unhappy triad.", "Usually heals without surgery because of its good blood supply."]
+    "k": [
+      "Injured by a valgus force (blow on the lateral side of the knee) – pain on valgus stress test; part of the unhappy triad.",
+      "Usually heals without surgery because of its good blood supply."
+    ]
   },
   "Fibular collateral ligament": {
     "a": "Lateral collateral ligament of the knee – round cord from the lateral epicondyle to the head of the fibula, separate from the capsule and the lateral meniscus.",
-    "k": ["Injured by a varus force; look for a common fibular nerve injury nearby."]
+    "k": [
+      "Injured by a varus force; look for a common fibular nerve injury nearby."
+    ]
   },
   "Anterior talofibular ligament": {
     "a": "Lig. talofibulare anterius – weakest part of the lateral ligament of the ankle, from the front of the lateral malleolus to the neck of the talus.",
-    "k": ["The most commonly injured ligament of the body: inversion sprain (rolling over the outside of the foot in plantar flexion).", "Then the calcaneofibular ligament tears; the posterior talofibular ligament rarely does."]
+    "k": [
+      "The most commonly injured ligament of the body: inversion sprain (rolling over the outside of the foot in plantar flexion).",
+      "Then the calcaneofibular ligament tears; the posterior talofibular ligament rarely does."
+    ]
   },
   "Calcaneofibular ligament": {
     "a": "Lig. calcaneofibulare – middle band of the lateral ankle ligament, from the tip of the lateral malleolus down to the calcaneus; the fibular tendons run over it.",
-    "k": ["Second ligament to tear in an inversion sprain – then the ankle becomes unstable (talar tilt test)."]
+    "k": [
+      "Second ligament to tear in an inversion sprain – then the ankle becomes unstable (talar tilt test)."
+    ]
   },
   "Plantar calcaneonavicular ligament": {
     "a": "Lig. calcaneonaviculare plantare ('spring ligament') – from the Sustentaculum tali to the navicular; supports the head of the talus and the medial longitudinal arch.",
-    "k": ["Its failure (often with tibialis posterior dysfunction) leads to adult acquired flatfoot."]
+    "k": [
+      "Its failure (often with tibialis posterior dysfunction) leads to adult acquired flatfoot."
+    ]
   },
   "Articular capsule of glenohumeral joint": {
     "a": "Capsule of the shoulder joint – loose and thin (big range of motion), reinforced in front by the glenohumeral ligaments and all around by the rotator cuff. Weakest part: anterior-inferior.",
-    "k": ["Shoulder dislocation is the most common large-joint dislocation – 95% anterior (abduction + external rotation). The head lies below the coracoid; check the N. axillaris (sensation over the deltoid) before and after reduction.", "Frozen shoulder (adhesive capsulitis): the capsule shrinks – painful loss of all movement, especially external rotation; common in diabetes."]
+    "k": [
+      "Shoulder dislocation is the most common large-joint dislocation – 95% anterior (abduction + external rotation). The head lies below the coracoid; check the N. axillaris (sensation over the deltoid) before and after reduction.",
+      "Frozen shoulder (adhesive capsulitis): the capsule shrinks – painful loss of all movement, especially external rotation; common in diabetes."
+    ]
   },
   "Glenoid labrum": {
     "a": "Labrum glenoidale – fibrocartilage rim that deepens the shallow glenoid cavity; the long head of biceps starts from its top.",
-    "k": ["Bankart lesion: anterior-inferior labrum torn off in an anterior dislocation – cause of recurrent dislocations.", "SLAP lesion: superior labrum anterior to posterior – overhead athletes (throwing)."]
+    "k": [
+      "Bankart lesion: anterior-inferior labrum torn off in an anterior dislocation – cause of recurrent dislocations.",
+      "SLAP lesion: superior labrum anterior to posterior – overhead athletes (throwing)."
+    ]
   },
   "Coraco-acromial ligament": {
     "a": "Lig. coracoacromiale – with the acromion and the coracoid it forms the 'roof of the shoulder' (arcus coracoacromialis) above the supraspinatus tendon and the subacromial bursa.",
-    "k": ["Subacromial impingement: the supraspinatus tendon and bursa are squeezed under this arch – painful arc between 60° and 120° of abduction; treated by subacromial decompression."]
+    "k": [
+      "Subacromial impingement: the supraspinatus tendon and bursa are squeezed under this arch – painful arc between 60° and 120° of abduction; treated by subacromial decompression."
+    ]
   },
   "Acromioclavicular ligament": {
     "a": "Lig. acromioclaviculare – reinforces the top of the AC joint; the main vertical stability comes from the coracoclavicular ligaments (conoid + trapezoid).",
-    "k": ["AC joint separation after a fall on the point of the shoulder (Rockwood/Tossy grades): step at the lateral end of the clavicle, 'piano key sign'."]
+    "k": [
+      "AC joint separation after a fall on the point of the shoulder (Rockwood/Tossy grades): step at the lateral end of the clavicle, 'piano key sign'."
+    ]
   },
   "Conoid ligament": {
     "a": "Lig. conoideum – medial part of the Lig. coracoclaviculare, from the coracoid to the Tuberculum conoideum of the clavicle. Together with the trapezoid ligament it hangs the scapula (and the arm) from the clavicle.",
-    "k": ["If the coracoclavicular ligaments tear too (higher-grade AC injury), the shoulder drops and the clavicle stands up clearly."]
+    "k": [
+      "If the coracoclavicular ligaments tear too (higher-grade AC injury), the shoulder drops and the clavicle stands up clearly."
+    ]
   },
   "Trapezoid ligament": {
     "a": "Lig. trapezoideum – lateral part of the Lig. coracoclaviculare, to the Linea trapezoidea of the clavicle.",
-    "k": ["Torn together with the conoid ligament in AC joint dislocations of higher grade."]
+    "k": [
+      "Torn together with the conoid ligament in AC joint dislocations of higher grade."
+    ]
   },
   "Annular ligament of radius": {
     "a": "Lig. anulare radii – ring around the head of the radius, attached to the ulna (Incisura radialis); lets the head turn in pronation and supination.",
-    "k": ["Nursemaid's elbow: in small children the radial head slips out of this ring when the child is pulled by the hand."]
+    "k": [
+      "Nursemaid's elbow: in small children the radial head slips out of this ring when the child is pulled by the hand."
+    ]
   },
   "Ulnar collateral ligament": {
     "a": "Lig. collaterale ulnare (cubiti) – fan-shaped medial ligament of the elbow (anterior, posterior and transverse bands); resists valgus stress.",
-    "k": ["Torn in throwing athletes (baseball pitchers, javelin) – repaired by 'Tommy John' surgery using the palmaris longus tendon.", "The N. ulnaris lies directly behind it."]
+    "k": [
+      "Torn in throwing athletes (baseball pitchers, javelin) – repaired by 'Tommy John' surgery using the palmaris longus tendon.",
+      "The N. ulnaris lies directly behind it."
+    ]
   },
   "Scapholunate interosseous ligament": {
     "a": "Lig. scapholunatum interosseum – key stabiliser of the proximal carpal row.",
-    "k": ["The most common carpal ligament injury: gap between scaphoid and lunate on X-ray ('Terry Thomas sign'), later scapholunate advanced collapse (SLAC wrist)."]
+    "k": [
+      "The most common carpal ligament injury: gap between scaphoid and lunate on X-ray ('Terry Thomas sign'), later scapholunate advanced collapse (SLAC wrist)."
+    ]
   },
   "Flexor retinaculum of wrist": {
     "a": "Retinaculum musculorum flexorum – roof of the Canalis carpi, from scaphoid + trapezium to pisiform + hamate. Through the tunnel: N. medianus and 9 tendons (4 FDS, 4 FDP, FPL). Above it: N./A. ulnaris, palmaris longus, palmar cutaneous branch of the median nerve.",
-    "k": ["Carpal tunnel syndrome: compression of N. medianus – night-time tingling of thumb, index, middle finger and half of the ring finger, later thenar atrophy. Tinel and Phalen tests. Sensation of the palm is spared (palmar branch runs above the retinaculum).", "Risk factors: pregnancy, hypothyroidism, diabetes, rheumatoid arthritis, acromegaly. Treated by cutting the retinaculum."],
+    "k": [
+      "Carpal tunnel syndrome: compression of N. medianus – night-time tingling of thumb, index, middle finger and half of the ring finger, later thenar atrophy. Tinel and Phalen tests. Sensation of the palm is spared (palmar branch runs above the retinaculum).",
+      "Risk factors: pregnancy, hypothyroidism, diabetes, rheumatoid arthritis, acromegaly. Treated by cutting the retinaculum."
+    ],
     "h": "9 tendons + 1 nerve in the carpal tunnel."
   },
   "Extensor retinaculum of wrist": {
     "a": "Retinaculum musculorum extensorum – divides the dorsal wrist into 6 compartments for the extensor tendons.",
-    "k": ["1st compartment (APL + EPB) → De Quervain tenosynovitis.", "3rd compartment (EPL) turns around Lister's tubercle – EPL can rupture weeks after a Colles fracture."]
+    "k": [
+      "1st compartment (APL + EPB) → De Quervain tenosynovitis.",
+      "3rd compartment (EPL) turns around Lister's tubercle – EPL can rupture weeks after a Colles fracture."
+    ]
   },
   "Articular capsule of hip joint": {
     "a": "Capsule of the hip – very strong, reinforced by the Lig. iliofemorale (Y-ligament of Bigelow, strongest of the body), Lig. pubofemorale and Lig. ischiofemorale. The retinacular arteries to the femoral head run inside it along the neck.",
-    "k": ["Hip dislocation needs huge force – 90% posterior (dashboard injury with a flexed hip): leg shortened, flexed, adducted and internally rotated; the N. ischiadicus can be injured.", "Developmental dysplasia of the hip: screened in newborns (Ortolani and Barlow tests, ultrasound)."]
+    "k": [
+      "Hip dislocation needs huge force – 90% posterior (dashboard injury with a flexed hip): leg shortened, flexed, adducted and internally rotated; the N. ischiadicus can be injured.",
+      "Developmental dysplasia of the hip: screened in newborns (Ortolani and Barlow tests, ultrasound)."
+    ]
   },
   "Descending part of iliofemoral ligament": {
     "a": "Part of the Lig. iliofemorale (Bigelow's Y-ligament) – from the AIIS to the Linea intertrochanterica; tightens in extension and lets us stand without muscle work.",
-    "k": ["So strong that in a posterior hip dislocation it usually stays intact and is used to reduce the joint."]
+    "k": [
+      "So strong that in a posterior hip dislocation it usually stays intact and is used to reduce the joint."
+    ]
   },
   "Ligament of head of femur": {
     "a": "Lig. capitis femoris – from the acetabular notch to the Fovea capitis; carries a small branch of the A. obturatoria.",
-    "k": ["Its artery matters in children; in adults it gives only a little blood to the head – not enough to prevent avascular necrosis after a neck fracture."]
+    "k": [
+      "Its artery matters in children; in adults it gives only a little blood to the head – not enough to prevent avascular necrosis after a neck fracture."
+    ]
   },
   "Sacrotuberous ligament": {
     "a": "Lig. sacrotuberale – from sacrum and coccyx to the Tuber ischiadicum. With the sacrospinous ligament it turns the sciatic notches into the Foramen ischiadicum majus and minus.",
-    "k": ["Through the Foramen ischiadicum minus: tendon of obturator internus, N. pudendus and Vasa pudenda interna (re-entering the perineum)."]
+    "k": [
+      "Through the Foramen ischiadicum minus: tendon of obturator internus, N. pudendus and Vasa pudenda interna (re-entering the perineum)."
+    ]
   },
   "Sacrospinous ligament": {
     "a": "Lig. sacrospinale – from sacrum/coccyx to the Spina ischiadica; separates the greater and lesser sciatic foramen.",
-    "k": ["Pudendal nerve block: the needle is placed at the Spina ischiadica, where the N. pudendus crosses the ligament (childbirth).", "Sacrospinous fixation is a surgical treatment of vaginal vault prolapse."]
+    "k": [
+      "Pudendal nerve block: the needle is placed at the Spina ischiadica, where the N. pudendus crosses the ligament (childbirth).",
+      "Sacrospinous fixation is a surgical treatment of vaginal vault prolapse."
+    ]
   },
   "Inguinal ligament": {
     "a": "Lig. inguinale – lower rolled-in edge of the aponeurosis of M. obliquus externus abdominis, from ASIS to the Tuberculum pubicum. Floor of the Canalis inguinalis; below it the Lacuna musculorum (iliopsoas, N. femoralis) and Lacuna vasorum (A. and V. femoralis, Canalis femoralis).",
-    "k": ["Inguinal hernia above and medial to the pubic tubercle, femoral hernia below and lateral to it (more common in women, high risk of strangulation).", "Mid-inguinal point (half way between ASIS and symphysis) = pulse of the A. femoralis."],
+    "k": [
+      "Inguinal hernia above and medial to the pubic tubercle, femoral hernia below and lateral to it (more common in women, high risk of strangulation).",
+      "Mid-inguinal point (half way between ASIS and symphysis) = pulse of the A. femoralis."
+    ],
     "h": "NAVEL from lateral to medial: Nerve – Artery – Vein – Empty space – Lymphatics."
   },
   "Intervertebral disc L4-L5": {
     "a": "Discus intervertebralis L4/L5 – Anulus fibrosus around the gel-like Nucleus pulposus. One of the two most loaded discs.",
-    "k": ["Disc herniations happen mostly at L4/L5 and L5/S1, usually posterolateral (the posterior longitudinal ligament is narrow there).", "A posterolateral L4/L5 herniation compresses the L5 root: pain down the lateral leg to the big toe, weak big-toe extension (EHL), heel walking difficult."],
+    "k": [
+      "Disc herniations happen mostly at L4/L5 and L5/S1, usually posterolateral (the posterior longitudinal ligament is narrow there).",
+      "A posterolateral L4/L5 herniation compresses the L5 root: pain down the lateral leg to the big toe, weak big-toe extension (EHL), heel walking difficult."
+    ],
     "h": "The disc hits the root of the lower vertebra (L4/L5 → L5)."
   },
   "Intervertebral disc L5-S1": {
     "a": "Discus intervertebralis L5/S1 – lowest and wedge-shaped disc at the lumbosacral angle.",
-    "k": ["Posterolateral herniation compresses the S1 root: pain to the sole and lateral foot, weak plantar flexion (toe walking), lost Achilles reflex.", "Saddle anaesthesia, retention of urine and bilateral weakness = cauda equina syndrome – surgical emergency."]
+    "k": [
+      "Posterolateral herniation compresses the S1 root: pain to the sole and lateral foot, weak plantar flexion (toe walking), lost Achilles reflex.",
+      "Saddle anaesthesia, retention of urine and bilateral weakness = cauda equina syndrome – surgical emergency."
+    ]
   },
   "Intervertebral disc C5-C6": {
     "a": "Discus intervertebralis C5/C6 – one of the most mobile and degenerated cervical levels.",
-    "k": ["Cervical disc herniations are most common at C5/C6 and C6/C7. C5/C6 compresses the C6 root (in the neck the root exits above its own vertebra): pain to the thumb, weak biceps/brachioradialis reflex."]
+    "k": [
+      "Cervical disc herniations are most common at C5/C6 and C6/C7. C5/C6 compresses the C6 root (in the neck the root exits above its own vertebra): pain to the thumb, weak biceps/brachioradialis reflex."
+    ]
   },
   "Intervertebral disc C6-C7": {
     "a": "Discus intervertebralis C6/C7.",
-    "k": ["Herniation compresses the C7 root: pain to the middle finger, weak triceps and triceps reflex."]
+    "k": [
+      "Herniation compresses the C7 root: pain to the middle finger, weak triceps and triceps reflex."
+    ]
   },
   "Ligamenta flava": {
     "a": "Yellow ligaments (rich in elastic fibres) between the laminae of neighbouring vertebrae; posterior wall of the vertebral canal.",
-    "k": ["In a lumbar puncture or epidural the needle passes skin → supraspinous → interspinous ligament → Lig. flavum ('loss of resistance' = epidural space) → dura.", "Thickened ligamenta flava contribute to lumbar spinal stenosis (neurogenic claudication, better when bending forward)."]
+    "k": [
+      "In a lumbar puncture or epidural the needle passes skin → supraspinous → interspinous ligament → Lig. flavum ('loss of resistance' = epidural space) → dura.",
+      "Thickened ligamenta flava contribute to lumbar spinal stenosis (neurogenic claudication, better when bending forward)."
+    ]
   },
   "Posterior longitudinal ligament": {
     "a": "Lig. longitudinale posterius – on the back of the vertebral bodies inside the vertebral canal; narrow in the lumbar region.",
-    "k": ["Because it is narrow at the side, discs herniate posterolaterally – onto the nerve root.", "Ossification of the posterior longitudinal ligament (OPLL) can compress the cervical cord."]
+    "k": [
+      "Because it is narrow at the side, discs herniate posterolaterally – onto the nerve root.",
+      "Ossification of the posterior longitudinal ligament (OPLL) can compress the cervical cord."
+    ]
   },
   "Anterior longitudinal ligament": {
     "a": "Lig. longitudinale anterius – broad band on the front of the vertebral bodies from the occiput to the sacrum; limits extension.",
-    "k": ["Torn in whiplash hyperextension injuries.", "Flowing ossification along several levels = DISH (Forestier disease)."]
+    "k": [
+      "Torn in whiplash hyperextension injuries.",
+      "Flowing ossification along several levels = DISH (Forestier disease)."
+    ]
   },
   "Nuchal ligament": {
     "a": "Lig. nuchae – thick median septum of the neck from the Protuberantia occipitalis externa to the spinous process of C7; origin of trapezius, splenius and rhomboideus minor.",
-    "k": ["Midline landmark for the posterior approach to the cervical spine – an almost bloodless plane."]
+    "k": [
+      "Midline landmark for the posterior approach to the cervical spine – an almost bloodless plane."
+    ]
   },
   "Articular disc of temporomandibular joint": {
     "a": "Discus articularis of the TMJ – divides the joint into an upper (gliding) and lower (hinge) compartment; the upper head of M. pterygoideus lateralis pulls on it.",
-    "k": ["Temporomandibular disorder: clicking when opening (disc slips back into place), pain in front of the ear, limited mouth opening – bruxism and stress."]
+    "k": [
+      "Temporomandibular disorder: clicking when opening (disc slips back into place), pain in front of the ear, limited mouth opening – bruxism and stress."
+    ]
   },
   "Pubic symphysis": {
     "a": "Symphysis pubica – fibrocartilage joint between the two pubic bones (Discus interpubicus).",
-    "k": ["Widens in pregnancy (relaxin) – symphysis pain.", "Bilateral pubic fractures or symphysis rupture can tear the urethra in men: blood at the meatus → no catheter through the urethra."]
+    "k": [
+      "Widens in pregnancy (relaxin) – symphysis pain.",
+      "Bilateral pubic fractures or symphysis rupture can tear the urethra in men: blood at the meatus → no catheter through the urethra."
+    ]
   },
   "Median cricothyroid ligament": {
     "a": "Lig. cricothyroideum medianum – between thyroid and cricoid cartilage in the midline, palpable as a soft gap just below the Adam's apple.",
-    "k": ["Emergency airway: cricothyroidotomy is done through this ligament when intubation fails ('can't intubate, can't oxygenate'). Few vessels lie here."]
+    "k": [
+      "Emergency airway: cricothyroidotomy is done through this ligament when intubation fails ('can't intubate, can't oxygenate'). Few vessels lie here."
+    ]
   },
   "Interosseous membrane of forearm": {
     "a": "Membrana interossea antebrachii – fibrous sheet between radius and ulna; fibres run down and medially, passing load from radius to ulna. Separates the flexor and extensor compartments.",
-    "k": ["Essex-Lopresti injury: radial head fracture + tear of the membrane + dislocation of the distal radioulnar joint."]
+    "k": [
+      "Essex-Lopresti injury: radial head fracture + tear of the membrane + dislocation of the distal radioulnar joint."
+    ]
   },
   "Interosseous membrane of leg": {
     "a": "Membrana interossea cruris – between tibia and fibula; separates the anterior and posterior compartments.",
-    "k": ["High fibula fracture with ankle injury (Maisonneuve) tears the membrane and the syndesmosis."]
+    "k": [
+      "High fibula fracture with ankle injury (Maisonneuve) tears the membrane and the syndesmosis."
+    ]
   },
   "Calcaneal tendon": {
     "a": "Tendo calcaneus (Achilles tendon) – common tendon of M. gastrocnemius and M. soleus to the Tuber calcanei; the strongest tendon of the body.",
-    "k": ["Rupture 2–6 cm above the insertion (worst blood supply) in middle-aged 'weekend athletes': feels like a kick in the heel, positive Thompson test (squeezing the calf does not plantar-flex the foot).", "Achilles reflex tests S1.", "Fluoroquinolone antibiotics raise the risk of tendinopathy and rupture."]
+    "k": [
+      "Rupture 2–6 cm above the insertion (worst blood supply) in middle-aged 'weekend athletes': feels like a kick in the heel, positive Thompson test (squeezing the calf does not plantar-flex the foot).",
+      "Achilles reflex tests S1.",
+      "Fluoroquinolone antibiotics raise the risk of tendinopathy and rupture."
+    ]
   },
   "Iliotibial tract": {
     "a": "Tractus iliotibialis – thickened lateral band of the Fascia lata from the iliac crest to Gerdy's tubercle of the tibia; tensor fasciae latae and gluteus maximus pull on it. It stabilises the knee and hip laterally.",
-    "k": ["Iliotibial band syndrome: lateral knee pain in runners and cyclists, rubbing over the lateral femoral epicondyle.", "Snapping hip (external type) when the band jumps over the greater trochanter."]
+    "k": [
+      "Iliotibial band syndrome: lateral knee pain in runners and cyclists, rubbing over the lateral femoral epicondyle.",
+      "Snapping hip (external type) when the band jumps over the greater trochanter."
+    ]
   },
   "Palmar aponeurosis": {
     "a": "Aponeurosis palmaris – triangular sheet under the skin of the palm, continuation of the palmaris longus tendon; protects the vessels and nerves.",
-    "k": ["Dupuytren contracture: nodules and cords in the aponeurosis pull the ring and little finger into flexion – older men of Northern European origin, diabetes, alcohol."]
+    "k": [
+      "Dupuytren contracture: nodules and cords in the aponeurosis pull the ring and little finger into flexion – older men of Northern European origin, diabetes, alcohol."
+    ]
   },
   "Plantar aponeurosis": {
     "a": "Aponeurosis plantaris – thick band from the medial tubercle of the calcaneus to the toes; tie-beam of the longitudinal arch (windlass mechanism).",
-    "k": ["Plantar fasciitis: the most common cause of heel pain – worst with the first steps in the morning, tender at the medial calcaneal tubercle."]
+    "k": [
+      "Plantar fasciitis: the most common cause of heel pain – worst with the first steps in the morning, tender at the medial calcaneal tubercle."
+    ]
   },
   "Subacromial bursa": {
     "a": "Bursa subacromialis – between the acromion/coraco-acromial ligament and the supraspinatus tendon, usually joined with the subdeltoid bursa.",
-    "k": ["Subacromial bursitis and impingement – painful arc; it is the target of subacromial steroid injections.", "In a full-thickness supraspinatus tear the bursa connects with the shoulder joint (seen on arthrography)."]
+    "k": [
+      "Subacromial bursitis and impingement – painful arc; it is the target of subacromial steroid injections.",
+      "In a full-thickness supraspinatus tear the bursa connects with the shoulder joint (seen on arthrography)."
+    ]
   },
   "Subcutaneous prepatellar bursa": {
     "a": "Bursa subcutanea prepatellaris – between skin and the front of the patella.",
-    "k": ["Prepatellar bursitis ('housemaid's knee') from a lot of kneeling – soft swelling in front of the kneecap; can become infected (Staph. aureus)."]
+    "k": [
+      "Prepatellar bursitis ('housemaid's knee') from a lot of kneeling – soft swelling in front of the kneecap; can become infected (Staph. aureus)."
+    ]
   },
   "Subcutaneous infrapatellar bursa": {
     "a": "Bursa subcutanea infrapatellaris – in front of the Lig. patellae / tibial tuberosity.",
-    "k": ["Infrapatellar bursitis ('clergyman's knee') – from kneeling upright."]
+    "k": [
+      "Infrapatellar bursitis ('clergyman's knee') – from kneeling upright."
+    ]
   },
   "Anserine bursa": {
     "a": "Bursa anserina – under the pes anserinus (tendons of sartorius, gracilis and semitendinosus) on the medial tibia.",
-    "k": ["Pes anserinus bursitis: pain below the medial joint line – common in overweight women with knee arthritis."],
+    "k": [
+      "Pes anserinus bursitis: pain below the medial joint line – common in overweight women with knee arthritis."
+    ],
     "h": "Say Grace before Tea: Sartorius – Gracilis – semiTendinosus (front to back)."
   },
   "Semimembranosus bursa": {
     "a": "Bursa musculi semimembranosi – between semimembranosus and the medial head of gastrocnemius; often connects with the knee joint.",
-    "k": ["Baker's (popliteal) cyst: joint fluid pushed into this bursa – swelling in the back of the knee; when it ruptures it mimics a deep vein thrombosis."]
+    "k": [
+      "Baker's (popliteal) cyst: joint fluid pushed into this bursa – swelling in the back of the knee; when it ruptures it mimics a deep vein thrombosis."
+    ]
   },
   "Suprapatellar bursa": {
     "a": "Bursa suprapatellaris – large pouch above the patella under the quadriceps tendon, part of the knee joint cavity.",
-    "k": ["Knee effusions collect here first ('patellar tap'); also a site for knee aspiration and injections."]
+    "k": [
+      "Knee effusions collect here first ('patellar tap'); also a site for knee aspiration and injections."
+    ]
   },
   "Subcutaneous trochanteric bursa": {
     "a": "Bursa subcutanea trochanterica – between skin and the Trochanter major.",
-    "k": ["Greater trochanteric pain syndrome: lateral hip pain when lying on that side – usually gluteus medius/minimus tendinopathy with bursitis."]
+    "k": [
+      "Greater trochanteric pain syndrome: lateral hip pain when lying on that side – usually gluteus medius/minimus tendinopathy with bursitis."
+    ]
   },
   "Synovial sheaths of digits of hand": {
     "a": "Vaginae synoviales digitorum – synovial sheaths around the flexor tendons inside the fibrous digital sheaths (pulleys). Usually the little-finger sheath continues into the ulnar bursa and the thumb sheath (FPL) into the radial bursa.",
-    "k": ["Infectious flexor tenosynovitis: Kanavel signs (flexed finger, swelling of the whole finger, tenderness along the sheath, pain on passive extension) – surgical emergency.", "A 'horseshoe abscess' can spread from the thumb to the little finger via the radial and ulnar bursae."]
+    "k": [
+      "Infectious flexor tenosynovitis: Kanavel signs (flexed finger, swelling of the whole finger, tenderness along the sheath, pain on passive extension) – surgical emergency.",
+      "A 'horseshoe abscess' can spread from the thumb to the little finger via the radial and ulnar bursae."
+    ]
   },
-
   "Musculus biceps brachii": {
-    "k": ["Rupture of the long head tendon (older people, lifting): the belly drops – 'Popeye sign'; little loss of strength because brachialis and the short head remain.", "Distal tendon rupture (young men, heavy lifting): weak supination – needs surgery.", "Biceps reflex: C5–C6 (N. musculocutaneus)."],
+    "k": [
+      "Rupture of the long head tendon (older people, lifting): the belly drops – 'Popeye sign'; little loss of strength because brachialis and the short head remain.",
+      "Distal tendon rupture (young men, heavy lifting): weak supination – needs surgery.",
+      "Biceps reflex: C5–C6 (N. musculocutaneus)."
+    ],
     "h": "Biceps is the strongest supinator of the flexed forearm – it 'turns the screw in and pulls the cork out'."
   },
   "Musculus triceps brachii": {
-    "k": ["Triceps reflex: C7 (N. radialis).", "In a midshaft humerus fracture the triceps usually still works – the branches to it leave the radial nerve higher up."]
+    "k": [
+      "Triceps reflex: C7 (N. radialis).",
+      "In a midshaft humerus fracture the triceps usually still works – the branches to it leave the radial nerve higher up."
+    ]
   },
   "Musculus brachialis": {
-    "k": ["The main (pure) flexor of the elbow in every position.", "Myositis ossificans: bone forms in the brachialis after an elbow injury or massage of a haematoma."]
+    "k": [
+      "The main (pure) flexor of the elbow in every position.",
+      "Myositis ossificans: bone forms in the brachialis after an elbow injury or massage of a haematoma."
+    ]
   },
   "Musculus brachioradialis": {
-    "k": ["Brachioradialis reflex: C5–C6 (N. radialis).", "Landmark: the A. radialis and the superficial branch of N. radialis run under its medial border; the radial pulse is taken just lateral to the FCR tendon."]
+    "k": [
+      "Brachioradialis reflex: C5–C6 (N. radialis).",
+      "Landmark: the A. radialis and the superficial branch of N. radialis run under its medial border; the radial pulse is taken just lateral to the FCR tendon."
+    ]
   },
   "Musculus pronator teres": {
-    "k": ["The N. medianus passes between its two heads – pronator syndrome (median nerve compression in the forearm, sensation of the palm also affected unlike carpal tunnel).", "Medial border of the cubital fossa."]
+    "k": [
+      "The N. medianus passes between its two heads – pronator syndrome (median nerve compression in the forearm, sensation of the palm also affected unlike carpal tunnel).",
+      "Medial border of the cubital fossa."
+    ]
   },
   "Musculus flexor carpi ulnaris": {
-    "k": ["The N. ulnaris enters the forearm between its two heads (cubital tunnel) – the second most common entrapment neuropathy: tingling of the little and ring finger, weak hand muscles.", "The pisiform is a sesamoid bone in its tendon."]
+    "k": [
+      "The N. ulnaris enters the forearm between its two heads (cubital tunnel) – the second most common entrapment neuropathy: tingling of the little and ring finger, weak hand muscles.",
+      "The pisiform is a sesamoid bone in its tendon."
+    ]
   },
   "Musculus flexor digitorum superficialis": {
-    "k": ["Test: hold the other fingers straight and ask the patient to bend the free finger at the PIP joint.", "N. medianus runs on its deep surface in the forearm."]
+    "k": [
+      "Test: hold the other fingers straight and ask the patient to bend the free finger at the PIP joint.",
+      "N. medianus runs on its deep surface in the forearm."
+    ]
   },
   "Musculus flexor digitorum profundus": {
-    "k": ["Test: bend the DIP while the PIP is held straight.", "Jersey finger: avulsion of the FDP tendon from the distal phalanx (grabbing a jersey) – usually the ring finger.", "Double innervation: lateral half (index, middle) N. medianus (N. interosseus anterior), medial half (ring, little) N. ulnaris – explains the 'ulnar paradox'."]
+    "k": [
+      "Test: bend the DIP while the PIP is held straight.",
+      "Jersey finger: avulsion of the FDP tendon from the distal phalanx (grabbing a jersey) – usually the ring finger.",
+      "Double innervation: lateral half (index, middle) N. medianus (N. interosseus anterior), medial half (ring, little) N. ulnaris – explains the 'ulnar paradox'."
+    ]
   },
   "Musculus flexor pollicis longus": {
-    "k": ["Lesion of N. interosseus anterior (pure motor branch of N. medianus): patient cannot make the 'OK' sign – the thumb IP and index DIP stay straight, sensation normal."]
+    "k": [
+      "Lesion of N. interosseus anterior (pure motor branch of N. medianus): patient cannot make the 'OK' sign – the thumb IP and index DIP stay straight, sensation normal."
+    ]
   },
   "Musculus palmaris longus": {
-    "k": ["Missing in about 15% of people – test: touch thumb and little finger together and flex the wrist.", "Its tendon is the classic donor for tendon grafts (e.g. UCL reconstruction)."]
+    "k": [
+      "Missing in about 15% of people – test: touch thumb and little finger together and flex the wrist.",
+      "Its tendon is the classic donor for tendon grafts (e.g. UCL reconstruction)."
+    ]
   },
   "Musculus flexor carpi radialis": {
-    "k": ["The A. radialis pulse is felt just lateral to its tendon at the wrist."]
+    "k": [
+      "The A. radialis pulse is felt just lateral to its tendon at the wrist."
+    ]
   },
   "Musculus extensor carpi radialis brevis": {
-    "k": ["Lateral epicondylitis ('tennis elbow'): degeneration of the common extensor origin, mainly ECRB – pain on resisted wrist extension."]
+    "k": [
+      "Lateral epicondylitis ('tennis elbow'): degeneration of the common extensor origin, mainly ECRB – pain on resisted wrist extension."
+    ]
   },
   "Musculus abductor pollicis longus": {
-    "k": ["De Quervain tenosynovitis: inflammation of the 1st extensor compartment (APL + EPB) – common in new mothers; positive Finkelstein test.", "Its tendon forms the anterior (radial) border of the anatomical snuffbox together with EPB."]
+    "k": [
+      "De Quervain tenosynovitis: inflammation of the 1st extensor compartment (APL + EPB) – common in new mothers; positive Finkelstein test.",
+      "Its tendon forms the anterior (radial) border of the anatomical snuffbox together with EPB."
+    ]
   },
   "Musculus extensor pollicis brevis": {
-    "k": ["With APL: anterior border of the anatomical snuffbox; De Quervain tenosynovitis."]
+    "k": [
+      "With APL: anterior border of the anatomical snuffbox; De Quervain tenosynovitis."
+    ]
   },
   "Musculus extensor pollicis longus": {
-    "k": ["Posterior (ulnar) border of the anatomical snuffbox; its tendon turns around Lister's tubercle.", "Can rupture weeks after an undisplaced distal radius fracture – the patient suddenly cannot lift the thumb off the table."],
+    "k": [
+      "Posterior (ulnar) border of the anatomical snuffbox; its tendon turns around Lister's tubercle.",
+      "Can rupture weeks after an undisplaced distal radius fracture – the patient suddenly cannot lift the thumb off the table."
+    ],
     "h": "Snuffbox floor: scaphoid + trapezium; content: A. radialis."
   },
   "Musculus extensor digitorum": {
-    "k": ["Mallet finger: the extensor tendon is torn off the distal phalanx (ball hits the fingertip) – the DIP drops and cannot be straightened.", "Boutonnière deformity: central slip torn – PIP flexed, DIP hyperextended."]
+    "k": [
+      "Mallet finger: the extensor tendon is torn off the distal phalanx (ball hits the fingertip) – the DIP drops and cannot be straightened.",
+      "Boutonnière deformity: central slip torn – PIP flexed, DIP hyperextended."
+    ]
   },
   "Musculus supinator": {
-    "k": ["The N. interosseus posterior (deep branch of N. radialis) passes through it under the Arcade of Frohse – compression gives finger and thumb drop without sensory loss and without wrist drop (ECRL is spared)."]
+    "k": [
+      "The N. interosseus posterior (deep branch of N. radialis) passes through it under the Arcade of Frohse – compression gives finger and thumb drop without sensory loss and without wrist drop (ECRL is spared)."
+    ]
   },
   "Musculus abductor pollicis brevis": {
-    "k": ["The best muscle to test the N. medianus (recurrent branch) – in carpal tunnel syndrome the thenar wastes and abduction of the thumb is weak.", "Recurrent branch of N. medianus = 'million-dollar nerve' – a small cut in the thenar can cut it."]
+    "k": [
+      "The best muscle to test the N. medianus (recurrent branch) – in carpal tunnel syndrome the thenar wastes and abduction of the thumb is weak.",
+      "Recurrent branch of N. medianus = 'million-dollar nerve' – a small cut in the thenar can cut it."
+    ]
   },
   "Musculus opponens pollicis": {
-    "k": ["Lost in median nerve lesions → 'ape hand' (thumb lies in the plane of the palm and cannot oppose)."]
+    "k": [
+      "Lost in median nerve lesions → 'ape hand' (thumb lies in the plane of the palm and cannot oppose)."
+    ]
   },
   "Musculus adductor pollicis": {
-    "k": ["N. ulnaris (deep branch). Froment sign: holding paper between thumb and index, the patient bends the thumb IP joint (uses FPL, median nerve) because adductor pollicis is weak."]
+    "k": [
+      "N. ulnaris (deep branch). Froment sign: holding paper between thumb and index, the patient bends the thumb IP joint (uses FPL, median nerve) because adductor pollicis is weak."
+    ]
   },
   "Musculi interossei dorsales": {
-    "k": ["N. ulnaris – loss gives wasting between the metacarpals (first dorsal interosseous) and weak finger spreading.", "Claw hand (ulnar lesion): MCP hyperextended, IP joints flexed in the ring and little finger."],
+    "k": [
+      "N. ulnaris – loss gives wasting between the metacarpals (first dorsal interosseous) and weak finger spreading.",
+      "Claw hand (ulnar lesion): MCP hyperextended, IP joints flexed in the ring and little finger."
+    ],
     "h": "PAD and DAB: Palmar ADduct, Dorsal ABduct."
   },
   "Musculi interossei palmares": {
-    "k": ["Card test: the patient cannot hold a card between the fingers (ulnar nerve)."],
+    "k": [
+      "Card test: the patient cannot hold a card between the fingers (ulnar nerve)."
+    ],
     "h": "PAD: Palmar interossei ADduct."
   },
   "Musculi lumbricales": {
-    "k": ["They flex the MCP and extend the IP joints ('table-top' position). Lateral two: N. medianus, medial two: N. ulnaris – so an ulnar lesion claws only the ring and little finger."]
+    "k": [
+      "They flex the MCP and extend the IP joints ('table-top' position). Lateral two: N. medianus, medial two: N. ulnaris – so an ulnar lesion claws only the ring and little finger."
+    ]
   },
   "Musculus abductor digiti minimi": {
-    "k": ["Hypothenar wasting is a sign of a N. ulnaris lesion (cubital tunnel or Guyon's canal)."]
+    "k": [
+      "Hypothenar wasting is a sign of a N. ulnaris lesion (cubital tunnel or Guyon's canal)."
+    ]
   },
   "Musculus gluteus maximus": {
-    "k": ["Main extensor of the hip for climbing stairs and standing up from sitting – not needed for normal walking on level ground.", "Lesion of N. gluteus inferior: patient cannot climb stairs or rise from a chair, 'gluteus maximus lurch' (trunk thrown backwards).", "Safe intramuscular injection: upper outer quadrant of the buttock (ventrogluteal site) – far from the N. ischiadicus."]
+    "k": [
+      "Main extensor of the hip for climbing stairs and standing up from sitting – not needed for normal walking on level ground.",
+      "Lesion of N. gluteus inferior: patient cannot climb stairs or rise from a chair, 'gluteus maximus lurch' (trunk thrown backwards).",
+      "Safe intramuscular injection: upper outer quadrant of the buttock (ventrogluteal site) – far from the N. ischiadicus."
+    ]
   },
   "Musculus gluteus medius": {
-    "k": ["With gluteus minimus it keeps the pelvis level when standing on one leg.", "Lesion of N. gluteus superior (e.g. a wrong IM injection): positive Trendelenburg sign – the pelvis drops on the opposite (unsupported) side; waddling gait (Duchenne lurch)."],
+    "k": [
+      "With gluteus minimus it keeps the pelvis level when standing on one leg.",
+      "Lesion of N. gluteus superior (e.g. a wrong IM injection): positive Trendelenburg sign – the pelvis drops on the opposite (unsupported) side; waddling gait (Duchenne lurch)."
+    ],
     "h": "Trendelenburg: the sound side sags."
   },
   "Musculus gluteus minimus": {
-    "k": ["Same as gluteus medius: abductor and internal rotator; tendinopathy causes greater trochanteric pain syndrome."]
+    "k": [
+      "Same as gluteus medius: abductor and internal rotator; tendinopathy causes greater trochanteric pain syndrome."
+    ]
   },
   "Musculus tensor fasciae latae": {
-    "k": ["Pulls on the iliotibial tract – tight TFL/IT band causes lateral knee pain in runners."]
+    "k": [
+      "Pulls on the iliotibial tract – tight TFL/IT band causes lateral knee pain in runners."
+    ]
   },
   "Musculus piriformis": {
-    "k": ["Key muscle of the gluteal region: N. gluteus superior and vessels leave above it (suprapiriform foramen); N. ischiadicus, N. gluteus inferior, N. pudendus, N. cutaneus femoris posterior below it (infrapiriform foramen).", "In about 10–15% the N. fibularis communis pierces the muscle – piriformis syndrome (sciatica-like pain in the buttock)."]
+    "k": [
+      "Key muscle of the gluteal region: N. gluteus superior and vessels leave above it (suprapiriform foramen); N. ischiadicus, N. gluteus inferior, N. pudendus, N. cutaneus femoris posterior below it (infrapiriform foramen).",
+      "In about 10–15% the N. fibularis communis pierces the muscle – piriformis syndrome (sciatica-like pain in the buttock)."
+    ]
   },
   "Musculus obturatorius internus": {
-    "k": ["Its tendon leaves the pelvis through the lesser sciatic foramen; its fascia forms the Canalis pudendalis (Alcock) for the N. pudendus.", "The upper part of its fascia gives origin to the levator ani (Arcus tendineus)."]
+    "k": [
+      "Its tendon leaves the pelvis through the lesser sciatic foramen; its fascia forms the Canalis pudendalis (Alcock) for the N. pudendus.",
+      "The upper part of its fascia gives origin to the levator ani (Arcus tendineus)."
+    ]
   },
   "Musculus sartorius": {
-    "k": ["Longest muscle of the body; lateral border of the femoral triangle and roof of the adductor (Hunter's) canal.", "Avulsion of the ASIS in adolescent sprinters."],
+    "k": [
+      "Longest muscle of the body; lateral border of the femoral triangle and roof of the adductor (Hunter's) canal.",
+      "Avulsion of the ASIS in adolescent sprinters."
+    ],
     "h": "Femoral triangle borders = SAIL: Sartorius, Adductor longus, Inguinal Ligament."
   },
   "Musculus rectus femoris": {
-    "k": ["The only part of the quadriceps that crosses the hip (flexes it). Avulsion of the AIIS in young footballers (kicking).", "Patellar reflex L3–L4 (N. femoralis)."]
+    "k": [
+      "The only part of the quadriceps that crosses the hip (flexes it). Avulsion of the AIIS in young footballers (kicking).",
+      "Patellar reflex L3–L4 (N. femoralis)."
+    ]
   },
   "Musculus vastus medialis": {
-    "k": ["Its lowest, oblique fibres (VMO) pull the patella medially – weakness contributes to lateral patellar dislocation and patellofemoral pain; first quadriceps muscle to waste after a knee injury."]
+    "k": [
+      "Its lowest, oblique fibres (VMO) pull the patella medially – weakness contributes to lateral patellar dislocation and patellofemoral pain; first quadriceps muscle to waste after a knee injury."
+    ]
   },
   "Musculus vastus lateralis": {
-    "k": ["Common site for intramuscular injections in infants (anterolateral thigh) and for muscle biopsies."]
+    "k": [
+      "Common site for intramuscular injections in infants (anterolateral thigh) and for muscle biopsies."
+    ]
   },
   "Musculus adductor longus": {
-    "k": ["Medial border of the femoral triangle.", "Groin strain in footballers (sudden adduction / change of direction)."]
+    "k": [
+      "Medial border of the femoral triangle.",
+      "Groin strain in footballers (sudden adduction / change of direction)."
+    ]
   },
   "Musculus gracilis": {
-    "k": ["Can be removed without much loss – used as a tendon graft (ACL) and as a free muscle flap (facial reanimation)."]
+    "k": [
+      "Can be removed without much loss – used as a tendon graft (ACL) and as a free muscle flap (facial reanimation)."
+    ]
   },
   "Musculus adductor magnus": {
-    "k": ["Two nerves: adductor part N. obturatorius, hamstring part N. ischiadicus (tibial part).", "The Hiatus adductorius (gap in its tendon) lets the femoral vessels pass to the popliteal fossa."]
+    "k": [
+      "Two nerves: adductor part N. obturatorius, hamstring part N. ischiadicus (tibial part).",
+      "The Hiatus adductorius (gap in its tendon) lets the femoral vessels pass to the popliteal fossa."
+    ]
   },
   "Musculus biceps femoris": {
-    "k": ["Hamstring strain (sprinters): most often the long head of biceps femoris at the musculotendinous junction.", "Avulsion of the Tuber ischiadicum in adolescents.", "Lateral border of the popliteal fossa – the N. fibularis communis follows its medial edge."]
+    "k": [
+      "Hamstring strain (sprinters): most often the long head of biceps femoris at the musculotendinous junction.",
+      "Avulsion of the Tuber ischiadicum in adolescents.",
+      "Lateral border of the popliteal fossa – the N. fibularis communis follows its medial edge."
+    ]
   },
   "Musculus semitendinosus": {
-    "k": ["Its tendon (often together with gracilis) is the most common graft for ACL reconstruction.", "Part of the pes anserinus."]
+    "k": [
+      "Its tendon (often together with gracilis) is the most common graft for ACL reconstruction.",
+      "Part of the pes anserinus."
+    ]
   },
   "Musculus semimembranosus": {
-    "k": ["Medial upper border of the popliteal fossa; its bursa with the gastrocnemius bursa forms the Baker's cyst."]
+    "k": [
+      "Medial upper border of the popliteal fossa; its bursa with the gastrocnemius bursa forms the Baker's cyst."
+    ]
   },
   "Musculus iliacus": {
-    "k": ["Together with psoas major (= M. iliopsoas) the strongest hip flexor; inserts on the Trochanter minor (avulsion in adolescents)."]
+    "k": [
+      "Together with psoas major (= M. iliopsoas) the strongest hip flexor; inserts on the Trochanter minor (avulsion in adolescents)."
+    ]
   },
   "Musculus psoas major": {
-    "k": ["Psoas abscess: infection from the spine (tuberculosis, Pott disease) or the kidney tracks down in the psoas sheath and can appear in the groin below the inguinal ligament.", "Psoas sign: pain on hip extension in retrocaecal appendicitis.", "The Plexus lumbalis forms inside the muscle; the N. genitofemoralis pierces its front."]
+    "k": [
+      "Psoas abscess: infection from the spine (tuberculosis, Pott disease) or the kidney tracks down in the psoas sheath and can appear in the groin below the inguinal ligament.",
+      "Psoas sign: pain on hip extension in retrocaecal appendicitis.",
+      "The Plexus lumbalis forms inside the muscle; the N. genitofemoralis pierces its front."
+    ]
   },
   "Musculus tibialis anterior": {
-    "k": ["Lesion of N. fibularis profundus/communis → foot drop: steppage gait (high knee lifting) and slapping of the foot.", "Anterior compartment syndrome (shin splints in runners, after tibial fracture) – first sign: numbness of the first web space (N. fibularis profundus)."]
+    "k": [
+      "Lesion of N. fibularis profundus/communis → foot drop: steppage gait (high knee lifting) and slapping of the foot.",
+      "Anterior compartment syndrome (shin splints in runners, after tibial fracture) – first sign: numbness of the first web space (N. fibularis profundus)."
+    ]
   },
   "Musculus extensor hallucis longus": {
-    "k": ["Big-toe extension is the classic test of the L5 root (disc L4/L5).", "The A. dorsalis pedis pulse is felt just lateral to its tendon on the dorsum of the foot."]
+    "k": [
+      "Big-toe extension is the classic test of the L5 root (disc L4/L5).",
+      "The A. dorsalis pedis pulse is felt just lateral to its tendon on the dorsum of the foot."
+    ]
   },
   "Musculus extensor digitorum longus": {
-    "k": ["Weak in foot drop (N. fibularis profundus) together with tibialis anterior and EHL."]
+    "k": [
+      "Weak in foot drop (N. fibularis profundus) together with tibialis anterior and EHL."
+    ]
   },
   "Musculus fibularis longus": {
-    "k": ["N. fibularis superficialis – injury of the common fibular nerve at the fibular neck: foot drop + loss of eversion → the foot is held inverted.", "Its tendon crosses the sole under the cuboid to the 1st metatarsal and medial cuneiform – supports the transverse arch ('stirrup' with tibialis anterior)."]
+    "k": [
+      "N. fibularis superficialis – injury of the common fibular nerve at the fibular neck: foot drop + loss of eversion → the foot is held inverted.",
+      "Its tendon crosses the sole under the cuboid to the 1st metatarsal and medial cuneiform – supports the transverse arch ('stirrup' with tibialis anterior)."
+    ]
   },
   "Musculus fibularis brevis": {
-    "k": ["Avulsion of the base of the 5th metatarsal after an inversion sprain.", "Its tendon can split or sublux behind the lateral malleolus (torn superior fibular retinaculum)."]
+    "k": [
+      "Avulsion of the base of the 5th metatarsal after an inversion sprain.",
+      "Its tendon can split or sublux behind the lateral malleolus (torn superior fibular retinaculum)."
+    ]
   },
   "Musculus gastrocnemius": {
-    "k": ["'Tennis leg': tear of the medial head at the musculotendinous junction – sudden calf pain, often confused with Achilles rupture or DVT.", "Ankle reflex S1–S2 (N. tibialis).", "The two heads form the lower borders of the popliteal fossa."]
+    "k": [
+      "'Tennis leg': tear of the medial head at the musculotendinous junction – sudden calf pain, often confused with Achilles rupture or DVT.",
+      "Ankle reflex S1–S2 (N. tibialis).",
+      "The two heads form the lower borders of the popliteal fossa."
+    ]
   },
   "Musculus soleus": {
-    "k": ["'Second heart': contraction of the soleus squeezes its large intramuscular veins (venous pump) – immobility of this pump favours deep vein thrombosis.", "Works continuously when standing, preventing the body from falling forward."]
+    "k": [
+      "'Second heart': contraction of the soleus squeezes its large intramuscular veins (venous pump) – immobility of this pump favours deep vein thrombosis.",
+      "Works continuously when standing, preventing the body from falling forward."
+    ]
   },
   "Musculus plantaris": {
-    "k": ["Absent in about 10%; its long thin tendon can rupture (sudden calf pain) and is a source of tendon grafts. Medical students often mistake it for a nerve ('freshman's nerve')."]
+    "k": [
+      "Absent in about 10%; its long thin tendon can rupture (sudden calf pain) and is a source of tendon grafts. Medical students often mistake it for a nerve ('freshman's nerve')."
+    ]
   },
   "Musculus popliteus": {
-    "k": ["'Key that unlocks the knee': at the start of flexion it rotates the femur laterally on the fixed tibia.", "Its tendon lies between the lateral meniscus and the fibular collateral ligament."]
+    "k": [
+      "'Key that unlocks the knee': at the start of flexion it rotates the femur laterally on the fixed tibia.",
+      "Its tendon lies between the lateral meniscus and the fibular collateral ligament."
+    ]
   },
   "Musculus tibialis posterior": {
-    "k": ["Main dynamic support of the medial arch; tendon dysfunction (degeneration) is the most common cause of adult acquired flatfoot – the patient cannot stand on tiptoe on one leg, 'too many toes' sign.", "Behind the medial malleolus: Tom, Dick And Very Nervous Harry – Tibialis posterior, flexor Digitorum longus, A. tibialis posterior, Vein, N. tibialis, flexor Hallucis longus (tarsal tunnel)."]
+    "k": [
+      "Main dynamic support of the medial arch; tendon dysfunction (degeneration) is the most common cause of adult acquired flatfoot – the patient cannot stand on tiptoe on one leg, 'too many toes' sign.",
+      "Behind the medial malleolus: Tom, Dick And Very Nervous Harry – Tibialis posterior, flexor Digitorum longus, A. tibialis posterior, Vein, N. tibialis, flexor Hallucis longus (tarsal tunnel)."
+    ]
   },
   "Musculus flexor hallucis longus": {
-    "k": ["Runs under the Sustentaculum tali – the last structure behind the medial malleolus (tarsal tunnel).", "Tendinitis in ballet dancers (en pointe)."]
+    "k": [
+      "Runs under the Sustentaculum tali – the last structure behind the medial malleolus (tarsal tunnel).",
+      "Tendinitis in ballet dancers (en pointe)."
+    ]
   },
   "Musculus abductor hallucis": {
-    "k": ["Hallux valgus: the big toe drifts laterally, abductor hallucis slips below the joint and cannot correct it."]
+    "k": [
+      "Hallux valgus: the big toe drifts laterally, abductor hallucis slips below the joint and cannot correct it."
+    ]
   },
   "Musculus quadratus lumborum": {
-    "k": ["Common source of low back pain (muscle spasm); site of the 'QL block' in regional anaesthesia."]
+    "k": [
+      "Common source of low back pain (muscle spasm); site of the 'QL block' in regional anaesthesia."
+    ]
   },
   "Diaphragma": {
-    "k": ["Openings: T8 V. cava inferior (Foramen venae cavae, in the central tendon), T10 oesophagus + vagal trunks, T12 aorta + thoracic duct + V. azygos (Hiatus aorticus).", "Hiccups and referred shoulder-tip pain (C4) – N. phrenicus C3–C5.", "Congenital diaphragmatic hernia (Bochdalek, posterolateral, usually left) → lung hypoplasia in newborns. Sliding hiatal hernia → reflux."],
+    "k": [
+      "Openings: T8 V. cava inferior (Foramen venae cavae, in the central tendon), T10 oesophagus + vagal trunks, T12 aorta + thoracic duct + V. azygos (Hiatus aorticus).",
+      "Hiccups and referred shoulder-tip pain (C4) – N. phrenicus C3–C5.",
+      "Congenital diaphragmatic hernia (Bochdalek, posterolateral, usually left) → lung hypoplasia in newborns. Sliding hiatal hernia → reflux."
+    ],
     "h": "I 8 10 Eggs At 12: IVC at T8, (O)esophagus at T10, Aorta at T12 · C3, 4, 5 keep the diaphragm alive."
   },
   "Musculus sternocleidomastoideus": {
-    "k": ["Divides the neck into anterior and posterior triangle; N. accessorius crosses the posterior triangle from its posterior border (Punctum nervosum / Erb's point where the cervical skin nerves appear).", "Congenital muscular torticollis: shortened SCM in infants – head tilted to the affected side, chin turned to the other side."]
+    "k": [
+      "Divides the neck into anterior and posterior triangle; N. accessorius crosses the posterior triangle from its posterior border (Punctum nervosum / Erb's point where the cervical skin nerves appear).",
+      "Congenital muscular torticollis: shortened SCM in infants – head tilted to the affected side, chin turned to the other side."
+    ]
   },
   "Musculus trapezius": {
-    "k": ["Lesion of N. accessorius (e.g. lymph node biopsy in the posterior triangle): the shoulder droops and the patient cannot shrug or lift the arm above the horizontal."]
+    "k": [
+      "Lesion of N. accessorius (e.g. lymph node biopsy in the posterior triangle): the shoulder droops and the patient cannot shrug or lift the arm above the horizontal."
+    ]
   },
   "Musculus serratus anterior": {
-    "k": ["N. thoracicus longus (C5–C7) runs on its outer surface – injured in axillary surgery (mastectomy, lymph node dissection) → winged scapula, cannot lift the arm above the head."]
+    "k": [
+      "N. thoracicus longus (C5–C7) runs on its outer surface – injured in axillary surgery (mastectomy, lymph node dissection) → winged scapula, cannot lift the arm above the head."
+    ]
   },
   "Musculus latissimus dorsi": {
-    "k": ["N. thoracodorsalis – its pedicled flap is used for breast reconstruction.", "Lateral border of the lumbar triangle (Petit) – site of a rare lumbar hernia."]
+    "k": [
+      "N. thoracodorsalis – its pedicled flap is used for breast reconstruction.",
+      "Lateral border of the lumbar triangle (Petit) – site of a rare lumbar hernia."
+    ]
   },
   "Musculus deltoideus": {
-    "k": ["N. axillaris – injured in shoulder dislocation and fracture of the surgical neck: weak abduction (15–90°) and numb 'regimental badge' skin.", "Intramuscular injections go into the upper third of the deltoid to avoid the N. axillaris (about 5 cm below the acromion)."]
+    "k": [
+      "N. axillaris – injured in shoulder dislocation and fracture of the surgical neck: weak abduction (15–90°) and numb 'regimental badge' skin.",
+      "Intramuscular injections go into the upper third of the deltoid to avoid the N. axillaris (about 5 cm below the acromion)."
+    ]
   },
   "Musculus supraspinatus": {
-    "k": ["Starts abduction (0–15°). The most commonly torn rotator cuff tendon (impingement under the acromion) – painful arc, positive empty-can (Jobe) test, drop-arm sign in complete tears.", "Calcific tendinitis usually affects the supraspinatus tendon."],
+    "k": [
+      "Starts abduction (0–15°). The most commonly torn rotator cuff tendon (impingement under the acromion) – painful arc, positive empty-can (Jobe) test, drop-arm sign in complete tears.",
+      "Calcific tendinitis usually affects the supraspinatus tendon."
+    ],
     "h": "SITS: Supraspinatus, Infraspinatus, Teres minor, Subscapularis."
   },
   "Musculus infraspinatus": {
-    "k": ["Main external rotator of the shoulder (N. suprascapularis) – compression at the spinoglenoid notch (volleyball players) gives isolated infraspinatus wasting."]
+    "k": [
+      "Main external rotator of the shoulder (N. suprascapularis) – compression at the spinoglenoid notch (volleyball players) gives isolated infraspinatus wasting."
+    ]
   },
   "Musculus subscapularis": {
-    "k": ["The only internal rotator of the cuff; tested by the lift-off and belly-press tests. Weak after anterior dislocation."]
+    "k": [
+      "The only internal rotator of the cuff; tested by the lift-off and belly-press tests. Weak after anterior dislocation."
+    ]
   },
   "Musculus pectoralis major": {
-    "k": ["Rupture during bench press; the lateral border forms the anterior axillary fold.", "Poland syndrome: congenital absence of the sternocostal head, often with hand anomalies (syndactyly)."]
+    "k": [
+      "Rupture during bench press; the lateral border forms the anterior axillary fold.",
+      "Poland syndrome: congenital absence of the sternocostal head, often with hand anomalies (syndactyly)."
+    ]
   },
   "Musculus pectoralis minor": {
-    "k": ["Divides the A. axillaris into three parts (before, behind, after it).", "Tight pectoralis minor can compress the plexus and vessels under it (hyperabduction syndrome, part of the thoracic outlet syndrome)."]
+    "k": [
+      "Divides the A. axillaris into three parts (before, behind, after it).",
+      "Tight pectoralis minor can compress the plexus and vessels under it (hyperabduction syndrome, part of the thoracic outlet syndrome)."
+    ]
   },
   "Musculus scalenus anterior": {
-    "k": ["N. phrenicus runs down on its front (the only nerve that crosses it from lateral to medial).", "Scalenus anticus syndrome: compression of the Plexus brachialis and A. subclavia in the scalene gap (thoracic outlet syndrome); interscalene block anaesthetises the plexus here."]
+    "k": [
+      "N. phrenicus runs down on its front (the only nerve that crosses it from lateral to medial).",
+      "Scalenus anticus syndrome: compression of the Plexus brachialis and A. subclavia in the scalene gap (thoracic outlet syndrome); interscalene block anaesthetises the plexus here."
+    ]
   },
   "Musculus rectus abdominis": {
-    "k": ["Diastasis recti: the two recti separate at the Linea alba after pregnancy.", "Haematoma of the rectus sheath (rupture of the A. epigastrica inferior) mimics an acute abdomen – especially under anticoagulants.", "Below the Linea arcuata the posterior wall of the sheath is only fascia transversalis."]
+    "k": [
+      "Diastasis recti: the two recti separate at the Linea alba after pregnancy.",
+      "Haematoma of the rectus sheath (rupture of the A. epigastrica inferior) mimics an acute abdomen – especially under anticoagulants.",
+      "Below the Linea arcuata the posterior wall of the sheath is only fascia transversalis."
+    ]
   },
   "Musculus obliquus externus abdominis": {
-    "k": ["Its aponeurosis forms the Lig. inguinale and the Anulus inguinalis superficialis (opening for the Funiculus spermaticus / Lig. teres uteri)."]
+    "k": [
+      "Its aponeurosis forms the Lig. inguinale and the Anulus inguinalis superficialis (opening for the Funiculus spermaticus / Lig. teres uteri)."
+    ]
   },
   "Musculus obliquus internus abdominis": {
-    "k": ["Its lowest fibres form the M. cremaster in the spermatic cord (cremasteric reflex L1–L2, N. genitofemoralis) and with transversus abdominis the conjoint tendon (Falx inguinalis) – the posterior wall of the inguinal canal medially."]
+    "k": [
+      "Its lowest fibres form the M. cremaster in the spermatic cord (cremasteric reflex L1–L2, N. genitofemoralis) and with transversus abdominis the conjoint tendon (Falx inguinalis) – the posterior wall of the inguinal canal medially."
+    ]
   },
   "Musculus transversus abdominis": {
-    "k": ["The nerves of the abdominal wall (T7–L1) run between it and internal oblique – the 'transversus abdominis plane' (TAP block) for postoperative pain."]
+    "k": [
+      "The nerves of the abdominal wall (T7–L1) run between it and internal oblique – the 'transversus abdominis plane' (TAP block) for postoperative pain."
+    ]
   },
   "Musculus masseter": {
-    "k": ["Trismus (lockjaw) in tetanus – spasm of the masseter.", "The parotid duct (Stensen) runs across its surface and turns in at its anterior border through the buccinator – palpable when the teeth are clenched."]
+    "k": [
+      "Trismus (lockjaw) in tetanus – spasm of the masseter.",
+      "The parotid duct (Stensen) runs across its surface and turns in at its anterior border through the buccinator – palpable when the teeth are clenched."
+    ]
   },
   "Musculus temporalis": {
-    "k": ["Tension headache and TMJ pain often come from a tight temporalis.", "A temporalis muscle flap is used to fill defects in the orbit and skull base."]
+    "k": [
+      "Tension headache and TMJ pain often come from a tight temporalis.",
+      "A temporalis muscle flap is used to fill defects in the orbit and skull base."
+    ]
   },
   "Musculus rectus lateralis": {
-    "k": ["N. abducens (VI) – the cranial nerve with the longest course inside the skull; raised intracranial pressure causes a VI palsy (eye cannot look outward, double vision when looking to the side) as a 'false localising sign'."],
+    "k": [
+      "N. abducens (VI) – the cranial nerve with the longest course inside the skull; raised intracranial pressure causes a VI palsy (eye cannot look outward, double vision when looking to the side) as a 'false localising sign'."
+    ],
     "h": "LR6 SO4, the rest 3."
   },
   "Musculus obliquus superior": {
-    "k": ["N. trochlearis (IV) – the only cranial nerve leaving the back of the brainstem. Palsy: double vision when looking down and in (going down stairs, reading); the patient tilts the head to the healthy side."]
+    "k": [
+      "N. trochlearis (IV) – the only cranial nerve leaving the back of the brainstem. Palsy: double vision when looking down and in (going down stairs, reading); the patient tilts the head to the healthy side."
+    ]
   },
   "Musculus levator palpebrae superioris": {
-    "k": ["N. oculomotorius (III) lesion → complete ptosis ('down and out' eye with a dilated pupil in compressive lesions like a posterior communicating artery aneurysm).", "Its smooth part (M. tarsalis superior) is sympathetic – Horner syndrome gives only a mild ptosis."]
+    "k": [
+      "N. oculomotorius (III) lesion → complete ptosis ('down and out' eye with a dilated pupil in compressive lesions like a posterior communicating artery aneurysm).",
+      "Its smooth part (M. tarsalis superior) is sympathetic – Horner syndrome gives only a mild ptosis."
+    ]
   },
   "Musculus orbicularis oculi": {
-    "k": ["N. facialis – in Bell's palsy the eye cannot close (risk of corneal ulcer, needs eye protection) and the blink reflex is lost on the affected side."]
+    "k": [
+      "N. facialis – in Bell's palsy the eye cannot close (risk of corneal ulcer, needs eye protection) and the blink reflex is lost on the affected side."
+    ]
   },
   "Musculus orbicularis oris": {
-    "k": ["Facial palsy: the corner of the mouth droops, drooling, cannot whistle or puff the cheeks."]
+    "k": [
+      "Facial palsy: the corner of the mouth droops, drooling, cannot whistle or puff the cheeks."
+    ]
   },
   "Musculus buccinator": {
-    "k": ["Keeps food between the teeth; in facial palsy food collects in the cheek. Pierced by the parotid duct opposite the upper 2nd molar."]
+    "k": [
+      "Keeps food between the teeth; in facial palsy food collects in the cheek. Pierced by the parotid duct opposite the upper 2nd molar."
+    ]
   },
   "Musculus genioglossus": {
-    "k": ["N. hypoglossus (XII) lesion: the tongue deviates to the paralysed side when stuck out ('licks the lesion').", "In the unconscious patient the relaxed genioglossus lets the tongue fall back and block the airway – jaw thrust pulls it forward."]
+    "k": [
+      "N. hypoglossus (XII) lesion: the tongue deviates to the paralysed side when stuck out ('licks the lesion').",
+      "In the unconscious patient the relaxed genioglossus lets the tongue fall back and block the airway – jaw thrust pulls it forward."
+    ]
   },
   "Musculus cricoarytenoideus posterior": {
-    "k": ["The only muscle that opens (abducts) the vocal cords. N. laryngeus recurrens – a bilateral injury (thyroid surgery) can close the airway (stridor, emergency tracheostomy); unilateral → hoarseness."],
+    "k": [
+      "The only muscle that opens (abducts) the vocal cords. N. laryngeus recurrens – a bilateral injury (thyroid surgery) can close the airway (stridor, emergency tracheostomy); unilateral → hoarseness."
+    ],
     "h": "Posterior cricoarytenoid: 'pulls the cords apart to breathe'."
   },
   "Musculus cricothyroideus": {
-    "k": ["The only laryngeal muscle supplied by the external branch of N. laryngeus superior – it tenses the vocal cords (high notes). Injured when ligating the A. thyroidea superior → weak, monotonous voice (famous in singers)."]
+    "k": [
+      "The only laryngeal muscle supplied by the external branch of N. laryngeus superior – it tenses the vocal cords (high notes). Injured when ligating the A. thyroidea superior → weak, monotonous voice (famous in singers)."
+    ]
   },
   "Platysma": {
-    "k": ["N. facialis (cervical branch) – when the skin of the neck is sutured, the platysma layer is closed separately to avoid a wide scar."]
+    "k": [
+      "N. facialis (cervical branch) – when the skin of the neck is sutured, the platysma layer is closed separately to avoid a wide scar."
+    ]
   },
   "Musculus omohyoideus": {
-    "k": ["Its intermediate tendon crosses the carotid sheath at about C6 – landmark in neck dissections; divides the posterior triangle into occipital and supraclavicular (omoclavicular) triangles."]
+    "k": [
+      "Its intermediate tendon crosses the carotid sheath at about C6 – landmark in neck dissections; divides the posterior triangle into occipital and supraclavicular (omoclavicular) triangles."
+    ]
   },
   "Musculus levator scapulae": {
-    "k": ["Common source of neck/shoulder pain and 'stiff neck' – trigger point at the upper medial angle of the scapula."]
+    "k": [
+      "Common source of neck/shoulder pain and 'stiff neck' – trigger point at the upper medial angle of the scapula."
+    ]
   },
   "Musculus rhomboideus major": {
-    "k": ["N. dorsalis scapulae (C5) – lesion gives a mild lateral winging of the medial border."]
+    "k": [
+      "N. dorsalis scapulae (C5) – lesion gives a mild lateral winging of the medial border."
+    ]
   },
   "Musculus teres major": {
-    "k": ["Lower border of the A. axillaris (it becomes the A. brachialis there); part of the borders of the triangular and quadrangular spaces."],
+    "k": [
+      "Lower border of the A. axillaris (it becomes the A. brachialis there); part of the borders of the triangular and quadrangular spaces."
+    ],
     "h": "Quadrangular space: teres minor above, teres major below, long head of triceps medial, humerus lateral → N. axillaris + A. circumflexa humeri posterior."
   },
   "Musculus teres minor": {
-    "k": ["External rotator (N. axillaris); upper border of the quadrangular space."]
+    "k": [
+      "External rotator (N. axillaris); upper border of the quadrangular space."
+    ]
   },
   "Musculus coracobrachialis": {
-    "k": ["Pierced by the N. musculocutaneus – landmark for finding the nerve in an axillary plexus block."]
+    "k": [
+      "Pierced by the N. musculocutaneus – landmark for finding the nerve in an axillary plexus block."
+    ]
+  },
+  "Arch of aorta": {
+    "a": "Arcus aortae – starts and ends at the level of the Angulus sterni (T4/T5). Branches from right to left: Truncus brachiocephalicus, A. carotis communis sinistra, A. subclavia sinistra. The Lig. arteriosum connects it to the left pulmonary artery; the N. laryngeus recurrens sinister hooks around it.",
+    "k": [
+      "Coarctation of the aorta (near the Lig. arteriosum): high blood pressure in the arms, weak delayed femoral pulses, rib notching from enlarged intercostal collaterals.",
+      "Aortic arch aneurysm can stretch the left recurrent laryngeal nerve → hoarseness."
+    ]
+  },
+  "Ascending aorta": {
+    "a": "Aorta ascendens – from the aortic valve to the start of the arch, inside the pericardium. Its only branches are the Aa. coronariae dextra and sinistra from the aortic sinuses.",
+    "k": [
+      "Type A aortic dissection (ascending aorta) is a surgical emergency: tearing chest pain radiating to the back, different blood pressure in both arms; can cause aortic regurgitation, tamponade or myocardial infarction."
+    ]
+  },
+  "Descending thoracic aorta": {
+    "a": "Pars thoracica aortae – in the posterior mediastinum from T4 to the Hiatus aorticus (T12). Branches: Aa. intercostales posteriores III–XI, A. subcostalis, Rr. bronchiales, oesophageales, pericardiaci, Aa. phrenicae superiores.",
+    "k": [
+      "Type B dissection (distal to the left subclavian artery) is usually treated medically or with a stent graft.",
+      "Artery of Adamkiewicz (great radicular artery, usually T9–L2 on the left) supplies the lower spinal cord – at risk in aortic surgery → paraplegia."
+    ]
+  },
+  "Abdominal aorta": {
+    "a": "Pars abdominalis aortae – from T12 to its bifurcation at L4 (level of the umbilicus / iliac crests). Unpaired anterior branches: Truncus coeliacus (T12), A. mesenterica superior (L1), A. mesenterica inferior (L3). Paired: Aa. phrenicae inferiores, suprarenales mediae, renales (L1/L2), testiculares/ovaricae, lumbales. Terminal: Aa. iliacae communes + A. sacralis mediana.",
+    "k": [
+      "Abdominal aortic aneurysm (usually below the renal arteries, smokers, older men): pulsatile mass; rupture → back pain, hypotension – very high mortality. Screening by ultrasound in men ≥ 65.",
+      "Leriche syndrome: occlusion at the bifurcation → buttock claudication, absent femoral pulses, erectile dysfunction."
+    ]
+  },
+  "Truncus coeliacus": {
+    "a": "Truncus coeliacus – first unpaired branch of the abdominal aorta at T12. Three branches: A. gastrica sinistra, A. hepatica communis, A. splenica. Supplies the foregut (oesophagus end to the 2nd part of the duodenum, liver, gallbladder, pancreas head part, spleen).",
+    "k": [
+      "Median arcuate ligament syndrome: compression of the celiac trunk by the diaphragm → postprandial pain, weight loss.",
+      "Posterior duodenal ulcer can erode the A. gastroduodenalis (branch of the common hepatic) → major upper GI bleeding."
+    ],
+    "h": "Left Hand Side: Left gastric, Hepatic, Splenic."
+  },
+  "Superior mesenteric artery": {
+    "a": "A. mesenterica superior – leaves the aorta at L1 behind the pancreas neck, crosses the 3rd part of the duodenum. Supplies the midgut (2nd part of duodenum to the left colic flexure) via Aa. jejunales/ileales, A. ileocolica, A. colica dextra, A. colica media, A. pancreaticoduodenalis inferior.",
+    "k": [
+      "Acute mesenteric ischaemia (embolus, e.g. atrial fibrillation): severe pain out of proportion to the examination.",
+      "Nutcracker syndrome: the left renal vein is squeezed between SMA and aorta (haematuria, left varicocele). SMA syndrome: the 3rd part of the duodenum is squeezed (after rapid weight loss)."
+    ]
+  },
+  "Inferior mesenteric artery": {
+    "a": "A. mesenterica inferior – from the aorta at L3. Supplies the hindgut (left third of the transverse colon to the upper rectum) via A. colica sinistra, Aa. sigmoideae and A. rectalis superior.",
+    "k": [
+      "Watershed areas (Griffiths' point at the left colic flexure, Sudeck's point at the rectosigmoid) are most at risk in ischaemic colitis.",
+      "The marginal artery (Drummond) and Riolan's arcade connect SMA and IMA."
+    ]
+  },
+  "Renal artery": {
+    "a": "A. renalis – from the aorta at L1/L2; the right one is longer and runs behind the V. cava inferior. Divides at the hilum into anterior and posterior divisions and segmental (end) arteries.",
+    "k": [
+      "Renal artery stenosis (atherosclerosis in older people, fibromuscular dysplasia in young women) → renovascular hypertension; abdominal bruit; ACE inhibitors can cause kidney failure if bilateral.",
+      "Segmental arteries are end arteries – occlusion → wedge-shaped infarct."
+    ]
+  },
+  "Common iliac artery": {
+    "a": "A. iliaca communis – from the aortic bifurcation (L4) to the sacroiliac joint, where it divides into A. iliaca interna (pelvis) and externa (leg). The ureter crosses the bifurcation.",
+    "k": [
+      "The ureter crosses the iliac bifurcation – a common place for ureteric stones to get stuck and a landmark in pelvic surgery."
+    ]
+  },
+  "Internal iliac artery": {
+    "a": "A. iliaca interna – main artery of the pelvis. Posterior trunk: A. iliolumbalis, Aa. sacrales laterales, A. glutea superior. Anterior trunk: A. umbilicalis, A. obturatoria, A. vesicalis inferior, A. uterina / ductus deferentis, A. rectalis media, A. pudenda interna, A. glutea inferior.",
+    "k": [
+      "Ligated or embolised in severe postpartum or pelvic fracture bleeding.",
+      "Water under the bridge: the ureter runs under the A. uterina – at risk in hysterectomy."
+    ]
+  },
+  "External iliac artery": {
+    "a": "A. iliaca externa – along the pelvic brim to the Lig. inguinale, where it becomes the A. femoralis. Branches: A. epigastrica inferior and A. circumflexa ilium profunda.",
+    "k": [
+      "The A. epigastrica inferior marks the difference: indirect inguinal hernia lateral to it, direct inguinal hernia medial (Hesselbach's triangle)."
+    ]
+  },
+  "Femoral artery": {
+    "a": "A. femoralis – continuation of the external iliac below the inguinal ligament at the mid-inguinal point, in the femoral triangle (lateral to the V. femoralis). Gives the A. profunda femoris, then runs in the adductor canal and through the Hiatus adductorius to become the A. poplitea.",
+    "k": [
+      "Femoral pulse at the mid-inguinal point; main access for arterial catheters (coronary angiography) and arterial blood gases.",
+      "Peripheral arterial disease of the superficial femoral artery → intermittent claudication of the calf."
+    ],
+    "h": "NAVEL (lateral → medial): Nerve, Artery, Vein, Empty space, Lymphatics."
+  },
+  "Popliteal artery": {
+    "a": "A. poplitea – deepest structure of the popliteal fossa (lying on the femur and capsule), from the Hiatus adductorius to the lower border of the popliteus, where it divides into A. tibialis anterior and posterior. Gives the genicular arteries (knee anastomosis).",
+    "k": [
+      "Popliteal pulse is hard to feel – palpate with the knee flexed.",
+      "Knee dislocation tears the popliteal artery (fixed above and below) → always check the pulses / ABI.",
+      "Popliteal aneurysm is the most common peripheral aneurysm; often bilateral and with an aortic aneurysm."
+    ]
+  },
+  "Anterior tibial artery": {
+    "a": "A. tibialis anterior – passes forward above the interosseous membrane into the anterior compartment with the N. fibularis profundus, continues on the dorsum of the foot as the A. dorsalis pedis.",
+    "k": [
+      "Anterior compartment syndrome compresses it with the deep fibular nerve."
+    ]
+  },
+  "Posterior tibial artery": {
+    "a": "A. tibialis posterior – in the deep posterior compartment, gives the A. fibularis, passes behind the medial malleolus (tarsal tunnel) and divides into the Aa. plantares medialis and lateralis.",
+    "k": [
+      "Pulse is felt behind the medial malleolus, halfway to the heel – part of the diabetic foot examination."
+    ],
+    "h": "Tom, Dick And Very Nervous Harry behind the medial malleolus."
+  },
+  "Dorsalis pedis artery": {
+    "a": "A. dorsalis pedis – continuation of the A. tibialis anterior on the dorsum of the foot, lateral to the EHL tendon; gives the A. arcuata and the A. plantaris profunda (to the plantar arch).",
+    "k": [
+      "Pulse lateral to the EHL tendon over the navicular/intermediate cuneiform – congenitally absent in a few percent, so check the posterior tibial pulse too."
+    ]
+  },
+  "Subclavian artery": {
+    "a": "A. subclavia – right from the Truncus brachiocephalicus, left directly from the arch. Three parts around the M. scalenus anterior. Branches: A. vertebralis, A. thoracica interna, Truncus thyrocervicalis (1st part), Truncus costocervicalis (2nd part), A. dorsalis scapulae (3rd part, often). Becomes the A. axillaris at the outer border of the 1st rib.",
+    "k": [
+      "Subclavian steal syndrome: stenosis before the vertebral artery → blood flows backwards down the vertebral artery when the arm works → dizziness, arm claudication, different arm blood pressures.",
+      "Compressed in the scalene gap (thoracic outlet syndrome)."
+    ],
+    "h": "VIT C, D: Vertebral, Internal thoracic, Thyrocervical, Costocervical, Dorsal scapular."
+  },
+  "Vertebral artery": {
+    "a": "A. vertebralis – first branch of the A. subclavia; runs up through the Foramina transversaria C6–C1, over the posterior arch of the atlas, through the Foramen magnum; both join to form the A. basilaris at the pons.",
+    "k": [
+      "Vertebral artery dissection (neck manipulation, trauma) → posterior circulation stroke (dizziness, ataxia, Wallenberg syndrome via PICA)."
+    ]
+  },
+  "Basilar artery": {
+    "a": "A. basilaris – formed by both vertebral arteries at the lower border of the pons; gives AICA, pontine arteries, SCA and ends as the two Aa. cerebri posteriores.",
+    "k": [
+      "Basilar artery thrombosis → locked-in syndrome or coma – a stroke emergency."
+    ]
+  },
+  "Internal carotid artery": {
+    "a": "A. carotis interna – no branches in the neck. Course: Pars cervicalis → Canalis caroticus (Pars petrosa) → Sinus cavernosus (Pars cavernosa, carotid siphon) → Pars cerebralis: A. ophthalmica, A. communicans posterior, A. choroidea anterior, then A. cerebri anterior and media.",
+    "k": [
+      "Carotid stenosis at the bifurcation → TIA / stroke and amaurosis fugax (emboli into the A. ophthalmica). Endarterectomy for symptomatic high-grade stenosis.",
+      "Carotid-cavernous fistula: pulsating exophthalmos, chemosis, bruit.",
+      "Berry aneurysms at the Circulus arteriosus (Willis) → subarachnoid haemorrhage ('worst headache of my life')."
+    ]
+  },
+  "Common carotid artery": {
+    "a": "A. carotis communis – right from the Truncus brachiocephalicus, left from the arch. Runs up in the Vagina carotica with the V. jugularis interna (lateral) and N. vagus (behind, between them); divides at the upper border of the thyroid cartilage (C4) into A. carotis interna and externa. The bifurcation carries the Sinus caroticus (baroreceptor) and Glomus caroticum (chemoreceptor).",
+    "k": [
+      "Carotid pulse at the anterior border of the SCM at the level of the thyroid cartilage – check one side at a time.",
+      "Carotid sinus massage slows the heart (vagal) – used for supraventricular tachycardia; carotid sinus hypersensitivity causes syncope (tight collar)."
+    ]
+  },
+  "Ophthalmic artery": {
+    "a": "A. ophthalmica – first branch of the A. carotis interna, enters the orbit through the Canalis opticus with the N. opticus. Gives the A. centralis retinae, lacrimal, ciliary, supraorbital, ethmoidal and supratrochlear arteries.",
+    "k": [
+      "Occlusion of the A. centralis retinae → sudden painless loss of vision, 'cherry-red spot'.",
+      "Anastomoses with the external carotid around the eye – collateral pathway in carotid occlusion."
+    ]
+  },
+  "Axillary artery": {
+    "a": "A. axillaris – from the outer border of the 1st rib to the lower border of the M. teres major; divided into three parts by the M. pectoralis minor. Branches: 1st part A. thoracica superior; 2nd part A. thoracoacromialis, A. thoracica lateralis; 3rd part A. subscapularis, Aa. circumflexae humeri anterior et posterior.",
+    "k": [
+      "Shoulder dislocation and fractures of the humeral neck can injure it (and the N. axillaris).",
+      "The scapular anastomosis (suprascapular + dorsal scapular + circumflex scapular) keeps the arm alive when the axillary artery is ligated between thyrocervical trunk and subscapular artery."
+    ],
+    "h": "Screw The Lawyer Save A Patient: Superior thoracic, Thoracoacromial, Lateral thoracic, Subscapular, Anterior + Posterior circumflex humeral."
+  },
+  "Brachial artery": {
+    "a": "A. brachialis – continuation of the axillary artery at the teres major; runs in the Sulcus bicipitalis medialis with the N. medianus (which crosses it from lateral to medial). Gives the A. profunda brachii and collateral arteries, divides in the Fossa cubiti (medial to the biceps tendon) into A. radialis and A. ulnaris.",
+    "k": [
+      "Blood pressure is measured over it; brachial pulse medial to the biceps tendon in the cubital fossa.",
+      "Supracondylar fracture in children → injury and spasm → Volkmann ischaemic contracture.",
+      "Compartment syndrome of the forearm: the 5 Ps – pain, pallor, paraesthesia, paralysis, pulselessness (late!)."
+    ]
+  },
+  "Deep brachial artery": {
+    "a": "A. profunda brachii – runs with the N. radialis in the Sulcus nervi radialis behind the humerus; ends as A. collateralis media and A. collateralis radialis (elbow anastomosis).",
+    "k": [
+      "Injured with the radial nerve in midshaft humerus fractures."
+    ]
+  },
+  "Radial artery": {
+    "a": "A. radialis – from the cubital fossa under the brachioradialis, at the wrist lateral to the FCR tendon (radial pulse), then through the anatomical snuffbox to the back of the hand and between the heads of the 1st dorsal interosseous into the palm → main contributor to the Arcus palmaris profundus.",
+    "k": [
+      "Radial pulse and arterial blood gas sampling at the wrist; Allen test before radial puncture/cannulation to check the ulnar collateral supply.",
+      "Preferred access for coronary angiography (fewer bleeding complications than the femoral route); also used as a coronary bypass graft."
+    ]
+  },
+  "Ulnar artery": {
+    "a": "A. ulnaris – larger terminal branch of the brachial artery; gives the A. interossea communis, runs under FCU with the N. ulnaris, passes over the flexor retinaculum (Guyon's canal) and forms most of the Arcus palmaris superficialis.",
+    "k": [
+      "Hypothenar hammer syndrome: repeated trauma to the heel of the hand damages the ulnar artery in Guyon's canal → ischaemic fingers."
+    ]
+  },
+  "Superficial palmar arterial arch": {
+    "a": "Arcus palmaris superficialis – mainly from the A. ulnaris, completed by the superficial palmar branch of the A. radialis. Lies under the palmar aponeurosis, at the level of the extended thumb's distal border (Kaplan's line). Gives the Aa. digitales palmares communes.",
+    "k": [
+      "Hand wounds in the palm distal to Kaplan's line can cut it – heavy bleeding; it lies more distal than the deep arch."
+    ]
+  },
+  "Deep palmar arch": {
+    "a": "Arcus palmaris profundus – mainly from the A. radialis, completed by the deep branch of the A. ulnaris; lies on the bases of the metacarpals, about 1 cm proximal to the superficial arch, with the deep branch of the N. ulnaris. Gives the Aa. metacarpales palmares.",
+    "k": [
+      "Allen test checks whether the two arches connect well enough before radial artery cannulation or harvest."
+    ]
+  },
+  "Internal thoracic artery": {
+    "a": "A. thoracica interna – from the 1st part of the A. subclavia; runs down about 1 cm lateral to the sternum behind the costal cartilages; gives Aa. intercostales anteriores and perforating branches, ends as A. musculophrenica and A. epigastrica superior.",
+    "k": [
+      "Best graft for coronary bypass (LIMA → LAD) – excellent long-term patency.",
+      "Collateral pathway in coarctation of the aorta (via intercostals → rib notching)."
+    ]
+  },
+  "Arteria coronaria dextra": {
+    "a": "A. coronaria dextra – from the right aortic sinus, runs in the right coronary sulcus. Gives the sinoatrial nodal branch (about 60%), right marginal branch, AV nodal branch and usually (right dominance, ~70–80%) the posterior interventricular (PDA). Supplies the right atrium and ventricle, the inferior part of the left ventricle and the posterior septum.",
+    "k": [
+      "RCA occlusion → inferior myocardial infarction (ST elevation in II, III, aVF), often with bradycardia / AV block (AV node), right ventricular infarction (hypotension – avoid nitrates)."
+    ]
+  },
+  "Arteria coronaria sinistra": {
+    "a": "A. coronaria sinistra (left main) – from the left aortic sinus, runs between the pulmonary trunk and left auricle and divides after 1–2 cm into the Ramus interventricularis anterior (LAD) and the Ramus circumflexus.",
+    "k": [
+      "Left main stenosis endangers most of the left ventricle ('widow-maker' territory together with the proximal LAD) – usually treated with bypass surgery."
+    ]
+  },
+  "Ramus interventricularis anterior arteriae coronariae sinistrae (LAD)": {
+    "a": "Ramus interventricularis anterior (LAD) – runs in the anterior interventricular groove to the apex with the V. cardiaca magna; gives diagonal branches (left ventricle) and septal branches (anterior 2/3 of the septum, bundle branches).",
+    "k": [
+      "Most frequently occluded coronary artery – anterior wall infarction (ST elevation V1–V4); proximal occlusion = 'widow-maker'.",
+      "Target of the LIMA bypass graft."
+    ]
+  },
+  "Circumflex branch of left coronary artery": {
+    "a": "Ramus circumflexus – runs in the left coronary sulcus to the back of the heart; gives the left marginal branch; supplies the left atrium and the lateral/posterior left ventricle.",
+    "k": [
+      "Occlusion → lateral infarction (I, aVL, V5–V6) – can be 'electrically silent' on the standard ECG."
+    ]
+  },
+  "Superior vena cava": {
+    "a": "V. cava superior – formed behind the 1st right costal cartilage by both Vv. brachiocephalicae; receives the V. azygos and enters the right atrium at the 3rd costal cartilage. No valves.",
+    "k": [
+      "Superior vena cava syndrome (lung cancer, lymphoma, thrombosis around catheters): swollen face and arms, distended neck veins, dilated chest wall veins.",
+      "Central venous catheter tips should lie in the lower SVC / cavoatrial junction."
+    ]
+  },
+  "Inferior vena cava": {
+    "a": "V. cava inferior – formed at L5 (right of the aorta) by both Vv. iliacae communes; passes through the central tendon of the diaphragm at T8 into the right atrium. Receives lumbar, right testicular/ovarian, renal, right suprarenal, hepatic and inferior phrenic veins.",
+    "k": [
+      "Supine hypotensive syndrome in late pregnancy: the uterus compresses the IVC – place the woman on her left side.",
+      "IVC filter prevents pulmonary embolism when anticoagulation is not possible.",
+      "Budd-Chiari syndrome: hepatic vein / IVC obstruction → painful hepatomegaly and ascites."
+    ]
+  },
+  "Internal jugular vein": {
+    "a": "V. jugularis interna – continuation of the Sinus sigmoideus at the Foramen jugulare; runs in the carotid sheath lateral to the carotid artery and joins the V. subclavia behind the sternoclavicular joint to form the V. brachiocephalica (Angulus venosus – thoracic duct on the left).",
+    "k": [
+      "Main site for central venous catheters (ultrasound-guided, apex of the triangle between the two heads of the SCM; right side preferred – straight path to the SVC, no thoracic duct).",
+      "Jugular venous pressure is read from the right IJV; Lemierre syndrome = septic thrombophlebitis of the IJV after a throat infection."
+    ]
+  },
+  "Subclavian vein": {
+    "a": "V. subclavia – continuation of the V. axillaris at the outer border of the 1st rib; runs in front of the M. scalenus anterior (artery behind it) and joins the IJV behind the sternoclavicular joint.",
+    "k": [
+      "Access route for central lines (infraclavicular) – risk of pneumothorax.",
+      "Paget-Schroetter syndrome: effort thrombosis of the subclavian/axillary vein in young athletes (thoracic outlet)."
+    ]
+  },
+  "Hepatic portal vein": {
+    "a": "V. portae hepatis – formed behind the pancreas neck (L2) by the V. mesenterica superior and V. splenica (the V. mesenterica inferior usually joins the splenic vein). Runs in the Lig. hepatoduodenale behind the bile duct and hepatic artery to the Porta hepatis; brings ~75% of the liver's blood.",
+    "k": [
+      "Portal hypertension (liver cirrhosis): portocaval anastomoses open – oesophageal varices (left gastric → oesophageal veins, life-threatening bleeding), caput medusae (paraumbilical veins), rectal varices (superior → middle/inferior rectal veins); splenomegaly and ascites.",
+      "Pringle manoeuvre: clamping the hepatoduodenal ligament stops bleeding from the hepatic artery and portal vein."
+    ]
+  },
+  "Azygos vein": {
+    "a": "V. azygos – begins in the abdomen (ascending lumbar/subcostal veins), passes through the Hiatus aorticus, runs up on the right of the vertebral bodies and arches over the right main bronchus at T4 into the V. cava superior. Drains the posterior intercostal veins (right), hemiazygos and oesophageal veins.",
+    "k": [
+      "Collateral pathway between the SVC and IVC when one of them is blocked.",
+      "Azygos lobe of the right lung: a normal variant where the vein runs inside the lung apex."
+    ]
+  },
+  "Great saphenous vein": {
+    "a": "V. saphena magna – longest vein of the body; starts at the medial end of the dorsal venous arch, runs in front of the medial malleolus, behind the medial condyle of the knee, and joins the V. femoralis at the saphenous opening (about 3–4 cm below and lateral to the pubic tubercle). Accompanied below the knee by the N. saphenus.",
+    "k": [
+      "Varicose veins from incompetent valves (saphenofemoral junction); treated by ablation or stripping.",
+      "Venous cut-down in front of the medial malleolus in emergencies; harvested as a graft for coronary bypass (reversed because of the valves).",
+      "The N. saphenus can be injured during harvest or stripping → numbness of the medial leg."
+    ]
+  },
+  "Small saphenous vein": {
+    "a": "V. saphena parva – starts at the lateral end of the dorsal venous arch, runs behind the lateral malleolus with the N. suralis, up the middle of the calf and drains into the V. poplitea in the popliteal fossa.",
+    "k": [
+      "Varicosities of the small saphenous vein; the N. suralis is at risk in surgery."
+    ]
+  },
+  "Femoral vein": {
+    "a": "V. femoralis – continuation of the V. poplitea at the adductor hiatus; in the femoral triangle it lies medial to the artery; receives the V. profunda femoris and the V. saphena magna; becomes the V. iliaca externa under the inguinal ligament.",
+    "k": [
+      "Deep vein thrombosis of the femoral/popliteal veins – swollen, painful leg; risk of pulmonary embolism (Wells score, D-dimer, compression ultrasound).",
+      "Femoral venous access in emergencies: medial to the femoral pulse."
+    ]
+  },
+  "Popliteal vein": {
+    "a": "V. poplitea – between the artery (deep) and the N. tibialis (superficial) in the popliteal fossa; receives the V. saphena parva.",
+    "k": [
+      "Common site of deep vein thrombosis; a ruptured Baker's cyst can mimic it."
+    ]
+  },
+  "Cephalic vein": {
+    "a": "V. cephalica – from the radial side of the dorsal venous network, up the lateral forearm and arm, in the Sulcus deltoideopectoralis, pierces the Fascia clavipectoralis into the V. axillaris.",
+    "k": [
+      "Used for venous access and for cardiac pacemaker leads (cut-down in the deltopectoral groove).",
+      "'Intern's vein' at the wrist – the superficial radial nerve lies close by."
+    ]
+  },
+  "Basilic vein": {
+    "a": "V. basilica – from the ulnar side of the dorsal venous network, up the medial forearm, pierces the deep fascia in the middle of the arm and joins the Vv. brachiales to form the V. axillaris.",
+    "k": [
+      "Common route for PICC lines (peripherally inserted central catheters).",
+      "Used to build dialysis fistulas (brachiobasilic transposition)."
+    ]
+  },
+  "Median cubital vein": {
+    "a": "V. mediana cubiti – connects the cephalic and basilic veins in front of the elbow; the Aponeurosis bicipitalis separates it from the brachial artery and median nerve.",
+    "k": [
+      "The standard vein for taking blood. The bicipital aponeurosis ('grace of God') protects the brachial artery and median nerve underneath."
+    ]
+  },
+  "Axillary vein": {
+    "a": "V. axillaris – from the lower border of teres major (V. basilica + Vv. brachiales) to the outer border of the 1st rib; lies medial to the artery.",
+    "k": [
+      "Axillary lymph node dissection runs along it; thrombosis in effort (Paget-Schroetter)."
+    ]
+  },
+  "Pulmonary trunk": {
+    "a": "Truncus pulmonalis – from the right ventricle (Conus arteriosus), divides under the aortic arch (T5) into the right and left pulmonary arteries; connected to the aorta by the Lig. arteriosum (fetal Ductus arteriosus).",
+    "k": [
+      "Saddle pulmonary embolus at the bifurcation → sudden death.",
+      "Persistent ductus arteriosus: continuous 'machinery' murmur; closed with indomethacin/ibuprofen in preterm babies (kept open with prostaglandin E1 in duct-dependent heart defects)."
+    ]
+  },
+  "Coronary sinus": {
+    "a": "Sinus coronarius – in the posterior coronary sulcus; collects the V. cardiaca magna, media and parva and opens into the right atrium between the opening of the IVC and the tricuspid valve.",
+    "k": [
+      "Used for cardiac resynchronisation therapy (left ventricular pacing lead) and retrograde cardioplegia in heart surgery."
+    ]
+  },
+  "Splenic artery": {
+    "a": "A. splenica – largest, tortuous branch of the celiac trunk, along the upper border of the pancreas; gives pancreatic branches, Aa. gastricae breves, A. gastroomentalis sinistra.",
+    "k": [
+      "Splenic artery aneurysm (most common visceral aneurysm) – higher risk of rupture in pregnancy.",
+      "Posterior gastric ulcers can erode it."
+    ]
+  },
+  "Left gastric artery": {
+    "a": "A. gastrica sinistra – smallest branch of the celiac trunk; runs up to the cardia (oesophageal branches) and along the lesser curvature.",
+    "k": [
+      "Its vein (V. gastrica sinistra) forms the portocaval anastomosis with the oesophageal veins → oesophageal varices in portal hypertension.",
+      "Bleeding lesser-curvature ulcers often come from it."
+    ]
+  },
+  "Common hepatic artery": {
+    "a": "A. hepatica communis – from the celiac trunk to the right; divides into the A. gastroduodenalis and A. hepatica propria (which gives the A. gastrica dextra and splits into left and right hepatic arteries; the right gives the A. cystica in Calot's triangle).",
+    "k": [
+      "Variant anatomy (replaced right hepatic from the SMA) matters in liver and pancreatic surgery.",
+      "The A. cystica is found in Calot's triangle (cystic duct, common hepatic duct, liver edge) during cholecystectomy."
+    ]
+  },
+  "Hepatic artery proper": {
+    "a": "A. hepatica propria – in the Lig. hepatoduodenale, medial to the bile duct and in front of the portal vein; divides into right and left hepatic arteries.",
+    "k": [
+      "Pringle manoeuvre clamps it with the portal vein; injury in cholecystectomy can cause ischaemia of the bile ducts."
+    ]
   }
 }

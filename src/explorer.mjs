@@ -76,6 +76,28 @@ function fixLatin(la, en, kind) {
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
+const UNPAIRED_VESSEL = /(?<!epi)gastric|\bcolic|coronary|hepatic|portal|gastro-?epiploic|pulmonary|brachiocephalic|atrium|ventricle|ventricular|\bmarginal|lobe|lobar|lingular|segmental|testicular vein|suprarenal vein|renal vein|cardiac|interventricular|septal|caudate|cusp|leaflet/i;
+const NOT_VESSEL = /lateral ventricle|third ventricle|fourth ventricle|interventricular foramen|aqueduct|choroid plexus/i;
+function fixVesselTA(t) {
+  if (!t) return t;
+  t = t.replace(/^Carotis /, 'Arteria carotis ').replace(/thyreo/gi, 'thyro').replace(/maqna/, 'magna').replace(/musculoohrenica/, 'musculophrenica').replace(/mesenteries/, 'mesenterica').replace(/ pudendalis/, ' pudenda');
+  const w = t.split(' '); // TA2 sometimes repeats the name twice ("Arteria x y arteria x y")
+  const i = w.findIndex((x, k) => k > 0 && x.toLowerCase() === w[0].toLowerCase());
+  if (i > 0) t = w.slice(0, i).join(' ');
+  if (/arteriae$/.test(t)) return null; // truncated entries
+  return t;
+}
+function vesselRegion(en) {
+  const e = en.toLowerCase();
+  if (/cerebr|cerebell|choroid|communicating|basilar|pontine|callosomarginal|pericallosal|frontobasal|occipital artery|parietal|temporal|sulcus|angular gyrus|thalam|hypothalam|splenial|prefrontal|vermian|internal carotid|ophthalmic|insular|sphenoid part|precuneal|paracentral|intermediomedial|posteromedial|anterolateral central/.test(e)) return 'Head';
+  if (/common carotid|vertebral|jugular|thyroid|cervical|subclavian|brachiocephalic|scapular/.test(e)) return 'Neck';
+  if (/brachial|radial|ulnar|palmar|finger|axillary|cephalic|basilic|cubital|antebrachial|metacarpal|humeral|thoraco-?acromial|thoracodorsal|subscapular|interosseous|princeps|indicis|carpal|recurrent interosseous/.test(e)) return 'Upper limb';
+  if (/femoral|popliteal|tibial|fibular|plantar|pedis|saphenous|genicular|tarsal|metatarsal|arcuate|perforating|of foot|calcaneal|digital artery of foot|dorsal digital/.test(e)) return 'Lower limb';
+  if (/coronary|cardiac|atrium|ventricle|ventricular|interventricular|valve|cusp|leaflet|pulmonary|segmental (artery|vein)|lingular|lobar|bronchial|aorta|arch of aorta|vena cava|azygos|intercostal|thoracic|oesophag|esophag|pericardiac|musculophrenic|conus|marginal vein|septal/.test(e)) return 'Trunk › Thorax';
+  if (/iliac|gluteal|pudendal|sacral|obturator|rectal|penis|vesical|testicular|uterine/.test(e)) return 'Trunk › Pelvis';
+  return 'Trunk › Abdomen';
+}
+
 export async function buildExplorer(root, outDir, warn = () => {}) {
   const src = path.join(root, 'games', 'za-src');
   try { await access(path.join(src, 'catalog.json')); } catch { return null; }
@@ -114,7 +136,7 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   // ---------- structures ----------
   const structs = []; const byKey = new Map();
   const addStruct = (o) => { const i = structs.length; structs.push(o); byKey.set(o.key, i); return i; };
-  const layers = { bones: [], muscles: [], joints: [], fascia: [] };
+  const layers = { bones: [], muscles: [], joints: [], fascia: [], arteries: [], veins: [] };
   for (const m of cat.meshes) {
     const sys = sysOf(m);
     if (sys.startsWith('2:')) continue; // origin/insertion paint – not part of the explorer
@@ -141,6 +163,34 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
     }
     const st = structs[si];
     layers[layer].push({ m, si, side: sideOf(m.name) });
+  }
+
+  // ---------- blood vessels + heart (BodyParts3D 4.0, registered to Z-Anatomy) ----------
+  const vsrc = path.join(root, 'games', 'vessels-src');
+  let vcat = null;
+  try { vcat = JSON.parse(await readFile(path.join(vsrc, 'catalog.json'), 'utf8')); } catch {}
+  const vla = await readJ('explorer/vessels-latin.json', {});
+  const vlaN = new Map(Object.entries(vla).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k.toLowerCase(), v]));
+  if (vcat) for (const m of vcat.meshes) {
+    const nm = m.name.trim();
+    if (NOT_VESSEL.test(nm)) continue;
+    const unpaired = UNPAIRED_VESSEL.test(nm) && !/renal artery/i.test(nm);
+    let side = '';
+    const sm = nm.match(/^(Left|Right) /) || nm.match(/ (left|right) /);
+    if (sm) side = sm[1][0].toLowerCase();
+    let en = unpaired ? nm : nm.replace(/^(Left|Right) /, '').replace(/ (left|right) /g, ' ');
+    en = en.replace(/ of (left |right )?(index|middle|ring|little) finger$/i, '').replace(/^(First|Second|Third|Fourth) (common palmar digital artery)$/i, '$2').replace(/^(Lateral|Medial) (proper palmar digital artery)$/, '$2').replace(/^(Proper palmar digital vein)( of)?$/, '$1');
+    en = en.charAt(0).toUpperCase() + en.slice(1);
+    if (unpaired) side = '';
+    const kind = m.system === 'cardiac' ? 'heart' : m.system === 'venous' ? 'vein' : 'artery';
+    const layer = kind === 'vein' ? 'veins' : 'arteries';
+    let la = vlaN.get(en.toLowerCase()) || fixVesselTA(taLookup(en)) || fixVesselTA(taLookup(en.replace('thoraco-acromial', 'thoracoacromial'))) || null;
+    if (la) la = la.charAt(0).toUpperCase() + la.slice(1);
+    const vkey = 'v:' + (la ? la.replace(/ \(.*\)$/, '') : en); // same Latin = same structure (e.g. "Celiac artery" + "Celiac trunk")
+    let si = byKey.get(vkey);
+    if (si === undefined) si = addStruct({ key: vkey, en: en.replace(/^Trunk of /, '').replace(/^./, (c) => c.toUpperCase()), la: la || en, noLatin: !la, kind, layer, region: vesselRegion(en), parent: null, game: null, meshes: [] });
+    else if (kind !== 'heart' && structs[si].kind !== kind) structs[si].kind = kind;
+    layers[layer].push({ m, si, side, dir: vsrc });
   }
 
   // parent groups (whole muscle) so "Musculus deltoideus" selects all three parts
@@ -180,19 +230,18 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   for (const s of structs) {
     const pin = s.parent ? null : infoFor(s);
     const part = s.parent ? infoFor({ la: s.la, en: s.en }) : null;
-    out.structs.push({ la: s.la, en: s.en, kind: s.kind, layer: s.layer, region: s.region, g: s.parent ? [...groups.keys()].indexOf(s.parent.la) : -1, info: pin || part || null, game: s.game && !s.parent ? s.game.region : null });
+    out.structs.push({ ...(s.noLatin ? { nl: 1 } : {}), la: s.la, en: s.en, kind: s.kind, layer: s.layer, region: s.region, g: s.parent ? [...groups.keys()].indexOf(s.parent.la) : -1, info: pin || part || null, game: s.game && !s.parent ? s.game.region : null });
   }
   for (const g of groups.values()) out.groups.push({ la: g.la, en: g.en, kids: g.kids, info: infoFor({ la: g.la, en: g.en, game: g.game }), game: g.game?.region || null });
   for (const { k, used } of extraN.values()) if (!used) warn(`explorer: muscles-extra entry "${k}" matches no structure`);
   for (const { k, used } of clinKeys.values()) if (!used) warn(`explorer: clinical note "${k}" matches no structure`);
-
   // ---------- binaries ----------
   await mkdir(path.join(outDir, 'explore', 'data'), { recursive: true });
   const L = [];
   for (const [name, list] of Object.entries(layers)) {
     const parts = [], meshes = []; let off = 0;
-    for (const { m, si, side } of list) {
-      const buf = await readFile(path.join(src, 'm', m.id + '.bin'));
+    for (const { m, si, side, dir } of list) {
+      const buf = await readFile(path.join(dir || src, 'm', m.id + '.bin'));
       const pad = (4 - (buf.length % 4)) % 4;
       meshes.push([off, si, side === 'l' ? 1 : side === 'r' ? 2 : 0]);
       parts.push(buf, Buffer.alloc(pad)); off += buf.length + pad;

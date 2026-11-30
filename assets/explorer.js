@@ -28,8 +28,8 @@ function lev(a, b, max = 3) {
   return prev[b.length];
 }
 const short = (la) => la.replace(/^Musculus /, 'M. ').replace(/^Musculi /, 'Mm. ').replace(/^Ligamentum /, 'Lig. ').replace(/^Ligamenta /, 'Ligg. ');
-const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath' };
-const LAYER_OF_KIND = { bone: 'bones', cartilage: 'bones', tooth: 'bones', muscle: 'muscles', tendon: 'muscles', ligament: 'joints', capsule: 'joints', disc: 'joints', fascia: 'fascia', bursa: 'fascia', sheath: 'fascia' };
+const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath', artery: 'Artery', vein: 'Vein', heart: 'Heart' };
+const LAYER_OF_KIND = { bone: 'bones', cartilage: 'bones', tooth: 'bones', muscle: 'muscles', tendon: 'muscles', ligament: 'joints', capsule: 'joints', disc: 'joints', fascia: 'fascia', bursa: 'fascia', sheath: 'fascia', artery: 'arteries', heart: 'arteries', vein: 'veins' };
 
 // ---------- three.js ----------
 const canvas = $('#bxCanvas');
@@ -49,6 +49,7 @@ const MAT = {
   muscle: std(0xa8473f, { roughness: 0.55 }), tendon: std(0xe6dccb, { roughness: 0.45 }),
   ligament: std(0xcfd9e3, { roughness: 0.45 }), capsule: std(0xbdd0e0, { transparent: true, opacity: 0.55, depthWrite: false }), disc: std(0x8fb3cf),
   fascia: std(0xeeeeee, { transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }), bursa: std(0x7fb6e0, { transparent: true, opacity: 0.7 }), sheath: std(0x9fc7e6, { transparent: true, opacity: 0.6 }),
+  artery: std(0xd8332c, { roughness: 0.4 }), vein: std(0x3d6fd6, { roughness: 0.45 }), heart: std(0xb23a3a, { transparent: true, opacity: 0.55, depthWrite: false, roughness: 0.5 }),
   sel: std(0xf2c94c, { emissive: 0x6b4d00, roughness: 0.4 }), selPart: std(0xf7dc85, { emissive: 0x4a3600, roughness: 0.45 }),
   hover: std(0xd9784e, { emissive: 0x3a1500, roughness: 0.5 }),
   ghost: std(0x9aa7b4, { transparent: true, opacity: 0.08, depthWrite: false }),
@@ -101,6 +102,8 @@ const LAYERS = {
   muscles: { label: 'Muscles', on: true, loaded: false, loading: null, group: new THREE.Group() },
   joints: { label: 'Joints & ligaments', on: false, loaded: false, loading: null, group: new THREE.Group() },
   fascia: { label: 'Fasciae, bursae & sheaths', on: false, loaded: false, loading: null, group: new THREE.Group() },
+  arteries: { label: 'Arteries & heart', on: false, loaded: false, loading: null, group: new THREE.Group() },
+  veins: { label: 'Veins', on: false, loaded: false, loading: null, group: new THREE.Group() },
 };
 for (const L of Object.values(LAYERS)) scene.add(L.group);
 const STRUCTS = []; // {la,en,kind,layer,region,g,info,game,objs:[]}
@@ -236,6 +239,7 @@ function showCard() {
   let h = `<button type="button" class="bx-x" aria-label="Close">×</button>
   <div class="bx-la">${esc(short(o.la))}</div><div class="bx-en">${esc(o.en)}${o.la !== short(o.la) ? ` · <span class="bx-full">${esc(o.la)}</span>` : ''}</div>
   <div class="bx-chips">${chips}</div>`;
+  if (st0.nl) h += `<div class="bx-nl">Latin name not in our list yet – learn the English name or look it up in your atlas.</div>`;
   if (parent) h += `<div class="bx-parent">Part of <button type="button" data-g="${o.g}">${esc(short(parent.la))} ›</button></div>`;
   if (kids.length > 1) h += `<div class="bx-parts"><span>Parts:</span>${kids.map((k) => `<button type="button" data-s="${k}" class="${!isG && k === sel.i ? 'on' : ''}">${esc(short(STRUCTS[k].la))}</button>`).join('')}</div>`;
   h += `<div class="bx-sec">`;
@@ -348,7 +352,7 @@ function search(text) {
   return out.sort((a, b) => a.s - b.s).slice(0, 9).map((o) => ({ ...o.e, fuzzy: o.raw >= 5 }));
 }
 function renderList() {
-  if (!results.length) { list.innerHTML = q.value.trim() ? '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "cruciatum").</li>' : ''; list.hidden = !q.value.trim(); return; }
+  if (!results.length) { list.innerHTML = q.value.trim() ? '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "A. radialis"). Not in the model yet: nerves, organs and some small vessels (e.g. branches of the A. carotis externa, A. profunda femoris, gluteal arteries).</li>' : ''; list.hidden = !q.value.trim(); return; }
   list.innerHTML = results.map((r, n) => `<li role="option" id="bxo${n}" data-n="${n}" class="${n === act ? 'on' : ''}" aria-selected="${n === act}"><span class="bx-l">${esc(short(r.la))}${r.k ? ' <i title="Clinical notes">🩺</i>' : ''}</span><span class="bx-s">${esc(r.en)} · ${esc(KIND[r.kind] || '')}${r.fuzzy ? ' · did you mean?' : ''}</span></li>`).join('');
   list.hidden = false; q.setAttribute('aria-activedescendant', act >= 0 ? `bxo${act}` : '');
 }

@@ -695,7 +695,7 @@ function explorePromo(site, ex) {
     <div class="bx-promo-text">
       <div class="eyebrow">New · 3D Body Explorer</div>
       <h2 id="h-3d">Explore the whole body in 3D</h2>
-      <p>The complete skeleton, every muscle, the joints and ligaments – one model you can turn, zoom and take apart. Search any structure by its Latin name and it lights up, with the main facts and the famous clinical things every good doctor knows.</p>
+      <p>The complete skeleton, every muscle, the joints, ligaments, arteries and veins – one model you can turn, zoom and take apart. Search any structure by its Latin name and it lights up, with the main facts and the famous clinical things every good doctor knows.</p>
       <form class="bx-promo-form" action="${u('explore/')}" method="get" role="search">
         <label class="sr-only" for="bxHomeQ">Search a structure</label>
         <input id="bxHomeQ" name="q" type="search" placeholder="Search in Latin – e.g. M. supraspinatus, Os scaphoideum" autocomplete="off" spellcheck="false">
@@ -729,7 +729,7 @@ export function explorePage({ site, stats }) {
     <details class="bx-panel" open>
       <summary>Layers & view</summary>
       <div class="bx-layers">
-        ${layer('bones', 'Skeleton', true)}${layer('muscles', 'Muscles', true)}${layer('joints', 'Joints & ligaments', false)}${layer('fascia', 'Fasciae, bursae, sheaths', false)}
+        ${layer('bones', 'Skeleton', true)}${layer('muscles', 'Muscles', true)}${layer('joints', 'Joints & ligaments', false)}${layer('fascia', 'Fasciae, bursae, sheaths', false)}${layer('arteries', '<span class="bx-dot" style="background:#d8332c"></span>Arteries & heart', false)}${layer('veins', '<span class="bx-dot" style="background:#3d6fd6"></span>Veins', false)}
         <hr>
         <label><input type="checkbox" id="bxFocus" checked> Focus: dim the rest</label>
         <label><input type="checkbox" id="bxXray"> See-through muscles</label>
@@ -745,7 +745,7 @@ export function explorePage({ site, stats }) {
     <div class="bx-loading" id="bxLoading"><div><div class="bx-lt">Loading the 3D body …</div><div class="bx-lb"><i></i></div></div></div>
   </div>
   <p class="bx-help">Drag to turn · scroll or pinch to zoom · right-drag (two fingers) to move · click a structure to select it – a muscle first, click again for its part · <kbd>/</kbd> search · <kbd>H</kbd> hide selected · <kbd>U</kbd> undo · <kbd>Esc</kbd> clear.</p>
-  <p class="m3-credit">3D model: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a> by Lluís Vinent, based on BodyParts3D (© The Database Center for Life Science) – licensed CC BY-SA 4.0. Latin names: Terminologia Anatomica (TA2) with corrections. Notes and clinical pearls: Mumen Uthman – for learning, always check with your textbook.</p>
+  <p class="m3-credit">3D model: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a> by Lluís Vinent, based on BodyParts3D (© The Database Center for Life Science) – licensed CC BY-SA 4.0. Blood vessels and heart: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" rel="noopener">BodyParts3D 4.0</a> (© DBCLS, CC BY 4.0), simplified by <a href="https://github.com/ashemag/human-atlas" rel="noopener">human-atlas</a> (MIT) and fitted onto the Z-Anatomy body. Latin names: Terminologia Anatomica (TA2) with corrections. Notes and clinical pearls: Mumen Uthman – for learning, always check with your textbook.</p>
 </div>
 <script type="module" src="__BASE__assets/explorer.js?v=${site.v || ''}"></script>`;
 }

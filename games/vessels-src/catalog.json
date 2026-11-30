@@ -1,0 +1,6409 @@
+{
+"source": "BodyParts3D 4.0 (CC BY 4.0) via ashemag/human-atlas, registered to Z-Anatomy",
+"bbox": [
+-0.3354,
+-0.1374,
+0.0064,
+0.3354,
+0.1311,
+1.7075
+],
+"meshes": [
+{
+"id": "FJ1654",
+"name": "Right anterior cerebral artery",
+"system": "arterial",
+"fma": "FMA50029"
+},
+{
+"id": "FJ1654M",
+"name": "Left anterior cerebral artery",
+"system": "arterial",
+"fma": "FMA50030"
+},
+{
+"id": "FJ1655",
+"name": "Anterior communicating artery",
+"system": "arterial",
+"fma": "FMA50169"
+},
+{
+"id": "FJ1656",
+"name": "anterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50544"
+},
+{
+"id": "FJ1656M",
+"name": "Anterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50544"
+},
+{
+"id": "FJ1657",
+"name": "Right anterior spinal artery",
+"system": "arterial",
+"fma": "FMA50532"
+},
+{
+"id": "FJ1657M",
+"name": "Left anterior spinal artery",
+"system": "arterial",
+"fma": "FMA50533"
+},
+{
+"id": "FJ1658",
+"name": "Right anterior choroidal artery",
+"system": "arterial",
+"fma": "FMA50088"
+},
+{
+"id": "FJ1658M",
+"name": "Left anterior choroidal artery",
+"system": "arterial",
+"fma": "FMA50089"
+},
+{
+"id": "FJ1659",
+"name": "Right anterior temporal artery",
+"system": "arterial",
+"fma": "FMA50383"
+},
+{
+"id": "FJ1659M",
+"name": "Left anterior temporal artery",
+"system": "arterial",
+"fma": "FMA50384"
+},
+{
+"id": "FJ1660",
+"name": "Insular part of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50369"
+},
+{
+"id": "FJ1660M",
+"name": "Insular part of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50370"
+},
+{
+"id": "FJ1661",
+"name": "Anterior temporal branch of right lateral occipital artery",
+"system": "arterial",
+"fma": "FMA50678"
+},
+{
+"id": "FJ1661M",
+"name": "Anterior temporal branch of left lateral occipital artery",
+"system": "arterial",
+"fma": "FMA50679"
+},
+{
+"id": "FJ1662",
+"name": "Anterolateral central branch of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50377"
+},
+{
+"id": "FJ1662M",
+"name": "Anterolateral central branch of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50378"
+},
+{
+"id": "FJ1663",
+"name": "Anterolateral central branch of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50377"
+},
+{
+"id": "FJ1663M",
+"name": "Anterolateral central branch of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50378"
+},
+{
+"id": "FJ1664",
+"name": "artery of central sulcus",
+"system": "arterial",
+"fma": "FMA77439"
+},
+{
+"id": "FJ1664M",
+"name": "Artery of central sulcus",
+"system": "arterial",
+"fma": "FMA77439"
+},
+{
+"id": "FJ1665",
+"name": "artery of central sulcus",
+"system": "arterial",
+"fma": "FMA77439"
+},
+{
+"id": "FJ1665M",
+"name": "Artery of central sulcus",
+"system": "arterial",
+"fma": "FMA77439"
+},
+{
+"id": "FJ1666",
+"name": "Artery of right postcentral sulcus",
+"system": "arterial",
+"fma": "FMA50483"
+},
+{
+"id": "FJ1666M",
+"name": "Artery of left postcentral sulcus",
+"system": "arterial",
+"fma": "FMA50484"
+},
+{
+"id": "FJ1667",
+"name": "Right anterior parietal artery",
+"system": "arterial",
+"fma": "FMA50486"
+},
+{
+"id": "FJ1667M",
+"name": "Left anterior parietal artery",
+"system": "arterial",
+"fma": "FMA50487"
+},
+{
+"id": "FJ1668",
+"name": "Artery of right precentral sulcus",
+"system": "arterial",
+"fma": "FMA50480"
+},
+{
+"id": "FJ1668M",
+"name": "Artery of left precentral sulcus",
+"system": "arterial",
+"fma": "FMA50481"
+},
+{
+"id": "FJ1669",
+"name": "Artery of right precentral sulcus",
+"system": "arterial",
+"fma": "FMA50480"
+},
+{
+"id": "FJ1669M",
+"name": "Artery of left precentral sulcus",
+"system": "arterial",
+"fma": "FMA50481"
+},
+{
+"id": "FJ1670",
+"name": "Artery of right precentral sulcus",
+"system": "arterial",
+"fma": "FMA50480"
+},
+{
+"id": "FJ1670M",
+"name": "Artery of left precentral sulcus",
+"system": "arterial",
+"fma": "FMA50481"
+},
+{
+"id": "FJ1671",
+"name": "Precuneal branch of right pericallosal artery",
+"system": "arterial",
+"fma": "FMA50361"
+},
+{
+"id": "FJ1671M",
+"name": "Precuneal branch of left pericallosal artery",
+"system": "arterial",
+"fma": "FMA50362"
+},
+{
+"id": "FJ1672",
+"name": "Basilar artery",
+"system": "arterial",
+"fma": "FMA50542"
+},
+{
+"id": "FJ1673",
+"name": "Branch of right middle cerebral artery to right angular gyrus",
+"system": "arterial",
+"fma": "FMA50476"
+},
+{
+"id": "FJ1673M",
+"name": "Branch of left middle cerebral artery to left angular gyrus",
+"system": "arterial",
+"fma": "FMA50477"
+},
+{
+"id": "FJ1674",
+"name": "Branch of right anterior choroidal artery to posterior limb of right internal capsule",
+"system": "arterial",
+"fma": "FMA50146"
+},
+{
+"id": "FJ1674M",
+"name": "Branch of left anterior choroidal artery to posterior limb of left internal capsule",
+"system": "arterial",
+"fma": "FMA50147"
+},
+{
+"id": "FJ1675",
+"name": "Right thalamogeniculate artery",
+"system": "arterial",
+"fma": "FMA50670"
+},
+{
+"id": "FJ1675M",
+"name": "Left thalamogeniculate artery",
+"system": "arterial",
+"fma": "FMA50671"
+},
+{
+"id": "FJ1676",
+"name": "Right callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50347"
+},
+{
+"id": "FJ1676M",
+"name": "Left callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50348"
+},
+{
+"id": "FJ1677",
+"name": "Right splenial artery",
+"system": "arterial",
+"fma": "FMA50684"
+},
+{
+"id": "FJ1677M",
+"name": "Left splenial artery",
+"system": "arterial",
+"fma": "FMA50685"
+},
+{
+"id": "FJ1678",
+"name": "Right splenial artery",
+"system": "arterial",
+"fma": "FMA50684"
+},
+{
+"id": "FJ1678M",
+"name": "Left splenial artery",
+"system": "arterial",
+"fma": "FMA50685"
+},
+{
+"id": "FJ1679",
+"name": "Hypothalamic branch of right posterior communicating artery",
+"system": "arterial",
+"fma": "FMA50428"
+},
+{
+"id": "FJ1679M",
+"name": "Hypothalamic branch of left posterior communicating artery",
+"system": "arterial",
+"fma": "FMA50429"
+},
+{
+"id": "FJ1680",
+"name": "Middle temporal branch of right lateral occipital artery",
+"system": "arterial",
+"fma": "FMA50680"
+},
+{
+"id": "FJ1680M",
+"name": "Middle temporal branch of left lateral occipital artery",
+"system": "arterial",
+"fma": "FMA50681"
+},
+{
+"id": "FJ1681",
+"name": "Intermediomedial branch of right callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50351"
+},
+{
+"id": "FJ1681M",
+"name": "Intermediomedial branch of left callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50352"
+},
+{
+"id": "FJ1682",
+"name": "Right internal carotid artery",
+"system": "arterial",
+"fma": "FMA3949"
+},
+{
+"id": "FJ1682M",
+"name": "Left internal carotid artery",
+"system": "arterial",
+"fma": "FMA4062"
+},
+{
+"id": "FJ1683",
+"name": "Lateral branch of right superior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50578"
+},
+{
+"id": "FJ1683M",
+"name": "Lateral branch of left superior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50579"
+},
+{
+"id": "FJ1684",
+"name": "Lateral branch of right pontine artery",
+"system": "arterial",
+"fma": "FMA50568"
+},
+{
+"id": "FJ1684M",
+"name": "Lateral branch of left pontine artery",
+"system": "arterial",
+"fma": "FMA50569"
+},
+{
+"id": "FJ1685",
+"name": "Right lateral frontobasal artery",
+"system": "arterial",
+"fma": "FMA50443"
+},
+{
+"id": "FJ1685M",
+"name": "Left lateral frontobasal artery",
+"system": "arterial",
+"fma": "FMA50444"
+},
+{
+"id": "FJ1686",
+"name": "Right lateral frontobasal artery",
+"system": "arterial",
+"fma": "FMA50443"
+},
+{
+"id": "FJ1686M",
+"name": "Left lateral frontobasal artery",
+"system": "arterial",
+"fma": "FMA50444"
+},
+{
+"id": "FJ1687",
+"name": "Right lateral occipital artery",
+"system": "arterial",
+"fma": "FMA50643"
+},
+{
+"id": "FJ1687M",
+"name": "Left lateral occipital artery",
+"system": "arterial",
+"fma": "FMA50644"
+},
+{
+"id": "FJ1688",
+"name": "Medial branch of right superior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50581"
+},
+{
+"id": "FJ1688M",
+"name": "Medial branch of left superior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50582"
+},
+{
+"id": "FJ1689",
+"name": "Medial branch of right pontine artery",
+"system": "arterial",
+"fma": "FMA50566"
+},
+{
+"id": "FJ1689M",
+"name": "Medial branch of left pontine artery",
+"system": "arterial",
+"fma": "FMA50567"
+},
+{
+"id": "FJ1690",
+"name": "Right medial frontobasal artery",
+"system": "arterial",
+"fma": "FMA50343"
+},
+{
+"id": "FJ1690M",
+"name": "Left medial frontobasal artery",
+"system": "arterial",
+"fma": "FMA50344"
+},
+{
+"id": "FJ1691",
+"name": "Right medial occipital artery",
+"system": "arterial",
+"fma": "FMA50645"
+},
+{
+"id": "FJ1691M",
+"name": "Left medial occipital artery",
+"system": "arterial",
+"fma": "FMA50646"
+},
+{
+"id": "FJ1692",
+"name": "Sphenoid part of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50366"
+},
+{
+"id": "FJ1692M",
+"name": "Sphenoid part of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50367"
+},
+{
+"id": "FJ1693",
+"name": "Middle temporal branch of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50467"
+},
+{
+"id": "FJ1693M",
+"name": "Middle temporal branch of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50468"
+},
+{
+"id": "FJ1694",
+"name": "Insular part of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50369"
+},
+{
+"id": "FJ1694M",
+"name": "Insular part of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50370"
+},
+{
+"id": "FJ1695",
+"name": "Right ophthalmic artery",
+"system": "arterial",
+"fma": "FMA49869"
+},
+{
+"id": "FJ1695M",
+"name": "Left ophthalmic artery",
+"system": "arterial",
+"fma": "FMA49870"
+},
+{
+"id": "FJ1696",
+"name": "Paracentral branch of right callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50357"
+},
+{
+"id": "FJ1696M",
+"name": "Paracentral branch of left callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50358"
+},
+{
+"id": "FJ1697",
+"name": "Paracentral branch of right callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50357"
+},
+{
+"id": "FJ1697M",
+"name": "Paracentral branch of left callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50358"
+},
+{
+"id": "FJ1698",
+"name": "Paracentral branch of right callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50357"
+},
+{
+"id": "FJ1698M",
+"name": "Paracentral branch of left callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50358"
+},
+{
+"id": "FJ1699",
+"name": "Right pericallosal artery",
+"system": "arterial",
+"fma": "FMA50359"
+},
+{
+"id": "FJ1699M",
+"name": "Left pericallosal artery",
+"system": "arterial",
+"fma": "FMA50360"
+},
+{
+"id": "FJ1700",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1700M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1701",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1701M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1702",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1702M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1703",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1703M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1704",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1704M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1705",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1705M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1706",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1706M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1707",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1707M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1708",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1708M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1709",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1709M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1710",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1710M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1711",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1711M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1712",
+"name": "Right polar temporal artery",
+"system": "arterial",
+"fma": "FMA50380"
+},
+{
+"id": "FJ1712M",
+"name": "Left polar temporal artery",
+"system": "arterial",
+"fma": "FMA50381"
+},
+{
+"id": "FJ1713",
+"name": "Right posterior communicating artery",
+"system": "arterial",
+"fma": "FMA50085"
+},
+{
+"id": "FJ1713M",
+"name": "Left posterior communicating artery",
+"system": "arterial",
+"fma": "FMA50086"
+},
+{
+"id": "FJ1714",
+"name": "Postcommunicating part of right posterior cerebral artery",
+"system": "arterial",
+"fma": "FMA50641"
+},
+{
+"id": "FJ1714M",
+"name": "Postcommunicating part of left posterior cerebral artery",
+"system": "arterial",
+"fma": "FMA50642"
+},
+{
+"id": "FJ1715",
+"name": "Right posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50519"
+},
+{
+"id": "FJ1715M",
+"name": "Left posterior inferior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50520"
+},
+{
+"id": "FJ1716",
+"name": "Right posterior parietal artery",
+"system": "arterial",
+"fma": "FMA50489"
+},
+{
+"id": "FJ1716M",
+"name": "Left posterior parietal artery",
+"system": "arterial",
+"fma": "FMA50490"
+},
+{
+"id": "FJ1717",
+"name": "Posterior temporal branch of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50470"
+},
+{
+"id": "FJ1717M",
+"name": "Posterior temporal branch of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50471"
+},
+{
+"id": "FJ1718",
+"name": "Trunk of inferior terminal branch of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA76128"
+},
+{
+"id": "FJ1718M",
+"name": "Trunk of inferior terminal branch of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA76129"
+},
+{
+"id": "FJ1719",
+"name": "set of posterior temporal branches of lateral occipital artery",
+"system": "arterial",
+"fma": "FMA71502"
+},
+{
+"id": "FJ1719M",
+"name": "Set of posterior temporal branches of lateral occipital artery",
+"system": "arterial",
+"fma": "FMA71502"
+},
+{
+"id": "FJ1720",
+"name": "Right thalamoperforating artery",
+"system": "arterial",
+"fma": "FMA50664"
+},
+{
+"id": "FJ1720M",
+"name": "Left thalamoperforating artery",
+"system": "arterial",
+"fma": "FMA50665"
+},
+{
+"id": "FJ1721",
+"name": "Posteromedial central branch of right posterior cerebral artery",
+"system": "arterial",
+"fma": "FMA50660"
+},
+{
+"id": "FJ1721M",
+"name": "Posteromedial central branch of left posterior cerebral artery",
+"system": "arterial",
+"fma": "FMA50661"
+},
+{
+"id": "FJ1722",
+"name": "Posteromedial branch of right callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50353"
+},
+{
+"id": "FJ1722M",
+"name": "Posteromedial branch of left callosomarginal artery",
+"system": "arterial",
+"fma": "FMA50354"
+},
+{
+"id": "FJ1723",
+"name": "Precommunicating part of right posterior cerebral artery",
+"system": "arterial",
+"fma": "FMA50639"
+},
+{
+"id": "FJ1723M",
+"name": "Precommunicating part of left posterior cerebral artery",
+"system": "arterial",
+"fma": "FMA50640"
+},
+{
+"id": "FJ1724",
+"name": "Right prefrontal artery",
+"system": "arterial",
+"fma": "FMA50445"
+},
+{
+"id": "FJ1724M",
+"name": "Left prefrontal artery",
+"system": "arterial",
+"fma": "FMA50478"
+},
+{
+"id": "FJ1725",
+"name": "Right vertebral artery",
+"system": "arterial",
+"fma": "FMA3958"
+},
+{
+"id": "FJ1725M",
+"name": "Left vertebral artery",
+"system": "arterial",
+"fma": "FMA4066"
+},
+{
+"id": "FJ1726",
+"name": "Right superior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50574"
+},
+{
+"id": "FJ1726M",
+"name": "Left superior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50575"
+},
+{
+"id": "FJ1727",
+"name": "Right posterior medial choroidal artery",
+"system": "arterial",
+"fma": "FMA50672"
+},
+{
+"id": "FJ1727M",
+"name": "Left posterior medial choroidal artery",
+"system": "arterial",
+"fma": "FMA50673"
+},
+{
+"id": "FJ1728",
+"name": "Superior vermian branch of medial branch of right superior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50696"
+},
+{
+"id": "FJ1728M",
+"name": "Superior vermian branch of medial branch of left superior cerebellar artery",
+"system": "arterial",
+"fma": "FMA50697"
+},
+{
+"id": "FJ1729",
+"name": "Temporo-occipital branch of right middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50473"
+},
+{
+"id": "FJ1729M",
+"name": "Temporo-occipital branch of left middle cerebral artery",
+"system": "arterial",
+"fma": "FMA50474"
+},
+{
+"id": "FJ1730",
+"name": "Third ventricle",
+"system": "cardiac",
+"fma": "FMA78454"
+},
+{
+"id": "FJ1731",
+"name": "Fourth ventricle",
+"system": "cardiac",
+"fma": "FMA78469"
+},
+{
+"id": "FJ1752",
+"name": "Interventricular foramen",
+"system": "cardiac",
+"fma": "FMA75351"
+},
+{
+"id": "FJ1767",
+"name": "Left lateral ventricle",
+"system": "cardiac",
+"fma": "FMA78450"
+},
+{
+"id": "FJ1814",
+"name": "Right lateral ventricle",
+"system": "cardiac",
+"fma": "FMA78449"
+},
+{
+"id": "FJ1844",
+"name": "Basilar artery",
+"system": "arterial",
+"fma": "FMA50542"
+},
+{
+"id": "FJ1846",
+"name": "Celiac artery",
+"system": "arterial",
+"fma": "FMA50737"
+},
+{
+"id": "FJ1853",
+"name": "Hepatic portal vein",
+"system": "venous",
+"fma": "FMA50735"
+},
+{
+"id": "FJ1858",
+"name": "Hepatovenous segment IX",
+"system": "venous",
+"fma": "FMA15747"
+},
+{
+"id": "FJ1867",
+"name": "Tributary of middle hepatic vein",
+"system": "venous",
+"fma": "FMA15793"
+},
+{
+"id": "FJ1874",
+"name": "Left lobe branch of left hepatic artery",
+"system": "arterial",
+"fma": "FMA71710"
+},
+{
+"id": "FJ1893",
+"name": "Left portal vein",
+"system": "venous",
+"fma": "FMA15415"
+},
+{
+"id": "FJ1913",
+"name": "Right portal vein",
+"system": "venous",
+"fma": "FMA15414"
+},
+{
+"id": "FJ1914",
+"name": "Caudate lobe branch of right portal vein",
+"system": "venous",
+"fma": "FMA82706"
+},
+{
+"id": "FJ1916",
+"name": "Caudate lobe branch of right hepatic artery",
+"system": "arterial",
+"fma": "FMA70447"
+},
+{
+"id": "FJ1924",
+"name": "Right lobe branch of right hepatic artery",
+"system": "arterial",
+"fma": "FMA71708"
+},
+{
+"id": "FJ1928",
+"name": "Superior mesenteric artery",
+"system": "arterial",
+"fma": "FMA14749"
+},
+{
+"id": "FJ1931",
+"name": "Descending thoracic aorta",
+"system": "arterial",
+"fma": "FMA87217"
+},
+{
+"id": "FJ1932",
+"name": "Abdominal aorta",
+"system": "arterial",
+"fma": "FMA3789"
+},
+{
+"id": "FJ1933",
+"name": "Bronchial artery",
+"system": "arterial",
+"fma": "FMA68109"
+},
+{
+"id": "FJ1934",
+"name": "Esophageal artery",
+"system": "arterial",
+"fma": "FMA4149"
+},
+{
+"id": "FJ1935",
+"name": "Right superior intercostal artery",
+"system": "arterial",
+"fma": "FMA5042"
+},
+{
+"id": "FJ1936",
+"name": "Right superior epigastric artery",
+"system": "arterial",
+"fma": "FMA3988"
+},
+{
+"id": "FJ1937",
+"name": "Right internal thoracic artery",
+"system": "arterial",
+"fma": "FMA3969"
+},
+{
+"id": "FJ1938",
+"name": "Right lateral thoracic artery",
+"system": "arterial",
+"fma": "FMA22675"
+},
+{
+"id": "FJ1939",
+"name": "Right first posterior intercostal artery",
+"system": "arterial",
+"fma": "FMA66242"
+},
+{
+"id": "FJ1950",
+"name": "Right second posterior intercostal artery",
+"system": "arterial",
+"fma": "FMA5041"
+},
+{
+"id": "FJ1961",
+"name": "Posterior intercostal arteries",
+"system": "arterial",
+"fma": "FMA63822"
+},
+{
+"id": "FJ1967",
+"name": "Right subcostal artery",
+"system": "arterial",
+"fma": "FMA4634"
+},
+{
+"id": "FJ1969",
+"name": "Right musculophrenic artery",
+"system": "arterial",
+"fma": "FMA10692"
+},
+{
+"id": "FJ1970",
+"name": "Left superior intercostal artery",
+"system": "arterial",
+"fma": "FMA4088"
+},
+{
+"id": "FJ1971",
+"name": "Left superior epigastric artery",
+"system": "arterial",
+"fma": "FMA4083"
+},
+{
+"id": "FJ1972",
+"name": "Left internal thoracic artery",
+"system": "arterial",
+"fma": "FMA4068"
+},
+{
+"id": "FJ1973",
+"name": "Left first posterior intercostal artery",
+"system": "arterial",
+"fma": "FMA66243"
+},
+{
+"id": "FJ1974",
+"name": "Left second posterior intercostal artery",
+"system": "arterial",
+"fma": "FMA4112"
+},
+{
+"id": "FJ1975",
+"name": "Posterior intercostal arteries",
+"system": "arterial",
+"fma": "FMA63822"
+},
+{
+"id": "FJ1976",
+"name": "Left lateral thoracic artery",
+"system": "arterial",
+"fma": "FMA22676"
+},
+{
+"id": "FJ1977",
+"name": "Left subcostal artery",
+"system": "arterial",
+"fma": "FMA4654"
+},
+{
+"id": "FJ1979",
+"name": "Left musculophrenic artery",
+"system": "arterial",
+"fma": "FMA4077"
+},
+{
+"id": "FJ1981",
+"name": "Accessory hemiazygos vein",
+"system": "venous",
+"fma": "FMA5011"
+},
+{
+"id": "FJ1985",
+"name": "Set of anterior intercostal veins",
+"system": "venous",
+"fma": "FMA70839"
+},
+{
+"id": "FJ1986",
+"name": "Left superior intercostal vein",
+"system": "venous",
+"fma": "FMA4797"
+},
+{
+"id": "FJ1987",
+"name": "Left subcostal vein",
+"system": "venous",
+"fma": "FMA4951"
+},
+{
+"id": "FJ1988",
+"name": "Left musculophrenic vein",
+"system": "venous",
+"fma": "FMA4786"
+},
+{
+"id": "FJ1991",
+"name": "Right superior intercostal vein",
+"system": "venous",
+"fma": "FMA4877"
+},
+{
+"id": "FJ1993",
+"name": "Right internal thoracic vein",
+"system": "venous",
+"fma": "FMA4758"
+},
+{
+"id": "FJ1994",
+"name": "Set of anterior intercostal veins",
+"system": "venous",
+"fma": "FMA70839"
+},
+{
+"id": "FJ1995",
+"name": "Right subcostal vein",
+"system": "venous",
+"fma": "FMA4844"
+},
+{
+"id": "FJ1996",
+"name": "Right musculophrenic vein",
+"system": "venous",
+"fma": "FMA4772"
+},
+{
+"id": "FJ2011",
+"name": "Superior mesenteric artery",
+"system": "arterial",
+"fma": "FMA14749"
+},
+{
+"id": "FJ2013",
+"name": "Celiac artery",
+"system": "arterial",
+"fma": "FMA50737"
+},
+{
+"id": "FJ2025",
+"name": "Marginal colic artery",
+"system": "arterial",
+"fma": "FMA14824"
+},
+{
+"id": "FJ2034",
+"name": "Ileal branch of inferior branch of ileocolic artery",
+"system": "arterial",
+"fma": "FMA14819"
+},
+{
+"id": "FJ2038",
+"name": "Right renal artery",
+"system": "arterial",
+"fma": "FMA14752"
+},
+{
+"id": "FJ2041",
+"name": "Right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA8620"
+},
+{
+"id": "FJ2042",
+"name": "Superior segmental branch of right renal artery",
+"system": "arterial",
+"fma": "FMA86340"
+},
+{
+"id": "FJ2043",
+"name": "Inferior segmental branch of right renal artery",
+"system": "arterial",
+"fma": "FMA86346"
+},
+{
+"id": "FJ2044",
+"name": "Right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA8620"
+},
+{
+"id": "FJ2045",
+"name": "Posterior segmental branch of right renal artery",
+"system": "arterial",
+"fma": "FMA86348"
+},
+{
+"id": "FJ2046",
+"name": "Left renal artery",
+"system": "arterial",
+"fma": "FMA14753"
+},
+{
+"id": "FJ2049",
+"name": "Inferior segmental branch of left renal artery",
+"system": "arterial",
+"fma": "FMA86347"
+},
+{
+"id": "FJ2052",
+"name": "Superior segmental branch of left renal artery",
+"system": "arterial",
+"fma": "FMA86341"
+},
+{
+"id": "FJ2053",
+"name": "Posterior segmental branch of left renal artery",
+"system": "arterial",
+"fma": "FMA86349"
+},
+{
+"id": "FJ2054",
+"name": "Posterior segmental branch of left renal artery",
+"system": "arterial",
+"fma": "FMA86349"
+},
+{
+"id": "FJ2055",
+"name": "Right dorsalis pedis artery",
+"system": "arterial",
+"fma": "FMA43916"
+},
+{
+"id": "FJ2056",
+"name": "Deep dorsal vein of penis",
+"system": "venous",
+"fma": "FMA21354"
+},
+{
+"id": "FJ2057",
+"name": "Descending branch of right lateral circumflex femoral artery",
+"system": "arterial",
+"fma": "FMA21422"
+},
+{
+"id": "FJ2058",
+"name": "Distal perforating artery",
+"system": "arterial",
+"fma": "FMA69517"
+},
+{
+"id": "FJ2059",
+"name": "Dorsal venous arch of left foot",
+"system": "venous",
+"fma": "FMA44882"
+},
+{
+"id": "FJ2060",
+"name": "Dorsal venous arch of left foot",
+"system": "venous",
+"fma": "FMA44882"
+},
+{
+"id": "FJ2061",
+"name": "Dorsal venous arch of right foot",
+"system": "venous",
+"fma": "FMA44881"
+},
+{
+"id": "FJ2062",
+"name": "Dorsal venous arch of right foot",
+"system": "venous",
+"fma": "FMA44881"
+},
+{
+"id": "FJ2063",
+"name": "Descending branch of left lateral circumflex femoral artery",
+"system": "arterial",
+"fma": "FMA21423"
+},
+{
+"id": "FJ2064",
+"name": "Distal perforating artery",
+"system": "arterial",
+"fma": "FMA69517"
+},
+{
+"id": "FJ2065",
+"name": "Left anterior tibial artery",
+"system": "arterial",
+"fma": "FMA43897"
+},
+{
+"id": "FJ2066",
+"name": "Left anterior tibial recurrent artery",
+"system": "arterial",
+"fma": "FMA43908"
+},
+{
+"id": "FJ2067",
+"name": "Left arcuate artery",
+"system": "arterial",
+"fma": "FMA69495"
+},
+{
+"id": "FJ2068",
+"name": "Left deep plantar artery",
+"system": "arterial",
+"fma": "FMA69515"
+},
+{
+"id": "FJ2069",
+"name": "Left descending genicular artery",
+"system": "arterial",
+"fma": "FMA22508"
+},
+{
+"id": "FJ2072",
+"name": "Dorsal digital artery of foot",
+"system": "arterial",
+"fma": "FMA44660"
+},
+{
+"id": "FJ2073",
+"name": "Left dorsalis pedis artery",
+"system": "arterial",
+"fma": "FMA43917"
+},
+{
+"id": "FJ2074",
+"name": "Left femoral artery",
+"system": "arterial",
+"fma": "FMA70250"
+},
+{
+"id": "FJ2076",
+"name": "Left inferior lateral genicular artery",
+"system": "arterial",
+"fma": "FMA43893"
+},
+{
+"id": "FJ2077",
+"name": "Left inferior medial genicular artery",
+"system": "arterial",
+"fma": "FMA43891"
+},
+{
+"id": "FJ2078",
+"name": "Left lateral circumflex femoral artery",
+"system": "arterial",
+"fma": "FMA20802"
+},
+{
+"id": "FJ2079",
+"name": "Left lateral plantar artery",
+"system": "arterial",
+"fma": "FMA43932"
+},
+{
+"id": "FJ2080",
+"name": "Left lateral superior genicular artery",
+"system": "arterial",
+"fma": "FMA22589"
+},
+{
+"id": "FJ2081",
+"name": "Left lateral tarsal artery",
+"system": "arterial",
+"fma": "FMA69491"
+},
+{
+"id": "FJ2082",
+"name": "Left medial plantar artery",
+"system": "arterial",
+"fma": "FMA43930"
+},
+{
+"id": "FJ2083",
+"name": "Left medial superior genicular artery",
+"system": "arterial",
+"fma": "FMA22587"
+},
+{
+"id": "FJ2084",
+"name": "Left middle genicular artery",
+"system": "arterial",
+"fma": "FMA22563"
+},
+{
+"id": "FJ2085",
+"name": "Left plantar arch",
+"system": "arterial",
+"fma": "FMA43944"
+},
+{
+"id": "FJ2086",
+"name": "Left popliteal artery",
+"system": "arterial",
+"fma": "FMA77381"
+},
+{
+"id": "FJ2087",
+"name": "Left posterior tibial artery",
+"system": "arterial",
+"fma": "FMA43899"
+},
+{
+"id": "FJ2089",
+"name": "Left superficial medial plantar artery",
+"system": "arterial",
+"fma": "FMA43938"
+},
+{
+"id": "FJ2090",
+"name": "Set of perforating arteries",
+"system": "arterial",
+"fma": "FMA70815"
+},
+{
+"id": "FJ2091",
+"name": "Set of calcaneal branches of posterior tibial artery",
+"system": "arterial",
+"fma": "FMA71562"
+},
+{
+"id": "FJ2092",
+"name": "Set of common plantar digital arteries",
+"system": "arterial",
+"fma": "FMA70821"
+},
+{
+"id": "FJ2093",
+"name": "Set of dorsal digital arteries",
+"system": "arterial",
+"fma": "FMA70801"
+},
+{
+"id": "FJ2094",
+"name": "Set of perforating arteries",
+"system": "arterial",
+"fma": "FMA70815"
+},
+{
+"id": "FJ2095",
+"name": "Set of plantar digital arteries proper",
+"system": "arterial",
+"fma": "FMA71564"
+},
+{
+"id": "FJ2096",
+"name": "Plantar metatarsal artery",
+"system": "arterial",
+"fma": "FMA43956"
+},
+{
+"id": "FJ2097",
+"name": "Left anterior tibial vein",
+"system": "venous",
+"fma": "FMA44337"
+},
+{
+"id": "FJ2099",
+"name": "Left deep femoral vein",
+"system": "venous",
+"fma": "FMA51043"
+},
+{
+"id": "FJ2100",
+"name": "Set of perforating veins",
+"system": "venous",
+"fma": "FMA70922"
+},
+{
+"id": "FJ2102",
+"name": "Left femoral vein",
+"system": "venous",
+"fma": "FMA21189"
+},
+{
+"id": "FJ2103",
+"name": "Left great saphenous vein",
+"system": "venous",
+"fma": "FMA21380"
+},
+{
+"id": "FJ2107",
+"name": "Left genicular vein",
+"system": "venous",
+"fma": "FMA44888"
+},
+{
+"id": "FJ2108",
+"name": "Left genicular vein",
+"system": "venous",
+"fma": "FMA44888"
+},
+{
+"id": "FJ2113",
+"name": "Tributary of plantar venous arch",
+"system": "venous",
+"fma": "FMA44499"
+},
+{
+"id": "FJ2115",
+"name": "Tributary of plantar venous arch",
+"system": "venous",
+"fma": "FMA44499"
+},
+{
+"id": "FJ2117",
+"name": "Left popliteal vein",
+"system": "venous",
+"fma": "FMA44329"
+},
+{
+"id": "FJ2118",
+"name": "Left posterior tibial vein",
+"system": "venous",
+"fma": "FMA44339"
+},
+{
+"id": "FJ2119",
+"name": "Set of perforating veins",
+"system": "venous",
+"fma": "FMA70922"
+},
+{
+"id": "FJ2120",
+"name": "Set of plantar digital veins",
+"system": "venous",
+"fma": "FMA70919"
+},
+{
+"id": "FJ2121",
+"name": "Left small saphenous vein",
+"system": "venous",
+"fma": "FMA44335"
+},
+{
+"id": "FJ2122",
+"name": "Left superficial epigastric vein",
+"system": "venous",
+"fma": "FMA44341"
+},
+{
+"id": "FJ2124",
+"name": "Left genicular vein",
+"system": "venous",
+"fma": "FMA44888"
+},
+{
+"id": "FJ2125",
+"name": "Left genicular vein",
+"system": "venous",
+"fma": "FMA44888"
+},
+{
+"id": "FJ2127",
+"name": "Set of perforating arteries",
+"system": "arterial",
+"fma": "FMA70815"
+},
+{
+"id": "FJ2128",
+"name": "Plantar venous arch of left foot",
+"system": "venous",
+"fma": "FMA44884"
+},
+{
+"id": "FJ2129",
+"name": "Plantar venous arch of right foot",
+"system": "venous",
+"fma": "FMA44883"
+},
+{
+"id": "FJ2130",
+"name": "Right anterior tibial artery",
+"system": "arterial",
+"fma": "FMA43896"
+},
+{
+"id": "FJ2131",
+"name": "Right anterior tibial recurrent artery",
+"system": "arterial",
+"fma": "FMA43907"
+},
+{
+"id": "FJ2132",
+"name": "Right anterior tibial vein",
+"system": "venous",
+"fma": "FMA44336"
+},
+{
+"id": "FJ2133",
+"name": "Right arcuate artery",
+"system": "arterial",
+"fma": "FMA69494"
+},
+{
+"id": "FJ2135",
+"name": "Right deep femoral vein",
+"system": "venous",
+"fma": "FMA51042"
+},
+{
+"id": "FJ2136",
+"name": "Right deep plantar artery",
+"system": "arterial",
+"fma": "FMA69514"
+},
+{
+"id": "FJ2137",
+"name": "Right descending genicular artery",
+"system": "arterial",
+"fma": "FMA22507"
+},
+{
+"id": "FJ2138",
+"name": "Set of perforating veins",
+"system": "venous",
+"fma": "FMA70922"
+},
+{
+"id": "FJ2141",
+"name": "Dorsal digital artery of foot",
+"system": "arterial",
+"fma": "FMA44660"
+},
+{
+"id": "FJ2143",
+"name": "Right femoral artery",
+"system": "arterial",
+"fma": "FMA70249"
+},
+{
+"id": "FJ2144",
+"name": "Right femoral vein",
+"system": "venous",
+"fma": "FMA21188"
+},
+{
+"id": "FJ2145",
+"name": "Right great saphenous vein",
+"system": "venous",
+"fma": "FMA21379"
+},
+{
+"id": "FJ2150",
+"name": "Right inferior lateral genicular artery",
+"system": "arterial",
+"fma": "FMA43892"
+},
+{
+"id": "FJ2151",
+"name": "Right genicular vein",
+"system": "venous",
+"fma": "FMA44887"
+},
+{
+"id": "FJ2152",
+"name": "Right inferior medial genicular artery",
+"system": "arterial",
+"fma": "FMA43890"
+},
+{
+"id": "FJ2153",
+"name": "Right genicular vein",
+"system": "venous",
+"fma": "FMA44887"
+},
+{
+"id": "FJ2158",
+"name": "Right lateral circumflex femoral artery",
+"system": "arterial",
+"fma": "FMA20801"
+},
+{
+"id": "FJ2159",
+"name": "Right lateral plantar artery",
+"system": "arterial",
+"fma": "FMA43931"
+},
+{
+"id": "FJ2160",
+"name": "Tributary of plantar venous arch",
+"system": "venous",
+"fma": "FMA44499"
+},
+{
+"id": "FJ2162",
+"name": "Right lateral superior genicular artery",
+"system": "arterial",
+"fma": "FMA22588"
+},
+{
+"id": "FJ2163",
+"name": "Right lateral tarsal artery",
+"system": "arterial",
+"fma": "FMA69490"
+},
+{
+"id": "FJ2164",
+"name": "Right medial plantar artery",
+"system": "arterial",
+"fma": "FMA43929"
+},
+{
+"id": "FJ2165",
+"name": "Tributary of plantar venous arch",
+"system": "venous",
+"fma": "FMA44499"
+},
+{
+"id": "FJ2166",
+"name": "Right medial superior genicular artery",
+"system": "arterial",
+"fma": "FMA22586"
+},
+{
+"id": "FJ2167",
+"name": "Right middle genicular artery",
+"system": "arterial",
+"fma": "FMA22562"
+},
+{
+"id": "FJ2169",
+"name": "Right plantar arch",
+"system": "arterial",
+"fma": "FMA43943"
+},
+{
+"id": "FJ2170",
+"name": "Right popliteal artery",
+"system": "arterial",
+"fma": "FMA77380"
+},
+{
+"id": "FJ2171",
+"name": "Right popliteal vein",
+"system": "venous",
+"fma": "FMA44328"
+},
+{
+"id": "FJ2172",
+"name": "Right posterior tibial artery",
+"system": "arterial",
+"fma": "FMA43898"
+},
+{
+"id": "FJ2173",
+"name": "Right posterior tibial vein",
+"system": "venous",
+"fma": "FMA44338"
+},
+{
+"id": "FJ2174",
+"name": "Set of perforating veins",
+"system": "venous",
+"fma": "FMA70922"
+},
+{
+"id": "FJ2175",
+"name": "Set of plantar digital veins",
+"system": "venous",
+"fma": "FMA70919"
+},
+{
+"id": "FJ2176",
+"name": "Right small saphenous vein",
+"system": "venous",
+"fma": "FMA44334"
+},
+{
+"id": "FJ2178",
+"name": "Right superficial epigastric vein",
+"system": "venous",
+"fma": "FMA44340"
+},
+{
+"id": "FJ2179",
+"name": "Right superficial medial plantar artery",
+"system": "arterial",
+"fma": "FMA43937"
+},
+{
+"id": "FJ2181",
+"name": "Right genicular vein",
+"system": "venous",
+"fma": "FMA44887"
+},
+{
+"id": "FJ2182",
+"name": "Right genicular vein",
+"system": "venous",
+"fma": "FMA44887"
+},
+{
+"id": "FJ2183",
+"name": "Left anterior tibial vein",
+"system": "venous",
+"fma": "FMA44337"
+},
+{
+"id": "FJ2184",
+"name": "Left fibular vein",
+"system": "venous",
+"fma": "FMA44886"
+},
+{
+"id": "FJ2185",
+"name": "Set of dorsal digital veins",
+"system": "venous",
+"fma": "FMA70917"
+},
+{
+"id": "FJ2186",
+"name": "Dorsal metacarpal vein",
+"system": "venous",
+"fma": "FMA22954"
+},
+{
+"id": "FJ2187",
+"name": "Left fibular vein",
+"system": "venous",
+"fma": "FMA44886"
+},
+{
+"id": "FJ2188",
+"name": "Left lateral circumflex femoral vein",
+"system": "venous",
+"fma": "FMA44922"
+},
+{
+"id": "FJ2189",
+"name": "Left medial circumflex femoral vein",
+"system": "venous",
+"fma": "FMA44919"
+},
+{
+"id": "FJ2190",
+"name": "Right fibular vein",
+"system": "venous",
+"fma": "FMA44885"
+},
+{
+"id": "FJ2191",
+"name": "Plantar metatarsal vein",
+"system": "venous",
+"fma": "FMA44504"
+},
+{
+"id": "FJ2192",
+"name": "Set of perforating veins",
+"system": "venous",
+"fma": "FMA70922"
+},
+{
+"id": "FJ2193",
+"name": "Right anterior tibial vein",
+"system": "venous",
+"fma": "FMA44336"
+},
+{
+"id": "FJ2194",
+"name": "Right fibular vein",
+"system": "venous",
+"fma": "FMA44885"
+},
+{
+"id": "FJ2195",
+"name": "Set of calcaneal branches of posterior tibial artery",
+"system": "arterial",
+"fma": "FMA71562"
+},
+{
+"id": "FJ2196",
+"name": "Set of common plantar digital arteries",
+"system": "arterial",
+"fma": "FMA70821"
+},
+{
+"id": "FJ2197",
+"name": "Set of dorsal digital arteries",
+"system": "arterial",
+"fma": "FMA70801"
+},
+{
+"id": "FJ2198",
+"name": "Set of dorsal digital veins",
+"system": "venous",
+"fma": "FMA70917"
+},
+{
+"id": "FJ2199",
+"name": "Dorsal metacarpal vein",
+"system": "venous",
+"fma": "FMA22954"
+},
+{
+"id": "FJ2200",
+"name": "Right fibular vein",
+"system": "venous",
+"fma": "FMA44885"
+},
+{
+"id": "FJ2201",
+"name": "Right lateral circumflex femoral vein",
+"system": "venous",
+"fma": "FMA44920"
+},
+{
+"id": "FJ2202",
+"name": "Right medial circumflex femoral vein",
+"system": "venous",
+"fma": "FMA44918"
+},
+{
+"id": "FJ2203",
+"name": "Set of perforating arteries",
+"system": "arterial",
+"fma": "FMA70815"
+},
+{
+"id": "FJ2204",
+"name": "Set of plantar digital arteries proper",
+"system": "arterial",
+"fma": "FMA71564"
+},
+{
+"id": "FJ2205",
+"name": "Set of plantar digital arteries proper",
+"system": "arterial",
+"fma": "FMA71564"
+},
+{
+"id": "FJ2206",
+"name": "Plantar metatarsal artery",
+"system": "arterial",
+"fma": "FMA43956"
+},
+{
+"id": "FJ2207",
+"name": "Plantar metatarsal vein",
+"system": "venous",
+"fma": "FMA44504"
+},
+{
+"id": "FJ2208",
+"name": "Superficial dorsal vein of penis",
+"system": "venous",
+"fma": "FMA21384"
+},
+{
+"id": "FJ2209",
+"name": "Right inferior thyroid artery",
+"system": "arterial",
+"fma": "FMA10697"
+},
+{
+"id": "FJ2210",
+"name": "Left inferior thyroid artery",
+"system": "arterial",
+"fma": "FMA10680"
+},
+{
+"id": "FJ2211",
+"name": "Acromial branch of left thoraco-acromial artery",
+"system": "arterial",
+"fma": "FMA23069"
+},
+{
+"id": "FJ2212",
+"name": "Left anterior circumflex humeral artery",
+"system": "arterial",
+"fma": "FMA22683"
+},
+{
+"id": "FJ2213",
+"name": "Left anterior circumflex humeral vein",
+"system": "venous",
+"fma": "FMA77955"
+},
+{
+"id": "FJ2214",
+"name": "Left anterior interosseous artery",
+"system": "arterial",
+"fma": "FMA22813"
+},
+{
+"id": "FJ2215",
+"name": "Left inferior ulnar collateral artery",
+"system": "arterial",
+"fma": "FMA22713"
+},
+{
+"id": "FJ2216",
+"name": "Left axillary artery",
+"system": "arterial",
+"fma": "FMA22656"
+},
+{
+"id": "FJ2217",
+"name": "Left axillary vein",
+"system": "venous",
+"fma": "FMA13331"
+},
+{
+"id": "FJ2218",
+"name": "Left basilic vein",
+"system": "venous",
+"fma": "FMA22910"
+},
+{
+"id": "FJ2219",
+"name": "Left brachial artery",
+"system": "arterial",
+"fma": "FMA22692"
+},
+{
+"id": "FJ2220",
+"name": "Left cephalic vein",
+"system": "venous",
+"fma": "FMA13326"
+},
+{
+"id": "FJ2221",
+"name": "Left circumflex scapular artery",
+"system": "arterial",
+"fma": "FMA23181"
+},
+{
+"id": "FJ2222",
+"name": "Left circumflex scapular vein",
+"system": "venous",
+"fma": "FMA77950"
+},
+{
+"id": "FJ2223",
+"name": "Left common interosseous artery",
+"system": "arterial",
+"fma": "FMA22808"
+},
+{
+"id": "FJ2224",
+"name": "Left costocervical trunk",
+"system": "arterial",
+"fma": "FMA4086"
+},
+{
+"id": "FJ2225",
+"name": "Left deep brachial artery",
+"system": "arterial",
+"fma": "FMA22697"
+},
+{
+"id": "FJ2226",
+"name": "Left deep cervical artery",
+"system": "arterial",
+"fma": "FMA4134"
+},
+{
+"id": "FJ2227",
+"name": "Left deep palmar arch",
+"system": "arterial",
+"fma": "FMA22840"
+},
+{
+"id": "FJ2228",
+"name": "Dorsal venous network of left hand",
+"system": "venous",
+"fma": "FMA62507"
+},
+{
+"id": "FJ2229",
+"name": "Left deep palmar venous arch",
+"system": "venous",
+"fma": "FMA22913"
+},
+{
+"id": "FJ2230",
+"name": "Deltoid branch of left thoraco-acromial artery",
+"system": "arterial",
+"fma": "FMA23073"
+},
+{
+"id": "FJ2231",
+"name": "Dorsal carpal branch of left radial artery",
+"system": "arterial",
+"fma": "FMA22773"
+},
+{
+"id": "FJ2232",
+"name": "Left dorsal scapular artery",
+"system": "arterial",
+"fma": "FMA10552"
+},
+{
+"id": "FJ2233",
+"name": "Left lateral thoracic vein",
+"system": "venous",
+"fma": "FMA71212"
+},
+{
+"id": "FJ2234",
+"name": "Left median antebrachial vein",
+"system": "venous",
+"fma": "FMA22969"
+},
+{
+"id": "FJ2235",
+"name": "Left median cubital vein",
+"system": "venous",
+"fma": "FMA22965"
+},
+{
+"id": "FJ2236",
+"name": "Left dorsal carpal branch of ulnar artery",
+"system": "arterial",
+"fma": "FMA22822"
+},
+{
+"id": "FJ2237",
+"name": "Left palmar metacarpal artery",
+"system": "arterial",
+"fma": "FMA22865"
+},
+{
+"id": "FJ2238",
+"name": "Left palmar metacarpal vein",
+"system": "venous",
+"fma": "FMA22921"
+},
+{
+"id": "FJ2239",
+"name": "Left posterior circumflex humeral artery",
+"system": "arterial",
+"fma": "FMA22687"
+},
+{
+"id": "FJ2240",
+"name": "Left posterior circumflex humeral artery",
+"system": "arterial",
+"fma": "FMA22687"
+},
+{
+"id": "FJ2241",
+"name": "Left posterior ulnar recurrent artery",
+"system": "arterial",
+"fma": "FMA22805"
+},
+{
+"id": "FJ2242",
+"name": "Left radial artery",
+"system": "arterial",
+"fma": "FMA22734"
+},
+{
+"id": "FJ2243",
+"name": "Left radial recurrent artery",
+"system": "arterial",
+"fma": "FMA22766"
+},
+{
+"id": "FJ2244",
+"name": "Left radial vein",
+"system": "venous",
+"fma": "FMA22949"
+},
+{
+"id": "FJ2245",
+"name": "Left recurrent interosseous artery",
+"system": "arterial",
+"fma": "FMA268669"
+},
+{
+"id": "FJ2246",
+"name": "Left subscapular artery",
+"system": "arterial",
+"fma": "FMA22679"
+},
+{
+"id": "FJ2247",
+"name": "Left subscapular vein",
+"system": "venous",
+"fma": "FMA23115"
+},
+{
+"id": "FJ2248",
+"name": "Left superficial palmar arterial arch",
+"system": "arterial",
+"fma": "FMA22837"
+},
+{
+"id": "FJ2249",
+"name": "Left superficial palmar venous arch",
+"system": "venous",
+"fma": "FMA22916"
+},
+{
+"id": "FJ2250",
+"name": "Left suprascapular vein",
+"system": "venous",
+"fma": "FMA50860"
+},
+{
+"id": "FJ2251",
+"name": "Left suprascapular artery",
+"system": "arterial",
+"fma": "FMA10681"
+},
+{
+"id": "FJ2252",
+"name": "Trunk of left thoraco-acromial artery",
+"system": "arterial",
+"fma": "FMA66564"
+},
+{
+"id": "FJ2253",
+"name": "Left thoracodorsal artery",
+"system": "arterial",
+"fma": "FMA66322"
+},
+{
+"id": "FJ2254",
+"name": "Left thoracodorsal vein",
+"system": "venous",
+"fma": "FMA71215"
+},
+{
+"id": "FJ2255",
+"name": "Left thyrocervical trunk",
+"system": "arterial",
+"fma": "FMA4084"
+},
+{
+"id": "FJ2256",
+"name": "Left superficial cervical artery",
+"system": "arterial",
+"fma": "FMA10683"
+},
+{
+"id": "FJ2257",
+"name": "Left transverse cervical artery",
+"system": "arterial",
+"fma": "FMA10682"
+},
+{
+"id": "FJ2258",
+"name": "Left ulnar artery",
+"system": "arterial",
+"fma": "FMA22798"
+},
+{
+"id": "FJ2259",
+"name": "Left anterior ulnar recurrent artery",
+"system": "arterial",
+"fma": "FMA22802"
+},
+{
+"id": "FJ2260",
+"name": "Left ulnar vein",
+"system": "venous",
+"fma": "FMA22952"
+},
+{
+"id": "FJ2261",
+"name": "Radial collateral branch of left deep brachial artery",
+"system": "arterial",
+"fma": "FMA23127"
+},
+{
+"id": "FJ2262",
+"name": "Radial collateral branch of right deep brachial artery",
+"system": "arterial",
+"fma": "FMA23126"
+},
+{
+"id": "FJ2263",
+"name": "Acromial branch of right thoraco-acromial artery",
+"system": "arterial",
+"fma": "FMA23068"
+},
+{
+"id": "FJ2264",
+"name": "Right anterior circumflex humeral artery",
+"system": "arterial",
+"fma": "FMA22682"
+},
+{
+"id": "FJ2265",
+"name": "Right anterior circumflex humeral vein",
+"system": "venous",
+"fma": "FMA77954"
+},
+{
+"id": "FJ2266",
+"name": "Right anterior interosseous artery",
+"system": "arterial",
+"fma": "FMA22812"
+},
+{
+"id": "FJ2267",
+"name": "Right inferior ulnar collateral artery",
+"system": "arterial",
+"fma": "FMA22712"
+},
+{
+"id": "FJ2268",
+"name": "Right axillary artery",
+"system": "arterial",
+"fma": "FMA22655"
+},
+{
+"id": "FJ2269",
+"name": "Right axillary vein",
+"system": "venous",
+"fma": "FMA13330"
+},
+{
+"id": "FJ2270",
+"name": "Right basilic vein",
+"system": "venous",
+"fma": "FMA22909"
+},
+{
+"id": "FJ2271",
+"name": "Right brachial artery",
+"system": "arterial",
+"fma": "FMA22691"
+},
+{
+"id": "FJ2272",
+"name": "Right cephalic vein",
+"system": "venous",
+"fma": "FMA13325"
+},
+{
+"id": "FJ2273",
+"name": "Right circumflex scapular artery",
+"system": "arterial",
+"fma": "FMA23180"
+},
+{
+"id": "FJ2274",
+"name": "Right circumflex scapular vein",
+"system": "venous",
+"fma": "FMA77949"
+},
+{
+"id": "FJ2275",
+"name": "Right common interosseous artery",
+"system": "arterial",
+"fma": "FMA22807"
+},
+{
+"id": "FJ2276",
+"name": "Right costocervical trunk",
+"system": "arterial",
+"fma": "FMA5039"
+},
+{
+"id": "FJ2277",
+"name": "Right deep brachial artery",
+"system": "arterial",
+"fma": "FMA22696"
+},
+{
+"id": "FJ2278",
+"name": "Right deep cervical artery",
+"system": "arterial",
+"fma": "FMA10660"
+},
+{
+"id": "FJ2279",
+"name": "Right deep palmar arch",
+"system": "arterial",
+"fma": "FMA22839"
+},
+{
+"id": "FJ2280",
+"name": "Dorsal venous network of right hand",
+"system": "venous",
+"fma": "FMA62506"
+},
+{
+"id": "FJ2281",
+"name": "Right deep palmar venous arch",
+"system": "venous",
+"fma": "FMA22912"
+},
+{
+"id": "FJ2282",
+"name": "Deltoid branch of right thoraco-acromial artery",
+"system": "arterial",
+"fma": "FMA23072"
+},
+{
+"id": "FJ2283",
+"name": "Dorsal carpal branch of right radial artery",
+"system": "arterial",
+"fma": "FMA22772"
+},
+{
+"id": "FJ2284",
+"name": "Right dorsal scapular artery",
+"system": "arterial",
+"fma": "FMA4057"
+},
+{
+"id": "FJ2285",
+"name": "Right lateral thoracic vein",
+"system": "venous",
+"fma": "FMA71211"
+},
+{
+"id": "FJ2286",
+"name": "Right median antebrachial vein",
+"system": "venous",
+"fma": "FMA22968"
+},
+{
+"id": "FJ2287",
+"name": "Right median cubital vein",
+"system": "venous",
+"fma": "FMA22964"
+},
+{
+"id": "FJ2288",
+"name": "Right dorsal carpal branch of ulnar artery",
+"system": "arterial",
+"fma": "FMA22821"
+},
+{
+"id": "FJ2289",
+"name": "Right palmar metacarpal artery",
+"system": "arterial",
+"fma": "FMA22864"
+},
+{
+"id": "FJ2290",
+"name": "Right palmar metacarpal vein",
+"system": "venous",
+"fma": "FMA22920"
+},
+{
+"id": "FJ2291",
+"name": "Right posterior circumflex humeral artery",
+"system": "arterial",
+"fma": "FMA22685"
+},
+{
+"id": "FJ2292",
+"name": "Right posterior circumflex humeral artery",
+"system": "arterial",
+"fma": "FMA22685"
+},
+{
+"id": "FJ2293",
+"name": "Right posterior ulnar recurrent artery",
+"system": "arterial",
+"fma": "FMA22804"
+},
+{
+"id": "FJ2294",
+"name": "Right radial artery",
+"system": "arterial",
+"fma": "FMA22733"
+},
+{
+"id": "FJ2295",
+"name": "Right radial recurrent artery",
+"system": "arterial",
+"fma": "FMA22764"
+},
+{
+"id": "FJ2296",
+"name": "Right radial vein",
+"system": "venous",
+"fma": "FMA22948"
+},
+{
+"id": "FJ2297",
+"name": "Right recurrent interosseous artery",
+"system": "arterial",
+"fma": "FMA268667"
+},
+{
+"id": "FJ2298",
+"name": "Right subscapular artery",
+"system": "arterial",
+"fma": "FMA22678"
+},
+{
+"id": "FJ2299",
+"name": "Right subscapular vein",
+"system": "venous",
+"fma": "FMA23114"
+},
+{
+"id": "FJ2300",
+"name": "Right superficial palmar arterial arch",
+"system": "arterial",
+"fma": "FMA22835"
+},
+{
+"id": "FJ2301",
+"name": "Right superficial palmar venous arch",
+"system": "venous",
+"fma": "FMA22915"
+},
+{
+"id": "FJ2302",
+"name": "Right suprascapular vein",
+"system": "venous",
+"fma": "FMA50859"
+},
+{
+"id": "FJ2303",
+"name": "Right suprascapular artery",
+"system": "arterial",
+"fma": "FMA10698"
+},
+{
+"id": "FJ2304",
+"name": "Trunk of right thoraco-acromial artery",
+"system": "arterial",
+"fma": "FMA66563"
+},
+{
+"id": "FJ2305",
+"name": "Right thoracodorsal artery",
+"system": "arterial",
+"fma": "FMA66321"
+},
+{
+"id": "FJ2306",
+"name": "Right thoracodorsal vein",
+"system": "venous",
+"fma": "FMA71214"
+},
+{
+"id": "FJ2307",
+"name": "Right thyrocervical trunk",
+"system": "arterial",
+"fma": "FMA3992"
+},
+{
+"id": "FJ2308",
+"name": "Right superficial cervical artery",
+"system": "arterial",
+"fma": "FMA10700"
+},
+{
+"id": "FJ2309",
+"name": "Right transverse cervical artery",
+"system": "arterial",
+"fma": "FMA10699"
+},
+{
+"id": "FJ2310",
+"name": "Right ulnar artery",
+"system": "arterial",
+"fma": "FMA22797"
+},
+{
+"id": "FJ2311",
+"name": "Right anterior ulnar recurrent artery",
+"system": "arterial",
+"fma": "FMA22801"
+},
+{
+"id": "FJ2312",
+"name": "Right ulnar vein",
+"system": "venous",
+"fma": "FMA22951"
+},
+{
+"id": "FJ2313",
+"name": "Left medial brachial vein",
+"system": "venous",
+"fma": "FMA22936"
+},
+{
+"id": "FJ2314",
+"name": "Left arteria radialis indicis",
+"system": "arterial",
+"fma": "FMA22778"
+},
+{
+"id": "FJ2315",
+"name": "Left first common palmar digital artery",
+"system": "arterial",
+"fma": "FMA85118"
+},
+{
+"id": "FJ2316",
+"name": "Left second common palmar digital artery",
+"system": "arterial",
+"fma": "FMA85120"
+},
+{
+"id": "FJ2317",
+"name": "Left third common palmar digital artery",
+"system": "arterial",
+"fma": "FMA85122"
+},
+{
+"id": "FJ2318",
+"name": "Set of dorsal digital arteries",
+"system": "arterial",
+"fma": "FMA70801"
+},
+{
+"id": "FJ2319",
+"name": "Proper palmar digital vein of left little finger",
+"system": "venous",
+"fma": "FMA85103"
+},
+{
+"id": "FJ2320",
+"name": "Left palmar metacarpal vein",
+"system": "venous",
+"fma": "FMA22921"
+},
+{
+"id": "FJ2321",
+"name": "Proper palmar digital vein of left little finger",
+"system": "venous",
+"fma": "FMA85103"
+},
+{
+"id": "FJ2322",
+"name": "Common palmar digital vein",
+"system": "venous",
+"fma": "FMA22923"
+},
+{
+"id": "FJ2323",
+"name": "Left palmar metacarpal vein",
+"system": "venous",
+"fma": "FMA22921"
+},
+{
+"id": "FJ2324",
+"name": "Proper palmar digital vein of left index finger",
+"system": "venous",
+"fma": "FMA85097"
+},
+{
+"id": "FJ2325",
+"name": "Proper palmar digital vein of left index finger",
+"system": "venous",
+"fma": "FMA85097"
+},
+{
+"id": "FJ2326",
+"name": "Proper palmar digital vein of left middle finger",
+"system": "venous",
+"fma": "FMA85099"
+},
+{
+"id": "FJ2327",
+"name": "Proper palmar digital vein of left ring finger",
+"system": "venous",
+"fma": "FMA85101"
+},
+{
+"id": "FJ2328",
+"name": "Proper palmar digital vein of left ring finger",
+"system": "venous",
+"fma": "FMA85101"
+},
+{
+"id": "FJ2329",
+"name": "Proper palmar digital vein of left little finger",
+"system": "venous",
+"fma": "FMA85103"
+},
+{
+"id": "FJ2330",
+"name": "Pectoral branch of left thoraco-acromial artery",
+"system": "arterial",
+"fma": "FMA23064"
+},
+{
+"id": "FJ2331",
+"name": "Middle collateral branch of left deep brachial artery",
+"system": "arterial",
+"fma": "FMA23125"
+},
+{
+"id": "FJ2332",
+"name": "Left arteria radialis indicis",
+"system": "arterial",
+"fma": "FMA22778"
+},
+{
+"id": "FJ2333",
+"name": "Medial proper palmar digital artery of left index finger",
+"system": "arterial",
+"fma": "FMA23051"
+},
+{
+"id": "FJ2334",
+"name": "Lateral proper palmar digital artery of left middle finger",
+"system": "arterial",
+"fma": "FMA22860"
+},
+{
+"id": "FJ2335",
+"name": "Lateral proper palmar digital artery of left ring finger",
+"system": "arterial",
+"fma": "FMA85116"
+},
+{
+"id": "FJ2336",
+"name": "Lateral proper palmar digital artery of left little finger",
+"system": "arterial",
+"fma": "FMA23055"
+},
+{
+"id": "FJ2337",
+"name": "Left fourth common palmar digital artery",
+"system": "arterial",
+"fma": "FMA85124"
+},
+{
+"id": "FJ2338",
+"name": "Left arteria princeps pollicis",
+"system": "arterial",
+"fma": "FMA22907"
+},
+{
+"id": "FJ2339",
+"name": "Left arteria princeps pollicis",
+"system": "arterial",
+"fma": "FMA22907"
+},
+{
+"id": "FJ2340",
+"name": "Proper palmar digital vein of left middle finger",
+"system": "venous",
+"fma": "FMA85099"
+},
+{
+"id": "FJ2341",
+"name": "Right medial brachial vein",
+"system": "venous",
+"fma": "FMA22935"
+},
+{
+"id": "FJ2342",
+"name": "Right arteria radialis indicis",
+"system": "arterial",
+"fma": "FMA22777"
+},
+{
+"id": "FJ2343",
+"name": "Right first common palmar digital artery",
+"system": "arterial",
+"fma": "FMA22856"
+},
+{
+"id": "FJ2344",
+"name": "Right second common palmar digital artery",
+"system": "arterial",
+"fma": "FMA85119"
+},
+{
+"id": "FJ2345",
+"name": "Right third common palmar digital artery",
+"system": "arterial",
+"fma": "FMA85121"
+},
+{
+"id": "FJ2346",
+"name": "Set of dorsal digital arteries",
+"system": "arterial",
+"fma": "FMA70801"
+},
+{
+"id": "FJ2347",
+"name": "Set of dorsal metacarpal arteries",
+"system": "arterial",
+"fma": "FMA70800"
+},
+{
+"id": "FJ2348",
+"name": "Set of dorsal metacarpal arteries",
+"system": "arterial",
+"fma": "FMA70800"
+},
+{
+"id": "FJ2349",
+"name": "Proper palmar digital vein of right little finger",
+"system": "venous",
+"fma": "FMA85102"
+},
+{
+"id": "FJ2350",
+"name": "Right palmar metacarpal vein",
+"system": "venous",
+"fma": "FMA22920"
+},
+{
+"id": "FJ2351",
+"name": "Proper palmar digital vein of right little finger",
+"system": "venous",
+"fma": "FMA85102"
+},
+{
+"id": "FJ2352",
+"name": "Common palmar digital vein",
+"system": "venous",
+"fma": "FMA22923"
+},
+{
+"id": "FJ2353",
+"name": "Right palmar metacarpal vein",
+"system": "venous",
+"fma": "FMA22920"
+},
+{
+"id": "FJ2354",
+"name": "Proper palmar digital vein of right index finger",
+"system": "venous",
+"fma": "FMA85096"
+},
+{
+"id": "FJ2355",
+"name": "Proper palmar digital vein of right index finger",
+"system": "venous",
+"fma": "FMA85096"
+},
+{
+"id": "FJ2356",
+"name": "Proper palmar digital vein of right middle finger",
+"system": "venous",
+"fma": "FMA85098"
+},
+{
+"id": "FJ2357",
+"name": "Proper palmar digital vein of right middle finger",
+"system": "venous",
+"fma": "FMA85098"
+},
+{
+"id": "FJ2358",
+"name": "Proper palmar digital vein of right ring finger",
+"system": "venous",
+"fma": "FMA85100"
+},
+{
+"id": "FJ2359",
+"name": "Proper palmar digital vein of right ring finger",
+"system": "venous",
+"fma": "FMA85100"
+},
+{
+"id": "FJ2360",
+"name": "Proper palmar digital vein of right little finger",
+"system": "venous",
+"fma": "FMA85102"
+},
+{
+"id": "FJ2361",
+"name": "Pectoral branch of right thoraco-acromial artery",
+"system": "arterial",
+"fma": "FMA23063"
+},
+{
+"id": "FJ2362",
+"name": "Middle collateral branch of right deep brachial artery",
+"system": "arterial",
+"fma": "FMA23124"
+},
+{
+"id": "FJ2363",
+"name": "Right arteria radialis indicis",
+"system": "arterial",
+"fma": "FMA22777"
+},
+{
+"id": "FJ2364",
+"name": "Medial proper palmar digital artery of right index finger",
+"system": "arterial",
+"fma": "FMA23050"
+},
+{
+"id": "FJ2365",
+"name": "Lateral proper palmar digital artery of right middle finger",
+"system": "arterial",
+"fma": "FMA22858"
+},
+{
+"id": "FJ2366",
+"name": "Lateral proper palmar digital artery of right ring finger",
+"system": "arterial",
+"fma": "FMA85115"
+},
+{
+"id": "FJ2367",
+"name": "Medial proper palmar digital artery of right middle finger",
+"system": "arterial",
+"fma": "FMA85112"
+},
+{
+"id": "FJ2368",
+"name": "Lateral proper palmar digital artery of right little finger",
+"system": "arterial",
+"fma": "FMA23054"
+},
+{
+"id": "FJ2369",
+"name": "Medial proper palmar digital artery of right ring finger",
+"system": "arterial",
+"fma": "FMA23052"
+},
+{
+"id": "FJ2370",
+"name": "Right fourth common palmar digital artery",
+"system": "arterial",
+"fma": "FMA85123"
+},
+{
+"id": "FJ2371",
+"name": "Right arteria princeps pollicis",
+"system": "arterial",
+"fma": "FMA22905"
+},
+{
+"id": "FJ2372",
+"name": "Right arteria princeps pollicis",
+"system": "arterial",
+"fma": "FMA22905"
+},
+{
+"id": "FJ2373",
+"name": "Right superior ulnar collateral artery",
+"system": "arterial",
+"fma": "FMA22707"
+},
+{
+"id": "FJ2374",
+"name": "Left superior ulnar collateral artery",
+"system": "arterial",
+"fma": "FMA22708"
+},
+{
+"id": "FJ2386",
+"name": "Caudate lobe branch of right hepatic artery",
+"system": "arterial",
+"fma": "FMA70447"
+},
+{
+"id": "FJ2394",
+"name": "Right lobe branch of right hepatic artery",
+"system": "arterial",
+"fma": "FMA71708"
+},
+{
+"id": "FJ2404",
+"name": "Left portal vein",
+"system": "venous",
+"fma": "FMA15415"
+},
+{
+"id": "FJ2405",
+"name": "Right portal vein",
+"system": "venous",
+"fma": "FMA15414"
+},
+{
+"id": "FJ2409",
+"name": "Hepatovenous segment VII",
+"system": "venous",
+"fma": "FMA15745"
+},
+{
+"id": "FJ2414",
+"name": "Middle hepatic vein",
+"system": "venous",
+"fma": "FMA14340"
+},
+{
+"id": "FJ2415",
+"name": "Left hepatic vein",
+"system": "venous",
+"fma": "FMA14339"
+},
+{
+"id": "FJ2416",
+"name": "Right hepatic vein",
+"system": "venous",
+"fma": "FMA14338"
+},
+{
+"id": "FJ2417",
+"name": "Left anterior cusp of pulmonary valve",
+"system": "cardiac",
+"fma": "FMA7247"
+},
+{
+"id": "FJ2420",
+"name": "Anterior leaflet of mitral valve",
+"system": "cardiac",
+"fma": "FMA7242"
+},
+{
+"id": "FJ2421",
+"name": "Anterior leaflet of tricuspid valve",
+"system": "cardiac",
+"fma": "FMA7238"
+},
+{
+"id": "FJ2422",
+"name": "Cavity of left ventricle",
+"system": "cardiac",
+"fma": "FMA9466"
+},
+{
+"id": "FJ2423",
+"name": "Cavity of right ventricle",
+"system": "cardiac",
+"fma": "FMA9291"
+},
+{
+"id": "FJ2424",
+"name": "Cavity of right atrium",
+"system": "cardiac",
+"fma": "FMA11359"
+},
+{
+"id": "FJ2425",
+"name": "Cavity of left atrium",
+"system": "cardiac",
+"fma": "FMA9465"
+},
+{
+"id": "FJ2426",
+"name": "Left posterior cusp of aortic valve",
+"system": "cardiac",
+"fma": "FMA7254"
+},
+{
+"id": "FJ2427",
+"name": "Posterior cusp of pulmonary valve",
+"system": "cardiac",
+"fma": "FMA7250"
+},
+{
+"id": "FJ2428",
+"name": "Wall of ventricle",
+"system": "cardiac",
+"fma": "FMA13884"
+},
+{
+"id": "FJ2431",
+"name": "Right posterior cusp of aortic valve",
+"system": "cardiac",
+"fma": "FMA7252"
+},
+{
+"id": "FJ2432",
+"name": "Posterior leaflet of mitral valve",
+"system": "cardiac",
+"fma": "FMA7243"
+},
+{
+"id": "FJ2433",
+"name": "Posterior leaflet of tricuspid valve",
+"system": "cardiac",
+"fma": "FMA7239"
+},
+{
+"id": "FJ2434",
+"name": "Right anterior cusp of pulmonary valve",
+"system": "cardiac",
+"fma": "FMA7249"
+},
+{
+"id": "FJ2435",
+"name": "Anterior cusp of aortic valve",
+"system": "cardiac",
+"fma": "FMA7253"
+},
+{
+"id": "FJ2436",
+"name": "Septal leaflet of tricuspid valve",
+"system": "cardiac",
+"fma": "FMA7240"
+},
+{
+"id": "FJ2438",
+"name": "Wall of left atrium",
+"system": "cardiac",
+"fma": "FMA9531"
+},
+{
+"id": "FJ2439",
+"name": "Wall of right atrium",
+"system": "cardiac",
+"fma": "FMA9457"
+},
+{
+"id": "FJ2562",
+"name": "Splenic artery",
+"system": "arterial",
+"fma": "FMA14773"
+},
+{
+"id": "FJ2631",
+"name": "Trunk of anterior interventricular branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA74912"
+},
+{
+"id": "FJ2632",
+"name": "First right anterior branch of anterior interventricular branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3872"
+},
+{
+"id": "FJ2633",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2634",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2635",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2636",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2637",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2638",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2639",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2640",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2641",
+"name": "Third right anterior branch of anterior interventricular branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3876"
+},
+{
+"id": "FJ2642",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2643",
+"name": "Conus branch of anterior interventricular branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3868"
+},
+{
+"id": "FJ2644",
+"name": "Conus branch of anterior interventricular branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3868"
+},
+{
+"id": "FJ2645",
+"name": "First right anterior branch of anterior interventricular branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3872"
+},
+{
+"id": "FJ2646",
+"name": "Second right anterior branch of anterior interventricular branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3874"
+},
+{
+"id": "FJ2647",
+"name": "Third right anterior branch of anterior interventricular branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3876"
+},
+{
+"id": "FJ2648",
+"name": "Diagonal branch of anterior descending branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3860"
+},
+{
+"id": "FJ2649",
+"name": "Circumflex branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3895"
+},
+{
+"id": "FJ2650",
+"name": "Circumflex branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3895"
+},
+{
+"id": "FJ2651",
+"name": "Circumflex branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3895"
+},
+{
+"id": "FJ2652",
+"name": "Circumflex branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3895"
+},
+{
+"id": "FJ2653",
+"name": "Circumflex branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3895"
+},
+{
+"id": "FJ2654",
+"name": "Circumflex branch of left coronary artery",
+"system": "arterial",
+"fma": "FMA3895"
+},
+{
+"id": "FJ2655",
+"name": "Coronary sinus",
+"system": "venous",
+"fma": "FMA4706"
+},
+{
+"id": "FJ2656",
+"name": "Great cardiac vein",
+"system": "venous",
+"fma": "FMA4707"
+},
+{
+"id": "FJ2657",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2658",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2659",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2660",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2661",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2662",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2663",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2664",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2665",
+"name": "Anterior interventricular vein",
+"system": "venous",
+"fma": "FMA66403"
+},
+{
+"id": "FJ2667",
+"name": "Marginal branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3818"
+},
+{
+"id": "FJ2668",
+"name": "Marginal branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3818"
+},
+{
+"id": "FJ2670",
+"name": "Right conus artery",
+"system": "arterial",
+"fma": "FMA3807"
+},
+{
+"id": "FJ2671",
+"name": "First anterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3815"
+},
+{
+"id": "FJ2672",
+"name": "Marginal branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3818"
+},
+{
+"id": "FJ2673",
+"name": "First anterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3815"
+},
+{
+"id": "FJ2674",
+"name": "Marginal branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3818"
+},
+{
+"id": "FJ2675",
+"name": "Marginal branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3818"
+},
+{
+"id": "FJ2676",
+"name": "Right conus artery",
+"system": "arterial",
+"fma": "FMA3807"
+},
+{
+"id": "FJ2677",
+"name": "First anterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3815"
+},
+{
+"id": "FJ2678",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2679",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2680",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2681",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2682",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2683",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2684",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2685",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2686",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2687",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2688",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2689",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2690",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2691",
+"name": "Middle cardiac vein",
+"system": "venous",
+"fma": "FMA4713"
+},
+{
+"id": "FJ2692",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2693",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2694",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2695",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2696",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2697",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2698",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2699",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2700",
+"name": "Posterior interventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3840"
+},
+{
+"id": "FJ2701",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2702",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2703",
+"name": "Left marginal vein",
+"system": "venous",
+"fma": "FMA4708"
+},
+{
+"id": "FJ2704",
+"name": "Left marginal vein",
+"system": "venous",
+"fma": "FMA4708"
+},
+{
+"id": "FJ2705",
+"name": "Left marginal vein",
+"system": "venous",
+"fma": "FMA4708"
+},
+{
+"id": "FJ2706",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2707",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2708",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2709",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2710",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2711",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2712",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2713",
+"name": "Posterior vein of left ventricle",
+"system": "venous",
+"fma": "FMA4712"
+},
+{
+"id": "FJ2714",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2715",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2716",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2717",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2718",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2719",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2720",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2721",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2722",
+"name": "First posterior ventricular branch of right coronary artery",
+"system": "arterial",
+"fma": "FMA3837"
+},
+{
+"id": "FJ2723",
+"name": "Trunk of right coronary artery",
+"system": "arterial",
+"fma": "FMA3802"
+},
+{
+"id": "FJ2724",
+"name": "Small cardiac vein",
+"system": "venous",
+"fma": "FMA4714"
+},
+{
+"id": "FJ2725",
+"name": "Anterior cardiac vein",
+"system": "venous",
+"fma": "FMA76767"
+},
+{
+"id": "FJ2727",
+"name": "Right marginal vein",
+"system": "venous",
+"fma": "FMA4716"
+},
+{
+"id": "FJ2728",
+"name": "Right marginal vein",
+"system": "venous",
+"fma": "FMA4716"
+},
+{
+"id": "FJ2729",
+"name": "Right marginal vein",
+"system": "venous",
+"fma": "FMA4716"
+},
+{
+"id": "FJ2730",
+"name": "Anterior cardiac vein",
+"system": "venous",
+"fma": "FMA76767"
+},
+{
+"id": "FJ2731",
+"name": "Small cardiac vein",
+"system": "venous",
+"fma": "FMA4714"
+},
+{
+"id": "FJ2732",
+"name": "Septal branch of anterior interventricular artery",
+"system": "arterial",
+"fma": "FMA3892"
+},
+{
+"id": "FJ2733",
+"name": "Septal branch of anterior interventricular artery",
+"system": "arterial",
+"fma": "FMA3892"
+},
+{
+"id": "FJ2734",
+"name": "Septal branch of anterior interventricular artery",
+"system": "arterial",
+"fma": "FMA3892"
+},
+{
+"id": "FJ2735",
+"name": "First septal branch of right posterior interventricular artery",
+"system": "arterial",
+"fma": "FMA3847"
+},
+{
+"id": "FJ2736",
+"name": "Second septal branch of right posterior interventricular artery",
+"system": "arterial",
+"fma": "FMA3848"
+},
+{
+"id": "FJ2737",
+"name": "Trunk of left coronary artery",
+"system": "arterial",
+"fma": "FMA3855"
+},
+{
+"id": "FJ2818",
+"name": "Hepatovenous segment II",
+"system": "venous",
+"fma": "FMA15739"
+},
+{
+"id": "FJ2819",
+"name": "Hepatovenous segment III",
+"system": "venous",
+"fma": "FMA15741"
+},
+{
+"id": "FJ2820",
+"name": "Hepatovenous segment IV",
+"system": "venous",
+"fma": "FMA15742"
+},
+{
+"id": "FJ2821",
+"name": "Hepatovenous segment V",
+"system": "venous",
+"fma": "FMA15743"
+},
+{
+"id": "FJ2822",
+"name": "Hepatovenous segment VI",
+"system": "venous",
+"fma": "FMA15744"
+},
+{
+"id": "FJ2823",
+"name": "Hepatovenous segment VIII",
+"system": "venous",
+"fma": "FMA15746"
+},
+{
+"id": "FJ2824",
+"name": "Hepatovenous segment VIII",
+"system": "venous",
+"fma": "FMA15746"
+},
+{
+"id": "FJ2881",
+"name": "Left posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8647"
+},
+{
+"id": "FJ2882",
+"name": "Left lateral basal segmental artery",
+"system": "arterial",
+"fma": "FMA8646"
+},
+{
+"id": "FJ2883",
+"name": "Left anterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8645"
+},
+{
+"id": "FJ2884",
+"name": "Left medial basal segmental artery",
+"system": "arterial",
+"fma": "FMA8644"
+},
+{
+"id": "FJ2885",
+"name": "Left medial basal segmental artery",
+"system": "arterial",
+"fma": "FMA8644"
+},
+{
+"id": "FJ2886",
+"name": "Left anterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8645"
+},
+{
+"id": "FJ2887",
+"name": "Left anterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8645"
+},
+{
+"id": "FJ2888",
+"name": "Left superior segmental artery",
+"system": "arterial",
+"fma": "FMA8642"
+},
+{
+"id": "FJ2889",
+"name": "Left superior segmental artery",
+"system": "arterial",
+"fma": "FMA8642"
+},
+{
+"id": "FJ2890",
+"name": "Left superior segmental artery",
+"system": "arterial",
+"fma": "FMA8642"
+},
+{
+"id": "FJ2891",
+"name": "Left superior segmental artery",
+"system": "arterial",
+"fma": "FMA8642"
+},
+{
+"id": "FJ2892",
+"name": "Left posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8647"
+},
+{
+"id": "FJ2893",
+"name": "Left superior segmental artery",
+"system": "arterial",
+"fma": "FMA8642"
+},
+{
+"id": "FJ2894",
+"name": "Left superior segmental artery",
+"system": "arterial",
+"fma": "FMA8642"
+},
+{
+"id": "FJ2895",
+"name": "Left superior segmental artery",
+"system": "arterial",
+"fma": "FMA8642"
+},
+{
+"id": "FJ2896",
+"name": "Inferior lingular artery",
+"system": "arterial",
+"fma": "FMA8640"
+},
+{
+"id": "FJ2897",
+"name": "Inferior lingular artery",
+"system": "arterial",
+"fma": "FMA8640"
+},
+{
+"id": "FJ2898",
+"name": "Superior lingular artery",
+"system": "arterial",
+"fma": "FMA8639"
+},
+{
+"id": "FJ2899",
+"name": "Superior lingular artery",
+"system": "arterial",
+"fma": "FMA8639"
+},
+{
+"id": "FJ2900",
+"name": "Superior lingular artery",
+"system": "arterial",
+"fma": "FMA8639"
+},
+{
+"id": "FJ2901",
+"name": "Superior lingular artery",
+"system": "arterial",
+"fma": "FMA8639"
+},
+{
+"id": "FJ2902",
+"name": "Left anterior segmental artery",
+"system": "arterial",
+"fma": "FMA13279"
+},
+{
+"id": "FJ2903",
+"name": "Left posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8647"
+},
+{
+"id": "FJ2904",
+"name": "Left anterior segmental artery",
+"system": "arterial",
+"fma": "FMA13279"
+},
+{
+"id": "FJ2905",
+"name": "Left anterior segmental artery",
+"system": "arterial",
+"fma": "FMA13279"
+},
+{
+"id": "FJ2906",
+"name": "Left anterior segmental artery",
+"system": "arterial",
+"fma": "FMA13279"
+},
+{
+"id": "FJ2907",
+"name": "Left anterior segmental artery",
+"system": "arterial",
+"fma": "FMA13279"
+},
+{
+"id": "FJ2908",
+"name": "Left anterior segmental artery",
+"system": "arterial",
+"fma": "FMA13279"
+},
+{
+"id": "FJ2909",
+"name": "Left anterior segmental artery",
+"system": "arterial",
+"fma": "FMA13279"
+},
+{
+"id": "FJ2910",
+"name": "Left anterior segmental artery",
+"system": "arterial",
+"fma": "FMA13279"
+},
+{
+"id": "FJ2911",
+"name": "Left posterior segmental artery",
+"system": "arterial",
+"fma": "FMA8635"
+},
+{
+"id": "FJ2912",
+"name": "Left posterior segmental artery",
+"system": "arterial",
+"fma": "FMA8635"
+},
+{
+"id": "FJ2913",
+"name": "Left posterior segmental artery",
+"system": "arterial",
+"fma": "FMA8635"
+},
+{
+"id": "FJ2914",
+"name": "Left posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8647"
+},
+{
+"id": "FJ2915",
+"name": "Left apical segmental artery",
+"system": "arterial",
+"fma": "FMA8634"
+},
+{
+"id": "FJ2916",
+"name": "Left apical segmental artery",
+"system": "arterial",
+"fma": "FMA8634"
+},
+{
+"id": "FJ2917",
+"name": "Left apical segmental artery",
+"system": "arterial",
+"fma": "FMA8634"
+},
+{
+"id": "FJ2918",
+"name": "Left apical segmental artery",
+"system": "arterial",
+"fma": "FMA8634"
+},
+{
+"id": "FJ2919",
+"name": "Left posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8647"
+},
+{
+"id": "FJ2920",
+"name": "Left posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA8647"
+},
+{
+"id": "FJ2921",
+"name": "Left lateral basal segmental artery",
+"system": "arterial",
+"fma": "FMA8646"
+},
+{
+"id": "FJ2922",
+"name": "Left lateral basal segmental artery",
+"system": "arterial",
+"fma": "FMA8646"
+},
+{
+"id": "FJ2923",
+"name": "Left lateral basal segmental artery",
+"system": "arterial",
+"fma": "FMA8646"
+},
+{
+"id": "FJ2924",
+"name": "Left pulmonary artery",
+"system": "arterial",
+"fma": "FMA50873"
+},
+{
+"id": "FJ2925",
+"name": "Left superior pulmonary vein",
+"system": "venous",
+"fma": "FMA49916"
+},
+{
+"id": "FJ2926",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2927",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2928",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2929",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2930",
+"name": "Left anterior segmental vein",
+"system": "venous",
+"fma": "FMA8667"
+},
+{
+"id": "FJ2931",
+"name": "Left anterior segmental vein",
+"system": "venous",
+"fma": "FMA8667"
+},
+{
+"id": "FJ2932",
+"name": "Left anterior segmental vein",
+"system": "venous",
+"fma": "FMA8667"
+},
+{
+"id": "FJ2933",
+"name": "Left superior pulmonary vein",
+"system": "venous",
+"fma": "FMA49916"
+},
+{
+"id": "FJ2934",
+"name": "Inferior lingular vein",
+"system": "venous",
+"fma": "FMA8669"
+},
+{
+"id": "FJ2935",
+"name": "Inferior lingular vein",
+"system": "venous",
+"fma": "FMA8669"
+},
+{
+"id": "FJ2936",
+"name": "Left apical segmental vein",
+"system": "venous",
+"fma": "FMA9437"
+},
+{
+"id": "FJ2937",
+"name": "Superior lingular vein",
+"system": "venous",
+"fma": "FMA8668"
+},
+{
+"id": "FJ2938",
+"name": "Superior lingular vein",
+"system": "venous",
+"fma": "FMA8668"
+},
+{
+"id": "FJ2939",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2940",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2941",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2942",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2943",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2944",
+"name": "Left inferior pulmonary vein",
+"system": "venous",
+"fma": "FMA49913"
+},
+{
+"id": "FJ2945",
+"name": "Left posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9451"
+},
+{
+"id": "FJ2946",
+"name": "Left posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9451"
+},
+{
+"id": "FJ2947",
+"name": "Left apical segmental vein",
+"system": "venous",
+"fma": "FMA9437"
+},
+{
+"id": "FJ2948",
+"name": "Left posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9451"
+},
+{
+"id": "FJ2949",
+"name": "Left posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9451"
+},
+{
+"id": "FJ2950",
+"name": "Left inferior pulmonary vein",
+"system": "venous",
+"fma": "FMA49913"
+},
+{
+"id": "FJ2951",
+"name": "Left lateral basal segmental vein",
+"system": "venous",
+"fma": "FMA9450"
+},
+{
+"id": "FJ2952",
+"name": "Left lateral basal segmental vein",
+"system": "venous",
+"fma": "FMA9450"
+},
+{
+"id": "FJ2953",
+"name": "Left lateral basal segmental vein",
+"system": "venous",
+"fma": "FMA9450"
+},
+{
+"id": "FJ2954",
+"name": "Left lateral basal segmental vein",
+"system": "venous",
+"fma": "FMA9450"
+},
+{
+"id": "FJ2955",
+"name": "Left inferior pulmonary vein",
+"system": "venous",
+"fma": "FMA49913"
+},
+{
+"id": "FJ2956",
+"name": "Left anterior basal segmental vein",
+"system": "venous",
+"fma": "FMA8678"
+},
+{
+"id": "FJ2957",
+"name": "Left anterior basal segmental vein",
+"system": "venous",
+"fma": "FMA8678"
+},
+{
+"id": "FJ2958",
+"name": "Left apical segmental vein",
+"system": "venous",
+"fma": "FMA9437"
+},
+{
+"id": "FJ2959",
+"name": "Left anterior basal segmental vein",
+"system": "venous",
+"fma": "FMA8678"
+},
+{
+"id": "FJ2960",
+"name": "Left anterior basal segmental vein",
+"system": "venous",
+"fma": "FMA8678"
+},
+{
+"id": "FJ2961",
+"name": "Left apical segmental vein",
+"system": "venous",
+"fma": "FMA9437"
+},
+{
+"id": "FJ2962",
+"name": "Left apical segmental vein",
+"system": "venous",
+"fma": "FMA9437"
+},
+{
+"id": "FJ2963",
+"name": "Left apical segmental vein",
+"system": "venous",
+"fma": "FMA9437"
+},
+{
+"id": "FJ2964",
+"name": "Left apical segmental vein",
+"system": "venous",
+"fma": "FMA9437"
+},
+{
+"id": "FJ2965",
+"name": "Left posterior segmental vein",
+"system": "venous",
+"fma": "FMA9438"
+},
+{
+"id": "FJ2966",
+"name": "Pulmonary trunk",
+"system": "arterial",
+"fma": "FMA8612"
+},
+{
+"id": "FJ2967",
+"name": "Apical part of right apical segmental artery",
+"system": "arterial",
+"fma": "FMA68662"
+},
+{
+"id": "FJ2968",
+"name": "Apical part of right posterior segmental artery",
+"system": "arterial",
+"fma": "FMA68670"
+},
+{
+"id": "FJ2969",
+"name": "Apical part of right posterior segmental artery",
+"system": "arterial",
+"fma": "FMA68670"
+},
+{
+"id": "FJ2970",
+"name": "Posterior part of right posterior segmental artery",
+"system": "arterial",
+"fma": "FMA68673"
+},
+{
+"id": "FJ2971",
+"name": "Posterior part of right posterior segmental artery",
+"system": "arterial",
+"fma": "FMA68673"
+},
+{
+"id": "FJ2972",
+"name": "Posterior part of right posterior segmental artery",
+"system": "arterial",
+"fma": "FMA68673"
+},
+{
+"id": "FJ2973",
+"name": "Right upper lobar artery",
+"system": "arterial",
+"fma": "FMA68197"
+},
+{
+"id": "FJ2974",
+"name": "Posterior branch of right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA68677"
+},
+{
+"id": "FJ2975",
+"name": "Anterior branch of right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA68683"
+},
+{
+"id": "FJ2976",
+"name": "Anterior branch of right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA68683"
+},
+{
+"id": "FJ2977",
+"name": "Anterior branch of right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA68683"
+},
+{
+"id": "FJ2978",
+"name": "Anterior part of right apical segmental artery",
+"system": "arterial",
+"fma": "FMA68665"
+},
+{
+"id": "FJ2979",
+"name": "Anterior branch of right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA68683"
+},
+{
+"id": "FJ2980",
+"name": "Posterior branch of right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA68677"
+},
+{
+"id": "FJ2981",
+"name": "Posterior branch of right anterior segmental artery",
+"system": "arterial",
+"fma": "FMA68677"
+},
+{
+"id": "FJ2982",
+"name": "Anterior branch of lateral segmental artery",
+"system": "arterial",
+"fma": "FMA68691"
+},
+{
+"id": "FJ2983",
+"name": "Posterior branch of lateral segmental artery",
+"system": "arterial",
+"fma": "FMA68690"
+},
+{
+"id": "FJ2984",
+"name": "Posterior branch of lateral segmental artery",
+"system": "arterial",
+"fma": "FMA68690"
+},
+{
+"id": "FJ2985",
+"name": "Anterior branch of lateral segmental artery",
+"system": "arterial",
+"fma": "FMA68691"
+},
+{
+"id": "FJ2986",
+"name": "Superior branch of medial segmental artery",
+"system": "arterial",
+"fma": "FMA68693"
+},
+{
+"id": "FJ2987",
+"name": "Inferior branch of medial segmental artery",
+"system": "arterial",
+"fma": "FMA68694"
+},
+{
+"id": "FJ2988",
+"name": "Inferior branch of medial segmental artery",
+"system": "arterial",
+"fma": "FMA68694"
+},
+{
+"id": "FJ2989",
+"name": "Anterior part of right apical segmental artery",
+"system": "arterial",
+"fma": "FMA68665"
+},
+{
+"id": "FJ2990",
+"name": "Superior branch of medial segmental artery",
+"system": "arterial",
+"fma": "FMA68693"
+},
+{
+"id": "FJ2991",
+"name": "Lateral branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68712"
+},
+{
+"id": "FJ2992",
+"name": "Lateral branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68712"
+},
+{
+"id": "FJ2993",
+"name": "Lateral branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68712"
+},
+{
+"id": "FJ2994",
+"name": "Medial branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68706"
+},
+{
+"id": "FJ2995",
+"name": "Medial branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68706"
+},
+{
+"id": "FJ2996",
+"name": "Medial branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68706"
+},
+{
+"id": "FJ2997",
+"name": "Superior branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68709"
+},
+{
+"id": "FJ2998",
+"name": "Superior branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68709"
+},
+{
+"id": "FJ2999",
+"name": "Superior branch of right superior segmental artery",
+"system": "arterial",
+"fma": "FMA68709"
+},
+{
+"id": "FJ3000",
+"name": "Anterior part of right apical segmental artery",
+"system": "arterial",
+"fma": "FMA68665"
+},
+{
+"id": "FJ3001",
+"name": "Lateral branch of right anterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68725"
+},
+{
+"id": "FJ3002",
+"name": "Basal branch of right anterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68723"
+},
+{
+"id": "FJ3003",
+"name": "Basal branch of right anterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68723"
+},
+{
+"id": "FJ3004",
+"name": "Lateral branch of right lateral basal segmental artery",
+"system": "arterial",
+"fma": "FMA68728"
+},
+{
+"id": "FJ3005",
+"name": "Lateral branch of right lateral basal segmental artery",
+"system": "arterial",
+"fma": "FMA68728"
+},
+{
+"id": "FJ3006",
+"name": "Lateral branch of right lateral basal segmental artery",
+"system": "arterial",
+"fma": "FMA68728"
+},
+{
+"id": "FJ3007",
+"name": "Lateral branch of right lateral basal segmental artery",
+"system": "arterial",
+"fma": "FMA68728"
+},
+{
+"id": "FJ3008",
+"name": "Mediobasal branch of right posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68741"
+},
+{
+"id": "FJ3009",
+"name": "Accessory subsuperior branch of right posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68735"
+},
+{
+"id": "FJ3010",
+"name": "Accessory subsuperior branch of right posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68735"
+},
+{
+"id": "FJ3011",
+"name": "Anterior part of right apical segmental artery",
+"system": "arterial",
+"fma": "FMA68665"
+},
+{
+"id": "FJ3012",
+"name": "Mediobasal branch of right posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68741"
+},
+{
+"id": "FJ3013",
+"name": "Laterobasal branch of right posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68738"
+},
+{
+"id": "FJ3014",
+"name": "Laterobasal branch of right posterior basal segmental artery",
+"system": "arterial",
+"fma": "FMA68738"
+},
+{
+"id": "FJ3015",
+"name": "Apical part of right apical segmental artery",
+"system": "arterial",
+"fma": "FMA68662"
+},
+{
+"id": "FJ3016",
+"name": "Apical part of right apical segmental artery",
+"system": "arterial",
+"fma": "FMA68662"
+},
+{
+"id": "FJ3017",
+"name": "Apical part of right apical segmental artery",
+"system": "arterial",
+"fma": "FMA68662"
+},
+{
+"id": "FJ3018",
+"name": "Apical part of right posterior segmental artery",
+"system": "arterial",
+"fma": "FMA68670"
+},
+{
+"id": "FJ3019",
+"name": "Right pulmonary artery",
+"system": "arterial",
+"fma": "FMA50872"
+},
+{
+"id": "FJ3020",
+"name": "Right superior pulmonary vein",
+"system": "venous",
+"fma": "FMA49914"
+},
+{
+"id": "FJ3021",
+"name": "Inferior part of right anterior segmental vein",
+"system": "venous",
+"fma": "FMA68928"
+},
+{
+"id": "FJ3022",
+"name": "Right posterior segmental vein",
+"system": "venous",
+"fma": "FMA8663"
+},
+{
+"id": "FJ3023",
+"name": "Right posterior segmental vein",
+"system": "venous",
+"fma": "FMA8663"
+},
+{
+"id": "FJ3024",
+"name": "Right posterior segmental vein",
+"system": "venous",
+"fma": "FMA8663"
+},
+{
+"id": "FJ3025",
+"name": "Right posterior segmental vein",
+"system": "venous",
+"fma": "FMA8663"
+},
+{
+"id": "FJ3026",
+"name": "Right posterior segmental vein",
+"system": "venous",
+"fma": "FMA8663"
+},
+{
+"id": "FJ3027",
+"name": "Superior part of right anterior segmental vein",
+"system": "venous",
+"fma": "FMA68926"
+},
+{
+"id": "FJ3028",
+"name": "Right anterior segmental vein",
+"system": "venous",
+"fma": "FMA8662"
+},
+{
+"id": "FJ3029",
+"name": "Right anterior segmental vein",
+"system": "venous",
+"fma": "FMA8662"
+},
+{
+"id": "FJ3030",
+"name": "Superior part of medial segmental vein",
+"system": "venous",
+"fma": "FMA68982"
+},
+{
+"id": "FJ3031",
+"name": "Trunk of right apical segmental vein",
+"system": "venous",
+"fma": "FMA68880"
+},
+{
+"id": "FJ3032",
+"name": "Inferior part of medial segmental vein",
+"system": "venous",
+"fma": "FMA68983"
+},
+{
+"id": "FJ3033",
+"name": "Inferior part of medial segmental vein",
+"system": "venous",
+"fma": "FMA68983"
+},
+{
+"id": "FJ3034",
+"name": "Anterior part of lateral segmental vein",
+"system": "venous",
+"fma": "FMA68945"
+},
+{
+"id": "FJ3035",
+"name": "Anterior part of lateral segmental vein",
+"system": "venous",
+"fma": "FMA68945"
+},
+{
+"id": "FJ3036",
+"name": "Anterior part of lateral segmental vein",
+"system": "venous",
+"fma": "FMA68945"
+},
+{
+"id": "FJ3037",
+"name": "Posterior part of lateral segmental vein",
+"system": "venous",
+"fma": "FMA68944"
+},
+{
+"id": "FJ3038",
+"name": "Posterior part of lateral segmental vein",
+"system": "venous",
+"fma": "FMA68944"
+},
+{
+"id": "FJ3039",
+"name": "Posterior part of lateral segmental vein",
+"system": "venous",
+"fma": "FMA68944"
+},
+{
+"id": "FJ3040",
+"name": "Right inferior pulmonary vein",
+"system": "venous",
+"fma": "FMA49911"
+},
+{
+"id": "FJ3041",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3042",
+"name": "Anterior part of right apical segmental vein",
+"system": "venous",
+"fma": "FMA68921"
+},
+{
+"id": "FJ3043",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3044",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3045",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3046",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3047",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3048",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3049",
+"name": "Right anterior basal segmental vein",
+"system": "venous",
+"fma": "FMA8673"
+},
+{
+"id": "FJ3050",
+"name": "Right superior segmental vein",
+"system": "venous",
+"fma": "FMA8670"
+},
+{
+"id": "FJ3051",
+"name": "Right superior segmental vein",
+"system": "venous",
+"fma": "FMA8670"
+},
+{
+"id": "FJ3052",
+"name": "Right superior segmental vein",
+"system": "venous",
+"fma": "FMA8670"
+},
+{
+"id": "FJ3053",
+"name": "Anterior part of right apical segmental vein",
+"system": "venous",
+"fma": "FMA68921"
+},
+{
+"id": "FJ3054",
+"name": "Right medial basal segmental vein",
+"system": "venous",
+"fma": "FMA9422"
+},
+{
+"id": "FJ3055",
+"name": "Right medial basal segmental vein",
+"system": "venous",
+"fma": "FMA9422"
+},
+{
+"id": "FJ3056",
+"name": "Right anterior basal segmental vein",
+"system": "venous",
+"fma": "FMA8673"
+},
+{
+"id": "FJ3057",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3058",
+"name": "Right posterior basal segmental vein",
+"system": "venous",
+"fma": "FMA9428"
+},
+{
+"id": "FJ3059",
+"name": "Right lateral basal segmental vein",
+"system": "venous",
+"fma": "FMA9425"
+},
+{
+"id": "FJ3060",
+"name": "Right lateral basal segmental vein",
+"system": "venous",
+"fma": "FMA9425"
+},
+{
+"id": "FJ3061",
+"name": "Right lateral basal segmental vein",
+"system": "venous",
+"fma": "FMA9425"
+},
+{
+"id": "FJ3062",
+"name": "Right lateral basal segmental vein",
+"system": "venous",
+"fma": "FMA9425"
+},
+{
+"id": "FJ3063",
+"name": "Right superior segmental vein",
+"system": "venous",
+"fma": "FMA8670"
+},
+{
+"id": "FJ3064",
+"name": "Apical part of right apical segmental vein",
+"system": "venous",
+"fma": "FMA8681"
+},
+{
+"id": "FJ3065",
+"name": "Right superior segmental vein",
+"system": "venous",
+"fma": "FMA8670"
+},
+{
+"id": "FJ3066",
+"name": "Right superior segmental vein",
+"system": "venous",
+"fma": "FMA8670"
+},
+{
+"id": "FJ3067",
+"name": "Apical part of right apical segmental vein",
+"system": "venous",
+"fma": "FMA8681"
+},
+{
+"id": "FJ3068",
+"name": "Apical part of right apical segmental vein",
+"system": "venous",
+"fma": "FMA8681"
+},
+{
+"id": "FJ3069",
+"name": "Right posterior segmental vein",
+"system": "venous",
+"fma": "FMA8663"
+},
+{
+"id": "FJ3070",
+"name": "Right posterior segmental vein",
+"system": "venous",
+"fma": "FMA8663"
+},
+{
+"id": "FJ3073",
+"name": "Anterior superior segmental branch of right portal vein",
+"system": "venous",
+"fma": "FMA15420"
+},
+{
+"id": "FJ3074",
+"name": "Anterior inferior segmental branch of right portal vein",
+"system": "venous",
+"fma": "FMA15421"
+},
+{
+"id": "FJ3075",
+"name": "Anterior inferior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70443"
+},
+{
+"id": "FJ3076",
+"name": "Anterior superior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70442"
+},
+{
+"id": "FJ3077",
+"name": "Caudate lobe branch of left hepatic artery",
+"system": "arterial",
+"fma": "FMA70455"
+},
+{
+"id": "FJ3078",
+"name": "Common hepatic artery",
+"system": "arterial",
+"fma": "FMA14771"
+},
+{
+"id": "FJ3081",
+"name": "Hepatic artery proper",
+"system": "arterial",
+"fma": "FMA14772"
+},
+{
+"id": "FJ3082",
+"name": "Pre-hepatic portal vein",
+"system": "venous",
+"fma": "FMA71904"
+},
+{
+"id": "FJ3083",
+"name": "Anterior inferior segmental tributary of middle hepatic vein",
+"system": "venous",
+"fma": "FMA15800"
+},
+{
+"id": "FJ3084",
+"name": "Medial inferior segmental tributary of middle hepatic vein",
+"system": "venous",
+"fma": "FMA15801"
+},
+{
+"id": "FJ3085",
+"name": "Medial inferior segmental tributary of middle hepatic vein",
+"system": "venous",
+"fma": "FMA15801"
+},
+{
+"id": "FJ3086",
+"name": "Anterior inferior segmental tributary of middle hepatic vein",
+"system": "venous",
+"fma": "FMA15800"
+},
+{
+"id": "FJ3091",
+"name": "Lateral superior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70452"
+},
+{
+"id": "FJ3092",
+"name": "Lateral inferior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70453"
+},
+{
+"id": "FJ3093",
+"name": "Lateral superior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70452"
+},
+{
+"id": "FJ3095",
+"name": "Trunk of left hepatic artery",
+"system": "arterial",
+"fma": "FMA70457"
+},
+{
+"id": "FJ3097",
+"name": "Lateral inferior segmental tributary of left hepatic vein",
+"system": "venous",
+"fma": "FMA15804"
+},
+{
+"id": "FJ3098",
+"name": "Lateral superior segmental tributary of left hepatic vein",
+"system": "venous",
+"fma": "FMA15803"
+},
+{
+"id": "FJ3099",
+"name": "Lateral inferior segmental tributary of left hepatic vein",
+"system": "venous",
+"fma": "FMA15804"
+},
+{
+"id": "FJ3100",
+"name": "Lateral inferior segmental tributary of left hepatic vein",
+"system": "venous",
+"fma": "FMA15804"
+},
+{
+"id": "FJ3101",
+"name": "Medial superior segmental tributary of left hepatic vein",
+"system": "venous",
+"fma": "FMA15802"
+},
+{
+"id": "FJ3102",
+"name": "Trunk of left portal vein",
+"system": "venous",
+"fma": "FMA82697"
+},
+{
+"id": "FJ3106",
+"name": "Medial inferior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70450"
+},
+{
+"id": "FJ3107",
+"name": "Medial superior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70449"
+},
+{
+"id": "FJ3111",
+"name": "Posterior inferior segmental branch of right portal vein",
+"system": "venous",
+"fma": "FMA15424"
+},
+{
+"id": "FJ3112",
+"name": "Posterior superior segmental branch of right portal vein",
+"system": "venous",
+"fma": "FMA15423"
+},
+{
+"id": "FJ3113",
+"name": "Posterior superior segmental branch of right portal vein",
+"system": "venous",
+"fma": "FMA15423"
+},
+{
+"id": "FJ3114",
+"name": "Posterior inferior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70446"
+},
+{
+"id": "FJ3115",
+"name": "Posterior superior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70445"
+},
+{
+"id": "FJ3116",
+"name": "Posterior superior segmental hepatic artery",
+"system": "arterial",
+"fma": "FMA70445"
+},
+{
+"id": "FJ3117",
+"name": "Trunk of right hepatic artery",
+"system": "arterial",
+"fma": "FMA70456"
+},
+{
+"id": "FJ3118",
+"name": "Posterior inferior segmental tributary of right hepatic vein",
+"system": "venous",
+"fma": "FMA15797"
+},
+{
+"id": "FJ3119",
+"name": "Posterior superior segmental tributary of right hepatic vein",
+"system": "venous",
+"fma": "FMA15796"
+},
+{
+"id": "FJ3120",
+"name": "Posterior inferior segmental tributary of right hepatic vein",
+"system": "venous",
+"fma": "FMA15797"
+},
+{
+"id": "FJ3121",
+"name": "Anterior superior segmental tributary of right hepatic vein",
+"system": "venous",
+"fma": "FMA15798"
+},
+{
+"id": "FJ3122",
+"name": "Trunk of right portal vein",
+"system": "venous",
+"fma": "FMA82695"
+},
+{
+"id": "FJ3124",
+"name": "Caudate lobe branch of left portal vein",
+"system": "venous",
+"fma": "FMA15425"
+},
+{
+"id": "FJ3125",
+"name": "Lateral inferior segmental branch of left portal vein",
+"system": "venous",
+"fma": "FMA15432"
+},
+{
+"id": "FJ3126",
+"name": "Lateral superior segmental branch of left portal vein",
+"system": "venous",
+"fma": "FMA15431"
+},
+{
+"id": "FJ3127",
+"name": "Medial superior segmental branch of left portal vein",
+"system": "venous",
+"fma": "FMA15428"
+},
+{
+"id": "FJ3128",
+"name": "Medial inferior segmental branch of left portal vein",
+"system": "venous",
+"fma": "FMA15429"
+},
+{
+"id": "FJ3399",
+"name": "Ascending branch of left colic artery",
+"system": "arterial",
+"fma": "FMA14828"
+},
+{
+"id": "FJ3400",
+"name": "Left colic vein",
+"system": "venous",
+"fma": "FMA15394"
+},
+{
+"id": "FJ3401",
+"name": "Anterior inferior pancreaticoduodenal artery",
+"system": "arterial",
+"fma": "FMA70479"
+},
+{
+"id": "FJ3406",
+"name": "Anterior cecal artery",
+"system": "arterial",
+"fma": "FMA14816"
+},
+{
+"id": "FJ3409",
+"name": "Anterior superior pancreaticoduodenal artery",
+"system": "arterial",
+"fma": "FMA14782"
+},
+{
+"id": "FJ3410",
+"name": "Appendicular artery",
+"system": "arterial",
+"fma": "FMA14818"
+},
+{
+"id": "FJ3411",
+"name": "Arch of aorta",
+"system": "arterial",
+"fma": "FMA3768"
+},
+{
+"id": "FJ3413",
+"name": "Ascending aorta",
+"system": "arterial",
+"fma": "FMA3736"
+},
+{
+"id": "FJ3414",
+"name": "Ascending branch of inferior branch of ileocolic artery",
+"system": "arterial",
+"fma": "FMA14820"
+},
+{
+"id": "FJ3415",
+"name": "Ileocolic vein",
+"system": "venous",
+"fma": "FMA15408"
+},
+{
+"id": "FJ3416",
+"name": "Azygos vein",
+"system": "venous",
+"fma": "FMA4838"
+},
+{
+"id": "FJ3417",
+"name": "Brachiocephalic artery",
+"system": "arterial",
+"fma": "FMA3932"
+},
+{
+"id": "FJ3418",
+"name": "Bronchial branch of arch of aorta",
+"system": "arterial",
+"fma": "FMA14177"
+},
+{
+"id": "FJ3419",
+"name": "Caudal pancreatic artery",
+"system": "arterial",
+"fma": "FMA14793"
+},
+{
+"id": "FJ3420",
+"name": "Splenic artery",
+"system": "arterial",
+"fma": "FMA14773"
+},
+{
+"id": "FJ3421",
+"name": "Celiac trunk",
+"system": "arterial",
+"fma": "FMA14812"
+},
+{
+"id": "FJ3426",
+"name": "Left superficial dorsal vein of penis",
+"system": "venous",
+"fma": "FMA21386"
+},
+{
+"id": "FJ3427",
+"name": "Descending aorta",
+"system": "arterial",
+"fma": "FMA3784"
+},
+{
+"id": "FJ3428",
+"name": "Descending branch of left colic artery",
+"system": "arterial",
+"fma": "FMA14829"
+},
+{
+"id": "FJ3429",
+"name": "Left colic vein",
+"system": "venous",
+"fma": "FMA15394"
+},
+{
+"id": "FJ3430",
+"name": "Dorsal pancreatic artery",
+"system": "arterial",
+"fma": "FMA14787"
+},
+{
+"id": "FJ3431",
+"name": "Set of oesophageal branches of thoracic aorta",
+"system": "arterial",
+"fma": "FMA71537"
+},
+{
+"id": "FJ3432",
+"name": "Trunk of gastroduodenal artery",
+"system": "arterial",
+"fma": "FMA76574"
+},
+{
+"id": "FJ3433",
+"name": "Great pancreatic artery",
+"system": "arterial",
+"fma": "FMA14792"
+},
+{
+"id": "FJ3434",
+"name": "Hemiazygos vein",
+"system": "venous",
+"fma": "FMA4944"
+},
+{
+"id": "FJ3437",
+"name": "Ileal artery",
+"system": "arterial",
+"fma": "FMA14809"
+},
+{
+"id": "FJ3438",
+"name": "Ileal vein",
+"system": "venous",
+"fma": "FMA15405"
+},
+{
+"id": "FJ3439",
+"name": "Ileocolic artery",
+"system": "arterial",
+"fma": "FMA14815"
+},
+{
+"id": "FJ3440",
+"name": "Ileocolic vein",
+"system": "venous",
+"fma": "FMA15408"
+},
+{
+"id": "FJ3441",
+"name": "Inferior vena cava",
+"system": "venous",
+"fma": "FMA10951"
+},
+{
+"id": "FJ3442",
+"name": "Inferior mesenteric artery",
+"system": "arterial",
+"fma": "FMA14750"
+},
+{
+"id": "FJ3443",
+"name": "Inferior mesenteric vein",
+"system": "venous",
+"fma": "FMA15391"
+},
+{
+"id": "FJ3444",
+"name": "Inferior pancreatic artery",
+"system": "arterial",
+"fma": "FMA14790"
+},
+{
+"id": "FJ3446",
+"name": "Inferior pancreaticoduodenal artery",
+"system": "arterial",
+"fma": "FMA14805"
+},
+{
+"id": "FJ3447",
+"name": "Inferior phrenic vein",
+"system": "venous",
+"fma": "FMA68068"
+},
+{
+"id": "FJ3448",
+"name": "Inferior phrenic vein",
+"system": "venous",
+"fma": "FMA68068"
+},
+{
+"id": "FJ3449",
+"name": "Inferior phrenic vein",
+"system": "venous",
+"fma": "FMA68068"
+},
+{
+"id": "FJ3450",
+"name": "Inferior phrenic vein",
+"system": "venous",
+"fma": "FMA68068"
+},
+{
+"id": "FJ3451",
+"name": "Inferior phrenic vein",
+"system": "venous",
+"fma": "FMA68068"
+},
+{
+"id": "FJ3452",
+"name": "Inferior phrenic vein",
+"system": "venous",
+"fma": "FMA68068"
+},
+{
+"id": "FJ3458",
+"name": "Anterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70487"
+},
+{
+"id": "FJ3459",
+"name": "Anterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70487"
+},
+{
+"id": "FJ3460",
+"name": "Anterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70487"
+},
+{
+"id": "FJ3461",
+"name": "Anterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70487"
+},
+{
+"id": "FJ3462",
+"name": "Anterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70487"
+},
+{
+"id": "FJ3463",
+"name": "Anterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70487"
+},
+{
+"id": "FJ3464",
+"name": "Left common iliac artery",
+"system": "arterial",
+"fma": "FMA14766"
+},
+{
+"id": "FJ3465",
+"name": "Left common iliac vein",
+"system": "venous",
+"fma": "FMA21388"
+},
+{
+"id": "FJ3466",
+"name": "Left external iliac artery",
+"system": "arterial",
+"fma": "FMA18807"
+},
+{
+"id": "FJ3467",
+"name": "Left inferior suprarenal artery",
+"system": "arterial",
+"fma": "FMA69266"
+},
+{
+"id": "FJ3468",
+"name": "Left internal iliac artery",
+"system": "arterial",
+"fma": "FMA18810"
+},
+{
+"id": "FJ3469",
+"name": "Left internal iliac vein",
+"system": "venous",
+"fma": "FMA18888"
+},
+{
+"id": "FJ3470",
+"name": "Left internal iliac vein",
+"system": "venous",
+"fma": "FMA18888"
+},
+{
+"id": "FJ3471",
+"name": "Left internal iliac vein",
+"system": "venous",
+"fma": "FMA18888"
+},
+{
+"id": "FJ3472",
+"name": "Left middle suprarenal artery",
+"system": "arterial",
+"fma": "FMA14756"
+},
+{
+"id": "FJ3473",
+"name": "Posterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70490"
+},
+{
+"id": "FJ3474",
+"name": "Posterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70490"
+},
+{
+"id": "FJ3475",
+"name": "Posterior division of left renal artery",
+"system": "arterial",
+"fma": "FMA70490"
+},
+{
+"id": "FJ3476",
+"name": "Trunk of left renal artery",
+"system": "arterial",
+"fma": "FMA66364"
+},
+{
+"id": "FJ3477",
+"name": "Left renal vein",
+"system": "venous",
+"fma": "FMA14336"
+},
+{
+"id": "FJ3478",
+"name": "Left renal vein",
+"system": "venous",
+"fma": "FMA14336"
+},
+{
+"id": "FJ3479",
+"name": "Left subclavian artery",
+"system": "arterial",
+"fma": "FMA4694"
+},
+{
+"id": "FJ3480",
+"name": "Left suprarenal vein",
+"system": "venous",
+"fma": "FMA14349"
+},
+{
+"id": "FJ3481",
+"name": "Ureteric segment of left renal artery",
+"system": "arterial",
+"fma": "FMA70493"
+},
+{
+"id": "FJ3482",
+"name": "Left brachiocephalic vein",
+"system": "venous",
+"fma": "FMA4761"
+},
+{
+"id": "FJ3483",
+"name": "Left common carotid artery",
+"system": "arterial",
+"fma": "FMA4058"
+},
+{
+"id": "FJ3484",
+"name": "Left external iliac vein",
+"system": "venous",
+"fma": "FMA18886"
+},
+{
+"id": "FJ3485",
+"name": "Left internal jugular vein",
+"system": "venous",
+"fma": "FMA4762"
+},
+{
+"id": "FJ3486",
+"name": "Left subclavian vein",
+"system": "venous",
+"fma": "FMA4763"
+},
+{
+"id": "FJ3493",
+"name": "Left ascending lumbar vein",
+"system": "venous",
+"fma": "FMA4950"
+},
+{
+"id": "FJ3494",
+"name": "Left colic artery",
+"system": "arterial",
+"fma": "FMA14826"
+},
+{
+"id": "FJ3495",
+"name": "Left colic vein",
+"system": "venous",
+"fma": "FMA15394"
+},
+{
+"id": "FJ3496",
+"name": "Left dorsal artery of penis",
+"system": "arterial",
+"fma": "FMA20819"
+},
+{
+"id": "FJ3497",
+"name": "Left dorsal artery of penis",
+"system": "arterial",
+"fma": "FMA20819"
+},
+{
+"id": "FJ3499",
+"name": "Left gastric artery",
+"system": "arterial",
+"fma": "FMA14768"
+},
+{
+"id": "FJ3500",
+"name": "Left gastric vein",
+"system": "venous",
+"fma": "FMA15399"
+},
+{
+"id": "FJ3501",
+"name": "Left gastro-epiploic artery",
+"system": "arterial",
+"fma": "FMA14796"
+},
+{
+"id": "FJ3502",
+"name": "Left gastroepiploic vein",
+"system": "venous",
+"fma": "FMA15390"
+},
+{
+"id": "FJ3510",
+"name": "Left iliolumbar vein",
+"system": "venous",
+"fma": "FMA18904"
+},
+{
+"id": "FJ3511",
+"name": "Left inferior epigastric artery",
+"system": "arterial",
+"fma": "FMA20689"
+},
+{
+"id": "FJ3512",
+"name": "Left inferior epigastric vein",
+"system": "venous",
+"fma": "FMA21164"
+},
+{
+"id": "FJ3513",
+"name": "Left inferior gluteal vein",
+"system": "venous",
+"fma": "FMA18913"
+},
+{
+"id": "FJ3514",
+"name": "Left inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14747"
+},
+{
+"id": "FJ3515",
+"name": "Left inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14747"
+},
+{
+"id": "FJ3516",
+"name": "Left inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14747"
+},
+{
+"id": "FJ3517",
+"name": "Left inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14747"
+},
+{
+"id": "FJ3518",
+"name": "Left inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14747"
+},
+{
+"id": "FJ3519",
+"name": "Left inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14747"
+},
+{
+"id": "FJ3520",
+"name": "Left inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14747"
+},
+{
+"id": "FJ3522",
+"name": "Left external iliac vein",
+"system": "venous",
+"fma": "FMA18886"
+},
+{
+"id": "FJ3523",
+"name": "Left external iliac vein",
+"system": "venous",
+"fma": "FMA18886"
+},
+{
+"id": "FJ3524",
+"name": "Left external iliac vein",
+"system": "venous",
+"fma": "FMA18886"
+},
+{
+"id": "FJ3525",
+"name": "Left internal pudendal vein",
+"system": "venous",
+"fma": "FMA18919"
+},
+{
+"id": "FJ3526",
+"name": "Left lateral sacral vein",
+"system": "venous",
+"fma": "FMA18907"
+},
+{
+"id": "FJ3527",
+"name": "Left obturator vein",
+"system": "venous",
+"fma": "FMA18916"
+},
+{
+"id": "FJ3529",
+"name": "Left superficial epigastric artery",
+"system": "arterial",
+"fma": "FMA20736"
+},
+{
+"id": "FJ3530",
+"name": "Left superior epigastric vein",
+"system": "venous",
+"fma": "FMA4785"
+},
+{
+"id": "FJ3531",
+"name": "Left superior gluteal vein",
+"system": "venous",
+"fma": "FMA18910"
+},
+{
+"id": "FJ3532",
+"name": "Left testicular artery",
+"system": "arterial",
+"fma": "FMA14760"
+},
+{
+"id": "FJ3533",
+"name": "Left testicular vein",
+"system": "venous",
+"fma": "FMA14345"
+},
+{
+"id": "FJ3534",
+"name": "Marginal artery of colon",
+"system": "arterial",
+"fma": "FMA14831"
+},
+{
+"id": "FJ3541",
+"name": "Median sacral vein",
+"system": "venous",
+"fma": "FMA77168"
+},
+{
+"id": "FJ3542",
+"name": "Middle colic artery",
+"system": "arterial",
+"fma": "FMA14810"
+},
+{
+"id": "FJ3543",
+"name": "Middle colic vein",
+"system": "venous",
+"fma": "FMA15406"
+},
+{
+"id": "FJ3544",
+"name": "Splenic artery",
+"system": "arterial",
+"fma": "FMA14773"
+},
+{
+"id": "FJ3545",
+"name": "Pancreaticoduodenal vein",
+"system": "venous",
+"fma": "FMA15398"
+},
+{
+"id": "FJ3546",
+"name": "Posterior inferior pancreaticoduodenal artery",
+"system": "arterial",
+"fma": "FMA70480"
+},
+{
+"id": "FJ3553",
+"name": "Posterior cecal artery",
+"system": "arterial",
+"fma": "FMA14817"
+},
+{
+"id": "FJ3557",
+"name": "Posterior superior pancreaticoduodenal artery",
+"system": "arterial",
+"fma": "FMA14784"
+},
+{
+"id": "FJ3558",
+"name": "Anterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70486"
+},
+{
+"id": "FJ3559",
+"name": "Anterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70486"
+},
+{
+"id": "FJ3560",
+"name": "Anterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70486"
+},
+{
+"id": "FJ3561",
+"name": "Anterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70486"
+},
+{
+"id": "FJ3562",
+"name": "Anterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70486"
+},
+{
+"id": "FJ3563",
+"name": "Anterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70486"
+},
+{
+"id": "FJ3564",
+"name": "Right common carotid artery",
+"system": "arterial",
+"fma": "FMA3941"
+},
+{
+"id": "FJ3565",
+"name": "Right common iliac artery",
+"system": "arterial",
+"fma": "FMA14765"
+},
+{
+"id": "FJ3566",
+"name": "Right common iliac vein",
+"system": "venous",
+"fma": "FMA21387"
+},
+{
+"id": "FJ3567",
+"name": "Right external iliac artery",
+"system": "arterial",
+"fma": "FMA18806"
+},
+{
+"id": "FJ3568",
+"name": "Right external iliac vein",
+"system": "venous",
+"fma": "FMA18885"
+},
+{
+"id": "FJ3569",
+"name": "Right internal iliac artery",
+"system": "arterial",
+"fma": "FMA18809"
+},
+{
+"id": "FJ3570",
+"name": "Right internal iliac vein",
+"system": "venous",
+"fma": "FMA18887"
+},
+{
+"id": "FJ3571",
+"name": "Right internal iliac vein",
+"system": "venous",
+"fma": "FMA18887"
+},
+{
+"id": "FJ3572",
+"name": "Right internal iliac vein",
+"system": "venous",
+"fma": "FMA18887"
+},
+{
+"id": "FJ3573",
+"name": "Posterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70489"
+},
+{
+"id": "FJ3574",
+"name": "Posterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70489"
+},
+{
+"id": "FJ3575",
+"name": "Posterior division of right renal artery",
+"system": "arterial",
+"fma": "FMA70489"
+},
+{
+"id": "FJ3576",
+"name": "Trunk of right renal artery",
+"system": "arterial",
+"fma": "FMA66363"
+},
+{
+"id": "FJ3577",
+"name": "Right renal vein",
+"system": "venous",
+"fma": "FMA14335"
+},
+{
+"id": "FJ3578",
+"name": "Right renal vein",
+"system": "venous",
+"fma": "FMA14335"
+},
+{
+"id": "FJ3579",
+"name": "Right subclavian artery",
+"system": "arterial",
+"fma": "FMA3953"
+},
+{
+"id": "FJ3580",
+"name": "Right suprarenal vein",
+"system": "venous",
+"fma": "FMA14343"
+},
+{
+"id": "FJ3581",
+"name": "Ureteric segment of right renal artery",
+"system": "arterial",
+"fma": "FMA70492"
+},
+{
+"id": "FJ3582",
+"name": "Ureteric segment of right renal artery",
+"system": "arterial",
+"fma": "FMA70492"
+},
+{
+"id": "FJ3583",
+"name": "Right brachiocephalic vein",
+"system": "venous",
+"fma": "FMA4751"
+},
+{
+"id": "FJ3584",
+"name": "Right inferior suprarenal artery",
+"system": "arterial",
+"fma": "FMA69265"
+},
+{
+"id": "FJ3585",
+"name": "Right internal jugular vein",
+"system": "venous",
+"fma": "FMA4754"
+},
+{
+"id": "FJ3586",
+"name": "Right middle suprarenal artery",
+"system": "arterial",
+"fma": "FMA14755"
+},
+{
+"id": "FJ3587",
+"name": "Right subclavian vein",
+"system": "venous",
+"fma": "FMA4755"
+},
+{
+"id": "FJ3589",
+"name": "Right ascending lumbar vein",
+"system": "venous",
+"fma": "FMA4843"
+},
+{
+"id": "FJ3590",
+"name": "Right colic artery",
+"system": "arterial",
+"fma": "FMA14811"
+},
+{
+"id": "FJ3591",
+"name": "Right colic vein",
+"system": "venous",
+"fma": "FMA15407"
+},
+{
+"id": "FJ3592",
+"name": "Right dorsal artery of penis",
+"system": "arterial",
+"fma": "FMA20818"
+},
+{
+"id": "FJ3593",
+"name": "Right dorsal artery of penis",
+"system": "arterial",
+"fma": "FMA20818"
+},
+{
+"id": "FJ3594",
+"name": "Right gastric artery",
+"system": "arterial",
+"fma": "FMA14776"
+},
+{
+"id": "FJ3595",
+"name": "Right gastric vein",
+"system": "venous",
+"fma": "FMA15400"
+},
+{
+"id": "FJ3596",
+"name": "Right gastro-epiploic artery",
+"system": "arterial",
+"fma": "FMA14781"
+},
+{
+"id": "FJ3597",
+"name": "Right gastroepiploic vein",
+"system": "venous",
+"fma": "FMA15397"
+},
+{
+"id": "FJ3603",
+"name": "Right iliolumbar vein",
+"system": "venous",
+"fma": "FMA18903"
+},
+{
+"id": "FJ3604",
+"name": "Right inferior epigastric artery",
+"system": "arterial",
+"fma": "FMA20688"
+},
+{
+"id": "FJ3605",
+"name": "Right inferior epigastric vein",
+"system": "venous",
+"fma": "FMA21163"
+},
+{
+"id": "FJ3606",
+"name": "Right inferior gluteal vein",
+"system": "venous",
+"fma": "FMA18912"
+},
+{
+"id": "FJ3607",
+"name": "Right internal iliac vein",
+"system": "venous",
+"fma": "FMA18887"
+},
+{
+"id": "FJ3608",
+"name": "Right internal iliac vein",
+"system": "venous",
+"fma": "FMA18887"
+},
+{
+"id": "FJ3609",
+"name": "Right internal iliac vein",
+"system": "venous",
+"fma": "FMA18887"
+},
+{
+"id": "FJ3610",
+"name": "Right internal pudendal vein",
+"system": "venous",
+"fma": "FMA18918"
+},
+{
+"id": "FJ3611",
+"name": "Right lateral sacral vein",
+"system": "venous",
+"fma": "FMA18906"
+},
+{
+"id": "FJ3612",
+"name": "Right obturator vein",
+"system": "venous",
+"fma": "FMA18915"
+},
+{
+"id": "FJ3614",
+"name": "Right superficial epigastric artery",
+"system": "arterial",
+"fma": "FMA20735"
+},
+{
+"id": "FJ3615",
+"name": "Right superior epigastric vein",
+"system": "venous",
+"fma": "FMA4771"
+},
+{
+"id": "FJ3616",
+"name": "Right superior gluteal vein",
+"system": "venous",
+"fma": "FMA18909"
+},
+{
+"id": "FJ3617",
+"name": "Right testicular artery",
+"system": "arterial",
+"fma": "FMA14759"
+},
+{
+"id": "FJ3618",
+"name": "Right testicular vein",
+"system": "venous",
+"fma": "FMA14341"
+},
+{
+"id": "FJ3619",
+"name": "Right inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14746"
+},
+{
+"id": "FJ3620",
+"name": "Right inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14746"
+},
+{
+"id": "FJ3621",
+"name": "Right inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14746"
+},
+{
+"id": "FJ3622",
+"name": "Right inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14746"
+},
+{
+"id": "FJ3623",
+"name": "Right inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14746"
+},
+{
+"id": "FJ3624",
+"name": "Right inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14746"
+},
+{
+"id": "FJ3625",
+"name": "Right inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14746"
+},
+{
+"id": "FJ3626",
+"name": "Right inferior phrenic artery",
+"system": "arterial",
+"fma": "FMA14746"
+},
+{
+"id": "FJ3631",
+"name": "Lumbar vein",
+"system": "venous",
+"fma": "FMA15370"
+},
+{
+"id": "FJ3632",
+"name": "Lumbar artery",
+"system": "arterial",
+"fma": "FMA14735"
+},
+{
+"id": "FJ3635",
+"name": "Lumbar vein",
+"system": "venous",
+"fma": "FMA15370"
+},
+{
+"id": "FJ3636",
+"name": "Lumbar artery",
+"system": "arterial",
+"fma": "FMA14735"
+},
+{
+"id": "FJ3637",
+"name": "Right superficial dorsal vein of penis",
+"system": "venous",
+"fma": "FMA21385"
+},
+{
+"id": "FJ3638",
+"name": "Sigmoid artery",
+"system": "arterial",
+"fma": "FMA14830"
+},
+{
+"id": "FJ3639",
+"name": "Sigmoid vein",
+"system": "venous",
+"fma": "FMA15395"
+},
+{
+"id": "FJ3640",
+"name": "Splenic artery",
+"system": "arterial",
+"fma": "FMA14773"
+},
+{
+"id": "FJ3641",
+"name": "Splenic vein",
+"system": "venous",
+"fma": "FMA14331"
+},
+{
+"id": "FJ3644",
+"name": "Trunk of superior mesenteric artery",
+"system": "arterial",
+"fma": "FMA66358"
+},
+{
+"id": "FJ3645",
+"name": "Superior vena cava",
+"system": "venous",
+"fma": "FMA4720"
+},
+{
+"id": "FJ3646",
+"name": "Pancreaticoduodenal vein",
+"system": "venous",
+"fma": "FMA15398"
+},
+{
+"id": "FJ3647",
+"name": "Superior mesenteric vein",
+"system": "venous",
+"fma": "FMA14332"
+},
+{
+"id": "FJ3648",
+"name": "Superior phrenic vein",
+"system": "venous",
+"fma": "FMA78121"
+},
+{
+"id": "FJ3649",
+"name": "Superior phrenic vein",
+"system": "venous",
+"fma": "FMA78121"
+},
+{
+"id": "FJ3650",
+"name": "Superior phrenic vein",
+"system": "venous",
+"fma": "FMA78121"
+},
+{
+"id": "FJ3651",
+"name": "Superior phrenic vein",
+"system": "venous",
+"fma": "FMA78121"
+},
+{
+"id": "FJ3652",
+"name": "Superior phrenic vein",
+"system": "venous",
+"fma": "FMA78121"
+},
+{
+"id": "FJ3653",
+"name": "Superior phrenic vein",
+"system": "venous",
+"fma": "FMA78121"
+},
+{
+"id": "FJ3654",
+"name": "Superior phrenic vein",
+"system": "venous",
+"fma": "FMA78121"
+},
+{
+"id": "FJ3655",
+"name": "Pancreaticoduodenal vein",
+"system": "venous",
+"fma": "FMA15398"
+},
+{
+"id": "FJ3656",
+"name": "Superior rectal artery",
+"system": "arterial",
+"fma": "FMA14832"
+},
+{
+"id": "FJ3657",
+"name": "Superior rectal vein",
+"system": "venous",
+"fma": "FMA15393"
+},
+{
+"id": "FJ3658",
+"name": "Ascending lumbar vein",
+"system": "venous",
+"fma": "FMA12858"
+},
+{
+"id": "FJ3659",
+"name": "Inferior vena cava",
+"system": "venous",
+"fma": "FMA10951"
+}
+]
+}
