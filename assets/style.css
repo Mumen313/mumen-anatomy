@@ -1016,6 +1016,8 @@ header.site .prayer-top .wrap{min-height:0;justify-content:flex-end;padding-top:
 
 /* ---------- Arterial Tree ---------- */
 .ar{--ar:#d8332c;--ar-soft:rgba(216,51,44,.1)}
+.ar.ar-vein{--ar:#3d6fd6;--ar-soft:rgba(61,111,214,.1)}
+.ar.ar-nerve{--ar:#b88a00;--ar-soft:rgba(224,177,0,.13)}
 .ar-levels{display:flex;gap:4px;align-items:center;font-size:.85rem;color:var(--muted)}
 .ar-levels button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
 .ar-levels button.on{background:var(--ar);border-color:var(--ar);color:#fff;font-weight:700}

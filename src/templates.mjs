@@ -339,6 +339,8 @@ export function notFoundPage({ site }) {
 
 const GAME_ICONS = {
   'clip-test-coach': `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" class="ln"/><path d="M32 34V18M32 34l10 8" class="ln"/><circle cx="32" cy="34" r="4" class="hl"/><path d="M26 6h12" class="ln"/></svg>`,
+  'venous-tree': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M56 32H44M44 32c-8 0-8-16-16-16h-6M44 32c-8 0-8 16-16 16h-6M22 16c-6 0-6-8-12-8M22 16c-6 0-6 6-12 6M22 48c-6 0-6-6-12-6M22 48c-6 0-6 8-12 8" class="ln"/><circle cx="52" cy="32" r="6" class="hl"/></svg>`,
+  'nerve-tree': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h10M10 26h10M10 38h10M20 14c8 0 8 12 16 12M20 38c8 0 8-12 16-12M20 26h16M36 26c8 0 8-10 18-10M36 26h18M36 26c8 0 8 12 18 12M36 26c6 0 6 22 18 22" class="ln"/><circle cx="36" cy="26" r="5" class="hl"/></svg>`,
   'arterial-tree': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32h12M20 32c8 0 8-16 16-16h6M20 32c8 0 8 16 16 16h6M42 16c6 0 6-8 12-8M42 16c6 0 6 6 12 6M42 48c6 0 6-6 12-6M42 48c6 0 6 8 12 8" class="ln"/><circle cx="12" cy="32" r="6" class="hl"/></svg>`,
   'cranial-nerves': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16h48M8 32h48M8 48h48" class="ln"/><rect x="27" y="10" width="10" height="44" rx="5" class="hl"/><circle cx="14" cy="16" r="4"/><circle cx="14" cy="32" r="4"/><circle cx="14" cy="48" r="4"/></svg>`,
   'learn-the-plexus': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h14l10 10h12M6 26h14l10-2M6 38h14l10 6h12M6 50h14l10-6M42 24l14-8M42 24l14 6M42 44l14-4M42 44l14 10" class="ln"/><circle cx="30" cy="24" r="5" class="hl"/><circle cx="30" cy="44" r="4"/></svg>`,
@@ -352,7 +354,7 @@ function gameShellTop(title, eyebrow, lede) {
   return `<div class="g-head"><a class="g-back" href="__BASE__games/">‹ All games</a><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="lede">${lede}</p></div>`;
 }
 
-export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null, arteries = null }) {
+export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null, arteries = null, veins = null, nerves = null }) {
   const terms = decks.reduce((n, d) => n + d.items.length, 0);
   const pins = plates.reduce((n, p) => n + p.pins.length, 0);
   const card = (id, title, text, meta, tag, ids) => `
@@ -370,6 +372,8 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
 <p class="lede">Short rounds, instant feedback, best scores saved in your browser. Pick a game.</p>
 <div class="g-cards">
   ${arteries ? card('arterial-tree', 'Arterial Tree', 'Draw the arteries of the whole body step by step – from the heart to the terminal branches, always in the same order. After every branch: what it supplies and why it matters. Watch, trace, recall, draw from memory – with spaced reviews.', `${arteries.chapters.length} trees · from the aorta to the toes`, 'New · draw from memory', ['arteries']) : ''}
+  ${veins ? card('venous-tree', 'Venous Tree', 'Every vein of the body as a drainage tree that ends in the right atrium – heart, neck, brain sinuses, arm, azygos, IVC, portal system, pelvis and leg. Learn what each vein drains and why it matters, then draw it from memory.', `${veins.chapters.length} trees · back to the heart`, 'New · draw from memory', ['veins']) : ''}
+  ${nerves ? card('nerve-tree', 'Nerve Tree', 'Cervical, brachial, lumbar and sacral plexus, the big nerves of arm and leg and CN V, VII and X – from the roots to the terminal branches, with the muscles, the skin and the classic injuries.', `${nerves.chapters.length} trees · roots to terminal branches`, 'New · draw from memory', ['nerves']) : ''}
   ${clipcoach ? card('clip-test-coach', 'Clip Test Coach', 'Are you ready for the practical test? One step-by-step path through every structure that can be clipped – atlas paintings, real cadaver photos, schematics and spaces – with Latin spelling, a real 60-second simulation and your readiness score.', `${clipcoach.items.length} structures · ${clipcoach.regions.length} regions`, 'New · readiness & 60 s simulation', ['cliptest-sim']) : ''}
   ${cranial ? card('cranial-nerves', 'Cranial Nerve Metro', 'Every cranial nerve is a metro line – from the brainstem through its foramen to its target. Ride the lines, solve clinical cases and keep the facts with spaced repetition.', `12 nerves · ${cranial.interchanges.length} foramina & stations · ${cranial.cases.length} cases`, 'New · map, clinic & quiz', ['cranial-clinic', 'cranial-quick']) : ''}
   ${plexus.length ? card('learn-the-plexus', 'Learn the Plexus', `Large interactive schematics of the ${plexus.map((p) => p.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}: tap a nerve to see its roots, pathway and muscles – then find the hidden label.`, `${plexus.length} plexus${plexus.length > 1 ? 'es' : ''} · ${plexus.reduce((n, p) => n + p.structures.length, 0)} structures`, 'New · schematic & quiz', plexus.flatMap((p) => [1, 2, 3, 0].map((l) => `plexus-${p.slug}-${l}`))) : ''}
@@ -666,21 +670,21 @@ ${gameShellTop('Cranial Nerve Metro', 'Games · cranial nerves', 'Every cranial 
 <script src="__BASE__assets/cranial.js" defer></script>`;
 }
 
-export function arteriesPage({ site, data }) {
-  const n = (function count(x) { return 1 + (x.kids || []).reduce((a, k) => a + count(k), 0); });
-  const total = data.chapters.reduce((a, c) => a + n(c.root), 0);
+const cntTree = (x) => 1 + (x.kids || []).reduce((a, k) => a + cntTree(k), 0);
+function treeGamePage({ site, data, title, eyebrow, lede, cfg = {}, theme = '', routeBtn, quizBtn, credit }) {
+  const payload = { ...data, cfg };
   return `
-${gameShellTop('Arterial Tree', 'Games · arteries', `Draw the arteries of the whole body step by step – from the left ventricle to the terminal branches, always in the same order. After every branch you learn what it supplies and why it matters. Watch it grow, trace it, recall it, then draw it from memory: ${data.chapters.length} trees, ${total} arteries.`)}
-<div class="ar" id="ar" data-base="__BASE__">
+${gameShellTop(title, eyebrow, lede)}
+<div class="ar${theme ? ' ar-' + theme : ''}" id="ar" data-base="__BASE__">
   <div class="px-top">
     <div class="px-modes" role="group" aria-label="Mode">
       <button type="button" data-mode="learn" class="on">👀 Watch it grow</button>
       <button type="button" data-mode="draw">✏️ Draw it</button>
-      <button type="button" data-mode="path">🧭 Route from the heart</button>
-      <button type="button" data-mode="supply">🩺 What does it supply?</button>
+      <button type="button" data-mode="path">${routeBtn}</button>
+      <button type="button" data-mode="supply">${quizBtn}</button>
       <button type="button" id="arSound" class="px-sound" aria-label="Sound on or off">🔊</button>
     </div>
-    <div class="ar-levels" role="group" aria-label="How much detail"><span>Detail:</span><button type="button" data-level="1" title="Only what every doctor must know">Core</button><button type="button" data-level="2" title="Core + usual exam branches">Exam</button><button type="button" data-level="3" title="Every branch">Complete</button></div>
+    <div class="ar-levels" role="group" aria-label="How much detail"><span>Detail:</span><button type="button" data-level="1" title="Only what every doctor must know">Core</button><button type="button" data-level="2" title="Core + usual exam branches">Exam</button><button type="button" data-level="3" title="Everything in the game">Complete</button></div>
   </div>
   <div class="ar-layout">
     <nav class="ar-chapters" aria-label="Trees"><div class="ar-overall" id="arOverall"></div><div id="arChapters"></div></nav>
@@ -690,11 +694,37 @@ ${gameShellTop('Arterial Tree', 'Games · arteries', `Draw the arteries of the w
       <div class="ar-bottom"><section class="ar-panel" id="arPanel" aria-live="polite"></section><section class="ar-info" id="arInfo"></section></div>
     </div>
   </div>
-  <p class="px-credit">Trees, texts and memory hooks: Mumen Anatomy (Latin after the Terminologia Anatomica; common variants exist – learn the textbook pattern first). Progress and review dates are saved only in this browser.</p>
+  <p class="px-credit">${credit} Progress and review dates are saved only in this browser.</p>
 </div>
-<script type="application/json" id="arData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="arData">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/arteries.js?v=${site.v || ''}" defer></script>`;
+}
+
+export function arteriesPage({ site, data }) {
+  const total = data.chapters.reduce((a, c) => a + cntTree(c.root), 0);
+  return treeGamePage({ site, data, title: 'Arterial Tree', eyebrow: 'Games · arteries',
+    lede: `Draw the arteries of the whole body step by step – from the left ventricle to the terminal branches, always in the same order. After every branch you learn what it supplies and why it matters. Watch it grow, trace it, recall it, then draw it from memory: ${data.chapters.length} trees, ${total} arteries.`,
+    routeBtn: '🧭 Route from the heart', quizBtn: '🩺 What does it supply?',
+    credit: 'Trees, texts and memory hooks: Mumen Anatomy (Latin after the Terminologia Anatomica; common variants exist – learn the textbook pattern first).' });
+}
+
+export function veinsPage({ site, data }) {
+  const total = data.chapters.reduce((a, c) => a + cntTree(c.root), 0);
+  return treeGamePage({ site, data, title: 'Venous Tree', eyebrow: 'Games · veins', theme: 'vein',
+    lede: `Learn the veins of the whole body as drainage trees – every tree ends at the right atrium. Build each one from the big trunk out to the small tributaries, and for every vein learn what it drains and why it matters (varices, thrombosis, central lines, portosystemic anastomoses). ${data.chapters.length} trees, ${total} veins.`,
+    routeBtn: '🧭 Back to the heart', quizBtn: '🩺 What does it drain?',
+    cfg: { key: 'ma-veins', title: 'Venous tree', noun: 'vein', sup: 'Drains', from: 'Drains into', kids: 'Tributaries', ask: 'Which vein drains …', example: 'V. facialis', up: true },
+    credit: 'Trees, texts and memory hooks: Mumen Anatomy (Latin after the Terminologia Anatomica; veins vary much more than arteries – learn the textbook pattern first). Read every line as blood flowing towards the heart.' });
+}
+
+export function nervesPage({ site, data }) {
+  const total = data.chapters.reduce((a, c) => a + cntTree(c.root), 0);
+  return treeGamePage({ site, data, title: 'Nerve Tree', eyebrow: 'Games · nerves', theme: 'nerve',
+    lede: `Draw the plexuses and the big cranial nerves step by step – from the roots to the terminal branches, always in the same order. For every branch: which muscles it moves, which skin it feels and what happens when it is injured. ${data.chapters.length} trees, ${total} nerves and branches.`,
+    routeBtn: '🧭 Route from the root', quizBtn: '🩺 What does it supply?',
+    cfg: { key: 'ma-nerves', title: 'Nerve tree', noun: 'nerve', sup: 'Supplies', from: 'Comes from', kids: 'Branches', ask: 'Which nerve supplies …', example: 'N. ulnaris' },
+    credit: 'Trees, texts and memory hooks: Mumen Anatomy (Latin after the Terminologia Anatomica; segment numbers are the usual textbook values).' });
 }
 
 export function clipCoachPage({ site, data }) {

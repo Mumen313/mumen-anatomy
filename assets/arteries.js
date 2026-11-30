@@ -1,9 +1,10 @@
-// Mumen Anatomy – Arterial Tree: draw the arteries step by step, from the heart to the terminal branches.
+// Mumen Anatomy – tree games (Arterial Tree, Venous Tree, Nerve Tree): draw a system step by step, from the trunk to the terminal branches.
 (function () {
   const root = document.getElementById('ar');
   if (!root) return;
   const BASE = root.dataset.base || '/';
   const DATA = JSON.parse(document.getElementById('arData').textContent);
+  const CFG = Object.assign({ key: 'ma-arteries', title: 'Arterial tree', noun: 'artery', sup: 'Supplies', from: 'Comes from', kids: 'Branches', ask: 'Which artery supplies …', example: 'A. lingualis', origin: 'the heart', up: false }, DATA.cfg || {});
   const G = window.MAGame || { sfx: {}, shuffle: (a) => a.slice().sort(() => Math.random() - 0.5), esc: (s) => String(s), confetti() {} };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (s) => root.querySelector(s);
@@ -21,11 +22,11 @@
     const walk = (n, p, depth) => { n.parent = p; n.depth = depth; n.ch = c.id; byId[n.id] = byId[n.id] || n; chOf[n.id] = c; (n.kids || []).forEach((k) => walk(k, n, depth + 1)); };
     walk(c.root, null, 0);
   }
-  const short = (la) => la.replace(/^Arteriae /, 'Aa. ').replace(/^Arteria /, 'A. ').replace(/^Rami /, 'Rr. ').replace(/^Ramus /, 'R. ').replace(/ arteriae /, ' a. ').replace(/ arteriarum /, ' aa. ');
+  const short = (la) => la.replace(/^Arteriae /, 'Aa. ').replace(/^Arteria /, 'A. ').replace(/^Venae /, 'Vv. ').replace(/^Vena /, 'V. ').replace(/^Nervi /, 'Nn. ').replace(/^Nervus /, 'N. ').replace(/^Rami /, 'Rr. ').replace(/^Ramus /, 'R. ').replace(/ arteriae /, ' a. ').replace(/ arteriarum /, ' aa. ').replace(/ nervi /, ' n. ').replace(/ nervorum /, ' nn. ').replace(/ venae /, ' v. ');
   const lvlOf = (n) => n.d || 1;
 
   // ---------- storage ----------
-  const KEY = 'ma-arteries';
+  const KEY = CFG.key;
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
   let S = load();
@@ -81,7 +82,7 @@
   // ---------- rendering ----------
   function renderTree(opts = {}) {
     const { ghost = false, target = null, question = null } = opts;
-    const svg = [`<svg viewBox="0 0 ${L.W} ${L.H}" class="ar-svg" role="img" aria-label="Arterial tree: ${esc(cur.title)}">`];
+    const svg = [`<svg viewBox="0 0 ${L.W} ${L.H}" class="ar-svg" role="img" aria-label="${esc(CFG.title)}: ${esc(cur.title)}">`];
     for (const x of L.all) for (const k of x.kids) {
       const vis = shown.has(k.n.id);
       if (!vis && !ghost && k.n.id !== question) continue;
@@ -104,17 +105,17 @@
   }
 
   function infoHTML(n) {
-    if (!n) return `<div class="ar-empty"><strong>Tap any artery on the tree</strong><span>to see where it comes from, what it supplies and why it matters.</span></div>`;
+    if (!n) return `<div class="ar-empty"><strong>Tap any ${esc(CFG.noun)} on the tree</strong><span>to see where it belongs, what it ${esc(CFG.sup.toLowerCase())} and why it matters.</span></div>`;
     const p = n.parent;
     const kids = (n.kids || []).filter((k) => lvlOf(k) <= S.level || (k.kids || []).length);
     const lvl = ['', 'Must know', 'Exam', 'Detail'][lvlOf(n)];
     const nextCh = n.next && CH.find((c) => c.id === n.next);
     return `<div class="ar-i-head"><div class="ar-i-la">${esc(n.la)}</div><div class="ar-i-en">${esc(n.en)} <span class="ar-chip lv${lvlOf(n)}">${lvl}</span></div></div>
       <dl class="ar-dl">
-        ${p ? `<dt>Comes from</dt><dd><button type="button" class="ar-link" data-go="${p.id}">${esc(short(p.la))}</button></dd>` : ''}
-        <dt>Supplies</dt><dd>${esc(n.sup)}</dd>
+        ${p ? `<dt>${esc(CFG.from)}</dt><dd><button type="button" class="ar-link" data-go="${p.id}">${esc(short(p.la))}</button></dd>` : ''}
+        <dt>${esc(CFG.sup)}</dt><dd>${esc(n.sup)}</dd>
         ${n.why ? `<dt>Why it matters</dt><dd class="ar-why">🩺 ${esc(n.why)}</dd>` : ''}
-        ${kids.length ? `<dt>Branches</dt><dd>${kids.map((k) => `<button type="button" class="ar-link" data-go="${k.id}">${esc(short(k.la))}</button>`).join(' ')}</dd>` : ''}
+        ${kids.length ? `<dt>${esc(CFG.kids)}</dt><dd>${kids.map((k) => `<button type="button" class="ar-link" data-go="${k.id}">${esc(short(k.la))}</button>`).join(' ')}</dd>` : ''}
         ${nextCh ? `<dt>Continues</dt><dd><button type="button" class="ar-link" data-ch="${nextCh.id}">${esc(nextCh.title)} ›</button></dd>` : ''}
       </dl>
       ${n.hook ? `<div class="ar-hook">💡 ${esc(n.hook)}</div>` : ''}
@@ -200,7 +201,7 @@
     const first = chunk && chunk.items[0] === x;
     let body;
     if (Q.stage === 4) {
-      body = `<form class="ar-type" id="arType" autocomplete="off"><input id="arIn" placeholder="Latin name – e.g. A. lingualis" spellcheck="false" autocapitalize="off" autocorrect="off"><button class="ar-btn go" type="submit">Check</button></form>
+      body = `<form class="ar-type" id="arType" autocomplete="off"><input id="arIn" placeholder="Latin name – e.g. ${esc(CFG.example)}" spellcheck="false" autocapitalize="off" autocorrect="off"><button class="ar-btn go" type="submit">Check</button></form>
         <div class="ar-row"><button type="button" class="ar-btn" data-act="letter">🔤 Next letter</button><button type="button" class="ar-btn" data-act="give">🏳️ Show</button></div><div id="arHint"></div>`;
     } else {
       const sameCh = Q.order.slice(1).map((o) => o.n).filter((n) => n.la !== x.n.la);
@@ -220,12 +221,12 @@
   const ordinal = (n) => ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', '13th', '14th', '15th'][n] || n + 'th';
   function nrm(s) {
     let t = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\([^)]*\)/g, ' ');
-    t = t.replace(/\barteriae\b/g, 'aa').replace(/\barteria\b/g, 'a').replace(/\brami\b/g, 'rr').replace(/\bramus\b/g, 'r').replace(/\bteria\b/g, 'a');
-    t = t.replace(/\baa\./g, 'aa ').replace(/\ba\./g, 'a ').replace(/\brr\./g, 'rr ').replace(/\br\./g, 'r ');
+    t = t.replace(/\barteriae\b/g, 'aa').replace(/\barteria\b/g, 'a').replace(/\bvenae\b/g, 'vv').replace(/\bvena\b/g, 'v').replace(/\bnervi\b/g, 'nn').replace(/\bnervus\b/g, 'n').replace(/\brami\b/g, 'rr').replace(/\bramus\b/g, 'r').replace(/\bteria\b/g, 'a');
+    t = t.replace(/\baa\./g, 'aa ').replace(/\ba\./g, 'a ').replace(/\bvv\./g, 'vv ').replace(/\bv\./g, 'v ').replace(/\bnn\./g, 'nn ').replace(/\bn\./g, 'n ').replace(/\brr\./g, 'rr ').replace(/\br\./g, 'r ');
     t = t.replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
     return t;
   }
-  const bare = (t) => t.replace(/^(a|aa|r|rr|truncus|arcus) /, '');
+  const bare = (t) => t.replace(/^(a|aa|v|vv|n|nn|r|rr|truncus|arcus) /, '');
   function lev(a, b) { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
   function grade(input, n) {
     const x = nrm(input); if (!x) return 'empty';
@@ -250,7 +251,7 @@
     renderTree({ ghost: Q.stage === 2 });
     $('#arFb').innerHTML = `<div class="ar-fb ${good ? 'ok' : 'bad'}"><b>${good ? (Q.letters ? 'Alhamdulillah – with a little help ✅' : 'Alhamdulillah ✅') : note || 'Astaghfirullah – not this one ❌'}</b>
       <div class="ar-fb-la">${esc(x.n.la)}</div><div class="muted">${esc(x.n.en)}</div>
-      <div class="ar-fb-sup"><b>Supplies:</b> ${esc(x.n.sup)}</div>${x.n.why ? `<div class="ar-why-s">🩺 ${esc(x.n.why)}</div>` : ''}
+      <div class="ar-fb-sup"><b>${esc(CFG.sup)}:</b> ${esc(x.n.sup)}</div>${x.n.why ? `<div class="ar-why-s">🩺 ${esc(x.n.why)}</div>` : ''}
       <div class="ar-row"><button type="button" class="ar-btn go" data-act="next" id="arNext">Next ›</button></div></div>`;
     root.querySelectorAll('.ar-opt').forEach((b) => { b.disabled = true; if (b.dataset.ans === x.n.id) b.classList.add('ok'); });
     if (Q.stage === 4) { const i = $('#arIn'); if (i) i.disabled = true; }
@@ -293,38 +294,45 @@
     }
     return n.kids || [];
   }
+  const STARTS = CH.filter((c) => !Object.values(byId).some((n) => n.next === c.id)).map((c) => c.root);
   function pathTo(target) {
-    const start = CH[0].root; const seen = new Set();
-    const dfs = (n, acc) => { if (seen.has(n)) return null; seen.add(n); const a = [...acc, n]; if (n === target) return a; for (const k of effKids(n)) { const r = dfs(k, a); if (r) return r; } return null; };
-    return dfs(start, []);
+    for (const start of STARTS) {
+      const seen = new Set();
+      const dfs = (n, acc) => { if (seen.has(n)) return null; seen.add(n); const a = [...acc, n]; if (n === target) return a; for (const k of effKids(n)) { const r = dfs(k, a); if (r) return r; } return null; };
+      const r = dfs(start, []);
+      if (r) return CFG.up ? r.reverse() : r;
+    }
+    return null;
   }
   function startPath() {
     shown = new Set();
     $('#arStage').innerHTML = '';
-    const targets = Object.values(byId).filter((n) => !n.next && !(n.kids || []).length && lvlOf(n) <= S.level && n.id !== CH[0].root.id);
+    const targets = Object.values(byId).filter((n) => n.q !== 0 && !n.next && !(n.kids || []).length && lvlOf(n) <= S.level && !STARTS.includes(n));
     const t = targets[Math.floor(Math.random() * targets.length)];
     const p = pathTo(t);
-    if (!p) return startPath();
-    Q = { kind: 'path', target: t, path: p, i: 1, miss: 0 };
+    if (!p || p.length < 3) return startPath();
+    Q = { kind: 'path', target: p[p.length - 1], path: p, i: 1, miss: 0 };
     renderPath();
   }
   function renderPath(feedback = '') {
-    const { path, i, target } = Q;
+    const { path, i } = Q; const target = path[path.length - 1];
     const crumbs = path.slice(0, i).map((n) => `<span class="ar-crumb">${esc(short(n.la))}</span>`).join('<span class="ar-arrow">→</span>');
     let body;
     if (i >= path.length) {
       sfx('great');
-      body = `<div class="ar-fb ok"><b>${Q.miss ? 'Arrived – Alhamdulillah ✅' : 'MashaAllah – perfect route! 🌟'}</b><div>${path.length - 1} steps from the heart to <b>${esc(short(target.la))}</b>${Q.miss ? `, ${Q.miss} wrong turn${Q.miss > 1 ? 's' : ''}` : ''}.</div><div class="ar-fb-sup"><b>Supplies:</b> ${esc(target.sup)}</div>${target.why ? `<div class="ar-why-s">🩺 ${esc(target.why)}</div>` : ''}<div class="ar-row"><button type="button" class="ar-btn go" data-act="path">New route ›</button></div></div>`;
+      body = `<div class="ar-fb ok"><b>${Q.miss ? 'Arrived – Alhamdulillah ✅' : 'MashaAllah – perfect route! 🌟'}</b><div>${path.length - 1} steps from <b>${esc(short(path[0].la))}</b> to <b>${esc(short(path[path.length - 1].la))}</b>${Q.miss ? `, ${Q.miss} wrong turn${Q.miss > 1 ? 's' : ''}` : ''}.</div><div class="ar-fb-sup"><b>${esc(CFG.sup)}:</b> ${esc(target.sup)}</div>${target.why ? `<div class="ar-why-s">🩺 ${esc(target.why)}</div>` : ''}<div class="ar-row"><button type="button" class="ar-btn go" data-act="path">New route ›</button></div></div>`;
       const b = S.pathBest = S.pathBest || { n: 0, perfect: 0 }; b.n++; if (!Q.miss) b.perfect++; save(S);
     } else {
       const here = path[i - 1], right = path[i];
-      const ks = effKids(here).filter((k) => lvlOf(k) <= S.level || k === right || (k.kids || []).length);
+      let ks;
+      if (CFG.up) { const pr = path[i + 1]; ks = pr ? effKids(pr).filter((k) => lvlOf(k) <= S.level || k === right) : [right]; if (right.parent) ks = [...ks, ...(right.parent.kids || [])]; ks = ks.filter((k) => k !== here); if (!ks.includes(right)) ks.push(right); }
+      else ks = effKids(here).filter((k) => lvlOf(k) <= S.level || k === right || (k.kids || []).length);
       let opts = ks.slice();
       if (opts.length < 2) { const others = shuffle(Object.values(byId).filter((n) => n.la !== right.la && n.depth > 0)).slice(0, 2); opts = [...opts, ...others]; }
-      body = `<p class="ar-q">You are in <b>${esc(short(here.la))}</b>. Where do you turn to reach <b>${esc(short(target.la))}</b>?</p>
+      body = `<p class="ar-q">You are in <b>${esc(short(here.la))}</b>. ${CFG.up ? `Where does the blood flow next on its way back to <b>${esc(short(path[path.length - 1].la))}</b>?` : `Where do you turn to reach <b>${esc(short(target.la))}</b>?`}</p>
         <div class="ar-opts">${shuffle(opts.filter((o, j, a) => a.findIndex((z) => z.la === o.la) === j)).slice(0, 8).map((o) => `<button type="button" class="ar-opt" data-path="${o.id}">${esc(short(o.la))}</button>`).join('')}</div>`;
     }
-    $('#arPanel').innerHTML = `<div class="ar-step"><div class="ar-step-h">🧭 Route from the heart to <b>${esc(short(target.la))}</b> <span class="muted">(${esc(target.en)})</span></div>
+    $('#arPanel').innerHTML = `<div class="ar-step"><div class="ar-step-h">🧭 ${CFG.up ? `From <b>${esc(short(path[0].la))}</b> <span class="muted">(${esc(path[0].en)})</span> back to the heart` : `Route from ${esc(short(path[0].la))} to <b>${esc(short(target.la))}</b> <span class="muted">(${esc(target.en)})</span>`}</div>
       <div class="ar-crumbs">${crumbs}</div>${feedback}${body}
       ${S.pathBest ? `<p class="muted small">Routes done: ${S.pathBest.n} · perfect: ${S.pathBest.perfect}</p>` : ''}</div>`;
     $('#arInfo').innerHTML = infoHTML(path[Math.min(i, path.length) - 1]);
@@ -332,13 +340,13 @@
   function choosePath(id) {
     const right = Q.path[Q.i], n = byId[id];
     if (n === right || n.la === right.la) { sfx('good'); Q.i++; renderPath(); }
-    else { sfx('bad'); Q.miss++; renderPath(`<div class="ar-fb bad"><b>Not this way</b> – ${esc(short(n.la))} supplies ${esc(n.sup.charAt(0).toLowerCase() + n.sup.slice(1))}</div>`); }
+    else { sfx('bad'); Q.miss++; renderPath(`<div class="ar-fb bad"><b>Not this way</b> – ${esc(short(n.la))}: ${esc(n.sup.charAt(0).toLowerCase() + n.sup.slice(1))}</div>`); }
   }
 
   // ---------- 🩺 Supply quiz: what does it supply? ----------
   function startSupply() {
     shown = new Set(); $('#arStage').innerHTML = '';
-    const pool = Object.values(byId).filter((n) => lvlOf(n) <= S.level && n.sup && !n.next && n.depth > 0);
+    const pool = Object.values(byId).filter((n) => n.q !== 0 && lvlOf(n) <= S.level && n.sup && !n.next && n.depth > 0);
     Q = { kind: 'supply', pool: shuffle(pool).slice(0, 10), i: 0, ok: 0 };
     askSupply();
   }
@@ -350,8 +358,8 @@
       return;
     }
     const n = Q.pool[Q.i];
-    const others = shuffle(Object.values(byId).filter((m) => m.la !== n.la && m.depth > 0 && !m.next && lvlOf(m) <= S.level && (m.ch === n.ch || Math.random() < 0.3))).slice(0, 3);
-    $('#arPanel').innerHTML = `<div class="ar-step"><div class="ar-step-h">🩺 Which artery supplies … · ${Q.i + 1} / ${Q.pool.length}</div>
+    const others = shuffle(Object.values(byId).filter((m) => m.q !== 0 && m.la !== n.la && m.depth > 0 && !m.next && lvlOf(m) <= S.level && (m.ch === n.ch || Math.random() < 0.3))).slice(0, 3);
+    $('#arPanel').innerHTML = `<div class="ar-step"><div class="ar-step-h">🩺 ${esc(CFG.ask)} · ${Q.i + 1} / ${Q.pool.length}</div>
       <p class="ar-q ar-supq">“${esc(n.sup)}”</p>
       <div class="ar-opts">${shuffle([n, ...others]).map((o) => `<button type="button" class="ar-opt" data-sup="${o.id}">${esc(short(o.la))}</button>`).join('')}</div><div id="arFb"></div></div>`;
   }
@@ -362,7 +370,7 @@
     sfx(good ? 'good' : 'bad');
     root.querySelectorAll('[data-sup]').forEach((b) => { b.disabled = true; if (b.dataset.sup === n.id) b.classList.add('ok'); });
     if (!good) btn.classList.add('bad');
-    $('#arFb').innerHTML = `<div class="ar-fb ${good ? 'ok' : 'bad'}"><b>${good ? 'Alhamdulillah ✅' : 'Astaghfirullah ❌'}</b> <span class="ar-fb-la">${esc(n.la)}</span> <span class="muted">– from ${esc(short(n.parent ? n.parent.la : ''))}</span>${n.why ? `<div class="ar-why-s">🩺 ${esc(n.why)}</div>` : ''}<div class="ar-row"><button type="button" class="ar-btn go" data-act="snext" id="arNext">Next ›</button></div></div>`;
+    $('#arFb').innerHTML = `<div class="ar-fb ${good ? 'ok' : 'bad'}"><b>${good ? 'Alhamdulillah ✅' : 'Astaghfirullah ❌'}</b> <span class="ar-fb-la">${esc(n.la)}</span> <span class="muted">– ${esc(CFG.from.toLowerCase())} ${esc(short(n.parent ? n.parent.la : ''))}</span>${n.why ? `<div class="ar-why-s">🩺 ${esc(n.why)}</div>` : ''}<div class="ar-row"><button type="button" class="ar-btn go" data-act="snext" id="arNext">Next ›</button></div></div>`;
     $('#arInfo').innerHTML = infoHTML(n);
     setTimeout(() => $('#arNext')?.focus(), 30);
   }

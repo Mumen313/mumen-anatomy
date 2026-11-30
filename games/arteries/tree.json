@@ -111,7 +111,7 @@
           "en": "Right common carotid artery",
           "sup": "Right side of head and neck.",
           "why": "Same course as the left one – see the carotid chapter.",
-          "next": "carotis-communis"
+          "next": "carotis"
          }
         ]
        },
@@ -121,7 +121,7 @@
         "en": "Left common carotid artery",
         "sup": "Left side of head and neck.",
         "why": "Arises directly from the arch – the left side has no brachiocephalic trunk.",
-        "next": "carotis-communis"
+        "next": "carotis"
        },
        {
         "id": "subclavia-sinistra",
@@ -130,6 +130,14 @@
         "sup": "Left arm, brain (vertebral artery), thoracic wall and neck.",
         "why": "Last branch of the arch; a stenosis before the vertebral artery → subclavian steal syndrome.",
         "next": "subclavia"
+       },
+       {
+        "id": "aorta-desc-stub",
+        "la": "Aorta thoracica",
+        "en": "Descending (thoracic) aorta",
+        "sup": "After the left subclavian the arch continues at T4/T5 as the descending aorta – it feeds the thoracic wall and, as the abdominal aorta, the gut, kidneys, pelvis and legs.",
+        "why": "The narrowest point after the arch (isthmus, near the ligamentum arteriosum) is where coarctation and traumatic aortic rupture (deceleration) happen.",
+        "next": "aorta"
        }
       ]
      }

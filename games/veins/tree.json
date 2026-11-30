@@ -1,0 +1,1450 @@
+{
+ "_help": "Venous Tree: chapters from the right atrium outwards; read the arrows as blood flowing back to the heart.",
+ "chapters": [
+  {
+   "id": "heart",
+   "title": "1 · Right atrium – where all veins end",
+   "intro": "All the blood of the body comes back to the right atrium through three doors: the superior vena cava (everything above the diaphragm), the inferior vena cava (everything below it) and the coronary sinus (the heart itself). Read every tree from the small veins back to here.",
+   "region": "Thorax",
+   "root": {
+    "id": "atrium-dextrum",
+    "la": "Atrium dextrum",
+    "en": "Right atrium",
+    "sup": "Receives the venous blood of the whole body and passes it through the tricuspid valve to the right ventricle.",
+    "why": "A raised central venous pressure (right heart failure, tamponade) is seen as distended jugular veins – the jugular vein is a \"manometer\" of the right atrium.",
+    "hook": "Three doors into the right atrium: SVC (above the diaphragm), IVC (below it), coronary sinus (the heart).",
+    "kids": [
+     {
+      "id": "vcs-stub",
+      "la": "Vena cava superior",
+      "en": "Superior vena cava",
+      "sup": "Head, neck, upper limbs, thoracic wall (via the azygos vein) – everything above the diaphragm except the heart and lungs.",
+      "why": "Superior vena cava syndrome (usually a lung tumour or lymphoma): swollen face and arms, distended neck veins, collaterals on the chest wall.",
+      "next": "vcs"
+     },
+     {
+      "id": "vci-stub",
+      "la": "Vena cava inferior",
+      "en": "Inferior vena cava",
+      "sup": "Lower limbs, pelvis, abdominal wall, kidneys, adrenals, gonads (right) and – through the hepatic veins – the whole gut via the liver.",
+      "why": "Compressed by the pregnant uterus in the supine position → hypotension (supine hypotensive syndrome) – lay pregnant women on the left side.",
+      "next": "vci"
+     },
+     {
+      "id": "sinus-coronarius",
+      "la": "Sinus coronarius",
+      "en": "Coronary sinus",
+      "sup": "Most of the venous blood of the heart wall; runs in the posterior coronary groove and opens into the right atrium between the IVC and the tricuspid valve.",
+      "why": "Pacemaker leads for the left ventricle (cardiac resynchronisation) are placed through the coronary sinus into its tributaries.",
+      "hook": "Coronary sinus = the \"vena cava of the heart\": great (front, with the LAD), middle (back, with the PDA), small (right margin).",
+      "kids": [
+       {
+        "id": "v-cordis-magna",
+        "la": "Vena cardiaca magna",
+        "en": "Great cardiac vein",
+        "sup": "Area of the left coronary artery – runs with the LAD in the anterior interventricular groove, then with the circumflex artery.",
+        "why": "Its course follows the LAD and circumflex – useful landmark in cardiac surgery.",
+        "alt": [
+         "Vena cordis magna"
+        ]
+       },
+       {
+        "id": "v-cordis-media",
+        "la": "Vena cardiaca media",
+        "en": "Middle cardiac vein",
+        "sup": "Posterior wall of both ventricles and the septum – runs with the posterior interventricular artery.",
+        "why": "Runs with the PDA in the posterior interventricular groove.",
+        "alt": [
+         "Vena cordis media"
+        ]
+       },
+       {
+        "id": "v-cordis-parva",
+        "la": "Vena cardiaca parva",
+        "en": "Small cardiac vein",
+        "sup": "Right atrium and right ventricle (margin) – runs with the right marginal artery and in the right coronary groove.",
+        "why": "Often small or missing; its blood then goes into the anterior cardiac veins.",
+        "alt": [
+         "Vena cordis parva"
+        ],
+        "d": 2
+       },
+       {
+        "id": "v-post-vs",
+        "la": "Vena ventriculi sinistri posterior",
+        "en": "Posterior vein of the left ventricle",
+        "sup": "Posterior (diaphragmatic) wall of the left ventricle.",
+        "why": "A typical target vein for the left-ventricular lead in resynchronisation therapy.",
+        "d": 3
+       },
+       {
+        "id": "v-obliqua",
+        "la": "Vena obliqua atrii sinistri",
+        "en": "Oblique vein of the left atrium (Marshall)",
+        "sup": "Posterior wall of the left atrium.",
+        "why": "Remnant of the left superior vena cava of the embryo – a persistent left SVC drains into the coronary sinus and enlarges it.",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "vv-cordis-ant",
+      "la": "Venae cardiacae anteriores",
+      "en": "Anterior cardiac veins",
+      "sup": "Front wall of the right ventricle – open directly into the right atrium, not into the coronary sinus.",
+      "why": "Show that not all heart veins go to the coronary sinus.",
+      "alt": [
+       "Venae cordis anteriores"
+      ],
+      "d": 2
+     },
+     {
+      "id": "vv-cordis-min",
+      "la": "Venae cardiacae minimae",
+      "en": "Smallest cardiac veins (Thebesian)",
+      "sup": "Tiny veins of the heart wall that open directly into all chambers.",
+      "why": "Blood they bring into the left heart is part of the normal small \"physiological shunt\".",
+      "alt": [
+       "Venae cordis minimae"
+      ],
+      "d": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "vcs",
+   "title": "2 · V. cava superior and the brachiocephalic veins",
+   "intro": "Behind each sternoclavicular joint the internal jugular vein and the subclavian vein join at the venous angle to form the brachiocephalic vein. The left one crosses in front of the arch to the right, both form the superior vena cava, which also receives the azygos vein before it enters the right atrium.",
+   "region": "Thorax",
+   "root": {
+    "id": "vcs",
+    "la": "Vena cava superior",
+    "en": "Superior vena cava",
+    "sup": "Everything above the diaphragm except heart and lungs: head, neck, arms and (via the azygos vein) the thoracic wall.",
+    "why": "Central venous catheters end at its junction with the right atrium; SVC syndrome from a mediastinal tumour.",
+    "hook": "Internal jugular + subclavian = brachiocephalic (at the venous angle). Right + left brachiocephalic = SVC. Last tributary before the heart: the azygos.",
+    "kids": [
+     {
+      "id": "v-brachio-d",
+      "la": "Vena brachiocephalica dextra",
+      "en": "Right brachiocephalic vein",
+      "sup": "Right side of the head and neck and the right arm. Short and almost vertical.",
+      "why": "Straight line to the SVC – the right internal jugular vein is the preferred route for central lines.",
+      "kids": [
+       {
+        "id": "v-jug-int-d",
+        "la": "Vena jugularis interna dextra",
+        "en": "Right internal jugular vein",
+        "sup": "Brain, face and neck on the right.",
+        "why": "Ultrasound-guided central line between the two heads of SCM.",
+        "next": "jugularis-interna"
+       },
+       {
+        "id": "v-subcl-d",
+        "la": "Vena subclavia dextra",
+        "en": "Right subclavian vein",
+        "sup": "Right arm, superficial neck (external jugular vein).",
+        "why": "Subclavian line: risk of pneumothorax.",
+        "next": "subclavia"
+       },
+       {
+        "id": "ductus-lymph-d",
+        "la": "Ductus lymphaticus dexter",
+        "en": "Right lymphatic duct",
+        "sup": "Lymph of the right arm, right half of head, neck and thorax – opens into the right venous angle.",
+        "why": "Not a vein, but it ends here: the venous angles are where all lymph returns to the blood.",
+        "q": 0,
+        "d": 3
+       },
+       {
+        "id": "v-vertebralis-d",
+        "la": "Vena vertebralis",
+        "en": "Vertebral vein",
+        "sup": "Neck muscles, cervical spine and the venous plexus around the vertebrae.",
+        "why": "Runs down through the transverse foramina with the vertebral artery.",
+        "d": 3
+       },
+       {
+        "id": "v-thor-int-d",
+        "la": "Vena thoracica interna",
+        "en": "Internal thoracic vein",
+        "sup": "Anterior thoracic and upper abdominal wall, breast (with the internal thoracic artery).",
+        "why": "Collateral route between the SVC and the IVC (via the epigastric veins) when the IVC is blocked.",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "v-brachio-s",
+      "la": "Vena brachiocephalica sinistra",
+      "en": "Left brachiocephalic vein",
+      "sup": "Left side of head and neck, left arm, thyroid gland (inferior thyroid veins), left upper intercostal spaces. Long – crosses obliquely behind the manubrium in front of the arch branches.",
+      "why": "Can be injured in sternotomy; in children it may reach above the manubrium (tracheostomy).",
+      "kids": [
+       {
+        "id": "v-jug-int-s",
+        "la": "Vena jugularis interna sinistra",
+        "en": "Left internal jugular vein",
+        "sup": "Brain, face and neck on the left.",
+        "why": "The thoracic duct opens into the left venous angle right next to it.",
+        "next": "jugularis-interna"
+       },
+       {
+        "id": "v-subcl-s",
+        "la": "Vena subclavia sinistra",
+        "en": "Left subclavian vein",
+        "sup": "Left arm and superficial neck.",
+        "why": "Subclavian lines and pacemaker leads often go in on the left side.",
+        "next": "subclavia"
+       },
+       {
+        "id": "ductus-thoracicus",
+        "la": "Ductus thoracicus",
+        "en": "Thoracic duct",
+        "sup": "Lymph of the whole body below the diaphragm and of the left upper body – opens into the LEFT venous angle.",
+        "why": "Injury in neck surgery or a tumour → chylothorax; Virchow’s node (left supraclavicular) in stomach cancer.",
+        "q": 0,
+        "d": 2
+       },
+       {
+        "id": "v-thyr-inf",
+        "la": "Vena thyroidea inferior",
+        "en": "Inferior thyroid vein",
+        "sup": "Lower part of the thyroid gland – the veins form a plexus in front of the trachea.",
+        "why": "Bleed in a low tracheostomy.",
+        "d": 2
+       },
+       {
+        "id": "v-intercost-sup-s",
+        "la": "Vena intercostalis superior sinistra",
+        "en": "Left superior intercostal vein",
+        "sup": "2nd–3rd left intercostal spaces; crosses the aortic arch.",
+        "why": "Connects the left brachiocephalic vein with the accessory hemiazygos vein.",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "v-azygos-stub",
+      "la": "Vena azygos",
+      "en": "Azygos vein",
+      "sup": "Posterior thoracic and abdominal wall on the right, plus (via hemiazygos) the left side; arches over the right lung root into the SVC.",
+      "why": "Most important collateral between SVC and IVC.",
+      "next": "azygos"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jugularis-interna",
+   "title": "3 · V. jugularis interna – the face and the neck",
+   "intro": "The internal jugular vein starts at the jugular foramen as the continuation of the sigmoid sinus (brain blood). On its way down in the carotid sheath it collects the veins of the face, tongue, pharynx and thyroid.",
+   "region": "Head & neck",
+   "root": {
+    "id": "jugularis-interna",
+    "la": "Vena jugularis interna",
+    "en": "Internal jugular vein",
+    "sup": "Brain (all the dural sinuses), face, tongue, pharynx, thyroid gland. Runs in the carotid sheath lateral to the common carotid artery.",
+    "why": "Central venous line; jugular venous pressure (JVP) shows right atrial pressure; thrombosis in Lemierre syndrome after tonsillitis.",
+    "hook": "Into the internal jugular from top to bottom: sigmoid sinus (brain) – inferior petrosal sinus – facial – lingual – pharyngeal – superior and middle thyroid.",
+    "kids": [
+     {
+      "id": "sinus-sigmoideus-stub",
+      "la": "Sinus sigmoideus",
+      "en": "Sigmoid sinus",
+      "sup": "All venous blood of the brain arrives here through the dural sinuses.",
+      "why": "Becomes the internal jugular vein at the jugular foramen (with CN IX, X, XI).",
+      "next": "sinus"
+     },
+     {
+      "id": "sinus-petrosus-inf",
+      "la": "Sinus petrosus inferior",
+      "en": "Inferior petrosal sinus",
+      "sup": "Cavernous sinus, inner ear, brainstem veins; opens into the beginning of the internal jugular vein.",
+      "why": "Inferior petrosal sinus sampling to localise an ACTH-producing pituitary adenoma (Cushing).",
+      "d": 2
+     },
+     {
+      "id": "v-facialis",
+      "la": "Vena facialis",
+      "en": "Facial vein",
+      "sup": "Face (forehead, eyelids, nose, lips, cheek), submandibular gland – runs behind the facial artery and has almost no valves.",
+      "why": "\"Danger triangle\" (nose–upper lip): infection spreads via the angular and ophthalmic veins backwards into the cavernous sinus → cavernous sinus thrombosis.",
+      "hook": "Facial vein: starts as the angular vein at the eye, collects lips and deep face, then joins the anterior retromandibular vein and drains into the internal jugular.",
+      "kids": [
+       {
+        "id": "v-angularis",
+        "la": "Vena angularis",
+        "en": "Angular vein",
+        "sup": "Medial corner of the eye and side of the nose; it is the beginning of the facial vein.",
+        "why": "Connects with the superior ophthalmic vein → route of infection into the cavernous sinus."
+       },
+       {
+        "id": "v-labialis-sup",
+        "la": "Vena labialis superior",
+        "en": "Superior labial vein",
+        "sup": "Upper lip.",
+        "why": "Squeezing a pimple on the upper lip can spread infection backwards.",
+        "d": 3
+       },
+       {
+        "id": "v-labialis-inf",
+        "la": "Vena labialis inferior",
+        "en": "Inferior labial vein",
+        "sup": "Lower lip.",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "v-profunda-faciei",
+        "la": "Vena profunda faciei",
+        "en": "Deep facial vein",
+        "sup": "Connects the facial vein with the pterygoid plexus.",
+        "why": "Second route of infection from the face into the cavernous sinus (via the pterygoid plexus).",
+        "d": 2
+       },
+       {
+        "id": "v-submentalis",
+        "la": "Vena submentalis",
+        "en": "Submental vein",
+        "sup": "Chin and floor of the mouth.",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "v-retromand-ant",
+        "la": "Vena retromandibularis",
+        "en": "Retromandibular vein (anterior division)",
+        "sup": "Temple and deep face – formed in the parotid gland by the superficial temporal and maxillary veins; its anterior division joins the facial vein, the posterior division helps form the external jugular vein.",
+        "why": "Runs in the parotid gland superficial to the external carotid and deep to the facial nerve – landmark in parotid surgery.",
+        "d": 2,
+        "kids": [
+         {
+          "id": "v-temp-sup",
+          "la": "Vena temporalis superficialis",
+          "en": "Superficial temporal vein",
+          "sup": "Temple and side of the scalp.",
+          "why": "",
+          "d": 2
+         },
+         {
+          "id": "v-maxillaris",
+          "la": "Vena maxillaris",
+          "en": "Maxillary vein",
+          "sup": "Deep face – it drains the pterygoid plexus.",
+          "why": "",
+          "d": 2,
+          "kids": [
+           {
+            "id": "plexus-pterygoideus",
+            "la": "Plexus venosus pterygoideus",
+            "en": "Pterygoid venous plexus",
+            "sup": "Chewing muscles, teeth, nasal cavity, palate; lies between the pterygoid muscles.",
+            "why": "Connects with the cavernous sinus – infection spread; can be punctured in an upper alveolar nerve block → haematoma.",
+            "d": 2
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v-lingualis",
+      "la": "Vena lingualis",
+      "en": "Lingual vein",
+      "sup": "Tongue and floor of the mouth (deep lingual vein visible under the tongue).",
+      "why": "Sublingual veins absorb drugs quickly – nitroglycerin under the tongue.",
+      "d": 2
+     },
+     {
+      "id": "vv-pharyngeae",
+      "la": "Venae pharyngeae",
+      "en": "Pharyngeal veins",
+      "sup": "Pharyngeal plexus, soft palate.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "v-thyr-sup",
+      "la": "Vena thyroidea superior",
+      "en": "Superior thyroid vein",
+      "sup": "Upper pole of the thyroid gland and the larynx.",
+      "why": "Ligated in thyroidectomy together with the superior thyroid artery.",
+      "d": 2
+     },
+     {
+      "id": "v-thyr-media",
+      "la": "Vena thyroidea media",
+      "en": "Middle thyroid vein",
+      "sup": "Side of the thyroid gland – short and without an artery.",
+      "why": "The first vein to ligate when the thyroid lobe is mobilised – tears easily.",
+      "d": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "sinus",
+   "title": "4 · Dural venous sinuses – the brain",
+   "intro": "The veins of the brain empty into the dural sinuses, channels between the two layers of the dura. Almost everything flows backwards to the confluence of the sinuses, then sideways through the transverse and sigmoid sinuses into the internal jugular vein.",
+   "region": "Head & neck",
+   "root": {
+    "id": "sinus-sigmoideus",
+    "la": "Sinus sigmoideus",
+    "en": "Sigmoid sinus",
+    "sup": "All of the brain: continues the transverse sinus in an S-curve on the inner side of the mastoid and becomes the internal jugular vein at the jugular foramen.",
+    "why": "Middle ear infection (mastoiditis) → sigmoid sinus thrombosis; landmark in mastoid surgery.",
+    "hook": "The brain drains backwards: superior sagittal + straight sinus → confluence → transverse → sigmoid → internal jugular vein.",
+    "kids": [
+     {
+      "id": "sinus-transversus",
+      "la": "Sinus transversus",
+      "en": "Transverse sinus",
+      "sup": "Blood from the confluence of the sinuses; runs in the attached border of the tentorium cerebelli.",
+      "why": "Venous sinus thrombosis (headache, seizures, raised pressure) – often in pregnancy or with oral contraceptives.",
+      "kids": [
+       {
+        "id": "confluens",
+        "la": "Confluens sinuum",
+        "en": "Confluence of the sinuses",
+        "sup": "Meeting point at the internal occipital protuberance of the superior sagittal, straight and occipital sinuses.",
+        "why": "Usually drains more to the RIGHT transverse sinus – the right one is often larger.",
+        "kids": [
+         {
+          "id": "sinus-sag-sup",
+          "la": "Sinus sagittalis superior",
+          "en": "Superior sagittal sinus",
+          "sup": "Upper surfaces of both hemispheres (superior cerebral veins) and the CSF (via the arachnoid granulations).",
+          "why": "Bridging veins tearing into it → subdural haematoma (elderly, alcohol, shaken baby); arachnoid granulations return CSF here.",
+          "kids": [
+           {
+            "id": "vv-cerebri-sup",
+            "la": "Venae superiores cerebri",
+            "en": "Superior cerebral veins (bridging veins)",
+            "sup": "Upper lateral surface of the cortex – they cross the subdural space to the sinus.",
+            "why": "Tear with acceleration–deceleration → slowly growing (chronic) subdural haematoma.",
+            "alt": [
+             "Venae cerebri superiores"
+            ],
+            "d": 2
+           }
+          ]
+         },
+         {
+          "id": "sinus-rectus",
+          "la": "Sinus rectus",
+          "en": "Straight sinus",
+          "sup": "Deep brain (via the great cerebral vein) and the inferior sagittal sinus; runs in the junction of falx and tentorium.",
+          "why": "Thrombosis here affects the deep structures (thalamus, basal ganglia) – very serious.",
+          "kids": [
+           {
+            "id": "v-cerebri-magna",
+            "la": "Vena magna cerebri",
+            "en": "Great cerebral vein (of Galen)",
+            "sup": "Deep parts of the brain: thalamus, basal ganglia, internal capsule, choroid plexus (via the internal cerebral veins).",
+            "why": "Vein of Galen malformation in newborns → heart failure, hydrocephalus.",
+            "d": 2,
+            "kids": [
+             {
+              "id": "vv-cerebri-int",
+              "la": "Venae internae cerebri",
+              "en": "Internal cerebral veins",
+              "sup": "Deep white matter, thalamus, basal ganglia, choroid plexus of the lateral and third ventricle.",
+              "why": "Visible on angiography – displaced by masses.",
+              "d": 3
+             },
+             {
+              "id": "v-basalis",
+              "la": "Vena basalis",
+              "en": "Basal vein (Rosenthal)",
+              "sup": "Base of the brain, insula, medial temporal lobe.",
+              "why": "",
+              "d": 3
+             }
+            ]
+           },
+           {
+            "id": "sinus-sag-inf",
+            "la": "Sinus sagittalis inferior",
+            "en": "Inferior sagittal sinus",
+            "sup": "Medial surface of the hemispheres and the falx; runs in the free lower edge of the falx cerebri.",
+            "why": "",
+            "d": 2
+           }
+          ]
+         },
+         {
+          "id": "sinus-occipitalis",
+          "la": "Sinus occipitalis",
+          "en": "Occipital sinus",
+          "sup": "Area around the foramen magnum; runs in the falx cerebelli.",
+          "why": "",
+          "d": 3
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sinus-petrosus-sup",
+      "la": "Sinus petrosus superior",
+      "en": "Superior petrosal sinus",
+      "sup": "Cavernous sinus → transverse/sigmoid sinus; runs on the upper border of the petrous bone.",
+      "why": "",
+      "d": 2,
+      "kids": [
+       {
+        "id": "sinus-cavernosus",
+        "la": "Sinus cavernosus",
+        "en": "Cavernous sinus",
+        "sup": "Orbit (ophthalmic veins), pituitary gland, deep face (pterygoid plexus). Inside it: internal carotid artery and CN VI; in its lateral wall: CN III, IV, V1, V2.",
+        "why": "Cavernous sinus thrombosis from the danger triangle → painful ophthalmoplegia (CN VI first), proptosis; carotid–cavernous fistula → pulsating eye.",
+        "hook": "Inside the cavernous sinus: ICA + CN VI. In its wall from top: III, IV, V1, V2. → In a thrombosis the abducens nerve (inside) suffers first.",
+        "kids": [
+         {
+          "id": "v-ophth-sup",
+          "la": "Vena ophthalmica superior",
+          "en": "Superior ophthalmic vein",
+          "sup": "Orbit and eyelids; connects in front with the angular vein.",
+          "why": "The valveless link between face and cavernous sinus.",
+          "d": 2
+         },
+         {
+          "id": "v-ophth-inf",
+          "la": "Vena ophthalmica inferior",
+          "en": "Inferior ophthalmic vein",
+          "sup": "Floor of the orbit; connects with the pterygoid plexus.",
+          "why": "",
+          "d": 3
+         },
+         {
+          "id": "sinus-sphenoparietalis",
+          "la": "Sinus sphenoparietalis",
+          "en": "Sphenoparietal sinus",
+          "sup": "Along the lesser wing of the sphenoid; receives the superficial middle cerebral vein.",
+          "why": "",
+          "d": 3
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "subclavia",
+   "title": "5 · V. subclavia and V. jugularis externa",
+   "intro": "The subclavian vein continues the axillary vein at the outer border of the first rib. It runs in front of the scalenus anterior (the artery runs behind it!) and joins the internal jugular vein. On the way it collects the external jugular vein from the superficial neck.",
+   "region": "Head & neck",
+   "root": {
+    "id": "subclavia",
+    "la": "Vena subclavia",
+    "en": "Subclavian vein",
+    "sup": "Arm (via the axillary vein), superficial neck and scalp (via the external jugular vein). Runs in FRONT of the scalenus anterior.",
+    "why": "Subclavian central line (under the clavicle) → risk of pneumothorax; effort thrombosis in athletes (Paget–Schroetter).",
+    "hook": "Vein in FRONT of the scalenus anterior, artery BEHIND it. External jugular = superficial neck, crosses SCM, ends in the subclavian.",
+    "kids": [
+     {
+      "id": "v-axillaris-stub",
+      "la": "Vena axillaris",
+      "en": "Axillary vein",
+      "sup": "The whole upper limb and the lateral chest wall.",
+      "why": "Continues the basilic vein at the teres major.",
+      "next": "axillaris"
+     },
+     {
+      "id": "v-jug-ext",
+      "la": "Vena jugularis externa",
+      "en": "External jugular vein",
+      "sup": "Scalp behind the ear, back of the neck, superficial neck – formed behind the angle of the mandible by the posterior auricular vein and the posterior division of the retromandibular vein. Runs over SCM under the platysma.",
+      "why": "Visible in the lying patient – distended in right heart failure; also used for peripheral venous access in emergencies.",
+      "kids": [
+       {
+        "id": "v-auric-post",
+        "la": "Vena auricularis posterior",
+        "en": "Posterior auricular vein",
+        "sup": "Scalp behind the ear.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "v-retromand-post",
+        "la": "Vena retromandibularis (ramus posterior)",
+        "en": "Retromandibular vein – posterior division",
+        "sup": "Temple and deep face (superficial temporal + maxillary veins).",
+        "why": "The retromandibular vein connects the internal and external jugular systems.",
+        "alt": [
+         "Vena retromandibularis"
+        ],
+        "d": 2
+       },
+       {
+        "id": "v-occipitalis",
+        "la": "Vena occipitalis",
+        "en": "Occipital vein",
+        "sup": "Back of the scalp; also connects with the sinuses via emissary veins.",
+        "why": "Emissary veins: route of scalp infection into the skull.",
+        "d": 3
+       },
+       {
+        "id": "v-jug-ant",
+        "la": "Vena jugularis anterior",
+        "en": "Anterior jugular vein",
+        "sup": "Skin and muscles of the front of the neck; both are joined above the sternum by the jugular venous arch.",
+        "why": "The jugular venous arch lies in the suprasternal space – bleed in tracheostomy.",
+        "d": 2
+       },
+       {
+        "id": "v-suprascap",
+        "la": "Vena suprascapularis",
+        "en": "Suprascapular vein",
+        "sup": "Muscles on the back of the scapula.",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "v-transv-colli",
+        "la": "Vena transversa cervicis",
+        "en": "Transverse cervical vein",
+        "sup": "Lateral neck, trapezius.",
+        "why": "",
+        "alt": [
+         "Vena transversa colli"
+        ],
+        "d": 3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "axillaris",
+   "title": "6 · Veins of the upper limb",
+   "intro": "The arm has two systems: the deep veins run in pairs with the arteries (venae comitantes) and the superficial veins run in the subcutaneous tissue – the cephalic on the thumb side, the basilic on the little-finger side. Both start from the dorsal venous network of the hand.",
+   "region": "Upper limb",
+   "root": {
+    "id": "axillaris",
+    "la": "Vena axillaris",
+    "en": "Axillary vein",
+    "sup": "The whole upper limb, the lateral chest wall and the breast; begins at the lower border of teres major from the basilic vein and the brachial veins.",
+    "why": "Lies medial to the axillary artery – injured in axillary lymph node dissection; thrombosis after a central line.",
+    "hook": "Superficial: cephalic (thumb side) and basilic (little finger side), joined at the elbow by the median cubital. Deep: paired venae comitantes.",
+    "kids": [
+     {
+      "id": "v-cephalica",
+      "la": "Vena cephalica",
+      "en": "Cephalic vein",
+      "sup": "Radial (thumb) side of hand and forearm, lateral arm; runs in the deltopectoral groove and pierces the clavipectoral fascia.",
+      "why": "Used for pacemaker leads (cut-down in the deltopectoral groove) and as a \"lab vein\".",
+      "hook": "Cephalic = \"head side\" of the arm = thumb side → deltopectoral groove.",
+      "kids": [
+       {
+        "id": "rete-dorsale-manus",
+        "la": "Rete venosum dorsale manus",
+        "en": "Dorsal venous network of the hand",
+        "sup": "Fingers and back of the hand – start of both the cephalic and the basilic vein.",
+        "why": "Common place for IV cannulas.",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "v-basilica",
+      "la": "Vena basilica",
+      "en": "Basilic vein",
+      "sup": "Ulnar (little finger) side of hand and forearm; pierces the deep fascia in the middle of the arm and becomes the axillary vein with the brachial veins.",
+      "why": "Used for PICC lines and for dialysis fistula transposition.",
+      "kids": [
+       {
+        "id": "v-mediana-cubiti",
+        "la": "Vena mediana cubiti",
+        "en": "Median cubital vein",
+        "sup": "Connects the cephalic with the basilic vein in front of the elbow; lies on the bicipital aponeurosis.",
+        "why": "THE vein for blood samples – the bicipital aponeurosis protects the brachial artery and median nerve below it."
+       },
+       {
+        "id": "v-mediana-antebr",
+        "la": "Vena mediana antebrachii",
+        "en": "Median antebrachial vein",
+        "sup": "Front of the forearm and palm.",
+        "why": "",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "vv-brachiales",
+      "la": "Venae brachiales",
+      "en": "Brachial veins",
+      "sup": "Deep veins of the arm – run as a pair with the brachial artery.",
+      "why": "Deep vein thrombosis of the arm (catheters, effort).",
+      "d": 2,
+      "kids": [
+       {
+        "id": "vv-radiales",
+        "la": "Venae radiales",
+        "en": "Radial veins",
+        "sup": "Deep veins on the radial side of the forearm, with the radial artery.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "vv-ulnares",
+        "la": "Venae ulnares",
+        "en": "Ulnar veins",
+        "sup": "Deep veins on the ulnar side of the forearm, with the ulnar artery.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "vv-prof-brachii",
+        "la": "Venae profundae brachii",
+        "en": "Deep brachial veins",
+        "sup": "Back of the arm (triceps), with the profunda brachii artery.",
+        "why": "",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "v-thor-lat",
+      "la": "Vena thoracica lateralis",
+      "en": "Lateral thoracic vein",
+      "sup": "Lateral chest wall and lateral part of the breast.",
+      "why": "Connects via the thoracoepigastric vein with the femoral system – collateral when the IVC is blocked.",
+      "d": 3
+     },
+     {
+      "id": "v-thoracoepig",
+      "la": "Vena thoracoepigastrica",
+      "en": "Thoracoepigastric vein",
+      "sup": "Skin of the lateral trunk from the axilla to the groin.",
+      "why": "Becomes visible in IVC obstruction (blood flows upwards).",
+      "d": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "azygos",
+   "title": "7 · Azygos system – the thoracic wall",
+   "intro": "The azygos vein (on the right) and the hemiazygos veins (on the left) drain the posterior wall of the thorax and abdomen. They connect the two venae cavae: the azygos starts from the lumbar veins and ends in the SVC.",
+   "region": "Thorax",
+   "root": {
+    "id": "azygos",
+    "la": "Vena azygos",
+    "en": "Azygos vein",
+    "sup": "Right posterior intercostal spaces, oesophagus, bronchi, pericardium and – via the hemiazygos veins – the left side. Ascends right of the vertebral bodies and arches over the right lung root into the SVC (T4).",
+    "why": "Most important SVC–IVC collateral: in IVC obstruction blood reaches the heart through the azygos (\"azygos continuation\").",
+    "hook": "\"Azygos\" = unpaired: one on the right, two hemiazygos on the left that cross behind the aorta to it. Starts from the ascending lumbar vein, ends in the SVC.",
+    "kids": [
+     {
+      "id": "v-lumb-asc-d",
+      "la": "Vena lumbalis ascendens dextra",
+      "en": "Right ascending lumbar vein",
+      "sup": "Right lumbar veins – it is the beginning of the azygos vein.",
+      "why": "Connects the IVC system with the azygos.",
+      "d": 2
+     },
+     {
+      "id": "vv-ic-post-d",
+      "la": "Venae intercostales posteriores dextrae",
+      "en": "Right posterior intercostal veins",
+      "sup": "Right thoracic wall (spaces 4–11), spine and back muscles.",
+      "why": "",
+      "d": 2
+     },
+     {
+      "id": "v-ic-sup-d",
+      "la": "Vena intercostalis superior dextra",
+      "en": "Right superior intercostal vein",
+      "sup": "Right intercostal spaces 2–3.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "v-hemiazygos",
+      "la": "Vena hemiazygos",
+      "en": "Hemiazygos vein",
+      "sup": "Lower left posterior intercostal spaces (9–11), left subcostal and lumbar veins; crosses behind the aorta at ~T8 to the azygos.",
+      "why": "",
+      "kids": [
+       {
+        "id": "v-lumb-asc-s",
+        "la": "Vena lumbalis ascendens sinistra",
+        "en": "Left ascending lumbar vein",
+        "sup": "Left lumbar veins – beginning of the hemiazygos.",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "vv-ic-post-s-inf",
+        "la": "Venae intercostales posteriores sinistrae (inferiores)",
+        "en": "Lower left posterior intercostal veins",
+        "sup": "Left intercostal spaces 9–11.",
+        "why": "",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "v-hemiazygos-acc",
+      "la": "Vena hemiazygos accessoria",
+      "en": "Accessory hemiazygos vein",
+      "sup": "Upper left posterior intercostal spaces (4–8); crosses at ~T7 to the azygos.",
+      "why": "",
+      "d": 2,
+      "kids": [
+       {
+        "id": "vv-ic-post-s-sup",
+        "la": "Venae intercostales posteriores sinistrae (superiores)",
+        "en": "Upper left posterior intercostal veins",
+        "sup": "Left intercostal spaces 4–8.",
+        "why": "",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "vv-oesophageae",
+      "la": "Venae oesophageae",
+      "en": "Oesophageal veins",
+      "sup": "Middle and upper oesophagus.",
+      "why": "Their lower ones connect with the left gastric vein (portal system) → oesophageal varices in portal hypertension.",
+      "d": 2
+     },
+     {
+      "id": "vv-bronchiales",
+      "la": "Venae bronchiales",
+      "en": "Bronchial veins",
+      "sup": "Bronchi and lung root (only part of the bronchial blood).",
+      "why": "",
+      "d": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "vci",
+   "title": "8 · V. cava inferior",
+   "intro": "The IVC begins at L5 from the two common iliac veins, ascends right of the aorta, lies in a groove of the liver and passes through the diaphragm at T8 (caval opening). Remember: the left gonadal and left adrenal veins go into the left renal vein – the right ones go straight into the IVC.",
+   "region": "Abdomen",
+   "root": {
+    "id": "vci",
+    "la": "Vena cava inferior",
+    "en": "Inferior vena cava",
+    "sup": "Lower limbs, pelvis, posterior abdominal wall, kidneys, adrenals, gonads and – through the liver – the whole gut.",
+    "why": "IVC filter in recurrent pulmonary embolism; compressed by a pregnant uterus; tumour thrombus from renal cell carcinoma can grow into it.",
+    "hook": "From top to bottom into the IVC: hepatic veins – (inferior phrenic) – right suprarenal – renal veins – right gonadal – lumbar veins – common iliac veins.",
+    "kids": [
+     {
+      "id": "vv-hepaticae",
+      "la": "Venae hepaticae",
+      "en": "Hepatic veins (right, middle, left)",
+      "sup": "The whole liver – and with it all blood from stomach, intestine, spleen and pancreas that came through the portal vein.",
+      "why": "Budd–Chiari syndrome (hepatic vein thrombosis): painful liver, ascites. They divide the liver into its segments (Couinaud).",
+      "hook": "Gut blood takes the detour: portal vein → liver sinusoids → hepatic veins → IVC.",
+      "next": "portae"
+     },
+     {
+      "id": "v-phrenica-inf",
+      "la": "Vena phrenica inferior",
+      "en": "Inferior phrenic vein",
+      "sup": "Underside of the diaphragm (left one often into the left renal or adrenal vein).",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "v-suprarenalis-d",
+      "la": "Vena suprarenalis dextra",
+      "en": "Right suprarenal vein",
+      "sup": "Right adrenal gland – very short, directly into the IVC.",
+      "why": "Can tear in right adrenalectomy → dangerous bleeding from the IVC.",
+      "d": 2
+     },
+     {
+      "id": "v-renalis-d",
+      "la": "Vena renalis dextra",
+      "en": "Right renal vein",
+      "sup": "Right kidney – short.",
+      "why": "",
+      "d": 2
+     },
+     {
+      "id": "v-renalis-s",
+      "la": "Vena renalis sinistra",
+      "en": "Left renal vein",
+      "sup": "Left kidney, left adrenal and left gonad; crosses IN FRONT of the aorta, just below the superior mesenteric artery.",
+      "why": "Nutcracker syndrome: compressed between aorta and SMA → haematuria, left varicocele. Long → preferred for living kidney donation.",
+      "hook": "Left renal vein collects the LEFT gonadal and LEFT adrenal veins – the right ones go directly into the IVC.",
+      "kids": [
+       {
+        "id": "v-test-s",
+        "la": "Vena testicularis sinistra / ovarica sinistra",
+        "en": "Left testicular / ovarian vein",
+        "sup": "Left testis or ovary (pampiniform plexus) – enters the left renal vein at a right angle.",
+        "why": "Varicocele is ~90 % LEFT-sided (right-angle entry, higher pressure); a new left varicocele in an older man → think of a left renal tumour.",
+        "alt": [
+         "Vena testicularis sinistra",
+         "Vena ovarica sinistra"
+        ]
+       },
+       {
+        "id": "v-suprarenalis-s",
+        "la": "Vena suprarenalis sinistra",
+        "en": "Left suprarenal vein",
+        "sup": "Left adrenal gland.",
+        "why": "",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "v-test-d",
+      "la": "Vena testicularis dextra / ovarica dextra",
+      "en": "Right testicular / ovarian vein",
+      "sup": "Right testis or ovary – enters the IVC directly at an acute angle.",
+      "why": "A right varicocele is rare – look for an IVC or retroperitoneal cause.",
+      "alt": [
+       "Vena testicularis dextra",
+       "Vena ovarica dextra"
+      ]
+     },
+     {
+      "id": "vv-lumbales",
+      "la": "Venae lumbales",
+      "en": "Lumbar veins (III–IV)",
+      "sup": "Posterior abdominal wall, back muscles, vertebral venous plexus.",
+      "why": "Connected by the ascending lumbar vein to the azygos system.",
+      "d": 2
+     },
+     {
+      "id": "v-iliaca-comm-d",
+      "la": "Vena iliaca communis dextra",
+      "en": "Right common iliac vein",
+      "sup": "Right leg and right half of the pelvis.",
+      "why": "",
+      "next": "iliaca"
+     },
+     {
+      "id": "v-iliaca-comm-s",
+      "la": "Vena iliaca communis sinistra",
+      "en": "Left common iliac vein",
+      "sup": "Left leg and left half of the pelvis; passes BEHIND the right common iliac artery.",
+      "why": "May–Thurner syndrome: compressed by the right common iliac artery → left-sided leg DVT is more common.",
+      "next": "iliaca"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portae",
+   "title": "9 · V. portae hepatis – the portal system",
+   "intro": "The portal vein carries all venous blood of the unpaired abdominal organs (stomach, intestine, spleen, pancreas, gallbladder) to the liver first. It forms behind the neck of the pancreas from the splenic vein and the superior mesenteric vein. Where portal veins meet systemic veins, varices appear in portal hypertension.",
+   "region": "Abdomen",
+   "root": {
+    "id": "portae",
+    "la": "Vena portae hepatis",
+    "en": "Hepatic portal vein",
+    "sup": "Stomach, small and large intestine to the upper rectum, spleen, pancreas, gallbladder – brings nutrients and toxins first to the liver. Runs in the hepatoduodenal ligament behind the bile duct and hepatic artery.",
+    "why": "Portal hypertension (cirrhosis) → oesophageal varices, caput medusae, haemorrhoids, splenomegaly, ascites; TIPS shunt connects it to a hepatic vein.",
+    "hook": "Portal vein = splenic vein + superior mesenteric vein (behind the neck of the pancreas). Portosystemic anastomoses: oesophagus (left gastric ↔ azygos), navel (paraumbilical ↔ epigastric), rectum (superior ↔ middle/inferior rectal), retroperitoneum.",
+    "kids": [
+     {
+      "id": "v-splenica",
+      "la": "Vena splenica",
+      "en": "Splenic vein",
+      "sup": "Spleen, part of the stomach (short gastric, left gastro-omental veins), pancreas; usually receives the inferior mesenteric vein. Runs behind the pancreas.",
+      "why": "Splenic vein thrombosis (pancreatitis) → isolated gastric varices (\"left-sided portal hypertension\").",
+      "hook": "Splenic vein collects: short gastric, left gastro-omental, pancreatic – and (usually) the inferior mesenteric vein.",
+      "kids": [
+       {
+        "id": "vv-gastricae-breves",
+        "la": "Venae gastricae breves",
+        "en": "Short gastric veins",
+        "sup": "Fundus of the stomach.",
+        "why": "Gastric fundus varices.",
+        "d": 2
+       },
+       {
+        "id": "v-gastroom-s",
+        "la": "Vena gastroomentalis sinistra",
+        "en": "Left gastro-omental vein",
+        "sup": "Greater curvature of the stomach (left part), greater omentum.",
+        "why": "",
+        "alt": [
+         "Vena gastroepiploica sinistra"
+        ],
+        "d": 2
+       },
+       {
+        "id": "vv-pancreaticae",
+        "la": "Venae pancreaticae",
+        "en": "Pancreatic veins",
+        "sup": "Body and tail of the pancreas.",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "v-mes-inf",
+        "la": "Vena mesenterica inferior",
+        "en": "Inferior mesenteric vein",
+        "sup": "Left third of the transverse colon, descending and sigmoid colon, upper rectum; ascends left of the duodenojejunal flexure.",
+        "why": "",
+        "kids": [
+         {
+          "id": "v-colica-s",
+          "la": "Vena colica sinistra",
+          "en": "Left colic vein",
+          "sup": "Descending colon and left colic flexure.",
+          "why": "",
+          "d": 2
+         },
+         {
+          "id": "vv-sigmoideae",
+          "la": "Venae sigmoideae",
+          "en": "Sigmoid veins",
+          "sup": "Sigmoid colon.",
+          "why": "",
+          "d": 2
+         },
+         {
+          "id": "v-rectalis-sup",
+          "la": "Vena rectalis superior",
+          "en": "Superior rectal vein",
+          "sup": "Upper part of the rectum and anal canal (above the pectinate line).",
+          "why": "Portocaval anastomosis with the middle and inferior rectal veins (systemic) → anorectal varices in portal hypertension (not the same as ordinary haemorrhoids)."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v-mes-sup",
+      "la": "Vena mesenterica superior",
+      "en": "Superior mesenteric vein",
+      "sup": "Small intestine, caecum, appendix, ascending and transverse colon, head of pancreas – lies right of the superior mesenteric artery in the root of the mesentery.",
+      "why": "Mesenteric vein thrombosis → venous intestinal ischaemia (pain out of proportion to the findings).",
+      "kids": [
+       {
+        "id": "vv-jejunales-ileales",
+        "la": "Venae jejunales et ileales",
+        "en": "Jejunal and ileal veins",
+        "sup": "Jejunum and ileum.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "v-ileocolica",
+        "la": "Vena ileocolica",
+        "en": "Ileocolic vein",
+        "sup": "Terminal ileum, caecum, appendix (appendicular vein).",
+        "why": "Appendicitis can (rarely) cause septic portal vein thrombosis (pylephlebitis) and liver abscesses."
+       },
+       {
+        "id": "v-colica-d",
+        "la": "Vena colica dextra",
+        "en": "Right colic vein",
+        "sup": "Ascending colon.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "v-colica-media",
+        "la": "Vena colica media",
+        "en": "Middle colic vein",
+        "sup": "Transverse colon.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "v-gastroom-d",
+        "la": "Vena gastroomentalis dextra",
+        "en": "Right gastro-omental vein",
+        "sup": "Greater curvature of the stomach (right part), greater omentum.",
+        "why": "",
+        "alt": [
+         "Vena gastroepiploica dextra"
+        ],
+        "d": 2
+       },
+       {
+        "id": "vv-pancreaticoduod",
+        "la": "Venae pancreaticoduodenales",
+        "en": "Pancreaticoduodenal veins",
+        "sup": "Head of the pancreas and duodenum.",
+        "why": "",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "v-gastrica-s",
+      "la": "Vena gastrica sinistra",
+      "en": "Left gastric vein",
+      "sup": "Lesser curvature of the stomach and lower oesophagus – flows directly into the portal vein.",
+      "why": "Its oesophageal branches connect with the azygos system → OESOPHAGEAL VARICES in portal hypertension – life-threatening bleeding."
+     },
+     {
+      "id": "v-gastrica-d",
+      "la": "Vena gastrica dextra",
+      "en": "Right gastric vein",
+      "sup": "Lesser curvature of the stomach (pyloric part).",
+      "why": "",
+      "d": 2
+     },
+     {
+      "id": "v-cystica",
+      "la": "Vena cystica",
+      "en": "Cystic vein",
+      "sup": "Gallbladder.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "vv-paraumbilicales",
+      "la": "Venae paraumbilicales",
+      "en": "Paraumbilical veins",
+      "sup": "Skin around the navel – run in the round ligament of the liver to the portal vein.",
+      "why": "Connect with the superficial epigastric veins → caput medusae in portal hypertension.",
+      "d": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "iliaca",
+   "title": "10 · Pelvic veins – Vv. iliacae",
+   "intro": "At the sacroiliac joint the internal iliac vein (pelvis) and the external iliac vein (leg) unite to the common iliac vein. The internal iliac tributaries mirror the branches of the internal iliac artery, and the pelvic organs drain into dense venous plexuses.",
+   "region": "Pelvis",
+   "root": {
+    "id": "iliaca",
+    "la": "Vena iliaca communis",
+    "en": "Common iliac vein",
+    "sup": "Leg (external iliac vein) and pelvis (internal iliac vein); both common iliac veins form the IVC at L5.",
+    "why": "The left one is pressed against the spine by the right common iliac artery (May–Thurner).",
+    "hook": "Common iliac = internal (pelvis) + external (leg). The internal iliac tributaries have the same names as the arteries.",
+    "kids": [
+     {
+      "id": "v-iliaca-int",
+      "la": "Vena iliaca interna",
+      "en": "Internal iliac vein",
+      "sup": "Pelvic walls and organs, gluteal region, perineum.",
+      "why": "Pelvic venous plexuses connect with the vertebral venous plexus (Batson) → prostate cancer metastasises to the spine.",
+      "kids": [
+       {
+        "id": "v-glutea-sup",
+        "la": "Venae gluteae superiores",
+        "en": "Superior gluteal veins",
+        "sup": "Gluteus medius and minimus, through the greater sciatic foramen above the piriformis.",
+        "why": "",
+        "alt": [
+         "Vena glutea superior"
+        ],
+        "d": 2
+       },
+       {
+        "id": "v-glutea-inf",
+        "la": "Venae gluteae inferiores",
+        "en": "Inferior gluteal veins",
+        "sup": "Gluteus maximus, back of the thigh – below the piriformis.",
+        "why": "",
+        "alt": [
+         "Vena glutea inferior"
+        ],
+        "d": 2
+       },
+       {
+        "id": "v-obturatoria",
+        "la": "Venae obturatoriae",
+        "en": "Obturator veins",
+        "sup": "Medial thigh (adductors), hip joint.",
+        "why": "",
+        "alt": [
+         "Vena obturatoria"
+        ],
+        "d": 2
+       },
+       {
+        "id": "vv-sacrales-lat",
+        "la": "Venae sacrales laterales",
+        "en": "Lateral sacral veins",
+        "sup": "Sacrum and sacral canal.",
+        "why": "Bleeding from the presacral venous plexus in rectal surgery is hard to control.",
+        "d": 3
+       },
+       {
+        "id": "v-pudenda-int",
+        "la": "Vena pudenda interna",
+        "en": "Internal pudendal vein",
+        "sup": "Perineum, external genitalia (deep parts), anal canal below the pectinate line via the inferior rectal veins.",
+        "why": "",
+        "d": 2,
+        "kids": [
+         {
+          "id": "vv-rectales-inf",
+          "la": "Venae rectales inferiores",
+          "en": "Inferior rectal veins",
+          "sup": "Anal canal below the pectinate line, external anal sphincter.",
+          "why": "External haemorrhoids (painful) are below the pectinate line – drained by this systemic route.",
+          "d": 2
+         }
+        ]
+       },
+       {
+        "id": "vv-rectales-med",
+        "la": "Venae rectales mediae",
+        "en": "Middle rectal veins",
+        "sup": "Muscular wall of the rectum.",
+        "why": "Part of the portocaval anastomosis around the rectum.",
+        "d": 2
+       },
+       {
+        "id": "plexus-vesicalis",
+        "la": "Plexus venosus vesicalis",
+        "en": "Vesical venous plexus",
+        "sup": "Urinary bladder (and prostate, seminal vesicles in men).",
+        "why": "",
+        "d": 3
+       },
+       {
+        "id": "plexus-uterinus",
+        "la": "Plexus venosus uterinus / prostaticus",
+        "en": "Uterine / prostatic venous plexus",
+        "sup": "Uterus, vagina – or prostate in men (with the deep dorsal vein of the penis).",
+        "why": "Bleeding source in radical prostatectomy and hysterectomy.",
+        "alt": [
+         "Plexus venosus uterinus",
+         "Plexus venosus prostaticus"
+        ],
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "v-iliaca-ext-stub",
+      "la": "Vena iliaca externa",
+      "en": "External iliac vein",
+      "sup": "The whole lower limb – it is the continuation of the femoral vein above the inguinal ligament.",
+      "why": "",
+      "next": "femoralis"
+     },
+     {
+      "id": "v-iliolumbalis",
+      "la": "Vena iliolumbalis",
+      "en": "Iliolumbar vein",
+      "sup": "Iliac fossa, psoas and quadratus lumborum.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "v-sacralis-med",
+      "la": "Vena sacralis mediana",
+      "en": "Median sacral vein",
+      "sup": "Front of the sacrum – drains into the LEFT common iliac vein.",
+      "why": "",
+      "d": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "femoralis",
+   "title": "11 · Veins of the lower limb",
+   "intro": "Like the arm, the leg has deep veins (with the arteries, paired below the knee) and two superficial veins: the great saphenous (front of the medial malleolus → groin) and the small saphenous (behind the lateral malleolus → popliteal fossa). Perforating veins with valves lead blood from superficial to deep, and the calf muscle pump drives it upwards.",
+   "region": "Lower limb",
+   "root": {
+    "id": "femoralis",
+    "la": "Vena iliaca externa",
+    "en": "External iliac vein",
+    "sup": "The whole lower limb plus the lower anterior abdominal wall; begins behind the inguinal ligament as the continuation of the femoral vein.",
+    "why": "",
+    "hook": "Superficial: great saphenous (medial, in front of the medial malleolus → groin) and small saphenous (lateral, behind the lateral malleolus → knee). Deep: tibial → popliteal → femoral → external iliac.",
+    "kids": [
+     {
+      "id": "v-epig-inf",
+      "la": "Vena epigastrica inferior",
+      "en": "Inferior epigastric vein",
+      "sup": "Lower anterior abdominal wall (rectus abdominis); connects above with the superior epigastric vein.",
+      "why": "SVC–IVC collateral along the rectus sheath; landmark for direct vs indirect inguinal hernia (with the artery).",
+      "d": 2
+     },
+     {
+      "id": "v-circ-il-prof",
+      "la": "Vena circumflexa ilium profunda",
+      "en": "Deep circumflex iliac vein",
+      "sup": "Iliac crest region, lower abdominal muscles.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "v-femoralis",
+      "la": "Vena femoralis",
+      "en": "Femoral vein",
+      "sup": "Whole lower limb; lies MEDIAL to the femoral artery in the femoral triangle (NAVY: nerve–artery–vein–Y-fronts from lateral).",
+      "why": "Femoral line in emergencies (1 cm medial to the femoral pulse); DVT of the femoral vein → high risk of pulmonary embolism.",
+      "kids": [
+       {
+        "id": "v-saphena-magna",
+        "la": "Vena saphena magna",
+        "en": "Great saphenous vein",
+        "sup": "Medial foot, medial leg and thigh; starts at the medial end of the dorsal venous arch, runs IN FRONT of the medial malleolus (with the saphenous nerve) and enters the femoral vein at the saphenous opening.",
+        "why": "Longest vein of the body; varicose veins (valve failure at the saphenofemoral junction); used as a bypass graft (coronary, femoropopliteal); venous cut-down in front of the medial malleolus.",
+        "hook": "Great saphenous: in front of the medial malleolus → medial knee (a hand’s breadth behind the patella) → saphenous opening in the groin.",
+        "kids": [
+         {
+          "id": "arcus-venosus-dors",
+          "la": "Arcus venosus dorsalis pedis",
+          "en": "Dorsal venous arch of the foot",
+          "sup": "Toes and back of the foot – start of both saphenous veins.",
+          "why": "",
+          "d": 2
+         },
+         {
+          "id": "v-epig-superf",
+          "la": "Vena epigastrica superficialis",
+          "en": "Superficial epigastric vein",
+          "sup": "Skin of the lower abdominal wall.",
+          "why": "Connects with the paraumbilical veins (caput medusae) and the thoracoepigastric vein.",
+          "d": 2
+         },
+         {
+          "id": "v-circ-il-superf",
+          "la": "Vena circumflexa ilium superficialis",
+          "en": "Superficial circumflex iliac vein",
+          "sup": "Skin over the iliac crest.",
+          "why": "",
+          "d": 3
+         },
+         {
+          "id": "vv-pud-ext",
+          "la": "Venae pudendae externae",
+          "en": "External pudendal veins",
+          "sup": "Skin of the scrotum/labia and the pubic region.",
+          "why": "The tributaries at the saphenofemoral junction must all be ligated in varicose vein surgery (else recurrence).",
+          "d": 3
+         },
+         {
+          "id": "v-saph-acc",
+          "la": "Vena saphena accessoria",
+          "en": "Accessory saphenous vein",
+          "sup": "Medial and posterior thigh.",
+          "why": "",
+          "d": 3
+         }
+        ]
+       },
+       {
+        "id": "v-prof-fem",
+        "la": "Vena profunda femoris",
+        "en": "Deep femoral vein",
+        "sup": "Thigh muscles (with the profunda femoris artery).",
+        "why": "",
+        "d": 2,
+        "kids": [
+         {
+          "id": "vv-perforantes",
+          "la": "Venae perforantes",
+          "en": "Perforating veins (of the thigh)",
+          "sup": "Posterior thigh muscles – they pierce the adductor magnus.",
+          "why": "",
+          "d": 3
+         },
+         {
+          "id": "vv-circ-fem",
+          "la": "Venae circumflexae femoris medialis et lateralis",
+          "en": "Medial and lateral circumflex femoral veins",
+          "sup": "Hip region and upper thigh.",
+          "why": "",
+          "alt": [
+           "Venae circumflexae femoris"
+          ],
+          "d": 3
+         }
+        ]
+       },
+       {
+        "id": "v-poplitea",
+        "la": "Vena poplitea",
+        "en": "Popliteal vein",
+        "sup": "Leg and foot; lies between the popliteal artery (deep) and the tibial nerve (superficial) in the popliteal fossa.",
+        "why": "Popliteal DVT – the \"proximal\" DVT that is treated because it embolises; a Baker cyst can compress it.",
+        "kids": [
+         {
+          "id": "v-saphena-parva",
+          "la": "Vena saphena parva",
+          "en": "Small saphenous vein",
+          "sup": "Lateral foot and back of the calf; starts at the lateral end of the dorsal venous arch, runs BEHIND the lateral malleolus with the sural nerve, enters the popliteal vein.",
+          "why": "Second site of varicose veins (saphenopopliteal junction); sural nerve injury in its surgery."
+         },
+         {
+          "id": "vv-tib-ant",
+          "la": "Venae tibiales anteriores",
+          "en": "Anterior tibial veins",
+          "sup": "Anterior compartment of the leg and the back of the foot (dorsalis pedis veins).",
+          "why": "",
+          "d": 2,
+          "kids": [
+           {
+            "id": "vv-dors-pedis",
+            "la": "Venae dorsales pedis",
+            "en": "Dorsal veins of the foot",
+            "sup": "Deep veins of the back of the foot.",
+            "why": "",
+            "d": 3
+           }
+          ]
+         },
+         {
+          "id": "vv-tib-post",
+          "la": "Venae tibiales posteriores",
+          "en": "Posterior tibial veins",
+          "sup": "Posterior compartment of the leg and the sole (plantar veins).",
+          "why": "Calf DVT often starts here and in the soleal veins.",
+          "d": 2,
+          "kids": [
+           {
+            "id": "vv-fibulares",
+            "la": "Venae fibulares",
+            "en": "Fibular (peroneal) veins",
+            "sup": "Lateral and deep posterior leg.",
+            "why": "",
+            "alt": [
+             "Venae peroneae"
+            ],
+            "d": 2
+           },
+           {
+            "id": "vv-plantares",
+            "la": "Venae plantares mediales et laterales",
+            "en": "Plantar veins",
+            "sup": "Sole of the foot – the \"plantar venous pump\" when you step.",
+            "why": "",
+            "alt": [
+             "Venae plantares"
+            ],
+            "d": 3
+           }
+          ]
+         },
+         {
+          "id": "vv-surales",
+          "la": "Venae surales",
+          "en": "Sural veins (gastrocnemius and soleal veins)",
+          "sup": "Calf muscles – they contain the venous sinuses of the soleus.",
+          "why": "The soleal sinuses are where most DVTs begin (immobility, long flights) – the calf muscle pump empties them.",
+          "d": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

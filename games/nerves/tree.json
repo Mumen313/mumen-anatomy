@@ -1,0 +1,1247 @@
+{
+ "_help": "Nerve Tree: chapters from the plexus / brainstem to the terminal branches.",
+ "chapters": [
+  {
+   "id": "cervicalis",
+   "title": "1 · Plexus cervicalis (C1–C4)",
+   "intro": "The cervical plexus is formed by the ventral rami of C1–C4 behind the sternocleidomastoid. Its skin branches come out together at Erb’s point (middle of the posterior border of SCM), its motor branches go to the infrahyoid muscles (ansa cervicalis) and – most important of all – to the diaphragm (phrenic nerve).",
+   "region": "Head & neck",
+   "root": {
+    "id": "plexus-cervicalis",
+    "la": "Plexus cervicalis",
+    "en": "Cervical plexus",
+    "sup": "Ventral rami C1–C4. Motor: infrahyoid muscles, diaphragm, deep neck muscles. Sensory: skin of the neck, ear, back of the scalp and over the shoulder.",
+    "why": "Superficial cervical plexus block at Erb’s point for neck surgery (carotid endarterectomy).",
+    "hook": "Skin branches at Erb’s point: lesser occipital – great auricular – transverse cervical – supraclavicular. Motor: ansa cervicalis + phrenic (\"C3, 4, 5 keeps the diaphragm alive\").",
+    "kids": [
+     {
+      "id": "n-occ-minor",
+      "la": "Nervus occipitalis minor",
+      "en": "Lesser occipital nerve (C2)",
+      "sup": "Sensory: skin of the scalp behind the ear. Runs up along the posterior border of SCM.",
+      "why": "Can cause occipital neuralgia.",
+      "d": 2
+     },
+     {
+      "id": "n-auric-magnus",
+      "la": "Nervus auricularis magnus",
+      "en": "Great auricular nerve (C2–C3)",
+      "sup": "Sensory: skin over the parotid gland, angle of the mandible and the ear lobe – runs up over SCM.",
+      "why": "Injured in parotid surgery (numb earlobe); thickened in leprosy; used as a nerve graft."
+     },
+     {
+      "id": "n-transv-colli",
+      "la": "Nervus transversus colli",
+      "en": "Transverse cervical nerve (C2–C3)",
+      "sup": "Sensory: skin of the front of the neck.",
+      "why": "Runs horizontally across SCM.",
+      "alt": [
+       "Nervus transversus cervicis"
+      ],
+      "d": 2
+     },
+     {
+      "id": "nn-supraclav",
+      "la": "Nervi supraclaviculares",
+      "en": "Supraclavicular nerves (C3–C4)",
+      "sup": "Sensory: skin over the clavicle, shoulder and upper chest down to the 2nd rib.",
+      "why": "Referred pain: diaphragm irritation (C3–C5, same segments as the phrenic) is felt in the shoulder – e.g. gallbladder or spleen rupture (Kehr sign)."
+     },
+     {
+      "id": "ansa-cervicalis",
+      "la": "Ansa cervicalis",
+      "en": "Ansa cervicalis (C1–C3)",
+      "sup": "Motor: the infrahyoid (\"strap\") muscles – omohyoid, sternohyoid, sternothyroid (thyrohyoid via C1 fibres with CN XII). Lies on the carotid sheath.",
+      "why": "Used to reinnervate a paralysed vocal fold; the strap muscles are cut high in thyroid surgery to spare it.",
+      "kids": [
+       {
+        "id": "radix-sup-ansa",
+        "la": "Radix superior ansae cervicalis",
+        "en": "Superior root (C1)",
+        "sup": "C1 fibres that run with the hypoglossal nerve and leave it.",
+        "why": "Shows that CN XII itself does not supply the infrahyoid muscles – only hitchhiking C1 fibres.",
+        "d": 2
+       },
+       {
+        "id": "radix-inf-ansa",
+        "la": "Radix inferior ansae cervicalis",
+        "en": "Inferior root (C2–C3)",
+        "sup": "C2–C3 fibres from the plexus.",
+        "why": "",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "n-phrenicus",
+      "la": "Nervus phrenicus",
+      "en": "Phrenic nerve (C3–C5)",
+      "sup": "Motor: the diaphragm (only motor supply!). Sensory: central diaphragm, mediastinal pleura, pericardium, peritoneum under the diaphragm. Runs down on the scalenus anterior, then in front of the lung root between pericardium and pleura.",
+      "why": "\"C3, 4, 5 keeps the diaphragm alive\": spinal injury above C3 → no breathing; injured in neck/heart surgery or by a tumour → raised hemidiaphragm; interscalene block always paralyses it on that side; referred shoulder pain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "brachialis",
+   "title": "2 · Plexus brachialis (C5–T1)",
+   "intro": "The brachial plexus goes Roots → Trunks → Divisions → Cords → Branches (\"Read That Damn Cadaver Book\"). The roots and trunks lie in the neck between scalenus anterior and medius, the cords in the axilla named after their position around the axillary artery. A few nerves leave early from the roots and the upper trunk – the rest come from the three cords.",
+   "region": "Upper limb",
+   "root": {
+    "id": "plexus-brachialis",
+    "la": "Plexus brachialis",
+    "en": "Brachial plexus",
+    "sup": "Ventral rami C5–T1. The whole upper limb (motor and sensory) and the shoulder girdle muscles.",
+    "why": "Erb palsy (upper trunk C5–C6, \"waiter’s tip\"); Klumpke palsy (lower trunk C8–T1, claw hand ± Horner); interscalene/axillary blocks for arm surgery.",
+    "hook": "Early branches: from the roots dorsal scapular (C5) and long thoracic (C5–7), from the upper trunk suprascapular and subclavius. Then the three cords: lateral, posterior, medial – named after their position around the axillary artery.",
+    "kids": [
+     {
+      "id": "n-dors-scap",
+      "la": "Nervus dorsalis scapulae",
+      "en": "Dorsal scapular nerve (C5)",
+      "sup": "Motor: rhomboids and levator scapulae. From the C5 root, pierces scalenus medius.",
+      "why": "Injury → the medial border of the scapula moves away from the spine.",
+      "d": 2
+     },
+     {
+      "id": "n-thor-longus",
+      "la": "Nervus thoracicus longus",
+      "en": "Long thoracic nerve (C5–C7)",
+      "sup": "Motor: serratus anterior. From the roots, runs down on the outside of serratus anterior (mid-axillary line).",
+      "why": "Injured in mastectomy/axillary surgery or by heavy backpacks → WINGED SCAPULA; cannot raise the arm above 90°. \"C5, 6, 7 raises the wings to heaven\"."
+     },
+     {
+      "id": "truncus-sup",
+      "la": "Truncus superior",
+      "en": "Upper trunk (C5–C6)",
+      "sup": "Gives the suprascapular nerve and the nerve to subclavius before it divides.",
+      "why": "Erb point of the plexus – injured by a fall on the shoulder or shoulder dystocia → Erb palsy.",
+      "kids": [
+       {
+        "id": "n-suprascap",
+        "la": "Nervus suprascapularis",
+        "en": "Suprascapular nerve (C5–C6)",
+        "sup": "Motor: supraspinatus and infraspinatus. Sensory: shoulder joint. Runs through the scapular notch UNDER the superior transverse ligament (the artery runs above it).",
+        "why": "Compressed in the scapular notch or by a ganglion → weak abduction start and external rotation. \"Army goes over the bridge, Navy goes under\"."
+       },
+       {
+        "id": "n-subclavius",
+        "la": "Nervus subclavius",
+        "en": "Nerve to subclavius (C5–C6)",
+        "sup": "Motor: subclavius.",
+        "why": "Sometimes gives the accessory phrenic nerve.",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "fasc-lat-stub",
+      "la": "Fasciculus lateralis",
+      "en": "Lateral cord (C5–C7)",
+      "sup": "Front of the arm (flexors), part of the median nerve.",
+      "why": "",
+      "next": "lateralis"
+     },
+     {
+      "id": "fasc-post-stub",
+      "la": "Fasciculus posterior",
+      "en": "Posterior cord (C5–T1)",
+      "sup": "All extensors of the arm and the shoulder muscles behind.",
+      "why": "",
+      "next": "posterior"
+     },
+     {
+      "id": "fasc-med-stub",
+      "la": "Fasciculus medialis",
+      "en": "Medial cord (C8–T1)",
+      "sup": "Small hand muscles (ulnar nerve), medial skin, part of the median nerve.",
+      "why": "",
+      "next": "medialis"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lateralis",
+   "title": "3 · Fasciculus lateralis",
+   "intro": "The lateral cord lies lateral to the axillary artery. Its branches: the lateral pectoral nerve, the musculocutaneous nerve (all flexors of the arm) and the lateral root of the median nerve. Together with the medial root it forms the \"M\" of the plexus in front of the artery.",
+   "region": "Upper limb",
+   "root": {
+    "id": "lateralis",
+    "la": "Fasciculus lateralis",
+    "en": "Lateral cord (C5–C7)",
+    "sup": "Front of the shoulder, flexors of the arm, the skin of the lateral forearm and (via the median nerve) the forearm flexors and thenar.",
+    "why": "The \"M\" (musculocutaneous – median – ulnar) in front of the axillary artery is the landmark to find the plexus in dissection.",
+    "hook": "Lateral cord: lateral pectoral – musculocutaneous – lateral root of the median nerve.",
+    "kids": [
+     {
+      "id": "n-pect-lat",
+      "la": "Nervus pectoralis lateralis",
+      "en": "Lateral pectoral nerve (C5–C7)",
+      "sup": "Motor: pectoralis major (clavicular part). Pierces the clavipectoral fascia.",
+      "why": "Named after the cord, not after its position: it lies more medially than the medial pectoral nerve.",
+      "d": 2
+     },
+     {
+      "id": "n-musculocut",
+      "la": "Nervus musculocutaneus",
+      "en": "Musculocutaneous nerve (C5–C7)",
+      "sup": "Motor: coracobrachialis, biceps brachii, brachialis (BBC). Sensory: lateral forearm (as the lateral antebrachial cutaneous nerve). Pierces coracobrachialis.",
+      "why": "Injury → weak elbow flexion and supination, absent biceps reflex (C5–C6), numb lateral forearm.",
+      "hook": "Musculocutaneous = BBC: Biceps, Brachialis, Coracobrachialis – and then the skin of the lateral forearm.",
+      "kids": [
+       {
+        "id": "n-cut-antebr-lat",
+        "la": "Nervus cutaneus antebrachii lateralis",
+        "en": "Lateral antebrachial cutaneous nerve",
+        "sup": "Sensory: skin of the lateral forearm. Comes out lateral to the biceps tendon next to the cephalic vein.",
+        "why": "Can be hurt in venepuncture of the cephalic vein at the elbow.",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "n-medianus-stub",
+      "la": "Nervus medianus",
+      "en": "Median nerve (C6–T1)",
+      "sup": "Forearm flexors (except FCU and the ulnar half of FDP), thenar muscles, skin of the radial 3½ fingers.",
+      "why": "Formed by the lateral and medial roots in front of the axillary artery.",
+      "next": "medianus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "medianus",
+   "title": "4 · N. medianus",
+   "intro": "The median nerve runs with the brachial artery in the arm without giving branches, crosses the elbow medial to the artery, passes between the heads of pronator teres and runs under flexor digitorum superficialis to the wrist, where it passes through the carpal tunnel. It is the nerve of the flexors and the thumb – \"the eye of the hand\" for fine grips.",
+   "region": "Upper limb",
+   "root": {
+    "id": "medianus",
+    "la": "Nervus medianus",
+    "en": "Median nerve (C6–T1)",
+    "sup": "Motor: pronators, FCR, palmaris longus, FDS, radial half of FDP, FPL, the thenar muscles (LOAF) and the lateral two lumbricals. Sensory: palm of the radial 3½ fingers and their fingertips on the back.",
+    "why": "Carpal tunnel syndrome (most common entrapment); supracondylar fracture in children; \"ape hand\" (thenar wasting); \"hand of benediction\" (proximal lesion, when making a fist).",
+    "hook": "Median nerve in the hand = LOAF: Lumbricals 1–2, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis. In the forearm: all flexors except FCU and the ulnar half of FDP.",
+    "kids": [
+     {
+      "id": "rr-musc-medianus",
+      "la": "Rami musculares nervi mediani",
+      "en": "Muscular branches in the forearm",
+      "sup": "Motor: pronator teres, flexor carpi radialis, palmaris longus, flexor digitorum superficialis.",
+      "why": "Pronator syndrome: compression between the heads of pronator teres.",
+      "d": 2
+     },
+     {
+      "id": "n-interosseus-ant",
+      "la": "Nervus interosseus antebrachii anterior",
+      "en": "Anterior interosseous nerve",
+      "sup": "Motor only: flexor pollicis longus, radial half of FDP (index finger), pronator quadratus. Runs on the interosseous membrane.",
+      "why": "Lesion → patient cannot make an \"OK\" sign (pinch becomes flat) but has NO numbness."
+     },
+     {
+      "id": "r-palmaris-medianus",
+      "la": "Ramus palmaris nervi mediani",
+      "en": "Palmar cutaneous branch",
+      "sup": "Sensory: skin of the central palm and thenar eminence. Leaves BEFORE the carpal tunnel and runs over it.",
+      "why": "That is why the palm is NOT numb in carpal tunnel syndrome – only the fingers."
+     },
+     {
+      "id": "r-recurrens",
+      "la": "Ramus recurrens nervi mediani",
+      "en": "Recurrent (thenar) branch",
+      "sup": "Motor: abductor pollicis brevis, opponens pollicis, superficial head of flexor pollicis brevis. Curves back around the flexor retinaculum.",
+      "why": "\"Million-dollar nerve\" – a small cut at the base of the thenar can paralyse opposition of the thumb."
+     },
+     {
+      "id": "nn-dig-palm-comm-med",
+      "la": "Nervi digitales palmares communes",
+      "en": "Common palmar digital nerves",
+      "sup": "Sensory: radial 3½ fingers (palmar side + nail beds). Motor: lateral two lumbricals.",
+      "why": "Numbness and tingling in these fingers at night = typical carpal tunnel syndrome (Tinel, Phalen tests).",
+      "d": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "medialis",
+   "title": "5 · Fasciculus medialis",
+   "intro": "The medial cord (C8–T1) lies medial to the axillary artery. It gives the medial pectoral nerve, two purely sensory skin nerves for the medial arm and forearm, the medial root of the median nerve and its largest branch: the ulnar nerve.",
+   "region": "Upper limb",
+   "root": {
+    "id": "medialis",
+    "la": "Fasciculus medialis",
+    "en": "Medial cord (C8–T1)",
+    "sup": "Pectoral muscles, skin of the medial arm and forearm, the small muscles of the hand (ulnar nerve) and part of the median nerve.",
+    "why": "Lower trunk/medial cord injury (Klumpke, Pancoast tumour, cervical rib) → claw hand, weak intrinsic muscles, medial numbness.",
+    "hook": "Medial cord: medial pectoral – medial cutaneous nerves of arm and forearm – medial root of median – ulnar nerve.",
+    "kids": [
+     {
+      "id": "n-pect-med",
+      "la": "Nervus pectoralis medialis",
+      "en": "Medial pectoral nerve (C8–T1)",
+      "sup": "Motor: pectoralis minor and the sternocostal part of pectoralis major. Pierces pectoralis minor.",
+      "why": "",
+      "d": 2
+     },
+     {
+      "id": "n-cut-br-med",
+      "la": "Nervus cutaneus brachii medialis",
+      "en": "Medial brachial cutaneous nerve",
+      "sup": "Sensory: skin of the medial arm (with the intercostobrachial nerve from T2).",
+      "why": "Purely sensory.",
+      "d": 2
+     },
+     {
+      "id": "n-cut-antebr-med",
+      "la": "Nervus cutaneus antebrachii medialis",
+      "en": "Medial antebrachial cutaneous nerve",
+      "sup": "Sensory: skin of the medial forearm. Runs with the basilic vein.",
+      "why": "Injured in venepuncture of the basilic vein; harvested as a nerve graft.",
+      "d": 2
+     },
+     {
+      "id": "radix-med-mediani",
+      "la": "Radix medialis nervi mediani",
+      "en": "Medial root of the median nerve",
+      "sup": "Joins the lateral root in front of the axillary artery to form the median nerve.",
+      "why": "",
+      "d": 2
+     },
+     {
+      "id": "n-ulnaris-stub",
+      "la": "Nervus ulnaris",
+      "en": "Ulnar nerve (C8–T1)",
+      "sup": "FCU, ulnar half of FDP and most small hand muscles; skin of the ulnar 1½ fingers.",
+      "why": "",
+      "next": "ulnaris"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ulnaris",
+   "title": "6 · N. ulnaris",
+   "intro": "The ulnar nerve gives no branches in the arm. It passes BEHIND the medial epicondyle (\"funny bone\") in the cubital tunnel, enters the forearm between the heads of flexor carpi ulnaris, and reaches the hand superficial to the flexor retinaculum through Guyon’s canal. It is the nerve of the small hand muscles – \"the musician’s nerve\".",
+   "region": "Upper limb",
+   "root": {
+    "id": "ulnaris",
+    "la": "Nervus ulnaris",
+    "en": "Ulnar nerve (C8–T1)",
+    "sup": "Motor: FCU, ulnar half of FDP, hypothenar muscles, all interossei, medial two lumbricals, adductor pollicis, deep head of FPB. Sensory: ulnar 1½ fingers (front and back) and the ulnar side of the hand.",
+    "why": "Cubital tunnel syndrome / fracture of the medial epicondyle → CLAW HAND (ring and little finger), Froment sign (weak adductor pollicis), wasting of the first dorsal interosseous.",
+    "hook": "Ulnar nerve: Dorsal branch leaves before the wrist (back of hand), then superficial (skin) and deep (muscles) branch in Guyon’s canal. Claw hand + Froment sign.",
+    "kids": [
+     {
+      "id": "rr-musc-ulnaris",
+      "la": "Rami musculares nervi ulnaris",
+      "en": "Muscular branches in the forearm",
+      "sup": "Motor: flexor carpi ulnaris and the ulnar half of flexor digitorum profundus (ring and little finger).",
+      "why": "\"Ulnar paradox\": a lesion at the elbow gives LESS clawing than one at the wrist, because FDP is paralysed too.",
+      "d": 2
+     },
+     {
+      "id": "r-dorsalis-ulnaris",
+      "la": "Ramus dorsalis nervi ulnaris",
+      "en": "Dorsal branch",
+      "sup": "Sensory: ulnar side of the back of the hand and the ulnar 1½ fingers. Leaves about 5 cm above the wrist.",
+      "why": "Spared in a lesion at Guyon’s canal → back of the hand has normal sensation – helps to localise the lesion."
+     },
+     {
+      "id": "r-palmaris-ulnaris",
+      "la": "Ramus palmaris nervi ulnaris",
+      "en": "Palmar cutaneous branch",
+      "sup": "Sensory: skin of the hypothenar eminence.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "r-superf-ulnaris",
+      "la": "Ramus superficialis nervi ulnaris",
+      "en": "Superficial branch",
+      "sup": "Sensory: palmar side of the little finger and the ulnar half of the ring finger. Motor: palmaris brevis.",
+      "why": "",
+      "d": 2
+     },
+     {
+      "id": "r-prof-ulnaris",
+      "la": "Ramus profundus nervi ulnaris",
+      "en": "Deep branch",
+      "sup": "Motor: hypothenar muscles, all interossei, lumbricals 3–4, adductor pollicis, deep head of FPB. Runs with the deep palmar arch.",
+      "why": "Lesion (cyclists – handlebar palsy) → weak finger spreading and pinch WITHOUT numbness."
+     }
+    ]
+   }
+  },
+  {
+   "id": "posterior",
+   "title": "7 · Fasciculus posterior",
+   "intro": "The posterior cord lies behind the axillary artery and supplies everything on the back of the shoulder and arm: subscapularis, latissimus dorsi, teres major, deltoid, teres minor and every extensor of arm, forearm and hand. Its two terminal branches are the axillary and the radial nerve.",
+   "region": "Upper limb",
+   "root": {
+    "id": "posterior",
+    "la": "Fasciculus posterior",
+    "en": "Posterior cord (C5–T1)",
+    "sup": "Motor: subscapularis, teres major, latissimus dorsi, deltoid, teres minor, all extensors of the upper limb (triceps, wrist and finger extensors, supinator, brachioradialis). Sensory: back of the arm, forearm and radial back of the hand.",
+    "why": "Crutch palsy: pressure in the axilla damages the posterior cord/radial nerve.",
+    "hook": "Posterior cord from top to bottom: upper subscapular – thoracodorsal – lower subscapular (upper subscapular, thoracodorsal, lower subscapular) – then axillary and radial nerve.",
+    "kids": [
+     {
+      "id": "n-subscap-sup",
+      "la": "Nervus subscapularis superior",
+      "en": "Upper subscapular nerve (C5–C6)",
+      "sup": "Motor: upper part of subscapularis.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "n-thoracodorsalis",
+      "la": "Nervus thoracodorsalis",
+      "en": "Thoracodorsal nerve (C6–C8)",
+      "sup": "Motor: latissimus dorsi. Runs on the posterior axillary wall with the thoracodorsal artery.",
+      "why": "Must be preserved in axillary lymph node dissection; the latissimus dorsi flap (breast reconstruction) is raised on this nerve and its artery."
+     },
+     {
+      "id": "n-subscap-inf",
+      "la": "Nervus subscapularis inferior",
+      "en": "Lower subscapular nerve (C5–C6)",
+      "sup": "Motor: lower part of subscapularis and teres major.",
+      "why": "",
+      "d": 2
+     },
+     {
+      "id": "n-axillaris",
+      "la": "Nervus axillaris",
+      "en": "Axillary nerve (C5–C6)",
+      "sup": "Motor: deltoid and teres minor. Sensory: skin over the lower deltoid (\"regimental badge\" area). Passes with the posterior circumflex humeral artery through the quadrangular space around the surgical neck of the humerus.",
+      "why": "Fracture of the surgical neck or anterior shoulder dislocation → flat shoulder, cannot abduct 15–90°, numb badge area – test sensation BEFORE reducing a dislocation.",
+      "kids": [
+       {
+        "id": "n-cut-br-lat-sup",
+        "la": "Nervus cutaneus brachii lateralis superior",
+        "en": "Superior lateral brachial cutaneous nerve",
+        "sup": "Sensory: skin over the lower part of the deltoid (\"regimental badge\").",
+        "why": "The patch to test after a shoulder dislocation.",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "n-radialis",
+      "la": "Nervus radialis",
+      "en": "Radial nerve (C5–T1)",
+      "sup": "Motor: triceps, anconeus, brachioradialis, all extensors of wrist and fingers, supinator, abductor pollicis longus. Sensory: back of arm and forearm, radial back of the hand. Runs in the radial groove of the humerus with the profunda brachii artery.",
+      "why": "Midshaft humerus fracture or \"Saturday night palsy\" → WRIST DROP with numb first web space (triceps usually spared); posterior interosseous lesion → finger drop without wrist drop or numbness.",
+      "hook": "Radial nerve = the extensor nerve: triceps in the arm, then at the elbow it splits into superficial (skin) and deep (muscles – through the supinator) branch.",
+      "kids": [
+       {
+        "id": "n-cut-br-post",
+        "la": "Nervus cutaneus brachii posterior",
+        "en": "Posterior brachial cutaneous nerve",
+        "sup": "Sensory: skin of the back of the arm.",
+        "why": "Leaves in the axilla – spared in a midshaft fracture.",
+        "d": 3
+       },
+       {
+        "id": "n-cut-antebr-post",
+        "la": "Nervus cutaneus antebrachii posterior",
+        "en": "Posterior antebrachial cutaneous nerve",
+        "sup": "Sensory: skin of the back of the forearm.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "r-superf-radialis",
+        "la": "Ramus superficialis nervi radialis",
+        "en": "Superficial branch",
+        "sup": "Sensory only: radial back of the hand and the back of the radial 3½ fingers (to the middle phalanx). Runs under brachioradialis.",
+        "why": "Compressed by a tight watch or handcuffs (Wartenberg syndrome) → numb back of the thumb."
+       },
+       {
+        "id": "r-prof-radialis",
+        "la": "Ramus profundus nervi radialis",
+        "en": "Deep branch → posterior interosseous nerve",
+        "sup": "Motor: supinator, extensor carpi radialis brevis and all extensors of the forearm (as the posterior interosseous nerve). Pierces the supinator (arcade of Frohse).",
+        "why": "Compression at the arcade of Frohse → finger drop without numbness.",
+        "alt": [
+         "Nervus interosseus antebrachii posterior"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lumbalis",
+   "title": "8 · Plexus lumbalis (T12–L4)",
+   "intro": "The lumbar plexus forms inside the psoas major. Its branches come out at the edges of psoas: most lateral, one medial (obturator) and one in front (genitofemoral). From top to bottom: \"I, I Get Lunch On Fridays\" – iliohypogastric, ilioinguinal, genitofemoral, lateral femoral cutaneous, obturator, femoral.",
+   "region": "Lower limb",
+   "root": {
+    "id": "plexus-lumbalis",
+    "la": "Plexus lumbalis",
+    "en": "Lumbar plexus",
+    "sup": "Ventral rami T12–L4. Lower abdominal wall, groin, front and medial thigh (hip flexors, knee extensors, adductors) and the skin of the medial leg.",
+    "why": "Psoas abscess or haematoma can irritate it; lumbar plexus block for hip surgery.",
+    "hook": "\"I, I Get Lunch On Fridays\": Iliohypogastric, Ilioinguinal, Genitofemoral, Lateral femoral cutaneous, Obturator, Femoral.",
+    "kids": [
+     {
+      "id": "n-iliohypog",
+      "la": "Nervus iliohypogastricus",
+      "en": "Iliohypogastric nerve (L1)",
+      "sup": "Motor: internal oblique, transversus abdominis. Sensory: skin over the pubic region and the lateral hip.",
+      "why": "Injured in appendectomy incisions or lower abdominal surgery → weak abdominal wall, risk of direct hernia.",
+      "d": 2
+     },
+     {
+      "id": "n-ilioinguinalis",
+      "la": "Nervus ilioinguinalis",
+      "en": "Ilioinguinal nerve (L1)",
+      "sup": "Motor: lowest fibres of internal oblique and transversus. Sensory: skin of the upper medial thigh, root of the penis and front of the scrotum / mons and labia majora. Runs through the superficial inguinal ring.",
+      "why": "Injured or entrapped in inguinal hernia repair → chronic groin pain."
+     },
+     {
+      "id": "n-genitofem",
+      "la": "Nervus genitofemoralis",
+      "en": "Genitofemoral nerve (L1–L2)",
+      "sup": "Pierces psoas and runs on its front surface. Motor: cremaster (genital branch). Sensory: scrotum / labia and skin below the middle of the inguinal ligament.",
+      "why": "Cremasteric reflex: stroking the inner thigh (femoral branch, afferent) → testis rises (genital branch, efferent) – lost in testicular torsion.",
+      "kids": [
+       {
+        "id": "r-genitalis",
+        "la": "Ramus genitalis",
+        "en": "Genital branch",
+        "sup": "Motor: cremaster. Sensory: scrotum / labia majora. Runs in the inguinal canal.",
+        "why": "Efferent limb of the cremasteric reflex.",
+        "d": 2
+       },
+       {
+        "id": "r-femoralis-gf",
+        "la": "Ramus femoralis",
+        "en": "Femoral branch",
+        "sup": "Sensory: skin over the femoral triangle.",
+        "why": "Afferent limb of the cremasteric reflex.",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "n-cut-fem-lat",
+      "la": "Nervus cutaneus femoris lateralis",
+      "en": "Lateral femoral cutaneous nerve (L2–L3)",
+      "sup": "Sensory only: skin of the lateral thigh. Passes under (or through) the inguinal ligament near the ASIS.",
+      "why": "MERALGIA PARAESTHETICA: burning numb lateral thigh from tight belts, obesity, pregnancy."
+     },
+     {
+      "id": "n-obturatorius",
+      "la": "Nervus obturatorius",
+      "en": "Obturator nerve (L2–L4)",
+      "sup": "Motor: adductors (longus, brevis, magnus adductor part), gracilis, obturator externus. Sensory: small area of the medial thigh. Leaves at the MEDIAL edge of psoas and passes through the obturator canal.",
+      "why": "Injured in pelvic surgery or by an obturator hernia → weak adduction; hip pain referred to the knee (both supplied by it).",
+      "hook": "Obturator: two branches sandwich adductor brevis – anterior in front, posterior behind.",
+      "kids": [
+       {
+        "id": "r-ant-obt",
+        "la": "Ramus anterior nervi obturatorii",
+        "en": "Anterior branch",
+        "sup": "Motor: adductor longus, adductor brevis, gracilis (± pectineus). Sensory: medial thigh. Lies in front of adductor brevis.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "r-post-obt",
+        "la": "Ramus posterior nervi obturatorii",
+        "en": "Posterior branch",
+        "sup": "Motor: obturator externus, adductor magnus (adductor part), sometimes brevis. Lies behind adductor brevis.",
+        "why": "",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "n-femoralis",
+      "la": "Nervus femoralis",
+      "en": "Femoral nerve (L2–L4)",
+      "sup": "Motor: iliopsoas, pectineus, sartorius, quadriceps femoris. Sensory: front of the thigh and – via the saphenous nerve – the medial leg and foot. Passes under the inguinal ligament LATERAL to the femoral artery (outside the femoral sheath).",
+      "why": "Lesion → cannot extend the knee (falls on stairs), absent patellar reflex (L3–L4); femoral nerve block for femur fractures.",
+      "hook": "Femoral nerve: lateral to the artery (NAVY: Nerve–Artery–Vein–Y-fronts from lateral). Muscles of the front thigh, skin of the front thigh, saphenous nerve for the medial leg.",
+      "kids": [
+       {
+        "id": "rr-musc-fem",
+        "la": "Rami musculares nervi femoralis",
+        "en": "Muscular branches",
+        "sup": "Motor: sartorius, pectineus, quadriceps (rectus femoris, vastus lateralis, medialis, intermedius).",
+        "why": "Patellar reflex = femoral nerve, L3–L4.",
+        "d": 2
+       },
+       {
+        "id": "rr-cut-ant-fem",
+        "la": "Rami cutanei anteriores nervi femoralis",
+        "en": "Anterior cutaneous branches",
+        "sup": "Sensory: skin of the front and medial thigh.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "n-saphenus",
+        "la": "Nervus saphenus",
+        "en": "Saphenous nerve (L3–L4)",
+        "sup": "Sensory: skin of the medial knee, medial leg and medial foot to the big toe. Runs in the adductor canal, then with the great saphenous vein in front of the medial malleolus.",
+        "why": "Injured in vein stripping / harvesting the great saphenous vein or in knee arthroscopy → numb medial leg."
+       }
+      ]
+     },
+     {
+      "id": "truncus-lumbosacralis",
+      "la": "Truncus lumbosacralis",
+      "en": "Lumbosacral trunk (L4–L5)",
+      "sup": "Carries L4–L5 down over the ala of the sacrum into the sacral plexus.",
+      "why": "Can be compressed by the fetal head in a difficult labour → foot drop after delivery.",
+      "next": "sacralis",
+      "d": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "sacralis",
+   "title": "9 · Plexus sacralis (L4–S4)",
+   "intro": "The sacral plexus lies on the piriformis muscle on the posterior wall of the pelvis. Its nerves leave the pelvis through the greater sciatic foramen – above the piriformis only the superior gluteal nerve, below it all the others. The pudendal nerve goes back into the perineum through the lesser sciatic foramen.",
+   "region": "Pelvis",
+   "root": {
+    "id": "sacralis",
+    "la": "Plexus sacralis",
+    "en": "Sacral plexus",
+    "sup": "Ventral rami L4–S4. Gluteal region, back of the thigh, the whole leg and foot (sciatic nerve), perineum and external genitalia (pudendal nerve).",
+    "why": "Pelvic fractures, tumours and IM injections in the wrong quadrant can damage it.",
+    "hook": "Above the piriformis: only the superior gluteal nerve (+ vessels). Below: inferior gluteal, posterior femoral cutaneous, sciatic, pudendal and the small nerves to the short hip rotators.",
+    "kids": [
+     {
+      "id": "n-gluteus-sup",
+      "la": "Nervus gluteus superior",
+      "en": "Superior gluteal nerve (L4–S1)",
+      "sup": "Motor: gluteus medius, gluteus minimus, tensor fasciae latae. Leaves ABOVE the piriformis.",
+      "why": "Lesion (wrong IM injection) → TRENDELENBURG sign: pelvis drops on the opposite side when standing on the affected leg. Inject in the upper outer quadrant!"
+     },
+     {
+      "id": "n-gluteus-inf",
+      "la": "Nervus gluteus inferior",
+      "en": "Inferior gluteal nerve (L5–S2)",
+      "sup": "Motor: gluteus maximus only. Leaves below the piriformis.",
+      "why": "Lesion → difficulty rising from a chair and climbing stairs."
+     },
+     {
+      "id": "n-cut-fem-post",
+      "la": "Nervus cutaneus femoris posterior",
+      "en": "Posterior femoral cutaneous nerve (S1–S3)",
+      "sup": "Sensory: skin of the back of the thigh, popliteal fossa and part of the perineum (lower buttock).",
+      "why": "",
+      "d": 2
+     },
+     {
+      "id": "n-pudendus",
+      "la": "Nervus pudendus",
+      "en": "Pudendal nerve (S2–S4)",
+      "sup": "Motor: external anal and urethral sphincters, perineal muscles. Sensory: perineum, external genitalia. Leaves through the greater, re-enters through the lesser sciatic foramen around the ischial spine into the pudendal (Alcock) canal.",
+      "why": "Pudendal block at the ischial spine in childbirth; stretched in long vaginal deliveries → incontinence. \"S2, 3, 4 keeps the faeces off the floor\".",
+      "kids": [
+       {
+        "id": "n-rectalis-inf",
+        "la": "Nervi anales inferiores",
+        "en": "Inferior anal (rectal) nerves",
+        "sup": "Motor: external anal sphincter. Sensory: anal canal below the pectinate line and perianal skin.",
+        "why": "Why low haemorrhoids and anal fissures HURT (somatic) – high ones above the pectinate line do not.",
+        "alt": [
+         "Nervi rectales inferiores"
+        ],
+        "d": 2
+       },
+       {
+        "id": "nn-perineales",
+        "la": "Nervi perineales",
+        "en": "Perineal nerves",
+        "sup": "Motor: perineal muscles, external urethral sphincter. Sensory: scrotum / labia majora (posterior part).",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "n-dors-penis",
+        "la": "Nervus dorsalis penis / clitoridis",
+        "en": "Dorsal nerve of the penis / clitoris",
+        "sup": "Sensory: penis or clitoris. Runs on the dorsum under the deep fascia.",
+        "why": "Dorsal penile nerve block for circumcision.",
+        "alt": [
+         "Nervus dorsalis penis",
+         "Nervus dorsalis clitoridis"
+        ],
+        "d": 2
+       }
+      ]
+     },
+     {
+      "id": "n-ischiadicus-stub",
+      "la": "Nervus ischiadicus",
+      "en": "Sciatic nerve (L4–S3)",
+      "sup": "All muscles of the back of the thigh, the leg and the foot; skin of the leg (except medial) and foot.",
+      "why": "Leaves below the piriformis.",
+      "next": "ischiadicus"
+     },
+     {
+      "id": "n-m-piriformis",
+      "la": "Nervus musculi piriformis",
+      "en": "Nerve to piriformis (S1–S2)",
+      "sup": "Motor: piriformis.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "n-m-obt-int",
+      "la": "Nervus musculi obturatorii interni",
+      "en": "Nerve to obturator internus (L5–S2)",
+      "sup": "Motor: obturator internus and superior gemellus.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "n-m-quad-fem",
+      "la": "Nervus musculi quadrati femoris",
+      "en": "Nerve to quadratus femoris (L4–S1)",
+      "sup": "Motor: quadratus femoris and inferior gemellus.",
+      "why": "",
+      "d": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "ischiadicus",
+   "title": "10 · N. ischiadicus",
+   "intro": "The sciatic nerve is the thickest nerve of the body. It leaves the pelvis below the piriformis, runs down between the ischial tuberosity and the greater trochanter, supplies the hamstrings and divides – usually at the top of the popliteal fossa – into the tibial nerve (back of the leg, sole) and the common fibular nerve (front and side of the leg, back of the foot).",
+   "region": "Lower limb",
+   "root": {
+    "id": "ischiadicus",
+    "la": "Nervus ischiadicus",
+    "en": "Sciatic nerve (L4–S3)",
+    "sup": "Motor: hamstrings (semitendinosus, semimembranosus, biceps femoris), hamstring part of adductor magnus and – via its two branches – all muscles below the knee. Sensory: leg (except the medial side) and foot.",
+    "why": "Wrong IM injection, posterior hip dislocation, piriformis syndrome; \"sciatica\" is usually a disc herniation L4/L5 or L5/S1 compressing a root.",
+    "hook": "Sciatic nerve splits above the knee: TIBIAL (behind – plantarflexion, inversion, sole) and COMMON FIBULAR (front/side – dorsiflexion, eversion, back of foot).",
+    "kids": [
+     {
+      "id": "n-tibialis",
+      "la": "Nervus tibialis",
+      "en": "Tibial nerve (L4–S3)",
+      "sup": "Motor: calf muscles (gastrocnemius, soleus, plantaris, popliteus, tibialis posterior, FDL, FHL) and all muscles of the sole. Sensory: heel and sole. Runs in the middle of the popliteal fossa, under soleus, then BEHIND the medial malleolus in the tarsal tunnel.",
+      "why": "Lesion → cannot plantarflex or stand on tiptoe, numb sole, absent ankle reflex (S1); tarsal tunnel syndrome.",
+      "hook": "Tibial nerve: behind the medial malleolus (Tom, Dick And Very Nervous Harry: Tibialis posterior, flexor Digitorum longus, Artery, Vein, Nerve, flexor Hallucis longus) → splits into medial and lateral plantar nerves.",
+      "kids": [
+       {
+        "id": "n-cut-surae-med",
+        "la": "Nervus cutaneus surae medialis",
+        "en": "Medial sural cutaneous nerve",
+        "sup": "Sensory: back of the calf – joins a branch of the common fibular nerve to form the sural nerve.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "n-suralis",
+        "la": "Nervus suralis",
+        "en": "Sural nerve (S1–S2)",
+        "sup": "Sensory: lateral side of the ankle, heel and foot to the little toe. Runs with the small saphenous vein behind the lateral malleolus.",
+        "why": "Most common donor nerve for nerve grafts and for nerve biopsy (in neuropathy).",
+        "d": 2
+       },
+       {
+        "id": "n-plant-med",
+        "la": "Nervus plantaris medialis",
+        "en": "Medial plantar nerve",
+        "sup": "Motor: abductor hallucis, flexor digitorum brevis, FHB, first lumbrical. Sensory: medial sole and medial 3½ toes – like the median nerve in the hand.",
+        "why": "\"The median nerve of the foot\"."
+       },
+       {
+        "id": "n-plant-lat",
+        "la": "Nervus plantaris lateralis",
+        "en": "Lateral plantar nerve",
+        "sup": "Motor: all other small foot muscles (interossei, adductor hallucis, quadratus plantae, abductor digiti minimi…). Sensory: lateral sole and lateral 1½ toes – like the ulnar nerve in the hand.",
+        "why": "\"The ulnar nerve of the foot\"."
+       }
+      ]
+     },
+     {
+      "id": "n-fib-comm",
+      "la": "Nervus fibularis communis",
+      "en": "Common fibular (peroneal) nerve (L4–S2)",
+      "sup": "Motor: short head of biceps femoris and – through its branches – all muscles of the front and side of the leg and the back of the foot. Sensory: lateral leg and back of the foot. Winds around the NECK OF THE FIBULA just under the skin.",
+      "why": "The most often injured nerve of the leg: fibular neck fracture, tight plaster, crossing the legs → FOOT DROP (steppage gait) and numb back of the foot.",
+      "hook": "Common fibular nerve at the fibular neck → superficial (eversion, back of the foot) + deep (dorsiflexion, first web space).",
+      "kids": [
+       {
+        "id": "n-cut-surae-lat",
+        "la": "Nervus cutaneus surae lateralis",
+        "en": "Lateral sural cutaneous nerve",
+        "sup": "Sensory: skin of the upper lateral calf; gives a communicating branch to the sural nerve.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "n-fib-superf",
+        "la": "Nervus fibularis superficialis",
+        "en": "Superficial fibular nerve",
+        "sup": "Motor: fibularis longus and brevis (eversion). Sensory: most of the back of the foot and the lower lateral leg.",
+        "why": "Lesion → weak eversion, numb back of the foot (except the first web space).",
+        "alt": [
+         "Nervus peroneus superficialis"
+        ]
+       },
+       {
+        "id": "n-fib-prof",
+        "la": "Nervus fibularis profundus",
+        "en": "Deep fibular nerve",
+        "sup": "Motor: tibialis anterior, extensor hallucis longus, extensor digitorum longus/brevis, fibularis tertius (dorsiflexion). Sensory: only the first web space (between big and second toe). Runs with the anterior tibial artery.",
+        "why": "Lesion → FOOT DROP; numb first web space; anterior compartment syndrome compresses it.",
+        "alt": [
+         "Nervus peroneus profundus"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "trigeminus",
+   "title": "11 · N. trigeminus (CN V)",
+   "intro": "The trigeminal nerve is the great sensory nerve of the face, with its sensory ganglion in Meckel’s cave. It has three divisions leaving the skull through three different holes: V1 through the superior orbital fissure, V2 through the foramen rotundum, V3 through the foramen ovale (\"Standing Room Only\"). Only V3 is also motor – for the muscles of mastication.",
+   "region": "Head & neck",
+   "root": {
+    "id": "trigeminus",
+    "la": "Nervus trigeminus",
+    "en": "Trigeminal nerve (CN V)",
+    "sup": "Sensory: skin of the face, cornea, nasal and oral cavity, teeth, anterior 2/3 of the tongue (general sensation), dura. Motor (V3): muscles of mastication, mylohyoid, anterior belly of digastric, tensor tympani, tensor veli palatini.",
+    "why": "Trigeminal neuralgia (lightning pain, often V2/V3); herpes zoster ophthalmicus; corneal reflex (V1 afferent, VII efferent).",
+    "hook": "\"Standing Room Only\": V1 – Superior orbital fissure, V2 – foramen Rotundum, V3 – foramen Ovale. Only V3 carries motor fibres.",
+    "kids": [
+     {
+      "id": "n-ophthalmicus",
+      "la": "Nervus ophthalmicus",
+      "en": "Ophthalmic nerve (V1)",
+      "sup": "Sensory: forehead, upper eyelid, cornea, eyeball, back and tip of the nose. Runs in the lateral wall of the cavernous sinus and enters the orbit through the superior orbital fissure.",
+      "why": "Herpes zoster ophthalmicus – Hutchinson sign (vesicles on the tip of the nose) → the eye is likely involved (nasociliary nerve).",
+      "hook": "V1 = FLN: Frontal, Lacrimal, Nasociliary – through the superior orbital fissure.",
+      "kids": [
+       {
+        "id": "n-frontalis",
+        "la": "Nervus frontalis",
+        "en": "Frontal nerve",
+        "sup": "Sensory: forehead and scalp up to the vertex, upper eyelid. Divides into supraorbital and supratrochlear nerves.",
+        "why": "",
+        "d": 2,
+        "kids": [
+         {
+          "id": "n-supraorb",
+          "la": "Nervus supraorbitalis",
+          "en": "Supraorbital nerve",
+          "sup": "Sensory: forehead and scalp; exits at the supraorbital notch/foramen.",
+          "why": "Pressure point to test pain response in unconscious patients; supraorbital block.",
+          "d": 2
+         },
+         {
+          "id": "n-supratroch",
+          "la": "Nervus supratrochlearis",
+          "en": "Supratrochlear nerve",
+          "sup": "Sensory: medial forehead and upper eyelid.",
+          "why": "",
+          "d": 3
+         }
+        ]
+       },
+       {
+        "id": "n-lacrimalis",
+        "la": "Nervus lacrimalis",
+        "en": "Lacrimal nerve",
+        "sup": "Sensory: lateral upper eyelid and conjunctiva; carries parasympathetic fibres (from VII via the zygomatic nerve) to the lacrimal gland.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "n-nasociliaris",
+        "la": "Nervus nasociliaris",
+        "en": "Nasociliary nerve",
+        "sup": "Sensory: eyeball and CORNEA (long ciliary nerves), ethmoid cells, nasal cavity and the tip of the nose (external nasal branch).",
+        "why": "Afferent limb of the CORNEAL REFLEX.",
+        "d": 2,
+        "kids": [
+         {
+          "id": "nn-ciliares-longi",
+          "la": "Nervi ciliares longi",
+          "en": "Long ciliary nerves",
+          "sup": "Sensory: cornea and iris; also carry sympathetic fibres to the dilator pupillae.",
+          "why": "Corneal reflex afferent.",
+          "d": 3
+         },
+         {
+          "id": "n-ethm-ant",
+          "la": "Nervus ethmoidalis anterior",
+          "en": "Anterior ethmoidal nerve",
+          "sup": "Sensory: anterior nasal cavity and the tip of the nose (external nasal branch).",
+          "why": "Hutchinson sign: zoster on the tip of the nose.",
+          "d": 3
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "n-maxillaris",
+      "la": "Nervus maxillaris",
+      "en": "Maxillary nerve (V2)",
+      "sup": "Sensory: lower eyelid, cheek, side of the nose, upper lip, upper teeth and gums, palate, maxillary sinus, nasal cavity. Leaves the skull through the foramen rotundum into the pterygopalatine fossa.",
+      "why": "Maxillary fractures and sinus surgery → numb cheek and upper lip; toothache can feel like sinusitis and vice versa.",
+      "hook": "V2 through the foramen rotundum → pterygopalatine fossa → infraorbital nerve to the face.",
+      "kids": [
+       {
+        "id": "n-infraorb",
+        "la": "Nervus infraorbitalis",
+        "en": "Infraorbital nerve",
+        "sup": "Sensory: lower eyelid, cheek, side of the nose, upper lip; gives the middle and anterior superior alveolar nerves (upper front teeth). Exits at the infraorbital foramen.",
+        "why": "Orbital floor (blow-out) fracture → numb cheek and upper lip."
+       },
+       {
+        "id": "n-zygomaticus",
+        "la": "Nervus zygomaticus",
+        "en": "Zygomatic nerve",
+        "sup": "Sensory: skin over the zygoma and temple; carries the parasympathetic fibres for the lacrimal gland on to the lacrimal nerve.",
+        "why": "",
+        "d": 2
+       },
+       {
+        "id": "nn-alv-sup-post",
+        "la": "Rami alveolares superiores posteriores",
+        "en": "Posterior superior alveolar nerves",
+        "sup": "Sensory: upper molars, gums and maxillary sinus.",
+        "why": "Posterior superior alveolar block in dentistry.",
+        "alt": [
+         "Nervi alveolares superiores posteriores"
+        ],
+        "d": 2
+       },
+       {
+        "id": "nn-palatini",
+        "la": "Nervus palatinus major",
+        "en": "Greater palatine nerve",
+        "sup": "Sensory: hard palate and palatal gums; exits through the greater palatine foramen.",
+        "why": "Palatal block in dentistry.",
+        "d": 3
+       },
+       {
+        "id": "n-nasopalatinus",
+        "la": "Nervus nasopalatinus",
+        "en": "Nasopalatine nerve",
+        "sup": "Sensory: nasal septum and the front of the hard palate behind the incisors (incisive foramen).",
+        "why": "Incisive (nasopalatine) block.",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "id": "n-mandibularis",
+      "la": "Nervus mandibularis",
+      "en": "Mandibular nerve (V3)",
+      "sup": "Sensory: lower lip, chin, lower teeth, temple, part of the ear, anterior 2/3 of the tongue (general). Motor: masseter, temporalis, pterygoids, mylohyoid, anterior digastric, tensor tympani, tensor veli palatini. Leaves through the foramen ovale.",
+      "why": "Lesion → jaw deviates TO the weak side on opening; jaw jerk reflex (V3 afferent and efferent).",
+      "hook": "V3 through the foramen ovale: motor to the chewing muscles + sensory buccal, auriculotemporal, lingual, inferior alveolar.",
+      "kids": [
+       {
+        "id": "rr-mastic",
+        "la": "Rami musculares (nervus massetericus, nervi temporales profundi, nervi pterygoidei)",
+        "en": "Branches to the muscles of mastication",
+        "sup": "Motor: masseter, temporalis, medial and lateral pterygoid.",
+        "why": "",
+        "alt": [
+         "Nervus massetericus"
+        ],
+        "d": 2
+       },
+       {
+        "id": "n-buccalis",
+        "la": "Nervus buccalis",
+        "en": "Buccal nerve",
+        "sup": "Sensory: skin and mucosa of the cheek (NOT the buccinator – that is the facial nerve).",
+        "why": "Classic trap: the buccal nerve of V3 is sensory; buccinator is moved by the buccal branches of VII.",
+        "d": 2
+       },
+       {
+        "id": "n-auriculotemp",
+        "la": "Nervus auriculotemporalis",
+        "en": "Auriculotemporal nerve",
+        "sup": "Sensory: temple, front of the ear, TMJ; carries parasympathetic fibres from CN IX (otic ganglion) to the parotid gland. Its two roots surround the middle meningeal artery.",
+        "why": "Frey syndrome after parotid surgery: sweating of the cheek when eating (fibres regrow into sweat glands)."
+       },
+       {
+        "id": "n-lingualis",
+        "la": "Nervus lingualis",
+        "en": "Lingual nerve",
+        "sup": "Sensory: general sensation of the anterior 2/3 of the tongue, floor of the mouth, lingual gums. Receives the chorda tympani (taste + parasympathetic for submandibular and sublingual glands).",
+        "why": "Injured in removal of wisdom teeth (it lies just medial to the lower third molar) → numb tongue and loss of taste."
+       },
+       {
+        "id": "n-alv-inf",
+        "la": "Nervus alveolaris inferior",
+        "en": "Inferior alveolar nerve",
+        "sup": "Sensory: all lower teeth and the mandible; as the mental nerve the lower lip and chin. Motor: mylohyoid nerve. Enters the mandibular foramen.",
+        "why": "Inferior alveolar nerve block – the most common dental injection; numb lower lip shows it worked.",
+        "kids": [
+         {
+          "id": "n-mylohyoideus",
+          "la": "Nervus mylohyoideus",
+          "en": "Nerve to mylohyoid",
+          "sup": "Motor: mylohyoid and anterior belly of digastric.",
+          "why": "",
+          "d": 2
+         },
+         {
+          "id": "n-mentalis",
+          "la": "Nervus mentalis",
+          "en": "Mental nerve",
+          "sup": "Sensory: lower lip and chin; exits at the mental foramen (below the 2nd premolar).",
+          "why": "\"Numb chin syndrome\" can be the first sign of metastatic cancer or lymphoma.",
+          "d": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "facialis",
+   "title": "12 · N. facialis (CN VII)",
+   "intro": "The facial nerve leaves the brainstem at the cerebellopontine angle, enters the internal acoustic meatus and runs through the facial canal in the temporal bone, where it gives three branches (greater petrosal, to stapedius, chorda tympani). It exits at the stylomastoid foramen, enters the parotid gland and splits into five branches for the muscles of facial expression.",
+   "region": "Head & neck",
+   "root": {
+    "id": "facialis",
+    "la": "Nervus facialis",
+    "en": "Facial nerve (CN VII)",
+    "sup": "Motor: muscles of facial expression, stapedius, posterior belly of digastric, stylohyoid. Parasympathetic: lacrimal, submandibular and sublingual glands, glands of nose and palate. Taste: anterior 2/3 of the tongue.",
+    "why": "Bell palsy (whole half of the face incl. forehead) vs central (stroke) palsy – the forehead is SPARED in a central lesion because it has bilateral cortical supply.",
+    "hook": "In the facial canal: greater petrosal (tears) – to stapedius (hearing) – chorda tympani (taste, saliva). After the stylomastoid foramen: posterior auricular, digastric – then the five branches in the parotid.",
+    "kids": [
+     {
+      "id": "n-petrosus-major",
+      "la": "Nervus petrosus major",
+      "en": "Greater petrosal nerve",
+      "sup": "Parasympathetic (via the pterygopalatine ganglion) to the lacrimal gland and glands of nose and palate; taste from the palate. Leaves at the geniculate ganglion.",
+      "why": "Lesion here → dry eye (no tears) – helps localise a facial nerve lesion.",
+      "d": 2
+     },
+     {
+      "id": "n-stapedius",
+      "la": "Nervus stapedius",
+      "en": "Nerve to stapedius",
+      "sup": "Motor: stapedius muscle (dampens the stapes).",
+      "why": "Lesion → hyperacusis (sounds too loud) in Bell palsy.",
+      "d": 2
+     },
+     {
+      "id": "chorda-tympani",
+      "la": "Chorda tympani",
+      "en": "Chorda tympani",
+      "sup": "Taste from the anterior 2/3 of the tongue; parasympathetic to the submandibular and sublingual glands. Crosses the middle ear between malleus and incus and joins the lingual nerve.",
+      "why": "Lesion in middle ear surgery → metallic taste or loss of taste on one side of the tongue."
+     },
+     {
+      "id": "n-auric-post-vii",
+      "la": "Nervus auricularis posterior",
+      "en": "Posterior auricular nerve",
+      "sup": "Motor: occipital belly of occipitofrontalis and the auricular muscles.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "r-digastricus",
+      "la": "Ramus digastricus",
+      "en": "Digastric branch",
+      "sup": "Motor: posterior belly of digastric and stylohyoid.",
+      "why": "",
+      "d": 3
+     },
+     {
+      "id": "plexus-intraparot",
+      "la": "Plexus intraparotideus",
+      "en": "Intraparotid plexus",
+      "sup": "Divides inside the parotid gland (between its superficial and deep part) into the five terminal branches.",
+      "why": "Parotid tumours and parotidectomy endanger the facial nerve; the gland itself is NOT supplied by VII (secretomotor = IX).",
+      "hook": "Five branches: \"To Zanzibar By Motor Car\" – Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical.",
+      "kids": [
+       {
+        "id": "rr-temporales",
+        "la": "Rami temporales",
+        "en": "Temporal branches",
+        "sup": "Motor: frontalis (raising eyebrows), upper orbicularis oculi, auricular muscles.",
+        "why": "Cross the zygomatic arch superficially – injured in face-lifts and temporal surgery → cannot raise the eyebrow."
+       },
+       {
+        "id": "rr-zygomatici",
+        "la": "Rami zygomatici",
+        "en": "Zygomatic branches",
+        "sup": "Motor: orbicularis oculi (closing the eye).",
+        "why": "Lesion → cannot close the eye (Bell phenomenon visible), risk of corneal ulcers."
+       },
+       {
+        "id": "rr-buccales",
+        "la": "Rami buccales",
+        "en": "Buccal branches",
+        "sup": "Motor: buccinator, muscles of the upper lip and nose (smiling).",
+        "why": "Food collects in the cheek when buccinator is paralysed."
+       },
+       {
+        "id": "r-marg-mand",
+        "la": "Ramus marginalis mandibulae",
+        "en": "Marginal mandibular branch",
+        "sup": "Motor: muscles of the lower lip and chin (depressor anguli oris).",
+        "why": "Runs along the lower border of the mandible – injured in submandibular gland surgery → asymmetric smile."
+       },
+       {
+        "id": "r-colli",
+        "la": "Ramus colli",
+        "en": "Cervical branch",
+        "sup": "Motor: platysma.",
+        "why": "",
+        "alt": [
+         "Ramus cervicalis"
+        ],
+        "d": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "vagus",
+   "title": "13 · N. vagus (CN X)",
+   "intro": "The vagus is the \"wanderer\": it leaves the skull through the jugular foramen, runs down in the carotid sheath between the internal jugular vein and the carotid artery, through the thorax behind the lung roots and onto the oesophagus, and reaches the abdomen as the anterior and posterior vagal trunks. It supplies larynx and pharynx and the parasympathetic innervation of the heart, lungs and the gut to the left colic flexure.",
+   "region": "Head & neck",
+   "root": {
+    "id": "vagus",
+    "la": "Nervus vagus",
+    "en": "Vagus nerve (CN X)",
+    "sup": "Motor: pharynx, larynx, soft palate (except tensor veli palatini). Parasympathetic: heart, lungs, gut to the left colic flexure. Sensory: larynx, pharynx, part of the ear, viscera. Taste: epiglottis.",
+    "why": "Lesion → uvula deviates AWAY from the lesion, hoarseness, dysphagia; vagal manoeuvres slow the heart in SVT; vasovagal syncope.",
+    "hook": "Vagus from top to bottom: auricular – pharyngeal – superior laryngeal (internal + external) – cardiac – recurrent laryngeal – oesophageal plexus – anterior and posterior vagal trunks (\"LARP\").",
+    "kids": [
+     {
+      "id": "r-auricularis-x",
+      "la": "Ramus auricularis nervi vagi",
+      "en": "Auricular branch (Arnold)",
+      "sup": "Sensory: part of the external ear canal and the tympanic membrane.",
+      "why": "Cleaning the ear canal can make people cough or faint (Arnold reflex).",
+      "d": 3
+     },
+     {
+      "id": "r-pharyngeus-x",
+      "la": "Ramus pharyngeus nervi vagi",
+      "en": "Pharyngeal branch",
+      "sup": "Motor (pharyngeal plexus): pharyngeal constrictors, muscles of the soft palate (except tensor veli palatini), palatoglossus.",
+      "why": "Gag reflex: IX sensory, X motor.",
+      "d": 2
+     },
+     {
+      "id": "n-lar-sup",
+      "la": "Nervus laryngeus superior",
+      "en": "Superior laryngeal nerve",
+      "sup": "Divides into an internal (sensory) and external (motor) branch.",
+      "why": "",
+      "kids": [
+       {
+        "id": "r-int-lar",
+        "la": "Ramus internus nervi laryngei superioris",
+        "en": "Internal branch",
+        "sup": "Sensory: larynx ABOVE the vocal folds; pierces the thyrohyoid membrane with the superior laryngeal artery.",
+        "why": "Afferent limb of the cough reflex – foreign bodies above the cords make you cough.",
+        "d": 2
+       },
+       {
+        "id": "r-ext-lar",
+        "la": "Ramus externus nervi laryngei superioris",
+        "en": "External branch",
+        "sup": "Motor: cricothyroid (tenses the vocal folds – high pitch). Runs with the superior thyroid artery.",
+        "why": "Injured in thyroidectomy → cannot sing high notes, voice tires quickly."
+       }
+      ]
+     },
+     {
+      "id": "rr-cardiaci",
+      "la": "Rami cardiaci cervicales",
+      "en": "Cervical cardiac branches",
+      "sup": "Parasympathetic: heart (via the cardiac plexus) – slows the heart rate and AV conduction.",
+      "why": "Carotid sinus massage acts through these fibres.",
+      "d": 3
+     },
+     {
+      "id": "n-lar-rec",
+      "la": "Nervus laryngeus recurrens",
+      "en": "Recurrent laryngeal nerve",
+      "sup": "Motor: ALL intrinsic laryngeal muscles except cricothyroid. Sensory: larynx BELOW the vocal folds. Loops under the right subclavian artery (right) or the aortic arch behind the ligamentum arteriosum (left), then runs up in the groove between trachea and oesophagus.",
+      "why": "Injury in thyroid surgery → hoarseness (one side), stridor and airway obstruction (both sides); left one can be compressed by lung cancer, aortic aneurysm or a big left atrium (Ortner syndrome)."
+     },
+     {
+      "id": "plexus-oesoph",
+      "la": "Plexus oesophageus",
+      "en": "Oesophageal plexus",
+      "sup": "Parasympathetic: oesophagus; the left vagus moves in front, the right one behind (\"LARP\": Left Anterior, Right Posterior).",
+      "why": "Formed after the lung roots; re-forms into the two vagal trunks.",
+      "d": 2,
+      "kids": [
+       {
+        "id": "truncus-vag-ant",
+        "la": "Truncus vagalis anterior",
+        "en": "Anterior vagal trunk",
+        "sup": "Parasympathetic: front of the stomach, liver and gallbladder (hepatic branches), pylorus.",
+        "why": "Cut in vagotomy (old ulcer surgery).",
+        "d": 2,
+        "kids": [
+         {
+          "id": "rr-gastrici-ant",
+          "la": "Rami gastrici anteriores",
+          "en": "Anterior gastric branches",
+          "sup": "Stomach: acid secretion and motility (nerves of Latarjet along the lesser curvature).",
+          "why": "Highly selective vagotomy preserved the pyloric branches.",
+          "d": 3
+         },
+         {
+          "id": "rr-hepatici",
+          "la": "Rami hepatici",
+          "en": "Hepatic branches",
+          "sup": "Liver, gallbladder, pylorus.",
+          "why": "",
+          "d": 3
+         }
+        ]
+       },
+       {
+        "id": "truncus-vag-post",
+        "la": "Truncus vagalis posterior",
+        "en": "Posterior vagal trunk",
+        "sup": "Parasympathetic: back of the stomach and – via the coeliac plexus – small intestine, pancreas and colon to the left colic flexure.",
+        "why": "",
+        "d": 2,
+        "kids": [
+         {
+          "id": "rr-coeliaci",
+          "la": "Rami coeliaci",
+          "en": "Coeliac branches",
+          "sup": "To the coeliac and superior mesenteric plexus – gut motility and secretion to the left colic flexure.",
+          "why": "Beyond the left colic flexure the pelvic splanchnic nerves (S2–S4) take over.",
+          "d": 3
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
