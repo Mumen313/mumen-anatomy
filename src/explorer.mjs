@@ -80,7 +80,7 @@ const UNPAIRED_VESSEL = /(?<!epi)gastric|\bcolic|coronary|hepatic|portal|gastro-
 const NOT_VESSEL = /lateral ventricle|third ventricle|fourth ventricle|interventricular foramen|aqueduct|choroid plexus/i;
 function fixVesselTA(t) {
   if (!t) return t;
-  t = t.replace(/^Carotis /, 'Arteria carotis ').replace(/thyreo/gi, 'thyro').replace(/maqna/, 'magna').replace(/musculoohrenica/, 'musculophrenica').replace(/mesenteries/, 'mesenterica').replace(/ pudendalis/, ' pudenda');
+  t = t.replace(/^Carotis /, 'Arteria carotis ').replace(/thyreo/gi, 'thyro').replace(/maqna/, 'magna').replace(/musculoohrenica/, 'musculophrenica').replace(/mesenteries/, 'mesenterica').replace(/^Vena pudendalis/, 'Vena pudenda').replace(/^Nervus pudenda$/, 'Nervus pudendus').replace(/coeiiacus/, 'coeliacus').replace(/ renum /, ' renalis ').replace(/iugularis/g, 'jugularis').replace(/hemiazyga\b/, 'hemiazygos').replace(/latérales/, 'laterales');
   const w = t.split(' '); // TA2 sometimes repeats the name twice ("Arteria x y arteria x y")
   const i = w.findIndex((x, k) => k > 0 && x.toLowerCase() === w[0].toLowerCase());
   if (i > 0) t = w.slice(0, i).join(' ');
@@ -136,7 +136,7 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   // ---------- structures ----------
   const structs = []; const byKey = new Map();
   const addStruct = (o) => { const i = structs.length; structs.push(o); byKey.set(o.key, i); return i; };
-  const layers = { bones: [], muscles: [], joints: [], fascia: [], arteries: [], veins: [] };
+  const layers = { bones: [], muscles: [], joints: [], fascia: [], arteries: [], veins: [], nerves: [], brain: [] };
   for (const m of cat.meshes) {
     const sys = sysOf(m);
     if (sys.startsWith('2:')) continue; // origin/insertion paint – not part of the explorer
@@ -165,32 +165,36 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
     layers[layer].push({ m, si, side: sideOf(m.name) });
   }
 
-  // ---------- blood vessels + heart (BodyParts3D 4.0, registered to Z-Anatomy) ----------
-  const vsrc = path.join(root, 'games', 'vessels-src');
+  // ---------- blood vessels, heart, nerves, brain (Z-Anatomy Startup.blend, exported by games/tools/za_blend_export.py) ----------
+  const vsrc = path.join(root, 'games', 'za2-src');
   let vcat = null;
   try { vcat = JSON.parse(await readFile(path.join(vsrc, 'catalog.json'), 'utf8')); } catch {}
   const vla = await readJ('explorer/vessels-latin.json', {});
   const vlaN = new Map(Object.entries(vla).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k.toLowerCase(), v]));
   if (vcat) for (const m of vcat.meshes) {
-    const nm = m.name.trim();
-    if (NOT_VESSEL.test(nm)) continue;
-    const unpaired = UNPAIRED_VESSEL.test(nm) && !/renal artery/i.test(nm);
-    let side = '';
-    const sm = nm.match(/^(Left|Right) /) || nm.match(/ (left|right) /);
-    if (sm) side = sm[1][0].toLowerCase();
-    let en = unpaired ? nm : nm.replace(/^(Left|Right) /, '').replace(/ (left|right) /g, ' ');
-    en = en.replace(/ of (left |right )?(index|middle|ring|little) finger$/i, '').replace(/^(First|Second|Third|Fourth) (common palmar digital artery)$/i, '$2').replace(/^(Lateral|Medial) (proper palmar digital artery)$/, '$2').replace(/^(Proper palmar digital vein)( of)?$/, '$1');
-    en = en.charAt(0).toUpperCase() + en.slice(1);
-    if (unpaired) side = '';
-    const kind = m.system === 'cardiac' ? 'heart' : m.system === 'venous' ? 'vein' : 'artery';
-    const layer = kind === 'vein' ? 'veins' : 'arteries';
-    let la = vlaN.get(en.toLowerCase()) || fixVesselTA(taLookup(en)) || fixVesselTA(taLookup(en.replace('thoraco-acromial', 'thoracoacromial'))) || null;
+    const sub = m.colls.filter((p) => p[0] === 'Bonus collection' && p[1] !== 'Regions of human body').map((p) => p.slice(1).join(' > ')).join(' | ');
+    const top = (m.colls.find((p) => /^\d:/.test(p[0])) || [''])[0];
+    const en0 = baseOf(m.name).replace(/\s*\(\/\/.*$|[*.']+$/g, '').trim();
+    if (!/[a-z]{3}/i.test(en0) || /\?/.test(en0) || /_/.test(en0)) continue;
+    if (NOT_VESSEL.test(en0) && top.startsWith('5')) continue;
+    let kind, layer;
+    if (top.startsWith('5')) {
+      if (/> Heart/.test(sub)) kind = 'heart';
+      else if (/veins|Cardiac veins/i.test(sub) && !/arteries/i.test(sub)) kind = 'vein';
+      else if (/arter|Aorta|carotid|Subclavian/i.test(sub)) kind = 'artery';
+      else kind = /\bveins?\b|venous|sinus|\bvenae?\b/i.test(en0) ? 'vein' : 'artery';
+      layer = kind === 'vein' ? 'veins' : 'arteries';
+    } else {
+      if (/Peripheral nervous system/.test(sub) || (m.type === 'curve' && !/Central nervous|Sense organs/.test(sub))) { kind = 'nerve'; layer = 'nerves'; }
+      else { kind = /Sense organs/.test(sub) ? 'sense' : /Meninges/.test(sub) ? 'meninges' : 'cns'; layer = 'brain'; }
+    }
+    const en = en0.charAt(0).toUpperCase() + en0.slice(1);
+    let la = vlaN.get(en.toLowerCase()) || fixVesselTA(taLookup(en)) || null;
     if (la) la = la.charAt(0).toUpperCase() + la.slice(1);
-    const vkey = 'v:' + (la ? la.replace(/ \(.*\)$/, '') : en); // same Latin = same structure (e.g. "Celiac artery" + "Celiac trunk")
+    const vkey = 'z:' + (la ? la.replace(/ \(.*\)$/, '') : en);
     let si = byKey.get(vkey);
-    if (si === undefined) si = addStruct({ key: vkey, en: en.replace(/^Trunk of /, '').replace(/^./, (c) => c.toUpperCase()), la: la || en, noLatin: !la, kind, layer, region: vesselRegion(en), parent: null, game: null, meshes: [] });
-    else if (kind !== 'heart' && structs[si].kind !== kind) structs[si].kind = kind;
-    layers[layer].push({ m, si, side, dir: vsrc });
+    if (si === undefined) si = addStruct({ key: vkey, en, la: la || en, noLatin: !la, kind, layer, region: regionOf(m) || vesselRegion(en), parent: null, game: null, meshes: [] });
+    layers[layer].push({ m, si, side: sideOf(m.name), dir: vsrc });
   }
 
   // parent groups (whole muscle) so "Musculus deltoideus" selects all three parts
@@ -206,7 +210,8 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   // ---------- info ----------
   const clinKeys = new Map(Object.entries(clin).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [normKey(k), { v, k, used: false }]));
   const factsN = new Map(Object.entries(facts).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [normKey(k), v]));
-  const findClin = (...names) => { for (const n of names) { const h = n && clinKeys.get(normKey(n)); if (h) { h.used = true; return h.v; } } return null; };
+  const sideless = (n) => [n, n && n.replace(/^(Left|Right) /, ''), n && n.replace(/ \(.*\)$/, ''), n && n.replace(/ (sinistra|dextra|sinister|dexter|sinistrum|dextrum)$/, '')];
+  const findClin = (...names0) => { const names = names0.flatMap(sideless); for (const n of names) { const h = n && clinKeys.get(normKey(n)); if (h) { h.used = true; return h.v; } } return null; };
   const extraN = new Map(Object.entries(extra).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [normKey(k), { v, k, used: false }]));
   const findExtra = (...names) => { for (const n of names) { const h = n && extraN.get(normKey(n)); if (h) { h.used = true; return h.v; } } return null; };
   const findFact = (...names) => { for (const n of names) { const h = n && factsN.get(normKey(n)); if (h) return h; } return null; };

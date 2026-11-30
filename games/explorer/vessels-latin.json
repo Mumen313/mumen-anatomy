@@ -1,5 +1,5 @@
 {
- "_help": "Latin names for the vessels of the 3D Body Explorer (key = English name as built from BodyParts3D, side removed for paired vessels). Wins over TA2. Vessels not listed here and not in TA2 show their English name.",
+ "_help": "Latin names for vessels/nerves of the 3D Body Explorer (key = English Z-Anatomy name without .l/.r). Wins over TA2.",
  "Anterior cerebral artery": "Arteria cerebri anterior",
  "Anterior choroidal artery": "Arteria choroidea anterior",
  "Posterior medial choroidal artery": "Rami choroidei posteriores mediales",
@@ -236,5 +236,12 @@
  "Pulmonary trunk": "Truncus pulmonalis",
  "Coronary sinus": "Sinus coronarius",
  "Left posterior cusp of aortic valve": "Valvula semilunaris sinistra valvae aortae",
- "Right posterior cusp of aortic valve": "Valvula semilunaris posterior valvae aortae (non-coronary cusp)"
+ "Right posterior cusp of aortic valve": "Valvula semilunaris posterior valvae aortae (non-coronary cusp)",
+ "Anterior interventricular artery": "Ramus interventricularis anterior arteriae coronariae sinistrae (LAD)",
+ "Septal branches of anterior interventricular artery": "Rami interventriculares septales",
+ "Circumflex artery of heart": "Ramus circumflexus arteriae coronariae sinistrae",
+ "Lateral circumflex femoral veins": "Venae circumflexae femoris laterales",
+ "Medial circumflex femoral veins": "Venae circumflexae femoris mediales",
+ "Left renal artery": "Arteria renalis sinistra",
+ "Right renal artery": "Arteria renalis dextra"
 }

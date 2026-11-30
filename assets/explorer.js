@@ -29,8 +29,8 @@ function lev(a, b, max = 3) {
   return prev[b.length];
 }
 const short = (la) => la.replace(/^Musculus /, 'M. ').replace(/^Musculi /, 'Mm. ').replace(/^Ligamentum /, 'Lig. ').replace(/^Ligamenta /, 'Ligg. ');
-const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath', artery: 'Artery', vein: 'Vein', heart: 'Heart' };
-const LAYER_OF_KIND = { bone: 'bones', cartilage: 'bones', tooth: 'bones', muscle: 'muscles', tendon: 'muscles', ligament: 'joints', capsule: 'joints', disc: 'joints', fascia: 'fascia', bursa: 'fascia', sheath: 'fascia', artery: 'arteries', heart: 'arteries', vein: 'veins' };
+const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath', artery: 'Artery', vein: 'Vein', heart: 'Heart', nerve: 'Nerve', cns: 'Brain / spinal cord', sense: 'Sense organ', meninges: 'Meninges' };
+const LAYER_OF_KIND = { bone: 'bones', cartilage: 'bones', tooth: 'bones', muscle: 'muscles', tendon: 'muscles', ligament: 'joints', capsule: 'joints', disc: 'joints', fascia: 'fascia', bursa: 'fascia', sheath: 'fascia', artery: 'arteries', heart: 'arteries', vein: 'veins', nerve: 'nerves', cns: 'brain', sense: 'brain', meninges: 'brain' };
 
 // ---------- three.js ----------
 const canvas = $('#bxCanvas');
@@ -51,7 +51,8 @@ const MAT = {
   ligament: std(0xcfd9e3, { roughness: 0.45 }), capsule: std(0xbdd0e0, { transparent: true, opacity: 0.55, depthWrite: false }), disc: std(0x8fb3cf),
   fascia: std(0xeeeeee, { transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }), bursa: std(0x7fb6e0, { transparent: true, opacity: 0.7 }), sheath: std(0x9fc7e6, { transparent: true, opacity: 0.6 }),
   artery: std(0xd8332c, { roughness: 0.4 }), vein: std(0x3d6fd6, { roughness: 0.45 }), heart: std(0xb23a3a, { transparent: true, opacity: 0.55, depthWrite: false, roughness: 0.5 }),
-  sel: std(0xf2c94c, { emissive: 0x6b4d00, roughness: 0.4 }), selPart: std(0xf7dc85, { emissive: 0x4a3600, roughness: 0.45 }),
+  nerve: std(0xf0d24a, { roughness: 0.45 }), cns: std(0xe7c9b8, { roughness: 0.7 }), sense: std(0xd9e4ee, { roughness: 0.4 }), meninges: std(0xc9b6a6, { transparent: true, opacity: 0.25, depthWrite: false, side: THREE.DoubleSide }),
+  sel: std(0x33e08a, { emissive: 0x0b5a33, roughness: 0.4 }), selPart: std(0x7dedb3, { emissive: 0x06381f, roughness: 0.45 }),
   hover: std(0xd9784e, { emissive: 0x3a1500, roughness: 0.5 }),
   ghost: std(0x9aa7b4, { transparent: true, opacity: 0.08, depthWrite: false }),
   ghostBone: std(0xe9dfc9, { transparent: true, opacity: 0.25, depthWrite: false }),
@@ -105,6 +106,8 @@ const LAYERS = {
   fascia: { label: 'Fasciae, bursae & sheaths', on: false, loaded: false, loading: null, group: new THREE.Group() },
   arteries: { label: 'Arteries & heart', on: false, loaded: false, loading: null, group: new THREE.Group() },
   veins: { label: 'Veins', on: false, loaded: false, loading: null, group: new THREE.Group() },
+  nerves: { label: 'Nerves', on: false, loaded: false, loading: null, group: new THREE.Group() },
+  brain: { label: 'Brain & senses', on: false, loaded: false, loading: null, group: new THREE.Group() },
 };
 for (const L of Object.values(LAYERS)) scene.add(L.group);
 const STRUCTS = []; // {la,en,kind,layer,region,g,info,game,objs:[]}
@@ -165,7 +168,7 @@ function loadLayer(name) {
       const st = STRUCTS[si];
       const mesh = new THREE.Mesh(g, MAT[st.kind] || MAT.muscle);
       mesh.userData = { si, side };
-      if (st.kind === 'fascia' || st.kind === 'capsule') mesh.renderOrder = 2;
+      if (st.kind === 'fascia' || st.kind === 'capsule' || st.kind === 'meninges' || st.kind === 'heart') mesh.renderOrder = 2;
       st.objs.push(mesh); L.group.add(mesh);
     }
     L.loaded = true; L.group.visible = L.on;
@@ -354,7 +357,7 @@ function search(text) {
   return out.sort((a, b) => a.s - b.s).slice(0, 9).map((o) => ({ ...o.e, fuzzy: o.raw >= 5 }));
 }
 function renderList() {
-  if (!results.length) { list.innerHTML = q.value.trim() ? '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "A. radialis"). Not in the model yet: nerves, organs and some small vessels (e.g. branches of the A. carotis externa, A. profunda femoris, gluteal arteries).</li>' : ''; list.hidden = !q.value.trim(); return; }
+  if (!results.length) { list.innerHTML = q.value.trim() ? '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "A. radialis"). Not in the model yet: the inner organs (lungs, liver, gut …) and the spinal cord.</li>' : ''; list.hidden = !q.value.trim(); return; }
   list.innerHTML = results.map((r, n) => `<li role="option" id="bxo${n}" data-n="${n}" class="${n === act ? 'on' : ''}" aria-selected="${n === act}"><span class="bx-l">${esc(short(r.la))}${r.k ? ' <i title="Clinical notes">🩺</i>' : ''}</span><span class="bx-s">${esc(r.en)} · ${esc(KIND[r.kind] || '')}${r.fuzzy ? ' · did you mean?' : ''}</span></li>`).join('');
   list.hidden = false; q.setAttribute('aria-activedescendant', act >= 0 ? `bxo${act}` : '');
 }

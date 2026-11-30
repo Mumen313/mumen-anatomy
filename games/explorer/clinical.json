@@ -1212,7 +1212,7 @@
       "Pierced by the N. musculocutaneus – landmark for finding the nerve in an axillary plexus block."
     ]
   },
-  "Arch of aorta": {
+  "Arcus aortae": {
     "a": "Arcus aortae – starts and ends at the level of the Angulus sterni (T4/T5). Branches from right to left: Truncus brachiocephalicus, A. carotis communis sinistra, A. subclavia sinistra. The Lig. arteriosum connects it to the left pulmonary artery; the N. laryngeus recurrens sinister hooks around it.",
     "k": [
       "Coarctation of the aorta (near the Lig. arteriosum): high blood pressure in the arms, weak delayed femoral pulses, rib notching from enlarged intercostal collaterals.",
@@ -1225,7 +1225,7 @@
       "Type A aortic dissection (ascending aorta) is a surgical emergency: tearing chest pain radiating to the back, different blood pressure in both arms; can cause aortic regurgitation, tamponade or myocardial infarction."
     ]
   },
-  "Descending thoracic aorta": {
+  "Aorta thoracica": {
     "a": "Pars thoracica aortae – in the posterior mediastinum from T4 to the Hiatus aorticus (T12). Branches: Aa. intercostales posteriores III–XI, A. subcostalis, Rr. bronchiales, oesophageales, pericardiaci, Aa. phrenicae superiores.",
     "k": [
       "Type B dissection (distal to the left subclavian artery) is usually treated medically or with a stent graft.",
@@ -1399,7 +1399,7 @@
       "Hypothenar hammer syndrome: repeated trauma to the heel of the hand damages the ulnar artery in Guyon's canal → ischaemic fingers."
     ]
   },
-  "Superficial palmar arterial arch": {
+  "Arcus palmaris superficialis": {
     "a": "Arcus palmaris superficialis – mainly from the A. ulnaris, completed by the superficial palmar branch of the A. radialis. Lies under the palmar aponeurosis, at the level of the extended thumb's distal border (Kaplan's line). Gives the Aa. digitales palmares communes.",
     "k": [
       "Hand wounds in the palm distal to Kaplan's line can cut it – heavy bleeding; it lies more distal than the deep arch."
@@ -1418,26 +1418,26 @@
       "Collateral pathway in coarctation of the aorta (via intercostals → rib notching)."
     ]
   },
-  "Arteria coronaria dextra": {
+  "Right coronary artery": {
     "a": "A. coronaria dextra – from the right aortic sinus, runs in the right coronary sulcus. Gives the sinoatrial nodal branch (about 60%), right marginal branch, AV nodal branch and usually (right dominance, ~70–80%) the posterior interventricular (PDA). Supplies the right atrium and ventricle, the inferior part of the left ventricle and the posterior septum.",
     "k": [
       "RCA occlusion → inferior myocardial infarction (ST elevation in II, III, aVF), often with bradycardia / AV block (AV node), right ventricular infarction (hypotension – avoid nitrates)."
     ]
   },
-  "Arteria coronaria sinistra": {
+  "Left coronary artery": {
     "a": "A. coronaria sinistra (left main) – from the left aortic sinus, runs between the pulmonary trunk and left auricle and divides after 1–2 cm into the Ramus interventricularis anterior (LAD) and the Ramus circumflexus.",
     "k": [
       "Left main stenosis endangers most of the left ventricle ('widow-maker' territory together with the proximal LAD) – usually treated with bypass surgery."
     ]
   },
-  "Ramus interventricularis anterior arteriae coronariae sinistrae (LAD)": {
+  "Anterior interventricular artery": {
     "a": "Ramus interventricularis anterior (LAD) – runs in the anterior interventricular groove to the apex with the V. cardiaca magna; gives diagonal branches (left ventricle) and septal branches (anterior 2/3 of the septum, bundle branches).",
     "k": [
       "Most frequently occluded coronary artery – anterior wall infarction (ST elevation V1–V4); proximal occlusion = 'widow-maker'.",
       "Target of the LIMA bypass graft."
     ]
   },
-  "Circumflex branch of left coronary artery": {
+  "Circumflex artery of heart": {
     "a": "Ramus circumflexus – runs in the left coronary sulcus to the back of the heart; gives the left marginal branch; supplies the left atrium and the lateral/posterior left ventricle.",
     "k": [
       "Occlusion → lateral infarction (I, aVL, V5–V6) – can be 'electrically silent' on the standard ECG."
@@ -1573,10 +1573,162 @@
       "The A. cystica is found in Calot's triangle (cystic duct, common hepatic duct, liver edge) during cholecystectomy."
     ]
   },
-  "Hepatic artery proper": {
+  "Proper hepatic artery": {
     "a": "A. hepatica propria – in the Lig. hepatoduodenale, medial to the bile duct and in front of the portal vein; divides into right and left hepatic arteries.",
     "k": [
       "Pringle manoeuvre clamps it with the portal vein; injury in cholecystectomy can cause ischaemia of the bile ducts."
+    ]
+  },
+  "Median nerve": {
+    "a": "N. medianus (C5/C6–T1) – lateral + medial root from the lateral and medial cords ('M' of the plexus). Runs with the A. brachialis, crosses it from lateral to medial in the arm, enters the forearm between the two heads of pronator teres, runs under FDS and passes through the carpal tunnel. Motor: most forearm flexors (via N. interosseus anterior: FPL, lateral FDP, pronator quadratus), thenar muscles (LOAF: lateral 2 lumbricals, opponens, abductor brevis, flexor brevis pollicis). Skin: lateral palm and palmar thumb to half of the ring finger.",
+    "k": [
+      "Carpal tunnel syndrome – the most common entrapment neuropathy: night-time tingling of the lateral 3½ fingers, thenar wasting; palm sensation spared (palmar branch runs above the retinaculum).",
+      "Lesion at the elbow/supracondylar fracture → 'hand of benediction' when trying to make a fist (index and middle finger stay straight).",
+      "Ape hand: loss of opposition, thenar flattened."
+    ],
+    "h": "LOAF muscles in the hand: Lumbricals 1–2, Opponens, Abductor, Flexor pollicis brevis."
+  },
+  "Ulnar nerve": {
+    "a": "N. ulnaris (C8–T1) – from the medial cord. No branches in the arm; passes behind the Epicondylus medialis (cubital tunnel), between the heads of FCU, runs with the A. ulnaris under FCU and passes over the flexor retinaculum through Guyon's canal. Motor: FCU, medial half of FDP, most small hand muscles (hypothenar, interossei, lumbricals 3–4, adductor pollicis, deep head FPB). Skin: medial 1½ fingers.",
+    "k": [
+      "'Funny bone' – most exposed nerve of the body behind the medial epicondyle; cubital tunnel syndrome is the 2nd most common entrapment.",
+      "Claw hand of ring and little finger; Froment sign; wasting of the first dorsal interosseous.",
+      "Ulnar paradox: a lesion at the elbow gives LESS clawing than one at the wrist, because the medial FDP is also paralysed."
+    ]
+  },
+  "Radial nerve": {
+    "a": "N. radialis (C5–T1) – largest branch of the posterior cord. Through the triangular interval, then with the A. profunda brachii in the Sulcus nervi radialis behind the humerus; in front of the lateral epicondyle it divides into a superficial (sensory) and deep branch (N. interosseus posterior, through the supinator). Motor: triceps, anconeus, brachioradialis and all extensors of the forearm. Skin: back of arm and forearm, dorsum of the radial hand.",
+    "k": [
+      "Midshaft humerus fracture → wrist drop with triceps spared.",
+      "'Saturday night palsy' (arm over a chair back) and crutch palsy in the axilla (triceps also weak).",
+      "Posterior interosseous nerve lesion (Arcade of Frohse): finger drop without wrist drop or sensory loss."
+    ]
+  },
+  "Musculocutaneous nerve": {
+    "a": "N. musculocutaneus (C5–C7) – from the lateral cord; pierces M. coracobrachialis, runs between biceps and brachialis (supplies all three arm flexors) and continues as the N. cutaneus antebrachii lateralis.",
+    "k": [
+      "Isolated injury is rare: weak elbow flexion and supination, lost biceps reflex, numb lateral forearm."
+    ]
+  },
+  "Long thoracic nerve": {
+    "a": "N. thoracicus longus (C5–C7) – from the roots of the brachial plexus; runs down on the outer surface of M. serratus anterior (behind the mid-axillary line).",
+    "k": [
+      "Injured in axillary surgery or by carrying heavy backpacks → winged scapula, cannot raise the arm above the head."
+    ],
+    "h": "C5, 6, 7 raise your wings to heaven."
+  },
+  "Femoral nerve": {
+    "a": "N. femoralis (L2–L4, posterior divisions) – largest branch of the lumbar plexus; runs between psoas and iliacus, under the inguinal ligament lateral to the femoral artery (in the Lacuna musculorum, outside the femoral sheath). Motor: iliacus, sartorius, quadriceps, pectineus. Skin: front of thigh; continues as the N. saphenus (medial leg and foot).",
+    "k": [
+      "Lesion → weak knee extension (falls, knee gives way), lost patellar reflex (L3–L4), numb anterior thigh and medial leg.",
+      "Femoral nerve block for hip fracture pain – lateral to the femoral pulse."
+    ]
+  },
+  "Obturator nerve": {
+    "a": "N. obturatorius (L2–L4, anterior divisions) – runs along the lateral pelvic wall and leaves through the Canalis obturatorius; anterior and posterior branches supply the adductors and the skin of the medial thigh.",
+    "k": [
+      "Injured in pelvic surgery or by tumours of the pelvic wall → weak adduction (leg swings outward when walking) and numb medial thigh.",
+      "Ovarian or hip disease can cause referred pain to the medial knee via this nerve."
+    ]
+  },
+  "Sciatic nerve": {
+    "a": "N. ischiadicus (L4–S3) – largest nerve of the body; leaves the pelvis through the Foramen infrapiriforme (below piriformis), runs between the Tuber ischiadicum and Trochanter major, under the long head of biceps femoris, and usually divides above the popliteal fossa into N. tibialis and N. fibularis communis. Supplies the hamstrings (tibial part) and everything below the knee.",
+    "k": [
+      "Wrong IM injection in the lower medial buttock or posterior hip dislocation can injure it → foot drop and loss of all function below the knee.",
+      "Sciatica (L4/L5 or L5/S1 disc) is pain along its course; positive straight leg raise (Lasègue).",
+      "Piriformis syndrome: compression in the gluteal region."
+    ]
+  },
+  "Common fibular nerve": {
+    "a": "N. fibularis communis (L4–S2) – follows the medial border of biceps femoris and winds around the Collum fibulae (under the skin!), then divides into the superficial (lateral compartment, evertors, skin of dorsum of foot) and deep fibular nerve (anterior compartment, first web space).",
+    "k": [
+      "The most often injured nerve of the lower limb: fibular neck fracture, tight plaster, crossed legs, prolonged squatting → foot drop, steppage gait, loss of eversion and numb dorsum of the foot."
+    ]
+  },
+  "Tibial nerve": {
+    "a": "N. tibialis (L4–S3) – through the middle of the popliteal fossa (most superficial of the neurovascular bundle), deep to soleus, behind the medial malleolus in the tarsal tunnel; divides into Nn. plantares medialis and lateralis. Motor: calf muscles and sole of the foot.",
+    "k": [
+      "Lesion → cannot plantar-flex or stand on tiptoe, lost Achilles reflex, numb sole.",
+      "Tarsal tunnel syndrome: burning pain and tingling in the sole."
+    ]
+  },
+  "Superior gluteal nerve": {
+    "a": "N. gluteus superior (L4–S1) – leaves through the Foramen suprapiriforme; supplies gluteus medius, minimus and tensor fasciae latae.",
+    "k": [
+      "Lesion (wrong injection, hip surgery) → positive Trendelenburg sign and waddling gait."
+    ]
+  },
+  "Pudendal nerve": {
+    "a": "N. pudendus (S2–S4) – leaves through the greater sciatic foramen, crosses the Spina ischiadica / Lig. sacrospinale, re-enters through the lesser sciatic foramen and runs in the Canalis pudendalis (Alcock). Supplies the external anal and urethral sphincters, perineal muscles and the skin of the perineum.",
+    "k": [
+      "Pudendal block at the ischial spine for childbirth.",
+      "Stretch injury in childbirth → faecal/urinary incontinence; cyclists can get pudendal neuralgia."
+    ],
+    "h": "S2, 3, 4 keep the 'poo' off the floor."
+  },
+  "Vagus nerve (X)": {
+    "a": "N. vagus (X) – leaves through the Foramen jugulare; in the carotid sheath between the IJV and the carotid artery; gives pharyngeal branches, N. laryngeus superior and N. laryngeus recurrens (around the subclavian artery on the right, the aortic arch on the left); forms the oesophageal plexus and vagal trunks. Parasympathetic supply to the heart, lungs and gut up to the left colic flexure.",
+    "k": [
+      "Unilateral lesion: the uvula deviates to the healthy side, hoarseness, dysphagia.",
+      "Recurrent laryngeal nerve injury in thyroid surgery → hoarseness (bilateral: stridor).",
+      "Vasovagal syncope; vagal manoeuvres to stop supraventricular tachycardia."
+    ]
+  },
+  "Facial nerve (VII)": {
+    "a": "N. facialis (VII) – leaves the brainstem at the cerebellopontine angle, enters the Meatus acusticus internus, runs in the facial canal (Ganglion geniculi: N. petrosus major; N. stapedius; chorda tympani), exits through the Foramen stylomastoideum and divides in the parotid gland into 5 branches (Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical).",
+    "k": [
+      "Bell's palsy (peripheral): whole half of the face paralysed, including the forehead; also hyperacusis and loss of taste (anterior 2/3) depending on the level.",
+      "Central (upper motor neuron) palsy, e.g. stroke: forehead spared because it has bilateral cortical supply.",
+      "Parotid tumours or surgery can injure the branches."
+    ],
+    "h": "To Zanzibar By Motor Car: Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical."
+  },
+  "Accessory nerve (XI)": {
+    "a": "N. accessorius (XI) – spinal roots ascend through the Foramen magnum and leave with X through the Foramen jugulare; supplies SCM, then crosses the posterior triangle superficially to trapezius.",
+    "k": [
+      "Injury in posterior triangle surgery (lymph node biopsy) → shoulder droop, weak shrug and abduction above 90°."
+    ]
+  },
+  "Hypoglossal nerve (XII)": {
+    "a": "N. hypoglossus (XII) – leaves through the Canalis nervi hypoglossi, loops forward over the carotid arteries, runs on the surface of hyoglossus (the A. lingualis lies deep to the muscle); supplies all tongue muscles except palatoglossus.",
+    "k": [
+      "Lesion: tongue deviates to the paralysed side when protruded ('licks the lesion'), with atrophy and fasciculations in LMN lesions."
+    ]
+  },
+  "Trigeminal nerve (V)": {
+    "a": "N. trigeminus (V) – largest cranial nerve; Ganglion trigeminale in Meckel's cave; V1 ophthalmic (Fissura orbitalis superior), V2 maxillary (Foramen rotundum), V3 mandibular (Foramen ovale, also motor to the muscles of mastication).",
+    "k": [
+      "Trigeminal neuralgia: brief, electric-shock pain in V2/V3, triggered by touch or chewing (carbamazepine).",
+      "Herpes zoster ophthalmicus (V1): rash on the nose tip (Hutchinson sign) = eye involvement likely.",
+      "Corneal reflex: afferent V1, efferent VII."
+    ]
+  },
+  "Oculomotor nerve (III)": {
+    "a": "N. oculomotorius (III) – leaves the midbrain between the posterior cerebral and superior cerebellar arteries, runs in the lateral wall of the cavernous sinus, enters the orbit through the Fissura orbitalis superior. Supplies all extraocular muscles except LR and SO, the levator palpebrae, and (parasympathetic, Edinger-Westphal) sphincter pupillae and ciliary muscle.",
+    "k": [
+      "Compressive palsy (posterior communicating artery aneurysm, uncal herniation): 'down and out' eye, ptosis and a fixed dilated pupil – pupil fibres run on the outside.",
+      "Diabetic (ischaemic) palsy usually spares the pupil."
+    ]
+  },
+  "Optic nerve (II)": {
+    "a": "N. opticus (II) – a tract of the brain wrapped in meninges; leaves the orbit through the Canalis opticus with the A. ophthalmica; the nasal fibres cross in the Chiasma opticum.",
+    "k": [
+      "Papilloedema (swollen optic disc) = raised intracranial pressure.",
+      "Optic neuritis (painful vision loss, often in multiple sclerosis); relative afferent pupillary defect (swinging-flashlight test).",
+      "Pituitary tumour at the chiasm → bitemporal hemianopia."
+    ]
+  },
+  "Lateral femoral cutaneous nerve": {
+    "a": "N. cutaneus femoris lateralis (L2–L3) – crosses the iliacus and passes under (or through) the inguinal ligament just medial to the ASIS to supply the skin of the lateral thigh.",
+    "k": [
+      "Meralgia paraesthetica: burning numbness of the lateral thigh from compression near the ASIS (tight belts, obesity, pregnancy)."
+    ]
+  },
+  "Intercostal nerves": {
+    "a": "Nn. intercostales (T1–T11) – anterior rami of the thoracic spinal nerves; run in the costal groove below the vein and artery (VAN), between the internal and innermost intercostal muscles; supply the intercostal muscles, the chest and abdominal wall skin and parietal pleura/peritoneum.",
+    "k": [
+      "Needles and chest drains go just ABOVE the rib below to avoid the neurovascular bundle.",
+      "Herpes zoster follows one intercostal dermatome (band-like rash); intercostal nerve block for rib fracture pain."
     ]
   }
 }
