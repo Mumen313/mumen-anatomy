@@ -4,6 +4,7 @@ import { OrbitControls } from './vendor/OrbitControls.js';
 
 const root = document.getElementById('bx');
 const BASE = root.dataset.base;
+const VER = root.dataset.v || String(Date.now()); // cache-buster: new build = new data files
 const $ = (s) => root.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -142,8 +143,9 @@ function loadLayer(name) {
   if (L.loaded) return Promise.resolve();
   if (L.loading) return L.loading;
   const meta = IX.layers.find((l) => l.name === name);
+  if (!meta) { setLoading('This part of the model is updating – please reload the page.', 0); return Promise.resolve(); }
   L.loading = (async () => {
-    const buf = await fetchProgress(`${BASE}explore/data/${name}.bin`, meta.bytes, `Loading ${L.label.toLowerCase()}`);
+    const buf = await fetchProgress(`${BASE}explore/data/${name}.bin?v=${VER}`, meta.bytes, `Loading ${L.label.toLowerCase()}`);
     const G = IX.gbox, span = [G[3] - G[0], G[4] - G[1], G[5] - G[2]];
     for (const [off, si, side] of meta.meshes) {
       const dv = new DataView(buf, off);
@@ -413,7 +415,7 @@ $('#bxRandom').addEventListener('click', () => {
   if (innerWidth <= 760) $('.bx-panel').open = false;
   resize(); tick();
   setLoading('Loading the index …', 0.02);
-  IX = await (await fetch(`${BASE}explore/data/index.json`)).json();
+  IX = await (await fetch(`${BASE}explore/data/index.json?v=${VER}`, { cache: 'no-cache' })).json();
   const G = IX.gbox; center = [(G[0] + G[3]) / 2, (G[1] + G[4]) / 2, (G[2] + G[5]) / 2];
   for (const s of IX.structs) STRUCTS.push({ ...s, objs: [] });
   for (const g of IX.groups) GROUPS.push(g);

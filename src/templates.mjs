@@ -712,7 +712,7 @@ const BODY_SVG = `<svg viewBox="0 0 200 300" aria-hidden="true"><defs><radialGra
 export function explorePage({ site, stats }) {
   const layer = (k, label, on) => `<label><input type="checkbox" id="bxL-${k}"${on ? ' checked' : ''}> ${label}</label>`;
   return `
-<div class="bx" id="bx" data-base="__BASE__">
+<div class="bx" id="bx" data-base="__BASE__" data-v="${site.v || ''}">
   <div class="bx-head">
     <div>
       <div class="eyebrow">3D Body Explorer</div>
