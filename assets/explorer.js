@@ -250,9 +250,10 @@ function showCard() {
   h += `<div class="bx-sec">`;
   if (info.a) h += `<p class="bx-a">${esc(info.a)}</p>`;
   h += row('Origo', info.o) + row('Insertio', info.i) + row('Innervatio', info.n) + row('Functio', info.f);
+  if (info.nr || info.nc) h += `<div class="bx-nerve">${row('Origin', info.nr)}${row('Course', info.nc)}${row('Motor', info.nm)}${row('Sensory', info.ns)}${row('Good to know', info.nx)}</div>`;
   if (info.ar || info.ve) h += `<div class="bx-vessels">${row('🔴 Arteria', info.ar)}${row('🔵 Vena', info.ve)}</div>`;
   if (info.x) for (const [k, v] of Object.entries(info.x)) h += row(k, v);
-  if (!info.a && !info.o && !info.f && !info.ar) h += `<p class="bx-a muted">No notes yet for this structure – the name and position are what to learn here.</p>`;
+  if (!info.a && !info.o && !info.f && !info.ar && !info.nc) h += `<p class="bx-a muted">No notes yet for this structure – the name and position are what to learn here.</p>`;
   h += `</div>`;
   if (info.k?.length) h += `<div class="bx-clin"><div class="bx-clin-h">🩺 Clinical – must know</div><ul>${info.k.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if (info.h) h += `<div class="bx-hook">💡 ${esc(info.h)}</div>`;

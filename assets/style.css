@@ -970,6 +970,8 @@ header.site .prayer-top .wrap{min-height:0;justify-content:flex-end;padding-top:
 .bx-a{margin:0 0 6px}.bx-a.muted{color:#9aa7b4;font-style:italic}
 .bx-row{display:grid;grid-template-columns:86px 1fr;gap:6px;margin-top:5px}
 .bx-row b{color:#f2c94c;font-weight:600}
+.bx-nerve .bx-row b{color:#f0d24a}
+.bx-nerve .bx-row{grid-template-columns:96px 1fr}
 .bx-vessels{margin-top:8px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.14)}
 .bx-vessels .bx-row{grid-template-columns:96px 1fr}
 .bx-vessels .bx-row:first-child b{color:#ff8a80}.bx-vessels .bx-row:last-child b{color:#8fc1f0}

@@ -107,6 +107,43 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   const facts = await readJ('facts.json', {});
   const clin = await readJ('explorer/clinical.json', {});
   const extra = await readJ('explorer/muscles-extra.json', {});
+  const nerveOwn = await readJ('explorer/nerves.json', {});
+  // nerve knowledge from the games: Learn the Plexus (4 plexus files) + Cranial Nerve Metro
+  const nerveInfo = new Map();
+  const putN = (k, v) => { const nk = normKey(k).replace(/ (i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)$/, ''); if (nk && !nerveInfo.has(nk)) nerveInfo.set(nk, v); };
+  for (const f of ['brachialis', 'cervicalis', 'lumbalis', 'sacralis']) {
+    const pj = await readJ(`plexus/${f}.json`, { structures: [] });
+    for (const st of pj.structures) {
+      const v = { r: [st.rootText, st.origin && `from ${st.origin}`].filter(Boolean).join(' · '), c: st.course, m: (st.muscles || []).join(', '), s: st.skin, x: st.facts?.length ? st.facts.join(' · ') : null, k: st.clinical ? [].concat(st.clinical) : null };
+      for (const n of [st.name, ...(st.answers || []), ...(st.en || [])]) putN(n, v);
+    }
+  }
+  const cj = await readJ('cranial/nerves.json', { nerves: [], lines: [] });
+  for (const nv of cj.nerves) {
+    const lines = cj.lines.filter((l) => l.nerve === nv.n);
+    const route = lines.map((l) => (lines.length > 1 ? `${l.key}: ` : '') + l.route.map((r) => r.label || (cj.interchanges?.find?.((i) => i.id === r.ic)?.name) || r.ic).filter(Boolean).join(' → ') + (l.end ? ` → ${l.end}` : '')).join(' | ');
+    const v = { r: [nv.type, nv.nuclei && `Nuclei: ${nv.nuclei}`].filter(Boolean).join(' · '), c: route, m: [...(nv.muscles || []), ...(nv.glands || []).map((g) => g + ' (gland)')].join(', '), s: (nv.does || []).join(' · '), x: nv.test ? `Test: ${nv.test}` : null, k: [nv.lesion, ...(nv.clinical || [])].filter(Boolean), h: nv.hook };
+    putN(nv.en, v); putN(nv.la, v);
+    if (nv.n === 'VIII') { putN('Vestibular nerve', v); putN('Cochlear nerve', v); }
+    for (const l of lines) {
+      const name = { V1: 'Ophthalmic nerve', V2: 'Maxillary nerve', V3: 'Mandibular nerve' }[l.key];
+      if (!name) continue;
+      const lr = l.route.map((r) => r.label || (cj.interchanges?.find?.((i) => i.id === r.ic)?.name) || r.ic).filter(Boolean).join(' → ') + (l.end ? ` → ${l.end}` : '');
+      const notes = l.route.map((r) => r.note).filter(Boolean).join(' ');
+      putN(name, { ...v, c: lr + (notes ? ` (${notes})` : ''), s: l.end || v.s, m: l.key === 'V3' ? v.m : '' });
+    }
+  }
+  const findNerve = (...names0) => {
+    const names = names0.flatMap((n) => [n, n && n.replace(/ plexus brachialis$| of brachial plexus$/i, '')]).filter(Boolean);
+    let own = null, auto = null;
+    for (const n of names) {
+      const k = normKey(n.replace(/ \((i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\)$/i, ''));
+      if (!own) { const hit = Object.entries(nerveOwn).find(([kk]) => !kk.startsWith('_') && (kk === n || normKey(kk) === k)); if (hit) own = hit[1]; }
+      if (!auto && nerveInfo.has(k)) auto = nerveInfo.get(k);
+    }
+    if (!own && !auto) return null;
+    return { ...(auto || {}), ...Object.fromEntries(Object.entries(own || {}).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length))), k: [...[].concat(own?.k || []), ...[].concat(auto?.k || [])] };
+  };
 
   // English → Latin from TA2
   const ta = new Map();
@@ -227,6 +264,18 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
     const k = c?.k?.length ? c.k : g?.k?.length ? g.k : f?.k ? [f.k] : []; // own notes win; otherwise the learning-card clinic line
     if (k.length) out.k = k;
     if (c?.h) out.h = c.h;
+    if (o.kind === 'nerve') {
+      const nv = findNerve(o.en, o.la);
+      if (nv) {
+        for (const [f, t] of [['r', 'nr'], ['c', 'nc'], ['m', 'nm'], ['s', 'ns']]) if (nv[f]) out[t] = nv[f];
+        if (out.nc) delete out.a; // the structured rows replace the short summary
+        if (nv.x && !out.x) out.nx = nv.x;
+        const kk = [].concat(nv.k || []).filter(Boolean);
+        if (kk.length) { const own = [].concat(c?.k || []); out.k = [...own, ...kk.filter((x) => !own.includes(x))]; }
+        if (out.nm || out.ns) delete out.f;
+        if (nv.h && !out.h) out.h = nv.h;
+      }
+    }
     if (c?.x) out.x = c.x; // extra rows e.g. blood supply
     return Object.keys(out).length ? out : null;
   };
