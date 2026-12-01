@@ -381,6 +381,7 @@ export function notFoundPage({ site }) {
 const GAME_ICONS = {
   'clip-test-coach': `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" class="ln"/><path d="M32 34V18M32 34l10 8" class="ln"/><circle cx="32" cy="34" r="4" class="hl"/><path d="M26 6h12" class="ln"/></svg>`,
   'venous-tree': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M56 32H44M44 32c-8 0-8-16-16-16h-6M44 32c-8 0-8 16-16 16h-6M22 16c-6 0-6-8-12-8M22 16c-6 0-6 6-12 6M22 48c-6 0-6-6-12-6M22 48c-6 0-6 8-12 8" class="ln"/><circle cx="52" cy="32" r="6" class="hl"/></svg>`,
+  'clip-words': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="6" class="ln"/><path d="M16 28h20M16 36h14M40 36l4 4 8-10" class="ln"/><circle cx="48" cy="22" r="4" class="hl"/></svg>`,
   'nerve-master': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h10M10 26h10M10 38h10M20 14c8 0 8 12 16 12M20 38c8 0 8-12 16-12M20 26h16M36 26c8 0 8-10 18-10M36 26h18M36 26c8 0 8 12 18 12M36 26c6 0 6 22 18 22" class="ln"/><circle cx="36" cy="26" r="5" class="hl"/></svg>`,
   'arterial-tree': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32h12M20 32c8 0 8-16 16-16h6M20 32c8 0 8 16 16 16h6M42 16c6 0 6-8 12-8M42 16c6 0 6 6 12 6M42 48c6 0 6-6 12-6M42 48c6 0 6 8 12 8" class="ln"/><circle cx="12" cy="32" r="6" class="hl"/></svg>`,
   'cranial-nerves': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16h48M8 32h48M8 48h48" class="ln"/><rect x="27" y="10" width="10" height="44" rx="5" class="hl"/><circle cx="14" cy="16" r="4"/><circle cx="14" cy="32" r="4"/><circle cx="14" cy="48" r="4"/></svg>`,
@@ -395,7 +396,7 @@ function gameShellTop(title, eyebrow, lede) {
   return `<div class="g-head"><a class="g-back" href="__BASE__games/">‹ All games</a><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="lede">${lede}</p></div>`;
 }
 
-export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null, arteries = null, veins = null, nervemaster = null }) {
+export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null, arteries = null, veins = null, nervemaster = null, clipwords = null }) {
   const terms = decks.reduce((n, d) => n + d.items.length, 0);
   const pins = plates.reduce((n, p) => n + p.pins.length, 0);
   const card = (id, title, text, meta, tag, ids) => `
@@ -414,6 +415,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
 <div class="g-cards">
   ${arteries ? card('arterial-tree', 'Arterial Tree', 'Draw the arteries of the whole body step by step – from the heart to the terminal branches, always in the same order. After every branch: what it supplies and why it matters. Watch, trace, recall, draw from memory – with spaced reviews.', `${arteries.chapters.length} trees · from the aorta to the toes`, 'New · draw from memory', ['arteries']) : ''}
   ${veins ? card('venous-tree', 'Venous Tree', 'Every vein of the body as a drainage tree that ends in the right atrium – heart, neck, brain sinuses, arm, azygos, IVC, portal system, pelvis and leg. Learn what each vein drains and why it matters, then draw it from memory.', `${veins.chapters.length} trees · back to the heart`, 'New · draw from memory', ['veins']) : ''}
+  ${clipwords ? card('clip-words', 'Clip Words', 'Write every Latin name of the clip test correctly – sorted by region (head, neck, back, thorax, abdomen, pelvis; no limbs), the board structures marked as most likely, letter-by-letter spelling check and a 60 s per clip simulation.', `${clipwords.regions.filter((r) => !r.optional).reduce((a, r) => a + r.groups.reduce((b, g) => b + g.w.length, 0), 0)} Latin names · ★★★ most likely first`, 'New · spelling', ['cliptest']) : ''}
   ${nervemaster ? card('nerve-master', 'Nerve Master', 'Become the doctor who knows every nerve: roots, course, muscles, skin map and lesions for 27 key nerves – then diagnose patients in the Neuro Clinic. Stars, ranks and spaced reviews.', `${nervemaster.nerves.length} nerves · ${nervemaster.nerves.reduce((a, n) => a + n.cases.length, 0)} patient cases`, 'New · clinical', ['nerves']) : ''}
   ${clipcoach ? card('clip-test-coach', 'Clip Test Coach', 'Are you ready for the practical test? One step-by-step path through every structure that can be clipped – atlas paintings, real cadaver photos, schematics and spaces – with Latin spelling, a real 60-second simulation and your readiness score.', `${clipcoach.items.length} structures · ${clipcoach.regions.length} regions`, 'New · readiness & 60 s simulation', ['cliptest-sim']) : ''}
   ${cranial ? card('cranial-nerves', 'Cranial Nerve Metro', 'Every cranial nerve is a metro line – from the brainstem through its foramen to its target. Ride the lines, solve clinical cases and keep the facts with spaced repetition.', `12 nerves · ${cranial.interchanges.length} foramina & stations · ${cranial.cases.length} cases`, 'New · map, clinic & quiz', ['cranial-clinic', 'cranial-quick']) : ''}
@@ -779,6 +781,22 @@ ${gameShellTop('Nerve Master', 'Games · nerves', `Master the ${data.nerves.leng
 <script type="application/json" id="nmData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/nerve-master.js?v=${site.v || ''}" defer></script>`;
+}
+
+export function clipWordsPage({ site, data }) {
+  const all = data.regions.flatMap((r) => r.groups.flatMap((g) => g.w));
+  const core = data.regions.filter((r) => !r.optional).flatMap((r) => r.groups.flatMap((g) => g.w));
+  return `
+${gameShellTop('Clip Words', 'Games · clip test', `Write every Latin name of the clip test correctly – head, neck, back, thorax, abdomen and pelvis (no limbs): ${core.length} names sorted by region, ${core.filter((w) => w.p === 3).length} marked ★★★ as very likely clipped (the structures from the board are always ★★★). Learn them, write them from memory with a letter-by-letter spelling check, and finish with a 60-second-per-clip simulation.`)}
+<div class="cw" id="cw" data-base="__BASE__">
+  <div class="cw-goal" id="cwGoal"></div>
+  <div class="px-top"><div class="px-modes"><button type="button" class="on" data-act="home">🗂️ Regions</button><button type="button" data-act="today">🎯 Today</button><button type="button" data-act="sim">⏱️ Simulation</button><button type="button" id="cwSound" class="px-sound" aria-label="Sound on or off">🔊</button></div></div>
+  <div id="cwMain" class="cw-main" aria-live="polite"></div>
+  <p class="px-credit">Word list: Mumen Anatomy, built from the structures written on the board in real MU Varna clip tests and the seminar plan (Terminologia Anatomica spelling; common alternatives are accepted). Abbreviations M., A., V., N., R., Rr., Lig., Gl. are accepted. Progress is saved only in this browser.</p>
+</div>
+<script type="application/json" id="cwData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/clip-words.js?v=${site.v || ''}" defer></script>`;
 }
 
 export function clipCoachPage({ site, data }) {

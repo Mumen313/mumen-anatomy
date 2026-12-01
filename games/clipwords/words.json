@@ -1,0 +1,4404 @@
+{
+"_help": "Clip Words – Latin spelling trainer for the clip test (trunk, head & neck; limbs excluded). p: 3 = very likely clipped (board list / classic), 2 = often, 1 = possible.",
+"regions": [
+{
+"id": "head",
+"title": "Head – face, scalp & parotid region",
+"icon": "🙂",
+"note": "Superficial face and the parotid region are the classic head clips.",
+"optional": false,
+"groups": [
+{
+"t": "Muscles of facial expression",
+"w": [
+{
+"la": "M. occipitofrontalis",
+"en": "Occipitofrontalis",
+"p": 3,
+"c": "Scalp muscle – two bellies joined by the galea",
+"id": "head-muscles-m-occipitofrontalis",
+"b": 1
+},
+{
+"la": "Venter frontalis musculi occipitofrontalis",
+"en": "Frontal belly (frontalis)",
+"p": 3,
+"c": "Forehead – raises the eyebrows",
+"alt": [
+"M. frontalis",
+"Venter frontalis"
+],
+"id": "head-muscles-venter-frontalis-musculi-occipitofrontalis",
+"b": 1
+},
+{
+"la": "Galea aponeurotica",
+"en": "Epicranial aponeurosis",
+"p": 2,
+"c": "Tendon sheet of the scalp between the bellies",
+"alt": [
+"Aponeurosis epicranialis"
+],
+"id": "head-muscles-galea-aponeurotica"
+},
+{
+"la": "M. orbicularis oculi",
+"en": "Orbicularis oculi",
+"p": 3,
+"c": "Ring around the eye – closes the eye",
+"id": "head-muscles-m-orbicularis-oculi",
+"b": 1
+},
+{
+"la": "M. orbicularis oris",
+"en": "Orbicularis oris",
+"p": 3,
+"c": "Ring around the mouth",
+"id": "head-muscles-m-orbicularis-oris",
+"b": 1
+},
+{
+"la": "M. buccinator",
+"en": "Buccinator",
+"p": 3,
+"c": "Deep in the cheek, pierced by the parotid duct",
+"id": "head-muscles-m-buccinator",
+"b": 1
+},
+{
+"la": "M. zygomaticus major",
+"en": "Zygomaticus major",
+"p": 3,
+"c": "From the zygomatic bone to the angle of the mouth – smiling",
+"id": "head-muscles-m-zygomaticus-major"
+},
+{
+"la": "M. zygomaticus minor",
+"en": "Zygomaticus minor",
+"p": 2,
+"c": "Medial to zygomaticus major, to the upper lip",
+"id": "head-muscles-m-zygomaticus-minor"
+},
+{
+"la": "M. levator labii superioris",
+"en": "Levator labii superioris",
+"p": 3,
+"c": "Below the orbit to the upper lip",
+"id": "head-muscles-m-levator-labii-superioris",
+"b": 1
+},
+{
+"la": "M. levator labii superioris alaeque nasi",
+"en": "Levator of upper lip and ala of nose",
+"p": 3,
+"c": "Along the side of the nose",
+"id": "head-muscles-m-levator-labii-superioris-alaeque-nasi",
+"b": 1
+},
+{
+"la": "M. levator anguli oris",
+"en": "Levator anguli oris",
+"p": 1,
+"c": "Deep to zygomaticus, from the canine fossa",
+"id": "head-muscles-m-levator-anguli-oris"
+},
+{
+"la": "M. depressor anguli oris",
+"en": "Depressor anguli oris",
+"p": 2,
+"c": "Triangular muscle below the angle of the mouth",
+"id": "head-muscles-m-depressor-anguli-oris"
+},
+{
+"la": "M. depressor labii inferioris",
+"en": "Depressor labii inferioris",
+"p": 2,
+"c": "Pulls the lower lip down",
+"id": "head-muscles-m-depressor-labii-inferioris"
+},
+{
+"la": "M. mentalis",
+"en": "Mentalis",
+"p": 2,
+"c": "Chin – wrinkles the chin",
+"id": "head-muscles-m-mentalis"
+},
+{
+"la": "M. risorius",
+"en": "Risorius",
+"p": 1,
+"c": "Thin strip to the angle of the mouth",
+"id": "head-muscles-m-risorius"
+},
+{
+"la": "M. nasalis",
+"en": "Nasalis",
+"p": 1,
+"c": "Over the nose",
+"id": "head-muscles-m-nasalis"
+},
+{
+"la": "M. procerus",
+"en": "Procerus",
+"p": 1,
+"c": "Between the eyebrows on the nasal bone",
+"id": "head-muscles-m-procerus"
+},
+{
+"la": "M. corrugator supercilii",
+"en": "Corrugator supercilii",
+"p": 1,
+"c": "Under the medial eyebrow – frowning",
+"id": "head-muscles-m-corrugator-supercilii"
+},
+{
+"la": "Platysma",
+"en": "Platysma",
+"p": 3,
+"c": "Thin sheet over the neck up to the mandible",
+"alt": [
+"M. platysma"
+],
+"id": "head-muscles-platysma",
+"b": 1
+}
+]
+},
+{
+"t": "Muscles of mastication",
+"w": [
+{
+"la": "M. masseter",
+"en": "Masseter",
+"p": 3,
+"c": "Over the ramus of the mandible – feel it when you bite",
+"id": "head-muscles-m-masseter",
+"b": 1
+},
+{
+"la": "M. temporalis",
+"en": "Temporalis",
+"p": 3,
+"c": "Temporal fossa, under the temporal fascia",
+"id": "head-muscles-m-temporalis",
+"b": 1
+},
+{
+"la": "M. pterygoideus lateralis",
+"en": "Lateral pterygoid",
+"p": 2,
+"c": "Infratemporal fossa, two heads, to the condyle",
+"id": "head-muscles-m-pterygoideus-lateralis"
+},
+{
+"la": "M. pterygoideus medialis",
+"en": "Medial pterygoid",
+"p": 2,
+"c": "Infratemporal fossa, to the inner side of the angle",
+"id": "head-muscles-m-pterygoideus-medialis"
+},
+{
+"la": "Fascia temporalis",
+"en": "Temporal fascia",
+"p": 3,
+"c": "Covers the temporalis",
+"id": "head-muscles-fascia-temporalis",
+"b": 1
+}
+]
+},
+{
+"t": "Arteries",
+"w": [
+{
+"la": "A. facialis",
+"en": "Facial artery",
+"p": 3,
+"c": "Crosses the mandible in front of the masseter, tortuous",
+"id": "head-arteries-a-facialis",
+"b": 1
+},
+{
+"la": "A. angularis",
+"en": "Angular artery",
+"p": 2,
+"c": "End of the facial artery at the medial angle of the eye",
+"id": "head-arteries-a-angularis"
+},
+{
+"la": "A. labialis superior",
+"en": "Superior labial artery",
+"p": 2,
+"c": "In the upper lip from the facial artery",
+"id": "head-arteries-a-labialis-superior"
+},
+{
+"la": "A. labialis inferior",
+"en": "Inferior labial artery",
+"p": 2,
+"c": "In the lower lip",
+"id": "head-arteries-a-labialis-inferior"
+},
+{
+"la": "A. temporalis superficialis",
+"en": "Superficial temporal artery",
+"p": 3,
+"c": "In front of the ear – pulse; terminal branch of the ECA",
+"id": "head-arteries-a-temporalis-superficialis",
+"b": 1
+},
+{
+"la": "A. transversa faciei",
+"en": "Transverse facial artery",
+"p": 2,
+"c": "Across the face above the parotid duct",
+"id": "head-arteries-a-transversa-faciei"
+},
+{
+"la": "A. maxillaris",
+"en": "Maxillary artery",
+"p": 3,
+"c": "Deep terminal branch of the ECA, infratemporal fossa",
+"id": "head-arteries-a-maxillaris",
+"b": 1
+},
+{
+"la": "A. meningea media",
+"en": "Middle meningeal artery",
+"p": 3,
+"c": "Through the foramen spinosum, on the inner skull",
+"id": "head-arteries-a-meningea-media",
+"b": 1
+},
+{
+"la": "A. occipitalis",
+"en": "Occipital artery",
+"p": 2,
+"c": "Back of the scalp",
+"id": "head-arteries-a-occipitalis"
+},
+{
+"la": "A. auricularis posterior",
+"en": "Posterior auricular artery",
+"p": 1,
+"c": "Behind the ear",
+"id": "head-arteries-a-auricularis-posterior"
+},
+{
+"la": "A. supraorbitalis",
+"en": "Supraorbital artery",
+"p": 1,
+"c": "From the supraorbital notch",
+"id": "head-arteries-a-supraorbitalis"
+},
+{
+"la": "A. infraorbitalis",
+"en": "Infraorbital artery",
+"p": 1,
+"c": "From the infraorbital foramen",
+"id": "head-arteries-a-infraorbitalis"
+}
+]
+},
+{
+"t": "Veins",
+"w": [
+{
+"la": "V. facialis",
+"en": "Facial vein",
+"p": 3,
+"c": "Behind the facial artery, no valves",
+"id": "head-veins-v-facialis"
+},
+{
+"la": "V. retromandibularis",
+"en": "Retromandibular vein",
+"p": 3,
+"c": "In the parotid gland behind the ramus",
+"id": "head-veins-v-retromandibularis",
+"b": 1
+},
+{
+"la": "V. temporalis superficialis",
+"en": "Superficial temporal vein",
+"p": 3,
+"c": "With the artery in front of the ear",
+"id": "head-veins-v-temporalis-superficialis",
+"b": 1
+},
+{
+"la": "V. angularis",
+"en": "Angular vein",
+"p": 2,
+"c": "Medial angle of the eye – link to the cavernous sinus",
+"id": "head-veins-v-angularis"
+},
+{
+"la": "Plexus venosus pterygoideus",
+"en": "Pterygoid venous plexus",
+"p": 1,
+"c": "Between the pterygoid muscles",
+"alt": [
+"Plexus pterygoideus"
+],
+"id": "head-veins-plexus-venosus-pterygoideus"
+},
+{
+"la": "V. jugularis externa",
+"en": "External jugular vein",
+"p": 3,
+"c": "Over the SCM, under the platysma",
+"id": "head-veins-v-jugularis-externa"
+}
+]
+},
+{
+"t": "Nerves",
+"w": [
+{
+"la": "N. facialis",
+"en": "Facial nerve",
+"p": 3,
+"c": "Leaves the stylomastoid foramen, enters the parotid",
+"id": "head-nerves-n-facialis"
+},
+{
+"la": "Rr. temporales nervi facialis",
+"en": "Temporal branches (VII)",
+"p": 3,
+"c": "Cross the zygomatic arch to the frontalis",
+"alt": [
+"Rami temporales",
+"Rr. temporales"
+],
+"id": "head-nerves-rr-temporales-nervi-facialis"
+},
+{
+"la": "Rr. zygomatici nervi facialis",
+"en": "Zygomatic branches (VII)",
+"p": 3,
+"c": "To the orbicularis oculi",
+"alt": [
+"Rami zygomatici",
+"Rr. zygomatici"
+],
+"id": "head-nerves-rr-zygomatici-nervi-facialis"
+},
+{
+"la": "Rr. buccales nervi facialis",
+"en": "Buccal branches (VII)",
+"p": 3,
+"c": "Along the parotid duct to the buccinator",
+"alt": [
+"Rami buccales",
+"Rr. buccales"
+],
+"id": "head-nerves-rr-buccales-nervi-facialis"
+},
+{
+"la": "R. marginalis mandibulae nervi facialis",
+"en": "Marginal mandibular branch (VII)",
+"p": 3,
+"c": "Along the lower border of the mandible",
+"alt": [
+"Ramus marginalis mandibulae",
+"R. marginalis mandibulae"
+],
+"id": "head-nerves-r-marginalis-mandibulae-nervi-facialis"
+},
+{
+"la": "R. colli nervi facialis",
+"en": "Cervical branch (VII)",
+"p": 2,
+"c": "To the platysma",
+"alt": [
+"Ramus colli",
+"R. colli",
+"R. cervicalis"
+],
+"id": "head-nerves-r-colli-nervi-facialis"
+},
+{
+"la": "N. auriculotemporalis",
+"en": "Auriculotemporal nerve",
+"p": 3,
+"c": "With the superficial temporal artery in front of the ear",
+"id": "head-nerves-n-auriculotemporalis",
+"b": 1
+},
+{
+"la": "N. supraorbitalis",
+"en": "Supraorbital nerve",
+"p": 2,
+"c": "Supraorbital notch – forehead",
+"id": "head-nerves-n-supraorbitalis"
+},
+{
+"la": "N. infraorbitalis",
+"en": "Infraorbital nerve",
+"p": 2,
+"c": "Infraorbital foramen – cheek and upper lip",
+"id": "head-nerves-n-infraorbitalis"
+},
+{
+"la": "N. mentalis",
+"en": "Mental nerve",
+"p": 2,
+"c": "Mental foramen – chin and lower lip",
+"id": "head-nerves-n-mentalis"
+},
+{
+"la": "N. buccalis",
+"en": "Buccal nerve (V3)",
+"p": 1,
+"c": "Sensory to the cheek – not the buccinator!",
+"id": "head-nerves-n-buccalis"
+},
+{
+"la": "N. lingualis",
+"en": "Lingual nerve",
+"p": 3,
+"c": "Infratemporal fossa → floor of the mouth, gets the chorda tympani",
+"id": "head-nerves-n-lingualis",
+"b": 1
+},
+{
+"la": "N. alveolaris inferior",
+"en": "Inferior alveolar nerve",
+"p": 2,
+"c": "Enters the mandibular foramen",
+"id": "head-nerves-n-alveolaris-inferior"
+},
+{
+"la": "Chorda tympani",
+"en": "Chorda tympani",
+"p": 1,
+"c": "Joins the lingual nerve – taste",
+"id": "head-nerves-chorda-tympani"
+}
+]
+},
+{
+"t": "Glands & other",
+"w": [
+{
+"la": "Glandula parotidea",
+"en": "Parotid gland",
+"p": 3,
+"c": "In front of the ear over the masseter",
+"alt": [
+"Gl. parotidea"
+],
+"id": "head-glands-glandula-parotidea"
+},
+{
+"la": "Ductus parotideus",
+"en": "Parotid duct",
+"p": 3,
+"c": "Over the masseter, pierces the buccinator",
+"id": "head-glands-ductus-parotideus"
+},
+{
+"la": "Glandula submandibularis",
+"en": "Submandibular gland",
+"p": 3,
+"c": "Submandibular triangle",
+"alt": [
+"Gl. submandibularis"
+],
+"id": "head-glands-glandula-submandibularis"
+},
+{
+"la": "Ductus submandibularis",
+"en": "Submandibular duct",
+"p": 2,
+"c": "Floor of the mouth to the sublingual caruncle",
+"id": "head-glands-ductus-submandibularis"
+},
+{
+"la": "Glandula sublingualis",
+"en": "Sublingual gland",
+"p": 2,
+"c": "Under the mucosa of the floor of the mouth",
+"alt": [
+"Gl. sublingualis"
+],
+"id": "head-glands-glandula-sublingualis"
+},
+{
+"la": "Corpus adiposum buccae",
+"en": "Buccal fat pad",
+"p": 1,
+"c": "Fat pad on the buccinator",
+"id": "head-glands-corpus-adiposum-buccae"
+}
+]
+}
+]
+},
+{
+"id": "neck",
+"title": "Neck – muscles, triangles, vessels and nerves",
+"icon": "🦒",
+"note": "The neck is the richest clip region: carotids, subclavian branches, cranial nerves IX–XII and the plexus.",
+"optional": false,
+"groups": [
+{
+"t": "Muscles",
+"w": [
+{
+"la": "M. sternocleidomastoideus",
+"en": "Sternocleidomastoid",
+"p": 3,
+"c": "Key landmark of the neck – divides the triangles",
+"id": "neck-muscles-m-sternocleidomastoideus",
+"b": 1
+},
+{
+"la": "M. digastricus",
+"en": "Digastric",
+"p": 3,
+"c": "Two bellies around the hyoid",
+"id": "neck-muscles-m-digastricus"
+},
+{
+"la": "Venter anterior musculi digastrici",
+"en": "Anterior belly of digastric",
+"p": 3,
+"c": "Submental region, V3",
+"alt": [
+"Venter anterior"
+],
+"id": "neck-muscles-venter-anterior-musculi-digastrici",
+"b": 1
+},
+{
+"la": "Venter posterior musculi digastrici",
+"en": "Posterior belly of digastric",
+"p": 3,
+"c": "From the mastoid notch, VII",
+"alt": [
+"Venter posterior"
+],
+"id": "neck-muscles-venter-posterior-musculi-digastrici",
+"b": 1
+},
+{
+"la": "M. stylohyoideus",
+"en": "Stylohyoid",
+"p": 3,
+"c": "Split by the digastric tendon",
+"id": "neck-muscles-m-stylohyoideus",
+"b": 1
+},
+{
+"la": "M. mylohyoideus",
+"en": "Mylohyoid",
+"p": 3,
+"c": "Floor of the mouth",
+"id": "neck-muscles-m-mylohyoideus",
+"b": 1
+},
+{
+"la": "M. geniohyoideus",
+"en": "Geniohyoid",
+"p": 2,
+"c": "Above the mylohyoid",
+"id": "neck-muscles-m-geniohyoideus"
+},
+{
+"la": "M. hyoglossus",
+"en": "Hyoglossus",
+"p": 2,
+"c": "Under XII; the lingual artery runs deep to it",
+"id": "neck-muscles-m-hyoglossus"
+},
+{
+"la": "M. omohyoideus",
+"en": "Omohyoid",
+"p": 3,
+"c": "Two bellies, crosses the carotid sheath",
+"alt": [
+"M. omohyoideus venter superior",
+"Venter superior musculi omohyoidei"
+],
+"id": "neck-muscles-m-omohyoideus",
+"b": 1
+},
+{
+"la": "M. sternohyoideus",
+"en": "Sternohyoid",
+"p": 3,
+"c": "Most superficial infrahyoid",
+"id": "neck-muscles-m-sternohyoideus",
+"b": 1
+},
+{
+"la": "M. sternothyroideus",
+"en": "Sternothyroid",
+"p": 3,
+"c": "Under the sternohyoid",
+"id": "neck-muscles-m-sternothyroideus",
+"b": 1
+},
+{
+"la": "M. thyrohyoideus",
+"en": "Thyrohyoid",
+"p": 3,
+"c": "From the thyroid cartilage to the hyoid",
+"id": "neck-muscles-m-thyrohyoideus",
+"b": 1
+},
+{
+"la": "M. scalenus anterior",
+"en": "Anterior scalene",
+"p": 3,
+"c": "Phrenic nerve on it; subclavian vein in front, artery behind",
+"id": "neck-muscles-m-scalenus-anterior",
+"b": 1
+},
+{
+"la": "M. scalenus medius",
+"en": "Middle scalene",
+"p": 3,
+"c": "Behind the plexus",
+"id": "neck-muscles-m-scalenus-medius",
+"b": 1
+},
+{
+"la": "M. scalenus posterior",
+"en": "Posterior scalene",
+"p": 2,
+"c": "Most posterior, to the 2nd rib",
+"id": "neck-muscles-m-scalenus-posterior"
+},
+{
+"la": "M. longus colli",
+"en": "Longus colli",
+"p": 2,
+"c": "Prevertebral, on the vertebral bodies",
+"id": "neck-muscles-m-longus-colli"
+},
+{
+"la": "M. longus capitis",
+"en": "Longus capitis",
+"p": 1,
+"c": "Prevertebral, to the base of the skull",
+"id": "neck-muscles-m-longus-capitis"
+},
+{
+"la": "M. constrictor pharyngis inferior",
+"en": "Inferior pharyngeal constrictor",
+"p": 1,
+"c": "Back of the larynx – RLN enters under it",
+"id": "neck-muscles-m-constrictor-pharyngis-inferior"
+}
+]
+},
+{
+"t": "Arteries",
+"w": [
+{
+"la": "A. carotis communis",
+"en": "Common carotid artery",
+"p": 3,
+"c": "In the carotid sheath, splits at C4",
+"id": "neck-arteries-a-carotis-communis",
+"b": 1
+},
+{
+"la": "A. carotis interna",
+"en": "Internal carotid artery",
+"p": 3,
+"c": "No branches in the neck",
+"id": "neck-arteries-a-carotis-interna"
+},
+{
+"la": "A. carotis externa",
+"en": "External carotid artery",
+"p": 3,
+"c": "Gives 8 branches in the neck",
+"id": "neck-arteries-a-carotis-externa"
+},
+{
+"la": "Sinus caroticus",
+"en": "Carotid sinus",
+"p": 2,
+"c": "Dilatation at the bifurcation – baroreceptor",
+"id": "neck-arteries-sinus-caroticus"
+},
+{
+"la": "A. thyroidea superior",
+"en": "Superior thyroid artery",
+"p": 3,
+"c": "First branch of the ECA, to the upper pole",
+"id": "neck-arteries-a-thyroidea-superior",
+"b": 1
+},
+{
+"la": "A. lingualis",
+"en": "Lingual artery",
+"p": 3,
+"c": "At the hyoid, deep to the hyoglossus",
+"id": "neck-arteries-a-lingualis",
+"b": 1
+},
+{
+"la": "A. pharyngea ascendens",
+"en": "Ascending pharyngeal artery",
+"p": 1,
+"c": "Medial, small, from the ECA",
+"id": "neck-arteries-a-pharyngea-ascendens"
+},
+{
+"la": "A. laryngea superior",
+"en": "Superior laryngeal artery",
+"p": 1,
+"c": "With the internal laryngeal nerve through the thyrohyoid membrane",
+"id": "neck-arteries-a-laryngea-superior"
+},
+{
+"la": "A. subclavia",
+"en": "Subclavian artery",
+"p": 3,
+"c": "Behind the anterior scalene",
+"id": "neck-arteries-a-subclavia",
+"b": 1
+},
+{
+"la": "A. vertebralis",
+"en": "Vertebral artery",
+"p": 3,
+"c": "First branch of the subclavian, to C6",
+"id": "neck-arteries-a-vertebralis",
+"b": 1
+},
+{
+"la": "A. thoracica interna",
+"en": "Internal thoracic artery",
+"p": 3,
+"c": "Down from the subclavian behind the costal cartilages",
+"id": "neck-arteries-a-thoracica-interna",
+"b": 1
+},
+{
+"la": "Truncus thyrocervicalis",
+"en": "Thyrocervical trunk",
+"p": 3,
+"c": "At the medial border of the anterior scalene",
+"id": "neck-arteries-truncus-thyrocervicalis"
+},
+{
+"la": "A. thyroidea inferior",
+"en": "Inferior thyroid artery",
+"p": 3,
+"c": "Loops medially behind the carotid sheath; RLN close",
+"id": "neck-arteries-a-thyroidea-inferior",
+"b": 1
+},
+{
+"la": "A. cervicalis ascendens",
+"en": "Ascending cervical artery",
+"p": 1,
+"c": "Up on the anterior scalene",
+"id": "neck-arteries-a-cervicalis-ascendens"
+},
+{
+"la": "A. transversa colli",
+"en": "Transverse cervical artery",
+"p": 2,
+"c": "Across the posterior triangle",
+"alt": [
+"A. cervicalis transversa",
+"A. transversa cervicis"
+],
+"id": "neck-arteries-a-transversa-colli"
+},
+{
+"la": "A. suprascapularis",
+"en": "Suprascapular artery",
+"p": 2,
+"c": "Over the clavicle to the scapular notch",
+"id": "neck-arteries-a-suprascapularis"
+},
+{
+"la": "Truncus costocervicalis",
+"en": "Costocervical trunk",
+"p": 2,
+"c": "Behind the anterior scalene",
+"id": "neck-arteries-truncus-costocervicalis"
+},
+{
+"la": "Truncus brachiocephalicus",
+"en": "Brachiocephalic trunk",
+"p": 3,
+"c": "First branch of the arch, only on the right",
+"id": "neck-arteries-truncus-brachiocephalicus",
+"b": 1
+}
+]
+},
+{
+"t": "Veins",
+"w": [
+{
+"la": "V. jugularis interna",
+"en": "Internal jugular vein",
+"p": 3,
+"c": "Lateral in the carotid sheath",
+"id": "neck-veins-v-jugularis-interna",
+"b": 1
+},
+{
+"la": "V. jugularis anterior",
+"en": "Anterior jugular vein",
+"p": 2,
+"c": "Near the midline in front",
+"id": "neck-veins-v-jugularis-anterior"
+},
+{
+"la": "V. subclavia",
+"en": "Subclavian vein",
+"p": 3,
+"c": "In front of the anterior scalene",
+"id": "neck-veins-v-subclavia"
+},
+{
+"la": "V. brachiocephalica",
+"en": "Brachiocephalic vein",
+"p": 3,
+"c": "IJV + subclavian vein at the venous angle",
+"id": "neck-veins-v-brachiocephalica"
+},
+{
+"la": "Angulus venosus",
+"en": "Venous angle",
+"p": 2,
+"c": "Junction of IJV and subclavian vein – the thoracic duct opens on the left",
+"id": "neck-veins-angulus-venosus"
+},
+{
+"la": "V. thyroidea superior",
+"en": "Superior thyroid vein",
+"p": 2,
+"c": "To the IJV",
+"id": "neck-veins-v-thyroidea-superior"
+},
+{
+"la": "V. thyroidea media",
+"en": "Middle thyroid vein",
+"p": 2,
+"c": "Short, without an artery",
+"id": "neck-veins-v-thyroidea-media"
+},
+{
+"la": "V. thyroidea inferior",
+"en": "Inferior thyroid vein",
+"p": 2,
+"c": "To the brachiocephalic vein",
+"id": "neck-veins-v-thyroidea-inferior"
+},
+{
+"la": "Arcus venosus jugularis",
+"en": "Jugular venous arch",
+"p": 1,
+"c": "Above the sternum",
+"id": "neck-veins-arcus-venosus-jugularis"
+}
+]
+},
+{
+"t": "Nerves",
+"w": [
+{
+"la": "N. vagus",
+"en": "Vagus nerve",
+"p": 3,
+"c": "In the carotid sheath, between artery and vein, behind",
+"id": "neck-nerves-n-vagus",
+"b": 1
+},
+{
+"la": "N. laryngeus superior",
+"en": "Superior laryngeal nerve",
+"p": 2,
+"c": "Splits into internal and external branch",
+"id": "neck-nerves-n-laryngeus-superior"
+},
+{
+"la": "R. internus nervi laryngei superioris",
+"en": "Internal branch of the superior laryngeal nerve",
+"p": 2,
+"c": "Pierces the thyrohyoid membrane",
+"alt": [
+"R. internus"
+],
+"id": "neck-nerves-r-internus-nervi-laryngei-superioris"
+},
+{
+"la": "R. externus nervi laryngei superioris",
+"en": "External branch of the superior laryngeal nerve",
+"p": 2,
+"c": "To the cricothyroid",
+"alt": [
+"R. externus"
+],
+"id": "neck-nerves-r-externus-nervi-laryngei-superioris"
+},
+{
+"la": "N. laryngeus recurrens",
+"en": "Recurrent laryngeal nerve",
+"p": 3,
+"c": "In the tracheo-oesophageal groove",
+"id": "neck-nerves-n-laryngeus-recurrens",
+"b": 1
+},
+{
+"la": "N. hypoglossus",
+"en": "Hypoglossal nerve",
+"p": 3,
+"c": "Loops forward over both carotids, on the hyoglossus",
+"id": "neck-nerves-n-hypoglossus",
+"b": 1
+},
+{
+"la": "Ansa cervicalis",
+"en": "Ansa cervicalis",
+"p": 3,
+"c": "Loop on the carotid sheath – infrahyoid muscles",
+"id": "neck-nerves-ansa-cervicalis",
+"b": 1
+},
+{
+"la": "Radix superior ansae cervicalis",
+"en": "Superior root of the ansa",
+"p": 2,
+"c": "C1 fibres leaving XII",
+"alt": [
+"Radix superior"
+],
+"id": "neck-nerves-radix-superior-ansae-cervicalis"
+},
+{
+"la": "Radix inferior ansae cervicalis",
+"en": "Inferior root of the ansa",
+"p": 2,
+"c": "C2–C3",
+"alt": [
+"Radix inferior"
+],
+"id": "neck-nerves-radix-inferior-ansae-cervicalis"
+},
+{
+"la": "N. accessorius",
+"en": "Accessory nerve",
+"p": 3,
+"c": "Across the posterior triangle to the trapezius",
+"id": "neck-nerves-n-accessorius",
+"b": 1
+},
+{
+"la": "N. glossopharyngeus",
+"en": "Glossopharyngeal nerve",
+"p": 2,
+"c": "Between ICA and ECA, around stylopharyngeus",
+"id": "neck-nerves-n-glossopharyngeus"
+},
+{
+"la": "N. phrenicus",
+"en": "Phrenic nerve",
+"p": 3,
+"c": "On the anterior scalene",
+"id": "neck-nerves-n-phrenicus",
+"b": 1
+},
+{
+"la": "Plexus cervicalis",
+"en": "Cervical plexus",
+"p": 2,
+"c": "C1–C4 behind the SCM",
+"id": "neck-nerves-plexus-cervicalis"
+},
+{
+"la": "N. occipitalis minor",
+"en": "Lesser occipital nerve",
+"p": 3,
+"c": "Up along the posterior border of SCM",
+"id": "neck-nerves-n-occipitalis-minor",
+"b": 1
+},
+{
+"la": "N. auricularis magnus",
+"en": "Great auricular nerve",
+"p": 3,
+"c": "Over the SCM to the ear lobe",
+"id": "neck-nerves-n-auricularis-magnus",
+"b": 1
+},
+{
+"la": "N. transversus colli",
+"en": "Transverse cervical nerve",
+"p": 2,
+"c": "Horizontally over the SCM",
+"alt": [
+"N. transversus cervicis"
+],
+"id": "neck-nerves-n-transversus-colli"
+},
+{
+"la": "Nn. supraclaviculares",
+"en": "Supraclavicular nerves",
+"p": 3,
+"c": "Down over the clavicle",
+"alt": [
+"Nervi supraclaviculares"
+],
+"id": "neck-nerves-nn-supraclaviculares"
+},
+{
+"la": "Punctum nervosum",
+"en": "Erb point",
+"p": 1,
+"c": "Where the skin nerves appear at the SCM",
+"id": "neck-nerves-punctum-nervosum"
+},
+{
+"la": "Truncus sympathicus",
+"en": "Sympathetic trunk",
+"p": 3,
+"c": "Behind the carotid sheath on the longus colli",
+"id": "neck-nerves-truncus-sympathicus",
+"b": 1
+},
+{
+"la": "Ganglion cervicale superius",
+"en": "Superior cervical ganglion",
+"p": 2,
+"c": "At C2–C3, the largest",
+"id": "neck-nerves-ganglion-cervicale-superius"
+},
+{
+"la": "Ganglion cervicale medium",
+"en": "Middle cervical ganglion",
+"p": 1,
+"c": "At C6",
+"id": "neck-nerves-ganglion-cervicale-medium"
+},
+{
+"la": "Ganglion cervicothoracicum",
+"en": "Stellate ganglion",
+"p": 2,
+"c": "At the neck of the 1st rib",
+"alt": [
+"Ganglion stellatum"
+],
+"id": "neck-nerves-ganglion-cervicothoracicum"
+},
+{
+"la": "Plexus brachialis",
+"en": "Brachial plexus",
+"p": 3,
+"c": "Between anterior and middle scalene",
+"id": "neck-nerves-plexus-brachialis",
+"b": 1
+},
+{
+"la": "Truncus superior plexus brachialis",
+"en": "Upper trunk",
+"p": 3,
+"c": "C5–C6",
+"alt": [
+"Truncus superior"
+],
+"id": "neck-nerves-truncus-superior-plexus-brachialis",
+"b": 1
+},
+{
+"la": "Truncus medius plexus brachialis",
+"en": "Middle trunk",
+"p": 3,
+"c": "C7",
+"alt": [
+"Truncus medius"
+],
+"id": "neck-nerves-truncus-medius-plexus-brachialis",
+"b": 1
+},
+{
+"la": "Truncus inferior plexus brachialis",
+"en": "Lower trunk",
+"p": 3,
+"c": "C8–T1",
+"alt": [
+"Truncus inferior"
+],
+"id": "neck-nerves-truncus-inferior-plexus-brachialis",
+"b": 1
+},
+{
+"la": "N. dorsalis scapulae",
+"en": "Dorsal scapular nerve",
+"p": 2,
+"c": "From C5, through the middle scalene",
+"id": "neck-nerves-n-dorsalis-scapulae"
+},
+{
+"la": "N. suprascapularis",
+"en": "Suprascapular nerve",
+"p": 3,
+"c": "From the upper trunk",
+"id": "neck-nerves-n-suprascapularis",
+"b": 1
+},
+{
+"la": "N. thoracicus longus",
+"en": "Long thoracic nerve",
+"p": 3,
+"c": "Behind the plexus, down on the serratus anterior",
+"id": "neck-nerves-n-thoracicus-longus",
+"b": 1
+}
+]
+},
+{
+"t": "Organs, cartilages & membranes",
+"w": [
+{
+"la": "Glandula thyroidea",
+"en": "Thyroid gland",
+"p": 3,
+"c": "Lobes and isthmus on rings 2–4",
+"alt": [
+"Gl. thyroidea"
+],
+"id": "neck-organs-glandula-thyroidea"
+},
+{
+"la": "Isthmus glandulae thyroideae",
+"en": "Isthmus of the thyroid",
+"p": 2,
+"c": "Over tracheal rings 2–4",
+"alt": [
+"Isthmus"
+],
+"id": "neck-organs-isthmus-glandulae-thyroideae"
+},
+{
+"la": "Lobus pyramidalis",
+"en": "Pyramidal lobe",
+"p": 1,
+"c": "Upwards from the isthmus",
+"id": "neck-organs-lobus-pyramidalis"
+},
+{
+"la": "Glandulae parathyroideae",
+"en": "Parathyroid glands",
+"p": 2,
+"c": "Behind the thyroid lobes",
+"alt": [
+"Glandula parathyroidea"
+],
+"id": "neck-organs-glandulae-parathyroideae"
+},
+{
+"la": "Larynx",
+"en": "Larynx",
+"p": 2,
+"c": "C3–C6",
+"id": "neck-organs-larynx"
+},
+{
+"la": "Cartilago thyroidea",
+"en": "Thyroid cartilage",
+"p": 3,
+"c": "Adam’s apple",
+"id": "neck-organs-cartilago-thyroidea"
+},
+{
+"la": "Cartilago cricoidea",
+"en": "Cricoid cartilage",
+"p": 3,
+"c": "Ring at C6",
+"id": "neck-organs-cartilago-cricoidea"
+},
+{
+"la": "Membrana thyrohyoidea",
+"en": "Thyrohyoid membrane",
+"p": 2,
+"c": "Between hyoid and thyroid cartilage",
+"id": "neck-organs-membrana-thyrohyoidea"
+},
+{
+"la": "Lig. cricothyroideum medianum",
+"en": "Median cricothyroid ligament",
+"p": 2,
+"c": "Site of the cricothyrotomy",
+"alt": [
+"Ligamentum cricothyroideum medianum",
+"Ligamentum conicum"
+],
+"id": "neck-organs-lig-cricothyroideum-medianum"
+},
+{
+"la": "M. cricothyroideus",
+"en": "Cricothyroid muscle",
+"p": 2,
+"c": "Front of the larynx, external laryngeal nerve",
+"id": "neck-organs-m-cricothyroideus"
+},
+{
+"la": "Os hyoideum",
+"en": "Hyoid bone",
+"p": 3,
+"c": "At C3",
+"id": "neck-organs-os-hyoideum"
+},
+{
+"la": "Trachea",
+"en": "Trachea",
+"p": 3,
+"c": "Below the cricoid",
+"id": "neck-organs-trachea"
+},
+{
+"la": "Oesophagus",
+"en": "Oesophagus",
+"p": 3,
+"c": "Behind the trachea",
+"alt": [
+"Esophagus"
+],
+"id": "neck-organs-oesophagus"
+},
+{
+"la": "Pharynx",
+"en": "Pharynx",
+"p": 2,
+"c": "Behind nose, mouth and larynx",
+"id": "neck-organs-pharynx"
+},
+{
+"la": "Vagina carotica",
+"en": "Carotid sheath",
+"p": 2,
+"c": "ACA, IJV and vagus",
+"id": "neck-organs-vagina-carotica"
+}
+]
+},
+{
+"t": "Triangles & spaces",
+"w": [
+{
+"la": "Trigonum caroticum",
+"en": "Carotid triangle",
+"p": 2,
+"c": "SCM, posterior digastric, superior omohyoid",
+"id": "neck-triangle-trigonum-caroticum"
+},
+{
+"la": "Trigonum submandibulare",
+"en": "Submandibular triangle",
+"p": 2,
+"c": "Mandible and both bellies of digastric",
+"id": "neck-triangle-trigonum-submandibulare"
+},
+{
+"la": "Trigonum submentale",
+"en": "Submental triangle",
+"p": 1,
+"c": "Between the anterior bellies",
+"id": "neck-triangle-trigonum-submentale"
+},
+{
+"la": "Trigonum musculare",
+"en": "Muscular triangle",
+"p": 1,
+"c": "Below the hyoid in front",
+"alt": [
+"Trigonum omotracheale"
+],
+"id": "neck-triangle-trigonum-musculare"
+},
+{
+"la": "Regio cervicalis lateralis",
+"en": "Posterior triangle",
+"p": 2,
+"c": "Behind the SCM",
+"alt": [
+"Trigonum cervicale posterius"
+],
+"id": "neck-triangle-regio-cervicalis-lateralis"
+},
+{
+"la": "Hiatus scalenorum",
+"en": "Scalene gap",
+"p": 2,
+"c": "Between anterior and middle scalene – plexus and subclavian artery",
+"alt": [
+"Fissura scalenorum",
+"Spatium interscalenum"
+],
+"id": "neck-triangle-hiatus-scalenorum"
+}
+]
+}
+]
+},
+{
+"id": "back",
+"title": "Back & nuchal region",
+"icon": "🔙",
+"note": "The board list is heavy here: superficial back, erector spinae and the suboccipital triangle.",
+"optional": false,
+"groups": [
+{
+"t": "Superficial & intermediate muscles",
+"w": [
+{
+"la": "M. trapezius",
+"en": "Trapezius",
+"p": 3,
+"c": "Most superficial, from the skull to T12",
+"id": "back-superfic-m-trapezius",
+"b": 1
+},
+{
+"la": "M. latissimus dorsi",
+"en": "Latissimus dorsi",
+"p": 3,
+"c": "Broadest muscle of the back",
+"id": "back-superfic-m-latissimus-dorsi",
+"b": 1
+},
+{
+"la": "M. rhomboideus major",
+"en": "Rhomboid major",
+"p": 3,
+"c": "Below the minor, from T2–T5",
+"id": "back-superfic-m-rhomboideus-major",
+"b": 1
+},
+{
+"la": "M. rhomboideus minor",
+"en": "Rhomboid minor",
+"p": 3,
+"c": "From C7–T1",
+"id": "back-superfic-m-rhomboideus-minor",
+"b": 1
+},
+{
+"la": "M. levator scapulae",
+"en": "Levator scapulae",
+"p": 3,
+"c": "To the superior angle of the scapula",
+"id": "back-superfic-m-levator-scapulae",
+"b": 1
+},
+{
+"la": "M. serratus posterior superior",
+"en": "Serratus posterior superior",
+"p": 3,
+"c": "Under the rhomboids",
+"id": "back-superfic-m-serratus-posterior-superior",
+"b": 1
+},
+{
+"la": "M. serratus posterior inferior",
+"en": "Serratus posterior inferior",
+"p": 3,
+"c": "Under the latissimus, T11–L2",
+"id": "back-superfic-m-serratus-posterior-inferior",
+"b": 1
+},
+{
+"la": "Fascia thoracolumbalis",
+"en": "Thoracolumbar fascia",
+"p": 2,
+"c": "Wraps the erector spinae",
+"id": "back-superfic-fascia-thoracolumbalis"
+},
+{
+"la": "Trigonum lumbale",
+"en": "Lumbar triangle (Petit)",
+"p": 1,
+"c": "Latissimus, external oblique, iliac crest",
+"alt": [
+"Trigonum lumbale inferius"
+],
+"id": "back-superfic-trigonum-lumbale"
+},
+{
+"la": "Trigonum auscultationis",
+"en": "Triangle of auscultation",
+"p": 1,
+"c": "Trapezius, latissimus, rhomboid major",
+"id": "back-superfic-trigonum-auscultationis"
+}
+]
+},
+{
+"t": "Deep (autochthonous) muscles",
+"w": [
+{
+"la": "M. erector spinae",
+"en": "Erector spinae",
+"p": 3,
+"c": "Three columns beside the spine",
+"id": "back-deep-au-m-erector-spinae"
+},
+{
+"la": "M. iliocostalis",
+"en": "Iliocostalis",
+"p": 3,
+"c": "Lateral column",
+"id": "back-deep-au-m-iliocostalis",
+"b": 1
+},
+{
+"la": "M. longissimus",
+"en": "Longissimus",
+"p": 3,
+"c": "Middle column",
+"id": "back-deep-au-m-longissimus",
+"b": 1
+},
+{
+"la": "M. spinalis",
+"en": "Spinalis",
+"p": 3,
+"c": "Medial column",
+"id": "back-deep-au-m-spinalis",
+"b": 1
+},
+{
+"la": "M. splenius capitis",
+"en": "Splenius capitis",
+"p": 3,
+"c": "Bandage over the deep neck muscles",
+"id": "back-deep-au-m-splenius-capitis",
+"b": 1
+},
+{
+"la": "M. splenius cervicis",
+"en": "Splenius cervicis",
+"p": 2,
+"c": "Below the splenius capitis",
+"alt": [
+"M. splenius colli"
+],
+"id": "back-deep-au-m-splenius-cervicis"
+},
+{
+"la": "M. semispinalis capitis",
+"en": "Semispinalis capitis",
+"p": 3,
+"c": "Under the splenius, to the occipital bone",
+"id": "back-deep-au-m-semispinalis-capitis",
+"b": 1
+},
+{
+"la": "Mm. multifidi",
+"en": "Multifidus",
+"p": 2,
+"c": "In the groove next to the spinous processes",
+"alt": [
+"M. multifidus"
+],
+"id": "back-deep-au-mm-multifidi"
+},
+{
+"la": "Mm. rotatores",
+"en": "Rotatores",
+"p": 1,
+"c": "Deepest, short",
+"id": "back-deep-au-mm-rotatores"
+},
+{
+"la": "Mm. levatores costarum",
+"en": "Levatores costarum",
+"p": 3,
+"c": "From transverse processes to the ribs",
+"id": "back-deep-au-mm-levatores-costarum",
+"b": 1
+},
+{
+"la": "Mm. interspinales",
+"en": "Interspinales",
+"p": 1,
+"c": "Between spinous processes",
+"id": "back-deep-au-mm-interspinales"
+},
+{
+"la": "Mm. intertransversarii",
+"en": "Intertransversarii",
+"p": 1,
+"c": "Between transverse processes",
+"id": "back-deep-au-mm-intertransversarii"
+}
+]
+},
+{
+"t": "Suboccipital region",
+"w": [
+{
+"la": "M. rectus capitis posterior major",
+"en": "Rectus capitis posterior major",
+"p": 3,
+"c": "From the axis spine to the occiput",
+"id": "back-suboccip-m-rectus-capitis-posterior-major",
+"b": 1
+},
+{
+"la": "M. rectus capitis posterior minor",
+"en": "Rectus capitis posterior minor",
+"p": 3,
+"c": "From the posterior tubercle of the atlas",
+"id": "back-suboccip-m-rectus-capitis-posterior-minor",
+"b": 1
+},
+{
+"la": "M. obliquus capitis superior",
+"en": "Obliquus capitis superior",
+"p": 3,
+"c": "From the atlas transverse process up",
+"id": "back-suboccip-m-obliquus-capitis-superior",
+"b": 1
+},
+{
+"la": "M. obliquus capitis inferior",
+"en": "Obliquus capitis inferior",
+"p": 3,
+"c": "From the axis spine to the atlas",
+"id": "back-suboccip-m-obliquus-capitis-inferior",
+"b": 1
+},
+{
+"la": "Trigonum suboccipitale",
+"en": "Suboccipital triangle",
+"p": 2,
+"c": "Vertebral artery and suboccipital nerve in it",
+"id": "back-suboccip-trigonum-suboccipitale"
+},
+{
+"la": "N. suboccipitalis",
+"en": "Suboccipital nerve",
+"p": 2,
+"c": "C1 dorsal ramus – motor only",
+"id": "back-suboccip-n-suboccipitalis"
+},
+{
+"la": "N. occipitalis major",
+"en": "Greater occipital nerve",
+"p": 3,
+"c": "C2, around the obliquus capitis inferior, pierces the semispinalis",
+"id": "back-suboccip-n-occipitalis-major",
+"b": 1
+},
+{
+"la": "N. occipitalis tertius",
+"en": "Third occipital nerve",
+"p": 1,
+"c": "C3",
+"id": "back-suboccip-n-occipitalis-tertius"
+},
+{
+"la": "A. vertebralis (pars atlantica)",
+"en": "Vertebral artery (atlantic part)",
+"p": 3,
+"c": "On the posterior arch of the atlas",
+"alt": [
+"A. vertebralis"
+],
+"id": "back-suboccip-a-vertebralis-pars-atlantica",
+"b": 1
+},
+{
+"la": "A. occipitalis",
+"en": "Occipital artery",
+"p": 2,
+"c": "With the greater occipital nerve on the scalp",
+"id": "back-suboccip-a-occipitalis"
+},
+{
+"la": "A. cervicalis profunda",
+"en": "Deep cervical artery",
+"p": 1,
+"c": "Between semispinalis capitis and cervicis",
+"id": "back-suboccip-a-cervicalis-profunda"
+}
+]
+},
+{
+"t": "Vessels & nerves of the back",
+"w": [
+{
+"la": "N. accessorius",
+"en": "Accessory nerve",
+"p": 3,
+"c": "Under the trapezius",
+"id": "back-vessels-n-accessorius",
+"b": 1
+},
+{
+"la": "N. dorsalis scapulae",
+"en": "Dorsal scapular nerve",
+"p": 2,
+"c": "Under levator and rhomboids",
+"id": "back-vessels-n-dorsalis-scapulae"
+},
+{
+"la": "A. dorsalis scapulae",
+"en": "Dorsal scapular artery",
+"p": 2,
+"c": "With the dorsal scapular nerve",
+"id": "back-vessels-a-dorsalis-scapulae"
+},
+{
+"la": "R. superficialis arteriae transversae colli",
+"en": "Superficial branch of the transverse cervical artery",
+"p": 1,
+"c": "Under the trapezius",
+"alt": [
+"R. superficialis"
+],
+"id": "back-vessels-r-superficialis-arteriae-transversae-colli"
+},
+{
+"la": "N. thoracodorsalis",
+"en": "Thoracodorsal nerve",
+"p": 3,
+"c": "To the latissimus dorsi",
+"id": "back-vessels-n-thoracodorsalis",
+"b": 1
+},
+{
+"la": "A. thoracodorsalis",
+"en": "Thoracodorsal artery",
+"p": 3,
+"c": "With the nerve on the latissimus",
+"id": "back-vessels-a-thoracodorsalis",
+"b": 1
+},
+{
+"la": "Rr. dorsales nervorum spinalium",
+"en": "Dorsal rami of spinal nerves",
+"p": 1,
+"c": "Supply the deep back muscles and skin",
+"alt": [
+"Rami dorsales"
+],
+"id": "back-vessels-rr-dorsales-nervorum-spinalium"
+}
+]
+}
+]
+},
+{
+"id": "thorax",
+"title": "Thorax – wall, mediastinum, heart & lungs",
+"icon": "🫀",
+"note": "Mediastinum and heart vessels are the core of angiology clips.",
+"optional": false,
+"groups": [
+{
+"t": "Thoracic wall & diaphragm",
+"w": [
+{
+"la": "M. pectoralis major",
+"en": "Pectoralis major",
+"p": 3,
+"c": "Big chest muscle",
+"id": "thorax-thoracic-m-pectoralis-major",
+"b": 1
+},
+{
+"la": "M. pectoralis minor",
+"en": "Pectoralis minor",
+"p": 3,
+"c": "Under the major, to the coracoid",
+"id": "thorax-thoracic-m-pectoralis-minor",
+"b": 1
+},
+{
+"la": "M. subclavius",
+"en": "Subclavius",
+"p": 2,
+"c": "Under the clavicle",
+"id": "thorax-thoracic-m-subclavius"
+},
+{
+"la": "M. serratus anterior",
+"en": "Serratus anterior",
+"p": 3,
+"c": "Saw-teeth on the lateral chest wall",
+"id": "thorax-thoracic-m-serratus-anterior",
+"b": 1
+},
+{
+"la": "Mm. intercostales externi",
+"en": "External intercostals",
+"p": 2,
+"c": "Fibres \"hands in pockets\"",
+"alt": [
+"M. intercostalis externus"
+],
+"id": "thorax-thoracic-mm-intercostales-externi"
+},
+{
+"la": "Mm. intercostales interni",
+"en": "Internal intercostals",
+"p": 2,
+"c": "Fibres at right angles to the external",
+"alt": [
+"M. intercostalis internus"
+],
+"id": "thorax-thoracic-mm-intercostales-interni"
+},
+{
+"la": "Mm. intercostales intimi",
+"en": "Innermost intercostals",
+"p": 1,
+"c": "Inside the intercostal vessels",
+"alt": [
+"M. intercostalis intimus"
+],
+"id": "thorax-thoracic-mm-intercostales-intimi"
+},
+{
+"la": "M. transversus thoracis",
+"en": "Transversus thoracis",
+"p": 1,
+"c": "Inner surface of the sternum",
+"id": "thorax-thoracic-m-transversus-thoracis"
+},
+{
+"la": "Diaphragma",
+"en": "Diaphragm",
+"p": 3,
+"c": "Dome between thorax and abdomen",
+"alt": [
+"Diaphragm"
+],
+"id": "thorax-thoracic-diaphragma"
+},
+{
+"la": "Centrum tendineum",
+"en": "Central tendon",
+"p": 2,
+"c": "Tendinous centre of the diaphragm",
+"id": "thorax-thoracic-centrum-tendineum"
+},
+{
+"la": "Crus dextrum diaphragmatis",
+"en": "Right crus",
+"p": 3,
+"c": "Right crus, forms the oesophageal hiatus",
+"alt": [
+"Crus dextrum"
+],
+"id": "thorax-thoracic-crus-dextrum-diaphragmatis",
+"b": 1
+},
+{
+"la": "Crus sinistrum diaphragmatis",
+"en": "Left crus",
+"p": 3,
+"c": "Left crus",
+"alt": [
+"Crus sinistrum"
+],
+"id": "thorax-thoracic-crus-sinistrum-diaphragmatis",
+"b": 1
+},
+{
+"la": "Hiatus aorticus",
+"en": "Aortic hiatus",
+"p": 2,
+"c": "T12 – aorta, thoracic duct",
+"id": "thorax-thoracic-hiatus-aorticus"
+},
+{
+"la": "Hiatus oesophageus",
+"en": "Oesophageal hiatus",
+"p": 2,
+"c": "T10 – oesophagus, vagal trunks",
+"alt": [
+"Hiatus esophageus"
+],
+"id": "thorax-thoracic-hiatus-oesophageus"
+},
+{
+"la": "Foramen venae cavae",
+"en": "Caval opening",
+"p": 2,
+"c": "T8 – IVC, right phrenic nerve",
+"id": "thorax-thoracic-foramen-venae-cavae"
+}
+]
+},
+{
+"t": "Great vessels",
+"w": [
+{
+"la": "Aorta ascendens",
+"en": "Ascending aorta",
+"p": 3,
+"c": "From the left ventricle, inside the pericardium",
+"alt": [
+"Pars ascendens aortae"
+],
+"id": "thorax-great-ve-aorta-ascendens"
+},
+{
+"la": "Arcus aortae",
+"en": "Aortic arch",
+"p": 3,
+"c": "Three branches: BCT, left CCA, left subclavian",
+"id": "thorax-great-ve-arcus-aortae",
+"b": 1
+},
+{
+"la": "Aorta thoracica",
+"en": "Thoracic aorta",
+"p": 3,
+"c": "Descending aorta in the posterior mediastinum",
+"alt": [
+"Pars thoracica aortae",
+"Aorta descendens"
+],
+"id": "thorax-great-ve-aorta-thoracica",
+"b": 1
+},
+{
+"la": "A. carotis communis sinistra",
+"en": "Left common carotid artery",
+"p": 3,
+"c": "Second branch of the arch",
+"id": "thorax-great-ve-a-carotis-communis-sinistra",
+"b": 1
+},
+{
+"la": "A. subclavia sinistra",
+"en": "Left subclavian artery",
+"p": 3,
+"c": "Third branch of the arch",
+"id": "thorax-great-ve-a-subclavia-sinistra",
+"b": 1
+},
+{
+"la": "Lig. arteriosum",
+"en": "Ligamentum arteriosum",
+"p": 3,
+"c": "Remnant of the ductus arteriosus – left RLN hooks around",
+"alt": [
+"Ligamentum arteriosum"
+],
+"id": "thorax-great-ve-lig-arteriosum"
+},
+{
+"la": "Truncus pulmonalis",
+"en": "Pulmonary trunk",
+"p": 3,
+"c": "From the right ventricle",
+"id": "thorax-great-ve-truncus-pulmonalis"
+},
+{
+"la": "A. pulmonalis dextra",
+"en": "Right pulmonary artery",
+"p": 2,
+"c": "Under the arch behind the ascending aorta",
+"id": "thorax-great-ve-a-pulmonalis-dextra"
+},
+{
+"la": "A. pulmonalis sinistra",
+"en": "Left pulmonary artery",
+"p": 2,
+"c": "To the left lung",
+"id": "thorax-great-ve-a-pulmonalis-sinistra"
+},
+{
+"la": "Vv. pulmonales",
+"en": "Pulmonary veins",
+"p": 2,
+"c": "Four, into the left atrium",
+"alt": [
+"Venae pulmonales"
+],
+"id": "thorax-great-ve-vv-pulmonales"
+},
+{
+"la": "V. cava superior",
+"en": "Superior vena cava",
+"p": 3,
+"c": "Right of the ascending aorta",
+"id": "thorax-great-ve-v-cava-superior",
+"b": 1
+},
+{
+"la": "V. cava inferior",
+"en": "Inferior vena cava",
+"p": 3,
+"c": "Through the diaphragm at T8",
+"id": "thorax-great-ve-v-cava-inferior",
+"b": 1
+},
+{
+"la": "V. brachiocephalica sinistra",
+"en": "Left brachiocephalic vein",
+"p": 3,
+"c": "Crosses in front of the arch branches",
+"id": "thorax-great-ve-v-brachiocephalica-sinistra"
+},
+{
+"la": "V. brachiocephalica dextra",
+"en": "Right brachiocephalic vein",
+"p": 2,
+"c": "Short and vertical",
+"id": "thorax-great-ve-v-brachiocephalica-dextra"
+},
+{
+"la": "V. azygos",
+"en": "Azygos vein",
+"p": 3,
+"c": "Arches over the right lung root into the SVC",
+"id": "thorax-great-ve-v-azygos",
+"b": 1
+},
+{
+"la": "V. hemiazygos",
+"en": "Hemiazygos vein",
+"p": 2,
+"c": "Left lower thoracic wall, crosses to the azygos",
+"id": "thorax-great-ve-v-hemiazygos"
+},
+{
+"la": "V. hemiazygos accessoria",
+"en": "Accessory hemiazygos vein",
+"p": 2,
+"c": "Left upper intercostal spaces",
+"id": "thorax-great-ve-v-hemiazygos-accessoria"
+},
+{
+"la": "Ductus thoracicus",
+"en": "Thoracic duct",
+"p": 3,
+"c": "Between aorta and azygos, behind the oesophagus",
+"id": "thorax-great-ve-ductus-thoracicus"
+},
+{
+"la": "A. thoracica interna",
+"en": "Internal thoracic artery",
+"p": 3,
+"c": "Beside the sternum",
+"id": "thorax-great-ve-a-thoracica-interna",
+"b": 1
+},
+{
+"la": "V. thoracica interna",
+"en": "Internal thoracic vein",
+"p": 2,
+"c": "With the artery",
+"id": "thorax-great-ve-v-thoracica-interna"
+},
+{
+"la": "A. intercostalis posterior",
+"en": "Posterior intercostal artery",
+"p": 3,
+"c": "From the aorta, in the costal groove",
+"alt": [
+"Aa. intercostales posteriores"
+],
+"id": "thorax-great-ve-a-intercostalis-posterior"
+},
+{
+"la": "V. intercostalis posterior",
+"en": "Posterior intercostal vein",
+"p": 2,
+"c": "Into the azygos system",
+"alt": [
+"Vv. intercostales posteriores"
+],
+"id": "thorax-great-ve-v-intercostalis-posterior"
+},
+{
+"la": "A. pericardiacophrenica",
+"en": "Pericardiacophrenic artery",
+"p": 2,
+"c": "With the phrenic nerve on the pericardium",
+"id": "thorax-great-ve-a-pericardiacophrenica"
+},
+{
+"la": "A. musculophrenica",
+"en": "Musculophrenic artery",
+"p": 1,
+"c": "Terminal branch of the internal thoracic",
+"id": "thorax-great-ve-a-musculophrenica"
+},
+{
+"la": "A. epigastrica superior",
+"en": "Superior epigastric artery",
+"p": 2,
+"c": "Into the rectus sheath",
+"id": "thorax-great-ve-a-epigastrica-superior"
+}
+]
+},
+{
+"t": "Heart – outside",
+"w": [
+{
+"la": "Cor",
+"en": "Heart",
+"p": 2,
+"c": "In the middle mediastinum",
+"id": "thorax-heart-cor"
+},
+{
+"la": "Atrium dextrum",
+"en": "Right atrium",
+"p": 3,
+"c": "Right border of the heart",
+"id": "thorax-heart-atrium-dextrum"
+},
+{
+"la": "Atrium sinistrum",
+"en": "Left atrium",
+"p": 3,
+"c": "Back of the heart",
+"id": "thorax-heart-atrium-sinistrum"
+},
+{
+"la": "Ventriculus dexter",
+"en": "Right ventricle",
+"p": 3,
+"c": "Front of the heart",
+"id": "thorax-heart-ventriculus-dexter"
+},
+{
+"la": "Ventriculus sinister",
+"en": "Left ventricle",
+"p": 3,
+"c": "Apex and left border",
+"id": "thorax-heart-ventriculus-sinister"
+},
+{
+"la": "Auricula dextra",
+"en": "Right auricle",
+"p": 2,
+"c": "Ear of the right atrium",
+"alt": [
+"Auricula atrii dextri"
+],
+"id": "thorax-heart-auricula-dextra"
+},
+{
+"la": "Auricula sinistra",
+"en": "Left auricle",
+"p": 2,
+"c": "Ear of the left atrium",
+"alt": [
+"Auricula atrii sinistri"
+],
+"id": "thorax-heart-auricula-sinistra"
+},
+{
+"la": "Apex cordis",
+"en": "Apex of the heart",
+"p": 2,
+"c": "5th left intercostal space",
+"id": "thorax-heart-apex-cordis"
+},
+{
+"la": "Sulcus coronarius",
+"en": "Coronary groove",
+"p": 2,
+"c": "Between atria and ventricles",
+"id": "thorax-heart-sulcus-coronarius"
+},
+{
+"la": "Sulcus interventricularis anterior",
+"en": "Anterior interventricular groove",
+"p": 2,
+"c": "With the LAD",
+"id": "thorax-heart-sulcus-interventricularis-anterior"
+},
+{
+"la": "A. coronaria dextra",
+"en": "Right coronary artery",
+"p": 3,
+"c": "In the right coronary groove",
+"id": "thorax-heart-a-coronaria-dextra"
+},
+{
+"la": "A. coronaria sinistra",
+"en": "Left coronary artery",
+"p": 3,
+"c": "Short trunk behind the pulmonary trunk",
+"id": "thorax-heart-a-coronaria-sinistra"
+},
+{
+"la": "R. interventricularis anterior",
+"en": "LAD",
+"p": 3,
+"c": "Anterior interventricular groove",
+"alt": [
+"Ramus interventricularis anterior"
+],
+"id": "thorax-heart-r-interventricularis-anterior"
+},
+{
+"la": "R. circumflexus",
+"en": "Circumflex branch",
+"p": 3,
+"c": "In the left coronary groove",
+"alt": [
+"Ramus circumflexus"
+],
+"id": "thorax-heart-r-circumflexus"
+},
+{
+"la": "R. interventricularis posterior",
+"en": "Posterior descending artery",
+"p": 3,
+"c": "Posterior interventricular groove",
+"alt": [
+"Ramus interventricularis posterior"
+],
+"id": "thorax-heart-r-interventricularis-posterior"
+},
+{
+"la": "R. marginalis dexter",
+"en": "Right marginal branch",
+"p": 2,
+"c": "Along the inferior border",
+"alt": [
+"Ramus marginalis dexter"
+],
+"id": "thorax-heart-r-marginalis-dexter"
+},
+{
+"la": "Sinus coronarius",
+"en": "Coronary sinus",
+"p": 3,
+"c": "Back of the heart in the coronary groove",
+"id": "thorax-heart-sinus-coronarius"
+},
+{
+"la": "V. cardiaca magna",
+"en": "Great cardiac vein",
+"p": 3,
+"c": "With the LAD",
+"alt": [
+"V. cordis magna"
+],
+"id": "thorax-heart-v-cardiaca-magna"
+},
+{
+"la": "V. cardiaca media",
+"en": "Middle cardiac vein",
+"p": 2,
+"c": "With the PDA",
+"alt": [
+"V. cordis media"
+],
+"id": "thorax-heart-v-cardiaca-media"
+},
+{
+"la": "V. cardiaca parva",
+"en": "Small cardiac vein",
+"p": 1,
+"c": "With the right marginal artery",
+"alt": [
+"V. cordis parva"
+],
+"id": "thorax-heart-v-cardiaca-parva"
+},
+{
+"la": "Pericardium fibrosum",
+"en": "Fibrous pericardium",
+"p": 2,
+"c": "Tough outer sac",
+"id": "thorax-heart-pericardium-fibrosum"
+},
+{
+"la": "Sinus transversus pericardii",
+"en": "Transverse pericardial sinus",
+"p": 1,
+"c": "Behind aorta and pulmonary trunk",
+"alt": [
+"Sinus transversus"
+],
+"id": "thorax-heart-sinus-transversus-pericardii"
+}
+]
+},
+{
+"t": "Heart – inside",
+"w": [
+{
+"la": "Valva atrioventricularis dextra",
+"en": "Tricuspid valve",
+"p": 3,
+"c": "Right atrium → right ventricle",
+"alt": [
+"Valva tricuspidalis"
+],
+"id": "thorax-heart-valva-atrioventricularis-dextra"
+},
+{
+"la": "Valva atrioventricularis sinistra",
+"en": "Mitral valve",
+"p": 3,
+"c": "Left atrium → left ventricle",
+"alt": [
+"Valva mitralis",
+"Valva bicuspidalis"
+],
+"id": "thorax-heart-valva-atrioventricularis-sinistra"
+},
+{
+"la": "Valva aortae",
+"en": "Aortic valve",
+"p": 3,
+"c": "Three semilunar cusps",
+"alt": [
+"Valva aortica"
+],
+"id": "thorax-heart-valva-aortae"
+},
+{
+"la": "Valva trunci pulmonalis",
+"en": "Pulmonary valve",
+"p": 3,
+"c": "Three semilunar cusps",
+"alt": [
+"Valva pulmonalis"
+],
+"id": "thorax-heart-valva-trunci-pulmonalis"
+},
+{
+"la": "Mm. papillares",
+"en": "Papillary muscles",
+"p": 3,
+"c": "Hold the chordae",
+"alt": [
+"Musculi papillares",
+"M. papillaris"
+],
+"id": "thorax-heart-mm-papillares"
+},
+{
+"la": "Chordae tendineae",
+"en": "Chordae tendineae",
+"p": 3,
+"c": "Tendinous strings to the AV cusps",
+"id": "thorax-heart-chordae-tendineae"
+},
+{
+"la": "Trabeculae carneae",
+"en": "Trabeculae carneae",
+"p": 2,
+"c": "Muscular ridges in the ventricles",
+"id": "thorax-heart-trabeculae-carneae"
+},
+{
+"la": "Trabecula septomarginalis",
+"en": "Moderator band",
+"p": 2,
+"c": "Right ventricle, carries the right bundle branch",
+"id": "thorax-heart-trabecula-septomarginalis"
+},
+{
+"la": "Mm. pectinati",
+"en": "Pectinate muscles",
+"p": 2,
+"c": "In the right atrium and auricles",
+"alt": [
+"Musculi pectinati"
+],
+"id": "thorax-heart-mm-pectinati"
+},
+{
+"la": "Crista terminalis",
+"en": "Crista terminalis",
+"p": 2,
+"c": "Ridge in the right atrium",
+"id": "thorax-heart-crista-terminalis"
+},
+{
+"la": "Fossa ovalis",
+"en": "Fossa ovalis",
+"p": 3,
+"c": "Septum of the right atrium – former foramen ovale",
+"id": "thorax-heart-fossa-ovalis"
+},
+{
+"la": "Septum interventriculare",
+"en": "Interventricular septum",
+"p": 2,
+"c": "Between the ventricles",
+"id": "thorax-heart-septum-interventriculare"
+},
+{
+"la": "Ostium sinus coronarii",
+"en": "Opening of the coronary sinus",
+"p": 1,
+"c": "In the right atrium",
+"id": "thorax-heart-ostium-sinus-coronarii"
+}
+]
+},
+{
+"t": "Lungs & airways",
+"w": [
+{
+"la": "Pulmo dexter",
+"en": "Right lung",
+"p": 3,
+"c": "Three lobes",
+"id": "thorax-lungs-pulmo-dexter"
+},
+{
+"la": "Pulmo sinister",
+"en": "Left lung",
+"p": 3,
+"c": "Two lobes",
+"id": "thorax-lungs-pulmo-sinister"
+},
+{
+"la": "Lobus superior",
+"en": "Upper lobe",
+"p": 3,
+"c": "Above the oblique fissure",
+"id": "thorax-lungs-lobus-superior"
+},
+{
+"la": "Lobus medius",
+"en": "Middle lobe",
+"p": 3,
+"c": "Right lung only",
+"alt": [
+"Lobus medius pulmonis dextri"
+],
+"id": "thorax-lungs-lobus-medius"
+},
+{
+"la": "Lobus inferior",
+"en": "Lower lobe",
+"p": 3,
+"c": "Below the oblique fissure",
+"id": "thorax-lungs-lobus-inferior"
+},
+{
+"la": "Fissura obliqua",
+"en": "Oblique fissure",
+"p": 3,
+"c": "Both lungs",
+"id": "thorax-lungs-fissura-obliqua"
+},
+{
+"la": "Fissura horizontalis",
+"en": "Horizontal fissure",
+"p": 3,
+"c": "Right lung only, 4th rib",
+"id": "thorax-lungs-fissura-horizontalis"
+},
+{
+"la": "Hilum pulmonis",
+"en": "Hilum of the lung",
+"p": 2,
+"c": "Where the root enters",
+"id": "thorax-lungs-hilum-pulmonis"
+},
+{
+"la": "Lingula pulmonis sinistri",
+"en": "Lingula",
+"p": 2,
+"c": "Tongue of the left upper lobe",
+"alt": [
+"Lingula"
+],
+"id": "thorax-lungs-lingula-pulmonis-sinistri"
+},
+{
+"la": "Incisura cardiaca pulmonis sinistri",
+"en": "Cardiac notch",
+"p": 2,
+"c": "Left lung",
+"alt": [
+"Incisura cardiaca"
+],
+"id": "thorax-lungs-incisura-cardiaca-pulmonis-sinistri"
+},
+{
+"la": "Bifurcatio tracheae",
+"en": "Tracheal bifurcation",
+"p": 2,
+"c": "T4/T5",
+"id": "thorax-lungs-bifurcatio-tracheae"
+},
+{
+"la": "Carina tracheae",
+"en": "Carina",
+"p": 1,
+"c": "Ridge inside the bifurcation",
+"id": "thorax-lungs-carina-tracheae"
+},
+{
+"la": "Bronchus principalis dexter",
+"en": "Right main bronchus",
+"p": 3,
+"c": "Shorter and steeper",
+"id": "thorax-lungs-bronchus-principalis-dexter"
+},
+{
+"la": "Bronchus principalis sinister",
+"en": "Left main bronchus",
+"p": 3,
+"c": "Longer, under the arch",
+"id": "thorax-lungs-bronchus-principalis-sinister"
+},
+{
+"la": "Pleura parietalis",
+"en": "Parietal pleura",
+"p": 2,
+"c": "Lines the chest wall",
+"id": "thorax-lungs-pleura-parietalis"
+},
+{
+"la": "Pleura visceralis",
+"en": "Visceral pleura",
+"p": 2,
+"c": "Covers the lung",
+"alt": [
+"Pleura pulmonalis"
+],
+"id": "thorax-lungs-pleura-visceralis"
+},
+{
+"la": "Recessus costodiaphragmaticus",
+"en": "Costodiaphragmatic recess",
+"p": 2,
+"c": "Lowest part of the pleural cavity",
+"id": "thorax-lungs-recessus-costodiaphragmaticus"
+}
+]
+},
+{
+"t": "Nerves & other",
+"w": [
+{
+"la": "N. phrenicus",
+"en": "Phrenic nerve",
+"p": 3,
+"c": "In front of the lung root on the pericardium",
+"id": "thorax-nerves-n-phrenicus",
+"b": 1
+},
+{
+"la": "N. vagus",
+"en": "Vagus nerve",
+"p": 3,
+"c": "Behind the lung root",
+"id": "thorax-nerves-n-vagus",
+"b": 1
+},
+{
+"la": "N. laryngeus recurrens sinister",
+"en": "Left recurrent laryngeal nerve",
+"p": 3,
+"c": "Hooks around the arch at the ligamentum arteriosum",
+"alt": [
+"N. laryngeus recurrens"
+],
+"id": "thorax-nerves-n-laryngeus-recurrens-sinister",
+"b": 1
+},
+{
+"la": "Truncus sympathicus",
+"en": "Sympathetic trunk",
+"p": 3,
+"c": "On the heads of the ribs",
+"id": "thorax-nerves-truncus-sympathicus",
+"b": 1
+},
+{
+"la": "N. splanchnicus major",
+"en": "Greater splanchnic nerve",
+"p": 2,
+"c": "From T5–T9 ganglia",
+"id": "thorax-nerves-n-splanchnicus-major"
+},
+{
+"la": "N. splanchnicus minor",
+"en": "Lesser splanchnic nerve",
+"p": 1,
+"c": "From T10–T11",
+"id": "thorax-nerves-n-splanchnicus-minor"
+},
+{
+"la": "N. intercostalis",
+"en": "Intercostal nerve",
+"p": 3,
+"c": "In the costal groove below the artery (VAN)",
+"alt": [
+"Nn. intercostales"
+],
+"id": "thorax-nerves-n-intercostalis",
+"b": 1
+},
+{
+"la": "Plexus oesophageus",
+"en": "Oesophageal plexus",
+"p": 1,
+"c": "Vagi on the oesophagus",
+"alt": [
+"Plexus esophageus"
+],
+"id": "thorax-nerves-plexus-oesophageus"
+},
+{
+"la": "Plexus cardiacus",
+"en": "Cardiac plexus",
+"p": 1,
+"c": "Below the arch",
+"id": "thorax-nerves-plexus-cardiacus"
+},
+{
+"la": "Thymus",
+"en": "Thymus",
+"p": 2,
+"c": "Anterior superior mediastinum",
+"id": "thorax-nerves-thymus"
+}
+]
+}
+]
+},
+{
+"id": "abdomen",
+"title": "Abdomen – wall, gut, vessels & retroperitoneum",
+"icon": "🫃",
+"note": "Coeliac trunk, mesenteric vessels, kidney and posterior wall are classic angiology clips.",
+"optional": false,
+"groups": [
+{
+"t": "Abdominal wall & inguinal region",
+"w": [
+{
+"la": "M. obliquus externus abdominis",
+"en": "External oblique",
+"p": 3,
+"c": "Most superficial flat muscle",
+"id": "abdomen-abdomina-m-obliquus-externus-abdominis",
+"b": 1
+},
+{
+"la": "M. obliquus internus abdominis",
+"en": "Internal oblique",
+"p": 3,
+"c": "Middle layer",
+"id": "abdomen-abdomina-m-obliquus-internus-abdominis"
+},
+{
+"la": "M. transversus abdominis",
+"en": "Transversus abdominis",
+"p": 3,
+"c": "Deepest flat muscle",
+"id": "abdomen-abdomina-m-transversus-abdominis"
+},
+{
+"la": "M. rectus abdominis",
+"en": "Rectus abdominis",
+"p": 3,
+"c": "In the rectus sheath",
+"id": "abdomen-abdomina-m-rectus-abdominis",
+"b": 1
+},
+{
+"la": "Vagina musculi recti abdominis",
+"en": "Rectus sheath",
+"p": 2,
+"c": "Sheath of the rectus",
+"alt": [
+"Vagina m. recti abdominis"
+],
+"id": "abdomen-abdomina-vagina-musculi-recti-abdominis"
+},
+{
+"la": "Linea alba",
+"en": "Linea alba",
+"p": 2,
+"c": "Midline between the recti",
+"id": "abdomen-abdomina-linea-alba"
+},
+{
+"la": "Intersectiones tendineae",
+"en": "Tendinous intersections",
+"p": 2,
+"c": "Six-pack lines",
+"alt": [
+"Intersectio tendinea"
+],
+"id": "abdomen-abdomina-intersectiones-tendineae"
+},
+{
+"la": "Linea arcuata",
+"en": "Arcuate line",
+"p": 1,
+"c": "End of the posterior rectus sheath",
+"id": "abdomen-abdomina-linea-arcuata"
+},
+{
+"la": "M. pyramidalis",
+"en": "Pyramidalis",
+"p": 1,
+"c": "Small triangle above the pubis",
+"id": "abdomen-abdomina-m-pyramidalis"
+},
+{
+"la": "Lig. inguinale",
+"en": "Inguinal ligament",
+"p": 3,
+"c": "ASIS to the pubic tubercle",
+"alt": [
+"Ligamentum inguinale"
+],
+"id": "abdomen-abdomina-lig-inguinale"
+},
+{
+"la": "Canalis inguinalis",
+"en": "Inguinal canal",
+"p": 2,
+"c": "Above the inguinal ligament",
+"id": "abdomen-abdomina-canalis-inguinalis"
+},
+{
+"la": "Anulus inguinalis superficialis",
+"en": "Superficial inguinal ring",
+"p": 2,
+"c": "Opening in the external oblique aponeurosis",
+"id": "abdomen-abdomina-anulus-inguinalis-superficialis"
+},
+{
+"la": "Anulus inguinalis profundus",
+"en": "Deep inguinal ring",
+"p": 2,
+"c": "Lateral to the inferior epigastric vessels",
+"id": "abdomen-abdomina-anulus-inguinalis-profundus"
+},
+{
+"la": "Funiculus spermaticus",
+"en": "Spermatic cord",
+"p": 3,
+"c": "Through the inguinal canal",
+"id": "abdomen-abdomina-funiculus-spermaticus"
+},
+{
+"la": "M. cremaster",
+"en": "Cremaster",
+"p": 2,
+"c": "Around the spermatic cord",
+"id": "abdomen-abdomina-m-cremaster"
+},
+{
+"la": "A. epigastrica inferior",
+"en": "Inferior epigastric artery",
+"p": 3,
+"c": "From the external iliac, behind the rectus",
+"id": "abdomen-abdomina-a-epigastrica-inferior",
+"b": 1
+},
+{
+"la": "V. epigastrica inferior",
+"en": "Inferior epigastric vein",
+"p": 1,
+"c": "With the artery",
+"id": "abdomen-abdomina-v-epigastrica-inferior"
+},
+{
+"la": "A. epigastrica superficialis",
+"en": "Superficial epigastric artery",
+"p": 1,
+"c": "Subcutaneous lower abdomen",
+"id": "abdomen-abdomina-a-epigastrica-superficialis"
+},
+{
+"la": "N. iliohypogastricus",
+"en": "Iliohypogastric nerve",
+"p": 2,
+"c": "Between internal oblique and transversus",
+"id": "abdomen-abdomina-n-iliohypogastricus"
+},
+{
+"la": "N. ilioinguinalis",
+"en": "Ilioinguinal nerve",
+"p": 2,
+"c": "Through the superficial ring",
+"id": "abdomen-abdomina-n-ilioinguinalis"
+}
+]
+},
+{
+"t": "Coeliac trunk & stomach vessels",
+"w": [
+{
+"la": "Aorta abdominalis",
+"en": "Abdominal aorta",
+"p": 3,
+"c": "From T12 to L4",
+"alt": [
+"Pars abdominalis aortae"
+],
+"id": "abdomen-coeliac-aorta-abdominalis",
+"b": 1
+},
+{
+"la": "Truncus coeliacus",
+"en": "Coeliac trunk",
+"p": 3,
+"c": "T12/L1 – three branches",
+"alt": [
+"Truncus celiacus"
+],
+"id": "abdomen-coeliac-truncus-coeliacus",
+"b": 1
+},
+{
+"la": "A. gastrica sinistra",
+"en": "Left gastric artery",
+"p": 3,
+"c": "Lesser curvature, up to the oesophagus",
+"id": "abdomen-coeliac-a-gastrica-sinistra"
+},
+{
+"la": "A. splenica",
+"en": "Splenic artery",
+"p": 3,
+"c": "Tortuous, along the upper border of the pancreas",
+"alt": [
+"A. lienalis"
+],
+"id": "abdomen-coeliac-a-splenica"
+},
+{
+"la": "A. hepatica communis",
+"en": "Common hepatic artery",
+"p": 3,
+"c": "To the right along the pancreas",
+"id": "abdomen-coeliac-a-hepatica-communis"
+},
+{
+"la": "A. hepatica propria",
+"en": "Proper hepatic artery",
+"p": 3,
+"c": "In the hepatoduodenal ligament",
+"id": "abdomen-coeliac-a-hepatica-propria"
+},
+{
+"la": "A. gastroduodenalis",
+"en": "Gastroduodenal artery",
+"p": 3,
+"c": "Behind the duodenum",
+"id": "abdomen-coeliac-a-gastroduodenalis"
+},
+{
+"la": "A. gastrica dextra",
+"en": "Right gastric artery",
+"p": 2,
+"c": "Lesser curvature, from the hepatic artery",
+"id": "abdomen-coeliac-a-gastrica-dextra"
+},
+{
+"la": "A. gastroomentalis dextra",
+"en": "Right gastro-omental artery",
+"p": 2,
+"c": "Greater curvature, from the gastroduodenal",
+"alt": [
+"A. gastroepiploica dextra"
+],
+"id": "abdomen-coeliac-a-gastroomentalis-dextra"
+},
+{
+"la": "A. gastroomentalis sinistra",
+"en": "Left gastro-omental artery",
+"p": 2,
+"c": "Greater curvature, from the splenic",
+"alt": [
+"A. gastroepiploica sinistra"
+],
+"id": "abdomen-coeliac-a-gastroomentalis-sinistra"
+},
+{
+"la": "Aa. gastricae breves",
+"en": "Short gastric arteries",
+"p": 2,
+"c": "To the fundus",
+"alt": [
+"A. gastrica brevis"
+],
+"id": "abdomen-coeliac-aa-gastricae-breves"
+},
+{
+"la": "A. cystica",
+"en": "Cystic artery",
+"p": 3,
+"c": "Calot triangle, to the gallbladder",
+"id": "abdomen-coeliac-a-cystica"
+},
+{
+"la": "A. hepatica dextra",
+"en": "Right hepatic artery",
+"p": 2,
+"c": "Into the right liver",
+"alt": [
+"R. dexter arteriae hepaticae propriae"
+],
+"id": "abdomen-coeliac-a-hepatica-dextra"
+},
+{
+"la": "A. hepatica sinistra",
+"en": "Left hepatic artery",
+"p": 1,
+"c": "Into the left liver",
+"alt": [
+"R. sinister arteriae hepaticae propriae"
+],
+"id": "abdomen-coeliac-a-hepatica-sinistra"
+},
+{
+"la": "A. pancreaticoduodenalis superior",
+"en": "Superior pancreaticoduodenal artery",
+"p": 2,
+"c": "Between duodenum and pancreas head",
+"alt": [
+"A. pancreaticoduodenalis superior anterior"
+],
+"id": "abdomen-coeliac-a-pancreaticoduodenalis-superior"
+}
+]
+},
+{
+"t": "Mesenteric & retroperitoneal arteries",
+"w": [
+{
+"la": "A. mesenterica superior",
+"en": "Superior mesenteric artery",
+"p": 3,
+"c": "L1, behind the neck of the pancreas",
+"id": "abdomen-mesenter-a-mesenterica-superior",
+"b": 1
+},
+{
+"la": "A. pancreaticoduodenalis inferior",
+"en": "Inferior pancreaticoduodenal artery",
+"p": 2,
+"c": "First branch of the SMA",
+"id": "abdomen-mesenter-a-pancreaticoduodenalis-inferior"
+},
+{
+"la": "Aa. jejunales",
+"en": "Jejunal arteries",
+"p": 2,
+"c": "Left side of the SMA",
+"alt": [
+"A. jejunalis"
+],
+"id": "abdomen-mesenter-aa-jejunales"
+},
+{
+"la": "Aa. ileales",
+"en": "Ileal arteries",
+"p": 2,
+"c": "Left side of the SMA",
+"alt": [
+"A. ilealis"
+],
+"id": "abdomen-mesenter-aa-ileales"
+},
+{
+"la": "A. ileocolica",
+"en": "Ileocolic artery",
+"p": 3,
+"c": "To the caecum",
+"id": "abdomen-mesenter-a-ileocolica"
+},
+{
+"la": "A. appendicularis",
+"en": "Appendicular artery",
+"p": 3,
+"c": "In the meso-appendix",
+"id": "abdomen-mesenter-a-appendicularis"
+},
+{
+"la": "A. colica dextra",
+"en": "Right colic artery",
+"p": 3,
+"c": "To the ascending colon",
+"id": "abdomen-mesenter-a-colica-dextra"
+},
+{
+"la": "A. colica media",
+"en": "Middle colic artery",
+"p": 3,
+"c": "In the transverse mesocolon",
+"id": "abdomen-mesenter-a-colica-media"
+},
+{
+"la": "A. mesenterica inferior",
+"en": "Inferior mesenteric artery",
+"p": 3,
+"c": "L3",
+"id": "abdomen-mesenter-a-mesenterica-inferior",
+"b": 1
+},
+{
+"la": "A. colica sinistra",
+"en": "Left colic artery",
+"p": 3,
+"c": "To the descending colon",
+"id": "abdomen-mesenter-a-colica-sinistra"
+},
+{
+"la": "Aa. sigmoideae",
+"en": "Sigmoid arteries",
+"p": 3,
+"c": "In the sigmoid mesocolon",
+"alt": [
+"A. sigmoidea"
+],
+"id": "abdomen-mesenter-aa-sigmoideae"
+},
+{
+"la": "A. rectalis superior",
+"en": "Superior rectal artery",
+"p": 3,
+"c": "End of the IMA",
+"id": "abdomen-mesenter-a-rectalis-superior"
+},
+{
+"la": "A. renalis",
+"en": "Renal artery",
+"p": 3,
+"c": "L1/L2 – right one behind the IVC",
+"id": "abdomen-mesenter-a-renalis",
+"b": 1
+},
+{
+"la": "A. suprarenalis media",
+"en": "Middle suprarenal artery",
+"p": 1,
+"c": "From the aorta",
+"id": "abdomen-mesenter-a-suprarenalis-media"
+},
+{
+"la": "A. testicularis",
+"en": "Testicular artery",
+"p": 3,
+"c": "From the aorta at L2",
+"alt": [
+"A. ovarica"
+],
+"id": "abdomen-mesenter-a-testicularis"
+},
+{
+"la": "A. phrenica inferior",
+"en": "Inferior phrenic artery",
+"p": 1,
+"c": "Under the diaphragm",
+"id": "abdomen-mesenter-a-phrenica-inferior"
+},
+{
+"la": "Aa. lumbales",
+"en": "Lumbar arteries",
+"p": 2,
+"c": "Four pairs from the aorta",
+"alt": [
+"A. lumbalis"
+],
+"id": "abdomen-mesenter-aa-lumbales"
+},
+{
+"la": "A. sacralis mediana",
+"en": "Median sacral artery",
+"p": 1,
+"c": "From the bifurcation",
+"id": "abdomen-mesenter-a-sacralis-mediana"
+},
+{
+"la": "A. iliaca communis",
+"en": "Common iliac artery",
+"p": 3,
+"c": "Aortic bifurcation at L4",
+"id": "abdomen-mesenter-a-iliaca-communis",
+"b": 1
+},
+{
+"la": "A. iliaca externa",
+"en": "External iliac artery",
+"p": 3,
+"c": "Along the psoas to the inguinal ligament",
+"id": "abdomen-mesenter-a-iliaca-externa",
+"b": 1
+},
+{
+"la": "A. iliaca interna",
+"en": "Internal iliac artery",
+"p": 3,
+"c": "Into the pelvis",
+"id": "abdomen-mesenter-a-iliaca-interna",
+"b": 1
+},
+{
+"la": "A. circumflexa ilium profunda",
+"en": "Deep circumflex iliac artery",
+"p": 1,
+"c": "Along the iliac crest inside",
+"id": "abdomen-mesenter-a-circumflexa-ilium-profunda"
+}
+]
+},
+{
+"t": "Veins & portal system",
+"w": [
+{
+"la": "V. cava inferior",
+"en": "Inferior vena cava",
+"p": 3,
+"c": "Right of the aorta",
+"id": "abdomen-veins-v-cava-inferior",
+"b": 1
+},
+{
+"la": "V. renalis sinistra",
+"en": "Left renal vein",
+"p": 3,
+"c": "Crosses in front of the aorta",
+"alt": [
+"V. renalis"
+],
+"id": "abdomen-veins-v-renalis-sinistra",
+"b": 1
+},
+{
+"la": "V. renalis dextra",
+"en": "Right renal vein",
+"p": 3,
+"c": "Short",
+"id": "abdomen-veins-v-renalis-dextra",
+"b": 1
+},
+{
+"la": "V. testicularis sinistra",
+"en": "Left testicular vein",
+"p": 3,
+"c": "Into the left renal vein",
+"alt": [
+"V. testicularis",
+"V. ovarica"
+],
+"id": "abdomen-veins-v-testicularis-sinistra"
+},
+{
+"la": "V. suprarenalis",
+"en": "Suprarenal vein",
+"p": 1,
+"c": "Right → IVC, left → renal vein",
+"id": "abdomen-veins-v-suprarenalis"
+},
+{
+"la": "V. portae hepatis",
+"en": "Portal vein",
+"p": 3,
+"c": "Behind the bile duct and hepatic artery",
+"alt": [
+"V. portae",
+"Vena portae"
+],
+"id": "abdomen-veins-v-portae-hepatis",
+"b": 1
+},
+{
+"la": "V. splenica",
+"en": "Splenic vein",
+"p": 3,
+"c": "Behind the pancreas",
+"alt": [
+"V. lienalis"
+],
+"id": "abdomen-veins-v-splenica"
+},
+{
+"la": "V. mesenterica superior",
+"en": "Superior mesenteric vein",
+"p": 3,
+"c": "Right of the SMA",
+"id": "abdomen-veins-v-mesenterica-superior"
+},
+{
+"la": "V. mesenterica inferior",
+"en": "Inferior mesenteric vein",
+"p": 3,
+"c": "Left of the duodenojejunal flexure",
+"id": "abdomen-veins-v-mesenterica-inferior"
+},
+{
+"la": "V. gastrica sinistra",
+"en": "Left gastric vein",
+"p": 2,
+"c": "Portocaval anastomosis – varices",
+"id": "abdomen-veins-v-gastrica-sinistra"
+},
+{
+"la": "Vv. paraumbilicales",
+"en": "Paraumbilical veins",
+"p": 1,
+"c": "In the round ligament of the liver",
+"id": "abdomen-veins-vv-paraumbilicales"
+},
+{
+"la": "V. iliaca communis",
+"en": "Common iliac vein",
+"p": 2,
+"c": "Behind the arteries",
+"id": "abdomen-veins-v-iliaca-communis"
+},
+{
+"la": "Vv. lumbales",
+"en": "Lumbar veins",
+"p": 1,
+"c": "Into the IVC",
+"id": "abdomen-veins-vv-lumbales"
+},
+{
+"la": "V. lumbalis ascendens",
+"en": "Ascending lumbar vein",
+"p": 1,
+"c": "Link to the azygos",
+"id": "abdomen-veins-v-lumbalis-ascendens"
+}
+]
+},
+{
+"t": "Nerves of the posterior wall",
+"w": [
+{
+"la": "Plexus lumbalis",
+"en": "Lumbar plexus",
+"p": 2,
+"c": "Inside the psoas",
+"id": "abdomen-nerves-o-plexus-lumbalis"
+},
+{
+"la": "N. subcostalis",
+"en": "Subcostal nerve",
+"p": 3,
+"c": "Below the 12th rib on the quadratus lumborum",
+"id": "abdomen-nerves-o-n-subcostalis",
+"b": 1
+},
+{
+"la": "N. genitofemoralis",
+"en": "Genitofemoral nerve",
+"p": 3,
+"c": "Pierces and runs on the psoas",
+"id": "abdomen-nerves-o-n-genitofemoralis"
+},
+{
+"la": "N. cutaneus femoris lateralis",
+"en": "Lateral femoral cutaneous nerve",
+"p": 2,
+"c": "Across the iliacus to the ASIS",
+"id": "abdomen-nerves-o-n-cutaneus-femoris-lateralis"
+},
+{
+"la": "N. femoralis",
+"en": "Femoral nerve",
+"p": 3,
+"c": "Between psoas and iliacus",
+"id": "abdomen-nerves-o-n-femoralis"
+},
+{
+"la": "N. obturatorius",
+"en": "Obturator nerve",
+"p": 3,
+"c": "Medial border of the psoas",
+"id": "abdomen-nerves-o-n-obturatorius"
+},
+{
+"la": "Truncus lumbosacralis",
+"en": "Lumbosacral trunk",
+"p": 2,
+"c": "L4–L5 into the pelvis",
+"id": "abdomen-nerves-o-truncus-lumbosacralis"
+},
+{
+"la": "Truncus sympathicus (pars lumbalis)",
+"en": "Lumbar sympathetic trunk",
+"p": 3,
+"c": "Along the medial border of the psoas",
+"alt": [
+"Truncus sympathicus"
+],
+"id": "abdomen-nerves-o-truncus-sympathicus-pars-lumbalis",
+"b": 1
+},
+{
+"la": "Plexus coeliacus",
+"en": "Coeliac plexus",
+"p": 2,
+"c": "Around the coeliac trunk",
+"alt": [
+"Plexus celiacus"
+],
+"id": "abdomen-nerves-o-plexus-coeliacus"
+},
+{
+"la": "Ganglion coeliacum",
+"en": "Coeliac ganglion",
+"p": 2,
+"c": "Beside the coeliac trunk",
+"alt": [
+"Ganglia coeliaca",
+"Ganglion celiacum"
+],
+"id": "abdomen-nerves-o-ganglion-coeliacum"
+},
+{
+"la": "Truncus vagalis anterior",
+"en": "Anterior vagal trunk",
+"p": 2,
+"c": "Front of the stomach",
+"id": "abdomen-nerves-o-truncus-vagalis-anterior"
+},
+{
+"la": "Truncus vagalis posterior",
+"en": "Posterior vagal trunk",
+"p": 2,
+"c": "Back of the stomach",
+"id": "abdomen-nerves-o-truncus-vagalis-posterior"
+}
+]
+},
+{
+"t": "Muscles of the posterior wall",
+"w": [
+{
+"la": "M. psoas major",
+"en": "Psoas major",
+"p": 3,
+"c": "Beside the lumbar spine",
+"id": "abdomen-muscles-m-psoas-major",
+"b": 1
+},
+{
+"la": "M. psoas minor",
+"en": "Psoas minor",
+"p": 3,
+"c": "In front of the psoas major (inconstant)",
+"id": "abdomen-muscles-m-psoas-minor",
+"b": 1
+},
+{
+"la": "M. iliacus",
+"en": "Iliacus",
+"p": 3,
+"c": "Iliac fossa",
+"id": "abdomen-muscles-m-iliacus"
+},
+{
+"la": "M. iliopsoas",
+"en": "Iliopsoas",
+"p": 2,
+"c": "Psoas + iliacus",
+"id": "abdomen-muscles-m-iliopsoas"
+},
+{
+"la": "M. quadratus lumborum",
+"en": "Quadratus lumborum",
+"p": 3,
+"c": "Between 12th rib and iliac crest",
+"id": "abdomen-muscles-m-quadratus-lumborum",
+"b": 1
+},
+{
+"la": "Lig. arcuatum medianum",
+"en": "Median arcuate ligament",
+"p": 1,
+"c": "Over the aorta",
+"alt": [
+"Ligamentum arcuatum medianum"
+],
+"id": "abdomen-muscles-lig-arcuatum-medianum"
+},
+{
+"la": "Lig. arcuatum mediale",
+"en": "Medial arcuate ligament",
+"p": 1,
+"c": "Over the psoas",
+"alt": [
+"Ligamentum arcuatum mediale"
+],
+"id": "abdomen-muscles-lig-arcuatum-mediale"
+},
+{
+"la": "Lig. arcuatum laterale",
+"en": "Lateral arcuate ligament",
+"p": 1,
+"c": "Over the quadratus lumborum",
+"alt": [
+"Ligamentum arcuatum laterale"
+],
+"id": "abdomen-muscles-lig-arcuatum-laterale"
+}
+]
+},
+{
+"t": "Organs",
+"w": [
+{
+"la": "Gaster",
+"en": "Stomach",
+"p": 3,
+"c": "Left upper quadrant",
+"id": "abdomen-organs-gaster"
+},
+{
+"la": "Cardia",
+"en": "Cardia",
+"p": 2,
+"c": "Entry of the oesophagus",
+"alt": [
+"Pars cardiaca"
+],
+"id": "abdomen-organs-cardia"
+},
+{
+"la": "Fundus gastricus",
+"en": "Fundus of the stomach",
+"p": 2,
+"c": "Under the left dome",
+"alt": [
+"Fundus gastris"
+],
+"id": "abdomen-organs-fundus-gastricus"
+},
+{
+"la": "Corpus gastricum",
+"en": "Body of the stomach",
+"p": 2,
+"c": "Main part",
+"alt": [
+"Corpus gastris"
+],
+"id": "abdomen-organs-corpus-gastricum"
+},
+{
+"la": "Pars pylorica",
+"en": "Pyloric part",
+"p": 2,
+"c": "Antrum and canal",
+"id": "abdomen-organs-pars-pylorica"
+},
+{
+"la": "Pylorus",
+"en": "Pylorus",
+"p": 3,
+"c": "Sphincter to the duodenum",
+"id": "abdomen-organs-pylorus"
+},
+{
+"la": "Curvatura major",
+"en": "Greater curvature",
+"p": 2,
+"c": "Left/lower border",
+"alt": [
+"Curvatura major gastris"
+],
+"id": "abdomen-organs-curvatura-major"
+},
+{
+"la": "Curvatura minor",
+"en": "Lesser curvature",
+"p": 2,
+"c": "Right/upper border",
+"alt": [
+"Curvatura minor gastris"
+],
+"id": "abdomen-organs-curvatura-minor"
+},
+{
+"la": "Duodenum",
+"en": "Duodenum",
+"p": 3,
+"c": "C around the pancreas head",
+"id": "abdomen-organs-duodenum"
+},
+{
+"la": "Flexura duodenojejunalis",
+"en": "Duodenojejunal flexure",
+"p": 2,
+"c": "Lig. of Treitz",
+"id": "abdomen-organs-flexura-duodenojejunalis"
+},
+{
+"la": "Jejunum",
+"en": "Jejunum",
+"p": 3,
+"c": "Upper left",
+"id": "abdomen-organs-jejunum"
+},
+{
+"la": "Ileum",
+"en": "Ileum",
+"p": 3,
+"c": "Lower right",
+"id": "abdomen-organs-ileum"
+},
+{
+"la": "Caecum",
+"en": "Caecum",
+"p": 3,
+"c": "Right iliac fossa",
+"alt": [
+"Cecum"
+],
+"id": "abdomen-organs-caecum"
+},
+{
+"la": "Appendix vermiformis",
+"en": "Appendix",
+"p": 3,
+"c": "From the caecum where the taeniae meet",
+"id": "abdomen-organs-appendix-vermiformis"
+},
+{
+"la": "Colon ascendens",
+"en": "Ascending colon",
+"p": 3,
+"c": "Right side",
+"id": "abdomen-organs-colon-ascendens"
+},
+{
+"la": "Flexura coli dextra",
+"en": "Right colic (hepatic) flexure",
+"p": 2,
+"c": "Under the liver",
+"id": "abdomen-organs-flexura-coli-dextra"
+},
+{
+"la": "Colon transversum",
+"en": "Transverse colon",
+"p": 3,
+"c": "On the transverse mesocolon",
+"id": "abdomen-organs-colon-transversum"
+},
+{
+"la": "Flexura coli sinistra",
+"en": "Left colic (splenic) flexure",
+"p": 2,
+"c": "Under the spleen, higher than the right",
+"id": "abdomen-organs-flexura-coli-sinistra"
+},
+{
+"la": "Colon descendens",
+"en": "Descending colon",
+"p": 3,
+"c": "Left side",
+"id": "abdomen-organs-colon-descendens"
+},
+{
+"la": "Colon sigmoideum",
+"en": "Sigmoid colon",
+"p": 3,
+"c": "S-loop in the pelvis",
+"id": "abdomen-organs-colon-sigmoideum"
+},
+{
+"la": "Taenia coli",
+"en": "Taenia coli",
+"p": 2,
+"c": "Three longitudinal bands",
+"alt": [
+"Taeniae coli",
+"Taenia libera"
+],
+"id": "abdomen-organs-taenia-coli"
+},
+{
+"la": "Appendices omentales",
+"en": "Epiploic appendages",
+"p": 1,
+"c": "Fat tags on the colon",
+"alt": [
+"Appendices epiploicae"
+],
+"id": "abdomen-organs-appendices-omentales"
+},
+{
+"la": "Hepar",
+"en": "Liver",
+"p": 3,
+"c": "Right upper quadrant",
+"id": "abdomen-organs-hepar"
+},
+{
+"la": "Lobus dexter hepatis",
+"en": "Right lobe of the liver",
+"p": 2,
+"c": "Largest lobe",
+"alt": [
+"Lobus hepatis dexter"
+],
+"id": "abdomen-organs-lobus-dexter-hepatis"
+},
+{
+"la": "Lobus sinister hepatis",
+"en": "Left lobe of the liver",
+"p": 2,
+"c": "Left of the falciform ligament",
+"alt": [
+"Lobus hepatis sinister"
+],
+"id": "abdomen-organs-lobus-sinister-hepatis"
+},
+{
+"la": "Lobus caudatus",
+"en": "Caudate lobe",
+"p": 2,
+"c": "Next to the IVC",
+"id": "abdomen-organs-lobus-caudatus"
+},
+{
+"la": "Lobus quadratus",
+"en": "Quadrate lobe",
+"p": 2,
+"c": "Next to the gallbladder",
+"id": "abdomen-organs-lobus-quadratus"
+},
+{
+"la": "Lig. falciforme",
+"en": "Falciform ligament",
+"p": 3,
+"c": "From the liver to the anterior wall",
+"alt": [
+"Ligamentum falciforme"
+],
+"id": "abdomen-organs-lig-falciforme"
+},
+{
+"la": "Lig. teres hepatis",
+"en": "Round ligament of the liver",
+"p": 3,
+"c": "Obliterated umbilical vein",
+"alt": [
+"Ligamentum teres hepatis"
+],
+"id": "abdomen-organs-lig-teres-hepatis"
+},
+{
+"la": "Porta hepatis",
+"en": "Porta hepatis",
+"p": 2,
+"c": "Hilum of the liver",
+"id": "abdomen-organs-porta-hepatis"
+},
+{
+"la": "Vesica biliaris",
+"en": "Gallbladder",
+"p": 3,
+"c": "Under segments IV/V",
+"alt": [
+"Vesica fellea"
+],
+"id": "abdomen-organs-vesica-biliaris"
+},
+{
+"la": "Ductus cysticus",
+"en": "Cystic duct",
+"p": 3,
+"c": "From the gallbladder",
+"id": "abdomen-organs-ductus-cysticus"
+},
+{
+"la": "Ductus hepaticus communis",
+"en": "Common hepatic duct",
+"p": 3,
+"c": "From the two hepatic ducts",
+"id": "abdomen-organs-ductus-hepaticus-communis"
+},
+{
+"la": "Ductus choledochus",
+"en": "Common bile duct",
+"p": 3,
+"c": "In the hepatoduodenal ligament",
+"alt": [
+"Ductus biliaris"
+],
+"id": "abdomen-organs-ductus-choledochus"
+},
+{
+"la": "Pancreas",
+"en": "Pancreas",
+"p": 3,
+"c": "Behind the stomach",
+"id": "abdomen-organs-pancreas"
+},
+{
+"la": "Caput pancreatis",
+"en": "Head of the pancreas",
+"p": 2,
+"c": "In the duodenal C",
+"id": "abdomen-organs-caput-pancreatis"
+},
+{
+"la": "Cauda pancreatis",
+"en": "Tail of the pancreas",
+"p": 2,
+"c": "In the splenic hilum",
+"id": "abdomen-organs-cauda-pancreatis"
+},
+{
+"la": "Ductus pancreaticus",
+"en": "Pancreatic duct",
+"p": 2,
+"c": "Wirsung",
+"id": "abdomen-organs-ductus-pancreaticus"
+},
+{
+"la": "Splen",
+"en": "Spleen",
+"p": 3,
+"c": "Under ribs 9–11",
+"alt": [
+"Lien"
+],
+"id": "abdomen-organs-splen"
+},
+{
+"la": "Ren",
+"en": "Kidney",
+"p": 3,
+"c": "Retroperitoneal T12–L3",
+"id": "abdomen-organs-ren"
+},
+{
+"la": "Hilum renale",
+"en": "Renal hilum",
+"p": 2,
+"c": "Vein – artery – pelvis",
+"id": "abdomen-organs-hilum-renale"
+},
+{
+"la": "Pelvis renalis",
+"en": "Renal pelvis",
+"p": 3,
+"c": "Funnel to the ureter",
+"id": "abdomen-organs-pelvis-renalis"
+},
+{
+"la": "Ureter",
+"en": "Ureter",
+"p": 3,
+"c": "On the psoas, crosses the iliac vessels",
+"id": "abdomen-organs-ureter"
+},
+{
+"la": "Glandula suprarenalis",
+"en": "Adrenal gland",
+"p": 3,
+"c": "On the upper pole of the kidney",
+"alt": [
+"Gl. suprarenalis"
+],
+"id": "abdomen-organs-glandula-suprarenalis"
+},
+{
+"la": "Capsula adiposa renis",
+"en": "Perirenal fat",
+"p": 1,
+"c": "Fat around the kidney",
+"id": "abdomen-organs-capsula-adiposa-renis"
+},
+{
+"la": "Fascia renalis",
+"en": "Renal (Gerota) fascia",
+"p": 1,
+"c": "Around the fat capsule",
+"id": "abdomen-organs-fascia-renalis"
+}
+]
+},
+{
+"t": "Peritoneum",
+"w": [
+{
+"la": "Omentum majus",
+"en": "Greater omentum",
+"p": 3,
+"c": "Apron from the greater curvature",
+"id": "abdomen-peritone-omentum-majus"
+},
+{
+"la": "Omentum minus",
+"en": "Lesser omentum",
+"p": 3,
+"c": "Lesser curvature to the liver",
+"id": "abdomen-peritone-omentum-minus"
+},
+{
+"la": "Lig. hepatoduodenale",
+"en": "Hepatoduodenal ligament",
+"p": 3,
+"c": "Free edge of the lesser omentum – portal triad",
+"alt": [
+"Ligamentum hepatoduodenale"
+],
+"id": "abdomen-peritone-lig-hepatoduodenale"
+},
+{
+"la": "Lig. hepatogastricum",
+"en": "Hepatogastric ligament",
+"p": 2,
+"c": "Thin part of the lesser omentum",
+"alt": [
+"Ligamentum hepatogastricum"
+],
+"id": "abdomen-peritone-lig-hepatogastricum"
+},
+{
+"la": "Lig. gastrocolicum",
+"en": "Gastrocolic ligament",
+"p": 2,
+"c": "Stomach to the transverse colon",
+"alt": [
+"Ligamentum gastrocolicum"
+],
+"id": "abdomen-peritone-lig-gastrocolicum"
+},
+{
+"la": "Lig. gastrosplenicum",
+"en": "Gastrosplenic ligament",
+"p": 1,
+"c": "Short gastric vessels in it",
+"alt": [
+"Ligamentum gastrosplenicum",
+"Lig. gastrolienale"
+],
+"id": "abdomen-peritone-lig-gastrosplenicum"
+},
+{
+"la": "Mesenterium",
+"en": "Mesentery",
+"p": 3,
+"c": "Root from the DJ flexure to the right iliac fossa",
+"id": "abdomen-peritone-mesenterium"
+},
+{
+"la": "Mesocolon transversum",
+"en": "Transverse mesocolon",
+"p": 3,
+"c": "Middle colic vessels in it",
+"id": "abdomen-peritone-mesocolon-transversum"
+},
+{
+"la": "Mesocolon sigmoideum",
+"en": "Sigmoid mesocolon",
+"p": 2,
+"c": "Sigmoid vessels in it",
+"id": "abdomen-peritone-mesocolon-sigmoideum"
+},
+{
+"la": "Mesoappendix",
+"en": "Meso-appendix",
+"p": 2,
+"c": "Appendicular artery in it",
+"id": "abdomen-peritone-mesoappendix"
+},
+{
+"la": "Bursa omentalis",
+"en": "Lesser sac",
+"p": 2,
+"c": "Behind the stomach",
+"id": "abdomen-peritone-bursa-omentalis"
+},
+{
+"la": "Foramen omentale",
+"en": "Epiploic foramen",
+"p": 2,
+"c": "Behind the hepatoduodenal ligament",
+"alt": [
+"Foramen epiploicum"
+],
+"id": "abdomen-peritone-foramen-omentale"
+}
+]
+}
+]
+},
+{
+"id": "pelvis",
+"title": "Pelvis & perineum",
+"icon": "🦴",
+"note": "Internal iliac branches, pelvic organs and the floor.",
+"optional": false,
+"groups": [
+{
+"t": "Vessels",
+"w": [
+{
+"la": "A. iliaca interna",
+"en": "Internal iliac artery",
+"p": 3,
+"c": "Anterior and posterior division",
+"id": "pelvis-vessels-a-iliaca-interna",
+"b": 1
+},
+{
+"la": "A. umbilicalis",
+"en": "Umbilical artery",
+"p": 2,
+"c": "Patent part gives superior vesical arteries",
+"id": "pelvis-vessels-a-umbilicalis"
+},
+{
+"la": "A. vesicalis superior",
+"en": "Superior vesical artery",
+"p": 2,
+"c": "To the bladder",
+"id": "pelvis-vessels-a-vesicalis-superior"
+},
+{
+"la": "A. vesicalis inferior",
+"en": "Inferior vesical artery",
+"p": 1,
+"c": "Bladder base, prostate",
+"id": "pelvis-vessels-a-vesicalis-inferior"
+},
+{
+"la": "A. uterina",
+"en": "Uterine artery",
+"p": 3,
+"c": "Crosses over the ureter",
+"id": "pelvis-vessels-a-uterina"
+},
+{
+"la": "A. ductus deferentis",
+"en": "Artery of the ductus deferens",
+"p": 1,
+"c": "With the ductus",
+"id": "pelvis-vessels-a-ductus-deferentis"
+},
+{
+"la": "A. rectalis media",
+"en": "Middle rectal artery",
+"p": 2,
+"c": "To the rectum",
+"id": "pelvis-vessels-a-rectalis-media"
+},
+{
+"la": "A. pudenda interna",
+"en": "Internal pudendal artery",
+"p": 3,
+"c": "Through Alcock canal",
+"id": "pelvis-vessels-a-pudenda-interna"
+},
+{
+"la": "A. obturatoria",
+"en": "Obturator artery",
+"p": 3,
+"c": "Through the obturator canal",
+"id": "pelvis-vessels-a-obturatoria"
+},
+{
+"la": "A. glutea superior",
+"en": "Superior gluteal artery",
+"p": 3,
+"c": "Above the piriformis",
+"id": "pelvis-vessels-a-glutea-superior"
+},
+{
+"la": "A. glutea inferior",
+"en": "Inferior gluteal artery",
+"p": 3,
+"c": "Below the piriformis",
+"id": "pelvis-vessels-a-glutea-inferior"
+},
+{
+"la": "A. iliolumbalis",
+"en": "Iliolumbar artery",
+"p": 1,
+"c": "Posterior division",
+"id": "pelvis-vessels-a-iliolumbalis"
+},
+{
+"la": "Aa. sacrales laterales",
+"en": "Lateral sacral arteries",
+"p": 1,
+"c": "Posterior division",
+"alt": [
+"A. sacralis lateralis"
+],
+"id": "pelvis-vessels-aa-sacrales-laterales"
+},
+{
+"la": "V. iliaca interna",
+"en": "Internal iliac vein",
+"p": 2,
+"c": "Behind the artery",
+"id": "pelvis-vessels-v-iliaca-interna"
+},
+{
+"la": "Plexus venosus vesicalis",
+"en": "Vesical venous plexus",
+"p": 1,
+"c": "Around the bladder base",
+"id": "pelvis-vessels-plexus-venosus-vesicalis"
+}
+]
+},
+{
+"t": "Nerves",
+"w": [
+{
+"la": "Plexus sacralis",
+"en": "Sacral plexus",
+"p": 3,
+"c": "On the piriformis",
+"id": "pelvis-nerves-plexus-sacralis"
+},
+{
+"la": "N. ischiadicus",
+"en": "Sciatic nerve",
+"p": 3,
+"c": "Below the piriformis",
+"id": "pelvis-nerves-n-ischiadicus"
+},
+{
+"la": "N. pudendus",
+"en": "Pudendal nerve",
+"p": 3,
+"c": "Around the ischial spine",
+"id": "pelvis-nerves-n-pudendus"
+},
+{
+"la": "N. gluteus superior",
+"en": "Superior gluteal nerve",
+"p": 2,
+"c": "Above the piriformis",
+"id": "pelvis-nerves-n-gluteus-superior"
+},
+{
+"la": "N. gluteus inferior",
+"en": "Inferior gluteal nerve",
+"p": 2,
+"c": "Below the piriformis",
+"id": "pelvis-nerves-n-gluteus-inferior"
+},
+{
+"la": "N. obturatorius",
+"en": "Obturator nerve",
+"p": 3,
+"c": "Lateral pelvic wall to the obturator canal",
+"id": "pelvis-nerves-n-obturatorius"
+},
+{
+"la": "Nn. splanchnici pelvici",
+"en": "Pelvic splanchnic nerves",
+"p": 1,
+"c": "S2–S4 parasympathetic",
+"alt": [
+"N. splanchnicus pelvicus"
+],
+"id": "pelvis-nerves-nn-splanchnici-pelvici"
+},
+{
+"la": "Plexus hypogastricus inferior",
+"en": "Inferior hypogastric plexus",
+"p": 1,
+"c": "Beside the rectum",
+"id": "pelvis-nerves-plexus-hypogastricus-inferior"
+}
+]
+},
+{
+"t": "Organs & floor",
+"w": [
+{
+"la": "Vesica urinaria",
+"en": "Urinary bladder",
+"p": 3,
+"c": "Behind the symphysis",
+"id": "pelvis-organs-vesica-urinaria"
+},
+{
+"la": "Urethra",
+"en": "Urethra",
+"p": 2,
+"c": "From the bladder",
+"id": "pelvis-organs-urethra"
+},
+{
+"la": "Prostata",
+"en": "Prostate",
+"p": 3,
+"c": "Below the bladder",
+"id": "pelvis-organs-prostata"
+},
+{
+"la": "Glandula vesiculosa",
+"en": "Seminal vesicle",
+"p": 2,
+"c": "Behind the bladder",
+"alt": [
+"Vesicula seminalis",
+"Gl. vesiculosa"
+],
+"id": "pelvis-organs-glandula-vesiculosa"
+},
+{
+"la": "Ductus deferens",
+"en": "Ductus deferens",
+"p": 3,
+"c": "Crosses over the ureter",
+"id": "pelvis-organs-ductus-deferens"
+},
+{
+"la": "Testis",
+"en": "Testis",
+"p": 2,
+"c": "In the scrotum",
+"id": "pelvis-organs-testis"
+},
+{
+"la": "Epididymis",
+"en": "Epididymis",
+"p": 2,
+"c": "On the back of the testis",
+"id": "pelvis-organs-epididymis"
+},
+{
+"la": "Uterus",
+"en": "Uterus",
+"p": 3,
+"c": "Between bladder and rectum",
+"id": "pelvis-organs-uterus"
+},
+{
+"la": "Ovarium",
+"en": "Ovary",
+"p": 3,
+"c": "Ovarian fossa",
+"id": "pelvis-organs-ovarium"
+},
+{
+"la": "Tuba uterina",
+"en": "Uterine tube",
+"p": 3,
+"c": "In the broad ligament",
+"id": "pelvis-organs-tuba-uterina"
+},
+{
+"la": "Lig. latum uteri",
+"en": "Broad ligament",
+"p": 2,
+"c": "Peritoneal fold",
+"alt": [
+"Ligamentum latum uteri"
+],
+"id": "pelvis-organs-lig-latum-uteri"
+},
+{
+"la": "Lig. teres uteri",
+"en": "Round ligament of the uterus",
+"p": 2,
+"c": "Through the inguinal canal",
+"alt": [
+"Ligamentum teres uteri"
+],
+"id": "pelvis-organs-lig-teres-uteri"
+},
+{
+"la": "Lig. ovarii proprium",
+"en": "Ovarian ligament",
+"p": 1,
+"c": "Ovary to the uterus",
+"alt": [
+"Ligamentum ovarii proprium"
+],
+"id": "pelvis-organs-lig-ovarii-proprium"
+},
+{
+"la": "Lig. suspensorium ovarii",
+"en": "Suspensory ligament of the ovary",
+"p": 1,
+"c": "Ovarian vessels in it",
+"alt": [
+"Ligamentum suspensorium ovarii"
+],
+"id": "pelvis-organs-lig-suspensorium-ovarii"
+},
+{
+"la": "Vagina",
+"en": "Vagina",
+"p": 2,
+"c": "Behind the bladder",
+"id": "pelvis-organs-vagina"
+},
+{
+"la": "Rectum",
+"en": "Rectum",
+"p": 3,
+"c": "S3 to the anal canal",
+"id": "pelvis-organs-rectum"
+},
+{
+"la": "Excavatio rectouterina",
+"en": "Rectouterine pouch (Douglas)",
+"p": 3,
+"c": "Deepest point of the female peritoneal cavity",
+"id": "pelvis-organs-excavatio-rectouterina"
+},
+{
+"la": "Excavatio vesicouterina",
+"en": "Vesicouterine pouch",
+"p": 2,
+"c": "Between bladder and uterus",
+"id": "pelvis-organs-excavatio-vesicouterina"
+},
+{
+"la": "Excavatio rectovesicalis",
+"en": "Rectovesical pouch",
+"p": 2,
+"c": "Male",
+"id": "pelvis-organs-excavatio-rectovesicalis"
+},
+{
+"la": "M. levator ani",
+"en": "Levator ani",
+"p": 3,
+"c": "Pelvic floor",
+"id": "pelvis-organs-m-levator-ani"
+},
+{
+"la": "M. coccygeus",
+"en": "Coccygeus",
+"p": 2,
+"c": "Behind the levator ani",
+"alt": [
+"M. ischiococcygeus"
+],
+"id": "pelvis-organs-m-coccygeus"
+},
+{
+"la": "M. piriformis",
+"en": "Piriformis",
+"p": 3,
+"c": "Through the greater sciatic foramen",
+"id": "pelvis-organs-m-piriformis"
+},
+{
+"la": "M. obturatorius internus",
+"en": "Obturator internus",
+"p": 2,
+"c": "Lateral pelvic wall",
+"alt": [
+"M. obturator internus"
+],
+"id": "pelvis-organs-m-obturatorius-internus"
+},
+{
+"la": "Canalis pudendalis",
+"en": "Pudendal (Alcock) canal",
+"p": 1,
+"c": "In the obturator fascia",
+"id": "pelvis-organs-canalis-pudendalis"
+},
+{
+"la": "Fossa ischioanalis",
+"en": "Ischioanal fossa",
+"p": 1,
+"c": "Beside the anal canal",
+"alt": [
+"Fossa ischiorectalis"
+],
+"id": "pelvis-organs-fossa-ischioanalis"
+}
+]
+}
+]
+},
+{
+"id": "girdle",
+"title": "Shoulder girdle & axilla (from the board list)",
+"icon": "💪",
+"note": "Not part of the trunk – but these were written on the board, so they may come. Switched off by default.",
+"optional": true,
+"groups": [
+{
+"t": "Muscles",
+"w": [
+{
+"la": "M. deltoideus",
+"en": "Deltoid",
+"p": 3,
+"c": "Over the shoulder",
+"id": "girdle-muscles-m-deltoideus",
+"b": 1
+},
+{
+"la": "M. supraspinatus",
+"en": "Supraspinatus",
+"p": 3,
+"c": "Supraspinous fossa",
+"id": "girdle-muscles-m-supraspinatus",
+"b": 1
+},
+{
+"la": "M. infraspinatus",
+"en": "Infraspinatus",
+"p": 3,
+"c": "Infraspinous fossa",
+"id": "girdle-muscles-m-infraspinatus",
+"b": 1
+},
+{
+"la": "M. teres major",
+"en": "Teres major",
+"p": 3,
+"c": "Lower border of the axilla",
+"id": "girdle-muscles-m-teres-major",
+"b": 1
+},
+{
+"la": "M. teres minor",
+"en": "Teres minor",
+"p": 3,
+"c": "Above the teres major",
+"id": "girdle-muscles-m-teres-minor",
+"b": 1
+},
+{
+"la": "M. subscapularis",
+"en": "Subscapularis",
+"p": 3,
+"c": "Front of the scapula",
+"id": "girdle-muscles-m-subscapularis",
+"b": 1
+}
+]
+},
+{
+"t": "Vessels & nerves",
+"w": [
+{
+"la": "A. axillaris",
+"en": "Axillary artery",
+"p": 3,
+"c": "From the 1st rib to the teres major",
+"id": "girdle-vessels-a-axillaris",
+"b": 1
+},
+{
+"la": "A. subscapularis",
+"en": "Subscapular artery",
+"p": 3,
+"c": "Largest branch of the axillary",
+"id": "girdle-vessels-a-subscapularis",
+"b": 1
+},
+{
+"la": "A. thoracoacromialis",
+"en": "Thoracoacromial trunk",
+"p": 2,
+"c": "Pierces the clavipectoral fascia",
+"alt": [
+"Truncus thoracoacromialis"
+],
+"id": "girdle-vessels-a-thoracoacromialis"
+},
+{
+"la": "A. thoracica lateralis",
+"en": "Lateral thoracic artery",
+"p": 2,
+"c": "Along the pectoralis minor",
+"id": "girdle-vessels-a-thoracica-lateralis"
+},
+{
+"la": "A. circumflexa humeri posterior",
+"en": "Posterior circumflex humeral artery",
+"p": 2,
+"c": "Quadrangular space",
+"id": "girdle-vessels-a-circumflexa-humeri-posterior"
+},
+{
+"la": "N. axillaris",
+"en": "Axillary nerve",
+"p": 3,
+"c": "Quadrangular space",
+"id": "girdle-vessels-n-axillaris",
+"b": 1
+},
+{
+"la": "Fasciculus lateralis",
+"en": "Lateral cord",
+"p": 2,
+"c": "Lateral to the axillary artery",
+"id": "girdle-vessels-fasciculus-lateralis"
+},
+{
+"la": "Fasciculus medialis",
+"en": "Medial cord",
+"p": 2,
+"c": "Medial to the axillary artery",
+"id": "girdle-vessels-fasciculus-medialis"
+},
+{
+"la": "Fasciculus posterior",
+"en": "Posterior cord",
+"p": 2,
+"c": "Behind the axillary artery",
+"id": "girdle-vessels-fasciculus-posterior"
+},
+{
+"la": "N. musculocutaneus",
+"en": "Musculocutaneous nerve",
+"p": 2,
+"c": "Pierces the coracobrachialis",
+"id": "girdle-vessels-n-musculocutaneus"
+},
+{
+"la": "N. medianus",
+"en": "Median nerve",
+"p": 2,
+"c": "The \"M\" in front of the artery",
+"id": "girdle-vessels-n-medianus"
+},
+{
+"la": "N. ulnaris",
+"en": "Ulnar nerve",
+"p": 2,
+"c": "Medial cord",
+"id": "girdle-vessels-n-ulnaris"
+},
+{
+"la": "N. radialis",
+"en": "Radial nerve",
+"p": 2,
+"c": "Posterior cord",
+"id": "girdle-vessels-n-radialis"
+},
+{
+"la": "V. axillaris",
+"en": "Axillary vein",
+"p": 2,
+"c": "Medial to the artery",
+"id": "girdle-vessels-v-axillaris"
+}
+]
+}
+]
+}
+]
+}
