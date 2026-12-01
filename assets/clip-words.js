@@ -107,7 +107,7 @@
         const l = g.w.map((w) => byId[w.id]).filter((w) => !S.opt.top || w.p === 3);
         if (!l.length) return '';
         return `<section class="cw-group"><div class="cw-group-h"><h3>${esc(g.t)}</h3><span class="muted">${l.filter(mastered).length}/${l.length}</span><span class="cw-gacts"><button type="button" class="cw-btn sm" data-learn="${r.id}:${gi}">📖 Learn</button><button type="button" class="cw-btn sm go" data-write="${r.id}:${gi}">✍️ Write</button></span></div>
-          <div class="cw-words">${l.map((w) => `<div class="cw-word">${dots(w)}<span class="cw-la">${esc(w.la)}</span><span class="cw-en">${esc(w.en)}</span><span class="cw-p p${w.p}" title="${w.p === 3 ? 'very likely clipped' : w.p === 2 ? 'often clipped' : 'possible'}">${STAR(w.p)}</span>${w.b ? '<span class="cw-board" title="was written on the board">board</span>' : ''}</div>`).join('')}</div></section>`;
+          <div class="cw-words">${l.map((w) => `<div class="cw-word">${dots(w)}<a class="cw-la" href="${BASE}explore/?q=${encodeURIComponent(w.la)}" target="_blank" rel="noopener" title="See it in the 3D body">${esc(w.la)}</a><span class="cw-en">${esc(w.en)}</span><span class="cw-p p${w.p}" title="${w.p === 3 ? 'very likely clipped' : w.p === 2 ? 'often clipped' : 'possible'}">${STAR(w.p)}</span>${w.b ? '<span class="cw-board" title="was written on the board">board</span>' : ''}</div>`).join('')}</div></section>`;
       }).join('')}
       <p class="muted small">Levels: <i class="cw-dot b0"></i> new · <i class="cw-dot b1"></i><i class="cw-dot b2"></i> learning · <i class="cw-dot b3"></i><i class="cw-dot b4"></i><i class="cw-dot b5"></i> mastered (comes back for review after 4, 9 and 20 days).</p>`;
   }
@@ -184,7 +184,7 @@
     run.log.push({ id: w.id, k: g.k });
     const head = g.k === 'ok' ? '<b>Alhamdulillah – correct ✅</b>' : g.k === 'almost' ? (g.hinted ? '<b>SubhanAllah – correct, but with a hint 🟡</b>' : '<b>SubhanAllah – almost! A letter is wrong 🟡</b>') : timeout ? '<b>⏰ Time is up</b>' : '<b>Astaghfirullah – not yet ❌</b>';
     const extra = g.hinted ? '' : g.k === 'ok' ? (canon(input) !== canon(w.la) ? `<p class="muted">Standard form: <b>${esc(w.la)}</b></p>` : '') : diffHTML(input || '…', g.f || w.la);
-    $('#cwFb').innerHTML = `<div class="cw-fb ${g.k}">${head}${extra}${g.k !== 'ok' && !g.hinted && run.kind !== 'sim' ? '<p class="cw-hint">Write it once correctly to continue:</p>' : ''}</div>`;
+    $('#cwFb').innerHTML = `<div class="cw-fb ${g.k}">${head}<a class="cw-3d-s" href="${BASE}explore/?q=${encodeURIComponent(w.la)}" target="_blank" rel="noopener">🧊 See it in the 3D body ↗</a>${extra}${g.k !== 'ok' && !g.hinted && run.kind !== 'sim' ? '<p class="cw-hint">Write it once correctly to continue:</p>' : ''}</div>`;
     root.querySelectorAll('[data-act="hint"],[data-act="skip"]').forEach((b) => b.remove());
     if (g.k !== 'ok' && !g.hinted && run.kind !== 'sim') { run.must = true; const i = $('#cwIn'); i.value = ''; i.placeholder = 'Write it correctly once'; i.focus(); }
     else nextBtn();

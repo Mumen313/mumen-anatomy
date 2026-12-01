@@ -332,6 +332,32 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
     out.structs.push({ ...(s.noLatin ? { nl: 1 } : {}), ...(s.sys ? { sys: s.sys } : {}), la: s.la, en: s.en, kind: s.kind, layer: s.layer, region: s.region, g: s.parent ? [...groups.keys()].indexOf(s.parent.la) : -1, info: pin || part || null, game: s.game && !s.parent ? s.game.region : null });
   }
   for (const g of groups.values()) out.groups.push({ la: g.la, en: g.en, kids: g.kids, info: infoFor({ la: g.la, en: g.en, game: g.game }), game: g.game?.region || null });
+  // ---------- Clip Words names → 3D model (games/explorer/clip-links.json) ----------
+  // every Latin name of the Clip Words game must be findable: as itself, as its parts, on its host organ, or (not drawn) by its neighbours
+  {
+    const CL = (await readJ('explorer/clip-links.json', {})).links || {};
+    const cw = await readJ('clipwords/words.json', { regions: [] });
+    const enOf = {};
+    const KINDG = (t) => /arter/i.test(t) ? 'artery' : /vein|portal/i.test(t) ? 'vein' : /nerv/i.test(t) ? 'nerve' : /muscle/i.test(t) ? 'muscle' : /triangle|space/i.test(t) ? 'space' : /peritoneum/i.test(t) ? 'peritoneum' : 'organ';
+    const REG = { head: 'Head', neck: 'Neck', back: 'Back', thorax: 'Trunk › Thorax', abdomen: 'Trunk › Abdomen', pelvis: 'Trunk › Pelvis', girdle: 'Shoulder & axilla' };
+    for (const r of cw.regions) for (const g of r.groups) for (const w of g.w) enOf[w.la] = { en: w.en, alt: w.alt || [], kind: /vessel/i.test(g.t) ? null : KINDG(g.t), region: REG[r.id] };
+    const asInfo = (v) => ({ ...(v.a ? { a: v.a } : {}), ...(v.f ? { f: v.f } : {}), ...(v.k ? { k: [v.k] } : {}) });
+    const idxByLa = new Map(out.structs.map((s, i) => [s.la, i]));
+    for (const [key, v] of Object.entries(CL)) {
+      if (key.startsWith('@')) {
+        const i = idxByLa.get(key.slice(1));
+        if (i === undefined) { warn(`explorer: clip info "${key}" matches no structure`); continue; }
+        if (!out.structs[i].info) out.structs[i].info = asInfo(v);
+        continue;
+      }
+      const res = (v.to || []).map((p) => new RegExp(p, 'i'));
+      const kids = out.structs.map((st, i) => [st, i]).filter(([st]) => st.layer !== 'lymph' && res.some((re) => re.test(st.la))).map(([, i]) => i);
+      if (!kids.length) { warn(`explorer: clip link "${key}" matches no structure`); continue; }
+      if (v.m === 'self') for (const i of kids) if (!out.structs[i].info) out.structs[i].info = asInfo(v);
+      out.virt = out.virt || [];
+      out.virt.push({ la: key, en: enOf[key]?.en || key, alt: enOf[key]?.alt || [], kids, m: v.m, info: asInfo(v), ...(enOf[key]?.kind ? { kind: enOf[key].kind } : {}), ...(enOf[key]?.region ? { region: enOf[key].region } : {}) });
+    }
+  }
   for (const { k, used } of extraN.values()) if (!used) warn(`explorer: muscles-extra entry "${k}" matches no structure`);
   for (const { k, used } of clinKeys.values()) if (!used) warn(`explorer: clinical note "${k}" matches no structure`);
   // ---------- binaries ----------

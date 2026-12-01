@@ -1,0 +1,2381 @@
+{
+"_help": "Links Clip Words names to the 3D model. key = clip Latin name → to: regex list of model structures, m: parts|on|near|self, a/f/k = info. Keys starting with @ = info for an existing model structure (exact Latin name in the model).",
+"links": {
+"M. occipitofrontalis": {
+"to": [
+"^Venter frontalis musculi occipitofrontalis",
+"^Venter occipitalis musculi occipitofrontalis",
+"Galea"
+],
+"m": "parts",
+"a": "Scalp muscle with a frontal and an occipital belly joined by the galea aponeurotica.",
+"f": "Raises the eyebrows, wrinkles the forehead, moves the scalp.",
+"k": "Facial nerve (temporal branches → frontal belly, posterior auricular nerve → occipital belly). Forehead spared in a central facial palsy."
+},
+"Fascia temporalis": {
+"to": [
+"fasciae temporalis"
+],
+"m": "parts",
+"a": "Strong fascia over the temporalis from the superior temporal line to the zygomatic arch (superficial and deep layer).",
+"f": "Origin for part of the temporalis; covers the temporal fossa.",
+"k": "Used as a graft for eardrum repair (tympanoplasty)."
+},
+"A. auricularis posterior": {
+"to": [
+"^Arteria occipitalis$",
+"^Vena auricularis posterior"
+],
+"m": "near",
+"a": "Small branch of the external carotid artery above the posterior belly of digastric, running behind the ear.",
+"f": "Supplies the ear, the scalp behind the ear and (stylomastoid artery) the facial nerve in its canal."
+},
+"V. temporalis superficialis": {
+"to": [
+"^Arteria temporalis superficialis",
+"^Vena retromandibularis"
+],
+"m": "near",
+"a": "Vein of the temple that runs with the superficial temporal artery in front of the ear and joins the maxillary vein to form the retromandibular vein in the parotid gland.",
+"f": "Drains the side of the scalp."
+},
+"Plexus venosus pterygoideus": {
+"to": [
+"musculi pterygoidei lateralis",
+"^Musculus pterygoideus medialis",
+"^Arteria maxillaris$"
+],
+"m": "near",
+"a": "Venous network between and around the pterygoid muscles in the infratemporal fossa.",
+"f": "Drains the deep face; empties into the maxillary vein; connects with the cavernous sinus and the facial vein (deep facial vein).",
+"k": "Route of infection into the cavernous sinus; can be punctured in a posterior superior alveolar block (haematoma)."
+},
+"Rr. temporales nervi facialis": {
+"to": [
+"^Nervus facialis",
+"^Venter frontalis musculi occipitofrontalis|^Musculus orbicularis oculi",
+"^Glandula parotidea$"
+],
+"m": "near",
+"a": "Temporal branches of the facial nerve: one of the five terminal branches that leave the parotid gland (intraparotid plexus). The branches are not drawn separately in this model – the facial nerve trunk, the parotid and the target muscles are highlighted.",
+"f": "Motor to frontalis, upper orbicularis oculi, auricular muscles.",
+"k": "\"To Zanzibar By Motor Car\": Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical. Injured in parotid surgery and face lifts."
+},
+"Rr. zygomatici nervi facialis": {
+"to": [
+"^Nervus facialis",
+"^Musculus orbicularis oculi|^Musculus zygomaticus major",
+"^Glandula parotidea$"
+],
+"m": "near",
+"a": "Zygomatic branches of the facial nerve: one of the five terminal branches that leave the parotid gland (intraparotid plexus). The branches are not drawn separately in this model – the facial nerve trunk, the parotid and the target muscles are highlighted.",
+"f": "Motor to orbicularis oculi (eye closure).",
+"k": "\"To Zanzibar By Motor Car\": Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical. Injured in parotid surgery and face lifts."
+},
+"Rr. buccales nervi facialis": {
+"to": [
+"^Nervus facialis",
+"^Musculus buccinator|^Musculus orbicularis oris|^Ductus parotideus",
+"^Glandula parotidea$"
+],
+"m": "near",
+"a": "Buccal branches of the facial nerve: one of the five terminal branches that leave the parotid gland (intraparotid plexus). The branches are not drawn separately in this model – the facial nerve trunk, the parotid and the target muscles are highlighted.",
+"f": "Motor to buccinator, orbicularis oris, muscles of the upper lip and nose.",
+"k": "\"To Zanzibar By Motor Car\": Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical. Injured in parotid surgery and face lifts."
+},
+"R. marginalis mandibulae nervi facialis": {
+"to": [
+"^Nervus facialis",
+"^Musculus depressor anguli oris|^Musculus depressor labii inferioris|^Musculus mentalis",
+"^Glandula parotidea$"
+],
+"m": "near",
+"a": "Marginal mandibular branch of the facial nerve: one of the five terminal branches that leave the parotid gland (intraparotid plexus). The branches are not drawn separately in this model – the facial nerve trunk, the parotid and the target muscles are highlighted.",
+"f": "Motor to depressors of the lower lip and mentalis.",
+"k": "\"To Zanzibar By Motor Car\": Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical. Injured in parotid surgery and face lifts."
+},
+"R. colli nervi facialis": {
+"to": [
+"^Nervus facialis",
+"^Platysma|^Musculus platysma",
+"^Glandula parotidea$"
+],
+"m": "near",
+"a": "Cervical branch of the facial nerve: one of the five terminal branches that leave the parotid gland (intraparotid plexus). The branches are not drawn separately in this model – the facial nerve trunk, the parotid and the target muscles are highlighted.",
+"f": "Motor to platysma.",
+"k": "\"To Zanzibar By Motor Car\": Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical. Injured in parotid surgery and face lifts."
+},
+"N. auriculotemporalis": {
+"to": [
+"^Arteria temporalis superficialis",
+"nervi mandibularis|^Nervus mandibularis"
+],
+"m": "near",
+"a": "Branch of V3 that surrounds the middle meningeal artery with two roots and runs up with the superficial temporal artery in front of the ear.",
+"f": "Sensory: temple, front of the ear, TMJ. Carries parasympathetic fibres from IX (otic ganglion) to the parotid gland.",
+"k": "Frey syndrome after parotid surgery (gustatory sweating)."
+},
+"N. supraorbitalis": {
+"to": [
+"^Arteria supraorbitalis",
+"^Venter frontalis musculi occipitofrontalis"
+],
+"m": "near",
+"a": "Larger terminal branch of the frontal nerve (V1); leaves the orbit through the supraorbital notch/foramen with the supraorbital artery.",
+"f": "Sensory: forehead and scalp up to the vertex, upper eyelid.",
+"k": "Pressure point to test the pain response; supraorbital nerve block."
+},
+"N. infraorbitalis": {
+"to": [
+"^Arteria infraorbitalis",
+"^Nervus maxillaris"
+],
+"m": "near",
+"a": "Continuation of the maxillary nerve (V2) through the infraorbital groove and canal; exits at the infraorbital foramen.",
+"f": "Sensory: lower eyelid, cheek, side of the nose, upper lip; upper incisors and canine (anterior superior alveolar nerves).",
+"k": "Orbital floor fracture → numb cheek and upper lip."
+},
+"Corpus adiposum buccae": {
+"to": [
+"^Musculus buccinator",
+"masseteris$"
+],
+"m": "near",
+"a": "Fat pad (Bichat) on the buccinator, in front of the masseter.",
+"f": "Fills the cheek; helps suckling in infants.",
+"k": "Can herniate after cheek injuries; used in oral surgery to close defects."
+},
+"Sinus caroticus": {
+"to": [
+"^Arteria carotis interna",
+"^Arteria carotis communis"
+],
+"m": "on",
+"a": "Slight widening at the beginning of the internal carotid artery / end of the common carotid at the bifurcation (C4).",
+"f": "Baroreceptor: senses blood pressure (afferent IX – sinus nerve of Hering).",
+"k": "Carotid sinus massage slows the heart (SVT); carotid sinus hypersensitivity → syncope (tight collar, turning the head)."
+},
+"A. thyroidea superior": {
+"to": [
+"^Arteria carotis externa",
+"^Glandula thyroidea"
+],
+"m": "near",
+"a": "First branch of the external carotid artery just below the greater horn of the hyoid; runs down to the upper pole of the thyroid with the external laryngeal nerve.",
+"f": "Supplies the thyroid gland, larynx (superior laryngeal artery), infrahyoid muscles, SCM.",
+"k": "Ligated close to the gland in thyroidectomy to spare the external laryngeal nerve."
+},
+"A. lingualis": {
+"to": [
+"^Arteria carotis externa",
+"^Vena lingualis",
+"^Nervus hypoglossus",
+"^Musculus hyoglossus"
+],
+"m": "near",
+"a": "Branch of the external carotid at the level of the greater horn of the hyoid; runs DEEP to the hyoglossus (the hypoglossal nerve runs superficial to it).",
+"f": "Supplies the tongue, floor of the mouth, sublingual gland, palatine tonsil (dorsal lingual branches).",
+"k": "Ligated in tongue bleeding; Pirogov triangle helps to find it."
+},
+"A. laryngea superior": {
+"to": [
+"^Nervus laryngeus superior",
+"^Cartilago thyroidea"
+],
+"m": "near",
+"a": "Branch of the superior thyroid artery that pierces the thyrohyoid membrane together with the internal laryngeal nerve.",
+"f": "Supplies the inside of the larynx above the vocal folds."
+},
+"A. cervicalis ascendens": {
+"to": [
+"^Truncus thyrocervicalis",
+"^Musculus scalenus anterior"
+],
+"m": "near",
+"a": "Small branch of the inferior thyroid artery (thyrocervical trunk) running up on the anterior scalene next to the phrenic nerve.",
+"f": "Supplies prevertebral muscles and the spinal cord (spinal branches)."
+},
+"Angulus venosus": {
+"to": [
+"^Vena jugularis interna",
+"^Vena subclavia",
+"^Vena brachiocephalica"
+],
+"m": "on",
+"a": "The angle where the internal jugular vein and the subclavian vein join to form the brachiocephalic vein, behind the sternoclavicular joint.",
+"f": "Left side: the thoracic duct opens here; right side: the right lymphatic duct – all lymph returns to the blood here.",
+"k": "Chylothorax/chyle leak after injury in the left venous angle; Virchow node lies nearby."
+},
+"V. thyroidea media": {
+"to": [
+"^Vena jugularis interna",
+"^Glandula thyroidea"
+],
+"m": "near",
+"a": "Short vein from the side of the thyroid lobe directly into the internal jugular vein, without an accompanying artery.",
+"f": "Drains the thyroid gland.",
+"k": "First vein ligated when the thyroid lobe is mobilised – tears easily."
+},
+"V. thyroidea inferior": {
+"to": [
+"^Glandula thyroidea",
+"^Vena brachiocephalica sinistra"
+],
+"m": "near",
+"a": "Veins from the lower pole of the thyroid forming a plexus in front of the trachea, draining into the brachiocephalic veins.",
+"f": "Drains the thyroid gland, trachea.",
+"k": "Bleed in a low tracheostomy."
+},
+"Arcus venosus jugularis": {
+"to": [
+"^Vena jugularis anterior"
+],
+"m": "near",
+"a": "Transverse venous connection of both anterior jugular veins in the suprasternal space above the manubrium.",
+"f": "Connects the anterior jugular veins.",
+"k": "Risk of bleeding in tracheostomy/mediastinoscopy."
+},
+"R. internus nervi laryngei superioris": {
+"to": [
+"^Nervus laryngeus superior",
+"^Cartilago thyroidea"
+],
+"m": "on",
+"a": "Internal branch of the superior laryngeal nerve; pierces the thyrohyoid membrane with the superior laryngeal artery.",
+"f": "Sensory: mucosa of the larynx above the vocal folds, piriform recess, epiglottis – afferent limb of the cough reflex.",
+"k": "Lesion → aspiration (no cough reflex above the cords); fish bones in the piriform recess."
+},
+"R. externus nervi laryngei superioris": {
+"to": [
+"^Nervus laryngeus superior",
+"^Musculus cricothyroideus|^Pars recta musculi cricothyroidei|^Pars obliqua musculi cricothyroidei"
+],
+"m": "on",
+"a": "External branch of the superior laryngeal nerve; runs down on the inferior constrictor with the superior thyroid artery.",
+"f": "Motor: cricothyroid (tenses the vocal folds – high pitch).",
+"k": "Injured when the superior thyroid artery is ligated high → voice tires, high notes lost."
+},
+"Ansa cervicalis": {
+"to": [
+"^Nervus hypoglossus",
+"^Vena jugularis interna",
+"^Musculus omohyoideus|omohyoidei",
+"^Musculus sternohyoideus",
+"^Musculus sternothyroideus"
+],
+"m": "near",
+"a": "Nerve loop (C1–C3) lying on or in the carotid sheath: superior root (C1 fibres leaving XII) + inferior root (C2–C3). Not drawn in this model – XII, the IJV and the muscles it supplies are highlighted.",
+"f": "Motor: infrahyoid muscles – omohyoid, sternohyoid, sternothyroid (thyrohyoid gets C1 via XII).",
+"k": "Used to reinnervate a paralysed vocal fold; the strap muscles are cut high in thyroid surgery to spare it."
+},
+"Radix superior ansae cervicalis": {
+"to": [
+"^Nervus hypoglossus"
+],
+"m": "near",
+"a": "Superior root of the ansa cervicalis: C1 fibres that travelled with the hypoglossal nerve and leave it as it crosses the carotids.",
+"f": "Part of the motor supply of the infrahyoid muscles.",
+"k": "Shows that XII itself does not supply the infrahyoid muscles."
+},
+"Radix inferior ansae cervicalis": {
+"to": [
+"^Vena jugularis interna"
+],
+"m": "near",
+"a": "Inferior root of the ansa cervicalis from C2–C3, curving forward around (usually lateral to) the internal jugular vein.",
+"f": "Joins the superior root to form the ansa."
+},
+"Plexus cervicalis": {
+"to": [
+"^Musculus sternocleidomastoideus",
+"^Nervus phrenicus",
+"^Musculus levator scapulae",
+"^Musculus scalenus medius"
+],
+"m": "near",
+"a": "Ventral rami C1–C4 behind the SCM, on the levator scapulae and scalenus medius. Not drawn as a plexus in this model – the phrenic nerve (its main branch) and the landmarks are highlighted.",
+"f": "Skin of the neck/ear/shoulder (Erb point branches), infrahyoid muscles (ansa), diaphragm (phrenic).",
+"k": "Superficial cervical plexus block at Erb point."
+},
+"N. occipitalis minor": {
+"to": [
+"^Musculus sternocleidomastoideus",
+"^Platysma|^Musculus platysma"
+],
+"m": "near",
+"a": "Lesser occipital nerve (C2): skin branch of the cervical plexus that appears at Erb point (middle of the posterior border of SCM), under the platysma. Not drawn in this model – SCM and platysma are highlighted.",
+"f": "Sensory: scalp behind the ear. Runs up along the posterior border of SCM.",
+"k": "Occipital neuralgia."
+},
+"N. auricularis magnus": {
+"to": [
+"^Musculus sternocleidomastoideus",
+"^Platysma|^Musculus platysma"
+],
+"m": "near",
+"a": "Great auricular nerve (C2–C3): skin branch of the cervical plexus that appears at Erb point (middle of the posterior border of SCM), under the platysma. Not drawn in this model – SCM and platysma are highlighted.",
+"f": "Sensory: skin over the parotid, angle of the mandible, ear lobe. Runs up OVER the SCM.",
+"k": "Injured in parotid surgery (numb ear lobe); used as a nerve graft."
+},
+"N. transversus colli": {
+"to": [
+"^Musculus sternocleidomastoideus",
+"^Platysma|^Musculus platysma"
+],
+"m": "near",
+"a": "Transverse cervical nerve (C2–C3): skin branch of the cervical plexus that appears at Erb point (middle of the posterior border of SCM), under the platysma. Not drawn in this model – SCM and platysma are highlighted.",
+"f": "Sensory: skin of the front of the neck. Runs horizontally across the SCM."
+},
+"Nn. supraclaviculares": {
+"to": [
+"^Musculus sternocleidomastoideus",
+"^Platysma|^Musculus platysma"
+],
+"m": "near",
+"a": "Supraclavicular nerves (C3–C4): skin branch of the cervical plexus that appears at Erb point (middle of the posterior border of SCM), under the platysma. Not drawn in this model – SCM and platysma are highlighted.",
+"f": "Sensory: skin over the clavicle, shoulder and upper chest to the 2nd rib.",
+"k": "Referred shoulder-tip pain from the diaphragm (same segments as the phrenic nerve)."
+},
+"Punctum nervosum": {
+"to": [
+"^Musculus sternocleidomastoideus"
+],
+"m": "on",
+"a": "Erb point: the middle of the posterior border of the SCM where the skin nerves of the cervical plexus come out together.",
+"f": "Landmark for the cervical plexus block and for the accessory nerve (which crosses ~1 cm above)."
+},
+"Ganglion cervicale superius": {
+"to": [
+"^Truncus sympathicus"
+],
+"m": "on",
+"a": "Superior cervical ganglion of the cervical sympathetic trunk – C2–C3, largest, behind the ICA. The ganglia are not drawn separately; the sympathetic trunk is highlighted.",
+"f": "Sympathetic supply of the head: pupil dilator, Müller muscle, sweat glands of the face, cranial vessels (internal carotid plexus).",
+"k": "Lesion → Horner syndrome (ptosis, miosis, anhidrosis)."
+},
+"Ganglion cervicale medium": {
+"to": [
+"^Truncus sympathicus"
+],
+"m": "on",
+"a": "Middle cervical ganglion of the cervical sympathetic trunk – C6, near the inferior thyroid artery. The ganglia are not drawn separately; the sympathetic trunk is highlighted.",
+"f": "Sympathetic fibres to the heart, thyroid, oesophagus."
+},
+"Ganglion cervicothoracicum": {
+"to": [
+"^Truncus sympathicus"
+],
+"m": "on",
+"a": "Stellate ganglion of the cervical sympathetic trunk – in front of the neck of the 1st rib (inferior cervical + 1st thoracic ganglion). The ganglia are not drawn separately; the sympathetic trunk is highlighted.",
+"f": "Sympathetic supply of the upper limb, heart (cardiac nerves), head (fibres pass up).",
+"k": "Stellate ganglion block (CRPS of the arm); Pancoast tumour → Horner syndrome."
+},
+"Plexus brachialis": {
+"to": [
+"plexus brachialis",
+"^Nervus suprascapularis",
+"^Nervus dorsalis scapulae",
+"^Nervus thoracicus longus"
+],
+"m": "parts",
+"a": "Brachial plexus: ventral rami C5–T1 → trunks (between anterior and middle scalene) → divisions (behind the clavicle) → cords (around the axillary artery) → terminal nerves.",
+"f": "Motor and sensory supply of the whole upper limb and shoulder girdle.",
+"k": "Erb palsy (upper trunk), Klumpke palsy (lower trunk); interscalene / supraclavicular / axillary blocks."
+},
+"Isthmus glandulae thyroideae": {
+"to": [
+"^Glandula thyroidea"
+],
+"m": "on",
+"a": "Bridge between the two thyroid lobes in front of tracheal rings 2–4.",
+"k": "Divided or retracted in a tracheostomy."
+},
+"Lobus pyramidalis": {
+"to": [
+"^Glandula thyroidea"
+],
+"m": "on",
+"a": "Inconstant lobe going up from the isthmus (remnant of the thyroglossal duct).",
+"k": "Thyroglossal duct cyst on the same path."
+},
+"Glandulae parathyroideae": {
+"to": [
+"parathyreoidea"
+],
+"m": "parts",
+"a": "Four small glands (superior and inferior pair) behind the thyroid lobes.",
+"f": "Parathyroid hormone: raises blood calcium.",
+"k": "Removed or devascularised in thyroidectomy → hypocalcaemia, tetany (Chvostek, Trousseau)."
+},
+"Larynx": {
+"to": [
+"^Cartilago thyroidea",
+"^Cartilago cricoidea",
+"^Cartilago arytenoidea",
+"^Epiglottis",
+"cricothyroid",
+"^Ligamentum cricothyroideum"
+],
+"m": "parts",
+"a": "Larynx (C3–C6): framework of thyroid, cricoid, arytenoid cartilages and epiglottis with ligaments and intrinsic muscles.",
+"f": "Protects the airway, phonation, coughing.",
+"k": "Cricothyrotomy through the median cricothyroid ligament in a \"can’t intubate, can’t ventilate\" emergency."
+},
+"Membrana thyrohyoidea": {
+"to": [
+"^Cartilago thyroidea",
+"^Os hyoideum",
+"^Ligamentum thyrohyoideum"
+],
+"m": "near",
+"a": "Membrane between the hyoid bone and the upper border of the thyroid cartilage; thickened in the midline and laterally (thyrohyoid ligaments).",
+"f": "Pierced by the internal laryngeal nerve and superior laryngeal vessels."
+},
+"Vagina carotica": {
+"to": [
+"^Arteria carotis communis",
+"^Vena jugularis interna",
+"^Nervus vagus"
+],
+"m": "parts",
+"a": "Carotid sheath: fascial tube from the skull base to the arch containing the common/internal carotid artery (medial), internal jugular vein (lateral) and vagus nerve (behind, between them).",
+"f": "Encloses the main vessels and nerve of the neck; the ansa cervicalis lies on it, the sympathetic trunk behind it."
+},
+"Trigonum caroticum": {
+"to": [
+"^Musculus sternocleidomastoideus",
+"^Venter posterior musculi digastrici",
+"^Musculus omohyoideus|omohyoidei",
+"^Arteria carotis communis",
+"^Arteria carotis externa"
+],
+"m": "on",
+"a": "A space/triangle – it has no own object; its borders and contents are highlighted. Borders: SCM, posterior belly of digastric, superior belly of omohyoid. Contains the carotid bifurcation, IJV, vagus, XII, ansa cervicalis."
+},
+"Trigonum submandibulare": {
+"to": [
+"^Venter anterior musculi digastrici",
+"^Venter posterior musculi digastrici",
+"^Glandula submandibularis"
+],
+"m": "on",
+"a": "A space/triangle – it has no own object; its borders and contents are highlighted. Borders: mandible, both bellies of digastric. Contains the submandibular gland, facial artery and vein, hypoglossal nerve, lymph nodes."
+},
+"Trigonum submentale": {
+"to": [
+"^Venter anterior musculi digastrici",
+"^Musculus mylohyoideus",
+"^Os hyoideum"
+],
+"m": "on",
+"a": "A space/triangle – it has no own object; its borders and contents are highlighted. Unpaired: both anterior bellies of digastric and the hyoid; floor = mylohyoid. Contains submental nodes."
+},
+"Trigonum musculare": {
+"to": [
+"^Musculus sternocleidomastoideus",
+"^Musculus omohyoideus|omohyoidei",
+"^Musculus sternohyoideus",
+"^Musculus sternothyroideus"
+],
+"m": "on",
+"a": "A space/triangle – it has no own object; its borders and contents are highlighted. Borders: midline, SCM, superior belly of omohyoid. Contains the infrahyoid muscles, thyroid, trachea."
+},
+"Regio cervicalis lateralis": {
+"to": [
+"^Musculus sternocleidomastoideus",
+"musculi trapezii",
+"^Nervus accessorius"
+],
+"m": "on",
+"a": "A space/triangle – it has no own object; its borders and contents are highlighted. Posterior triangle: SCM, trapezius, clavicle. Contains the accessory nerve, cervical plexus skin nerves, brachial plexus trunks, subclavian artery (3rd part)."
+},
+"Hiatus scalenorum": {
+"to": [
+"^Musculus scalenus anterior",
+"^Musculus scalenus medius",
+"^Arteria subclavia",
+"plexus brachialis"
+],
+"m": "on",
+"a": "A space/triangle – it has no own object; its borders and contents are highlighted. Gap between anterior and middle scalene above the 1st rib: subclavian artery and brachial plexus pass through (the subclavian vein passes IN FRONT of the anterior scalene).",
+"k": "Thoracic outlet syndrome"
+},
+"Fascia thoracolumbalis": {
+"to": [
+"^Musculus latissimus dorsi",
+"^Musculus iliocostalis lumborum",
+"^Musculus longissimus thoracis",
+"^Musculus quadratus lumborum"
+],
+"m": "near",
+"a": "Fascia that wraps the erector spinae (posterior, middle and anterior layers); origin of latissimus dorsi, internal oblique and transversus abdominis.",
+"f": "Stabilises the lumbar spine, transfers forces between trunk and limbs."
+},
+"Trigonum lumbale": {
+"to": [
+"^Musculus latissimus dorsi",
+"^Musculus obliquus externus abdominis"
+],
+"m": "on",
+"a": "Lumbar (Petit) triangle: latissimus dorsi, external oblique, iliac crest; floor internal oblique.",
+"k": "Site of a rare lumbar hernia."
+},
+"Trigonum auscultationis": {
+"to": [
+"musculi trapezii",
+"^Musculus latissimus dorsi",
+"^Musculus rhomboideus major"
+],
+"m": "on",
+"a": "Triangle of auscultation: trapezius, latissimus dorsi, medial border of the scapula / rhomboid major – thin muscle cover.",
+"k": "Best place to hear the lungs from the back (arms folded forward)."
+},
+"M. erector spinae": {
+"to": [
+"^Musculus iliocostalis",
+"^Musculus longissimus",
+"^Musculus spinalis"
+],
+"m": "parts",
+"a": "Erector spinae = three columns: iliocostalis (lateral), longissimus (middle), spinalis (medial) – \"I Love Spine\".",
+"f": "Extends and laterally flexes the vertebral column, keeps the body upright.",
+"k": "Dorsal rami of spinal nerves. Muscle spasm in low back pain."
+},
+"M. semispinalis capitis": {
+"to": [
+"^Musculus semispinalis cervicis",
+"^Musculus splenius capitis",
+"^Musculus longissimus capitis"
+],
+"m": "near",
+"a": "From the transverse processes of C7–T6 to the occipital bone between the nuchal lines; under the splenius capitis. Not drawn separately in this model – the neighbouring deep neck muscles are highlighted.",
+"f": "Extends the head and turns it slightly to the opposite side.",
+"k": "Pierced by the greater occipital nerve – occipital neuralgia."
+},
+"Trigonum suboccipitale": {
+"to": [
+"^Musculus rectus capitis posterior major",
+"^Musculus obliquus capitis superior",
+"^Musculus obliquus capitis inferior"
+],
+"m": "on",
+"a": "Suboccipital triangle: rectus capitis posterior major, obliquus capitis superior and inferior; floor = posterior arch of atlas. Contains the vertebral artery and the suboccipital nerve; the greater occipital nerve hooks around its lower border."
+},
+"N. suboccipitalis": {
+"to": [
+"^Musculus rectus capitis posterior major",
+"^Musculus obliquus capitis inferior"
+],
+"m": "near",
+"a": "Dorsal ramus of C1; appears in the suboccipital triangle between vertebral artery and posterior arch of the atlas.",
+"f": "Motor only: the suboccipital muscles and semispinalis capitis."
+},
+"N. occipitalis major": {
+"to": [
+"^Musculus obliquus capitis inferior",
+"^Arteria occipitalis$",
+"^Musculus semispinalis cervicis"
+],
+"m": "near",
+"a": "Dorsal ramus of C2: hooks around the lower border of obliquus capitis inferior, pierces semispinalis capitis and trapezius and reaches the scalp with the occipital artery.",
+"f": "Sensory: back of the scalp up to the vertex.",
+"k": "Occipital neuralgia; greater occipital nerve block for headache."
+},
+"N. occipitalis tertius": {
+"to": [
+"^Musculus semispinalis cervicis",
+"musculi trapezii"
+],
+"m": "near",
+"a": "Dorsal ramus of C3, medial to the greater occipital nerve.",
+"f": "Sensory: lower occipital skin; supplies the C2/3 facet joint.",
+"k": "Third occipital nerve block for cervicogenic headache."
+},
+"A. dorsalis scapulae": {
+"to": [
+"^Nervus dorsalis scapulae",
+"^Musculus rhomboideus major",
+"^Musculus levator scapulae"
+],
+"m": "near",
+"a": "From the subclavian artery (or the deep branch of the transverse cervical artery); runs with the dorsal scapular nerve along the medial border of the scapula under levator scapulae and the rhomboids.",
+"f": "Supplies levator scapulae, rhomboids; part of the scapular anastomosis."
+},
+"R. superficialis arteriae transversae colli": {
+"to": [
+"^Arteria transversa cervicis",
+"musculi trapezii"
+],
+"m": "on",
+"a": "Superficial branch of the transverse cervical artery running on the deep surface of the trapezius with the accessory nerve.",
+"f": "Supplies the trapezius."
+},
+"Rr. dorsales nervorum spinalium": {
+"to": [
+"^Musculus iliocostalis",
+"^Musculus longissimus",
+"^Musculus spinalis",
+"^Musculi multifidi|^Musculus multifidus"
+],
+"m": "near",
+"a": "Dorsal rami of the spinal nerves: run backwards and divide into medial and lateral branches.",
+"f": "Supply the deep (autochthonous) back muscles and the skin of the back.",
+"k": "Medial branch block / radiofrequency for facet joint pain."
+},
+"Centrum tendineum": {
+"to": [
+"^Diaphragma$"
+],
+"m": "on",
+"a": "Central tendon: clover-shaped tendon in the middle of the diaphragm, fused with the pericardium; pierced by the IVC (T8). Part of the diaphragm – the diaphragm is highlighted."
+},
+"Crus dextrum diaphragmatis": {
+"to": [
+"^Diaphragma$"
+],
+"m": "on",
+"a": "Right crus: from the bodies L1–L3; its fibres form the oesophageal hiatus. Part of the diaphragm – the diaphragm is highlighted."
+},
+"Crus sinistrum diaphragmatis": {
+"to": [
+"^Diaphragma$"
+],
+"m": "on",
+"a": "Left crus: from L1–L2; joined to the right crus by the median arcuate ligament over the aorta. Part of the diaphragm – the diaphragm is highlighted."
+},
+"Hiatus aorticus": {
+"to": [
+"^Diaphragma$"
+],
+"m": "on",
+"a": "Aortic hiatus (T12): behind the median arcuate ligament – aorta, thoracic duct, (azygos vein). Part of the diaphragm – the diaphragm is highlighted."
+},
+"Hiatus oesophageus": {
+"to": [
+"^Diaphragma$"
+],
+"m": "on",
+"a": "Oesophageal hiatus (T10): in the right crus – oesophagus and vagal trunks. Part of the diaphragm – the diaphragm is highlighted.",
+"k": "Hiatus hernia (sliding, para-oesophageal)."
+},
+"Foramen venae cavae": {
+"to": [
+"^Diaphragma$"
+],
+"m": "on",
+"a": "Caval opening (T8): in the central tendon – IVC and branches of the right phrenic nerve. Part of the diaphragm – the diaphragm is highlighted.",
+"k": "\"I 8 10 Eggs At 12\": IVC T8, oesophagus T10, aorta T12."
+},
+"Lig. arteriosum": {
+"to": [
+"^Arcus aortae",
+"^Truncus pulmonalis|^Arteria pulmonalis sinistra",
+"^Nervus laryngeus recurrens"
+],
+"m": "near",
+"a": "Fibrous remnant of the fetal ductus arteriosus between the beginning of the left pulmonary artery and the underside of the aortic arch.",
+"f": "In the fetus the ductus shunts blood from the pulmonary trunk to the aorta.",
+"k": "The LEFT recurrent laryngeal nerve hooks around the arch just behind it; patent ductus arteriosus → machinery murmur."
+},
+"Vv. pulmonales": {
+"to": [
+"^Vena pulmonalis"
+],
+"m": "parts",
+"a": "Pulmonary veins: usually four (right/left, superior/inferior) – bring oxygenated blood from the lungs to the left atrium.",
+"f": "Return oxygenated blood to the left heart.",
+"k": "Atrial fibrillation often starts around their openings – catheter ablation (pulmonary vein isolation)."
+},
+"Ductus thoracicus": {
+"to": [
+"^Aorta thoracica|^Pars thoracica aortae",
+"^Vena azygos",
+"^Oesophagus"
+],
+"m": "near",
+"a": "Largest lymph vessel: starts at the cisterna chyli (L1/L2), passes the aortic hiatus, runs up between aorta and azygos vein behind the oesophagus and opens into the LEFT venous angle. Not drawn in this model – its neighbours are highlighted.",
+"f": "Drains lymph of the whole body below the diaphragm and the left upper body.",
+"k": "Injury → chylothorax (milky pleural effusion)."
+},
+"V. thoracica interna": {
+"to": [
+"^Arteria thoracica interna"
+],
+"m": "near",
+"a": "Accompanying vein(s) of the internal thoracic artery behind the costal cartilages; drain into the brachiocephalic vein.",
+"f": "Drains the anterior thoracic wall and the breast."
+},
+"V. intercostalis posterior": {
+"to": [
+"^Vena azygos",
+"^Vena hemiazygos"
+],
+"m": "near",
+"a": "Veins in the costal groove (above artery and nerve – VAN); drain into the azygos / hemiazygos system.",
+"f": "Drain the intercostal spaces and the back."
+},
+"A. pericardiacophrenica": {
+"to": [
+"^Nervus phrenicus",
+"^Arteria thoracica interna"
+],
+"m": "near",
+"a": "Branch of the internal thoracic artery that runs with the phrenic nerve between pericardium and pleura.",
+"f": "Supplies pericardium, pleura and diaphragm."
+},
+"Auricula dextra": {
+"to": [
+"^Atrium dextrum"
+],
+"m": "on",
+"a": "Right auricle: ear-shaped pouch of the right atrium overlapping the root of the aorta; lined with pectinate muscles."
+},
+"Auricula sinistra": {
+"to": [
+"^Atrium sinistrum"
+],
+"m": "on",
+"a": "Left auricle: narrow pouch of the left atrium next to the pulmonary trunk.",
+"k": "Left atrial appendage: where thrombi form in atrial fibrillation (stroke) – can be closed with an occluder."
+},
+"Apex cordis": {
+"to": [
+"^Ventriculus sinister"
+],
+"m": "on",
+"a": "Apex of the heart, formed by the left ventricle; lies behind the 5th left intercostal space in the midclavicular line.",
+"k": "Apex beat palpable there; displaced in left ventricular enlargement."
+},
+"Sulcus coronarius": {
+"to": [
+"^Arteria coronaria dextra",
+"^Ramus circumflexus|circumflexus",
+"^Sinus coronarius"
+],
+"m": "on",
+"a": "Coronary (atrioventricular) groove around the heart between atria and ventricles; contains the RCA, circumflex artery and coronary sinus."
+},
+"Sulcus interventricularis anterior": {
+"to": [
+"^Ramus interventricularis anterior|interventricularis anterior",
+"^Vena cardiaca magna"
+],
+"m": "on",
+"a": "Anterior interventricular groove: marks the septum on the front; contains the LAD and the great cardiac vein."
+},
+"R. interventricularis posterior": {
+"to": [
+"^Arteria coronaria dextra",
+"^Vena cardiaca media"
+],
+"m": "near",
+"a": "Posterior descending artery (PDA): runs in the posterior interventricular groove with the middle cardiac vein; usually from the RCA (right dominance).",
+"f": "Supplies the back of both ventricles and the posterior third of the septum.",
+"k": "Inferior myocardial infarction."
+},
+"R. marginalis dexter": {
+"to": [
+"^Arteria coronaria dextra"
+],
+"m": "near",
+"a": "Branch of the RCA along the inferior (acute) border of the right ventricle.",
+"f": "Supplies the right ventricle."
+},
+"V. cardiaca parva": {
+"to": [
+"^Arteria coronaria dextra",
+"^Sinus coronarius"
+],
+"m": "near",
+"a": "Small cardiac vein in the right coronary groove with the right marginal artery; into the coronary sinus.",
+"f": "Drains the right atrium and ventricle."
+},
+"Pericardium fibrosum": {
+"to": [
+"^Atrium dextrum",
+"^Ventriculus dexter",
+"^Ventriculus sinister",
+"^Diaphragma$"
+],
+"m": "near",
+"a": "Tough outer sac around the heart, fused with the central tendon of the diaphragm and the adventitia of the great vessels.",
+"f": "Holds the heart in place, prevents overfilling.",
+"k": "Cardiac tamponade – the fibrous sac cannot stretch quickly."
+},
+"Valva atrioventricularis dextra": {
+"to": [
+"valvae atrioventricularis dextrae"
+],
+"m": "parts",
+"a": "Tricuspid valve: anterior, posterior (inferior) and septal cusps between right atrium and right ventricle.",
+"f": "Prevents backflow into the right atrium in systole.",
+"k": "Heard at the lower left sternal border; endocarditis in IV drug users."
+},
+"Valva atrioventricularis sinistra": {
+"to": [
+"valvae atrioventricularis sinistrae"
+],
+"m": "parts",
+"a": "Mitral (bicuspid) valve: anterior and posterior cusps between left atrium and left ventricle.",
+"f": "Prevents backflow into the left atrium in systole.",
+"k": "Mitral stenosis (rheumatic) / regurgitation; heard at the apex."
+},
+"Valva aortae": {
+"to": [
+"valvae aortae"
+],
+"m": "parts",
+"a": "Aortic valve: three semilunar cusps (right, left, posterior) at the root of the aorta; coronary arteries arise from the right and left aortic sinuses.",
+"f": "Prevents backflow into the left ventricle in diastole.",
+"k": "Aortic stenosis (elderly, bicuspid valve); heard 2nd right intercostal space."
+},
+"Valva trunci pulmonalis": {
+"to": [
+"valvae trunci pulmonalis"
+],
+"m": "parts",
+"a": "Pulmonary valve: three semilunar cusps at the beginning of the pulmonary trunk.",
+"f": "Prevents backflow into the right ventricle.",
+"k": "Heard 2nd left intercostal space."
+},
+"Chordae tendineae": {
+"to": [
+"^Musculus papillaris",
+"valvae atrioventricularis"
+],
+"m": "near",
+"a": "Tendinous cords from the papillary muscles to the edges of the AV cusps.",
+"f": "Stop the AV cusps from turning inside out into the atria in systole.",
+"k": "Rupture (infarction, endocarditis) → acute mitral regurgitation."
+},
+"Trabeculae carneae": {
+"to": [
+"^Ventriculus dexter",
+"^Ventriculus sinister"
+],
+"m": "on",
+"a": "Muscular ridges on the inner wall of the ventricles.",
+"f": "Reduce suction, help the contraction."
+},
+"Trabecula septomarginalis": {
+"to": [
+"^Ventriculus dexter",
+"^Musculus papillaris anterior ventriculi dextri"
+],
+"m": "on",
+"a": "Moderator band: muscular bridge in the right ventricle from the septum to the anterior papillary muscle.",
+"f": "Carries the right bundle branch to the anterior papillary muscle."
+},
+"Mm. pectinati": {
+"to": [
+"^Atrium dextrum",
+"^Atrium sinistrum"
+],
+"m": "on",
+"a": "Comb-like muscle ridges in the right atrium (in front of the crista terminalis) and in both auricles."
+},
+"Crista terminalis": {
+"to": [
+"^Atrium dextrum"
+],
+"m": "on",
+"a": "Ridge in the right atrium between the smooth (sinus venarum) and the rough (pectinate) part; corresponds to the sulcus terminalis outside.",
+"f": "The sinus node lies at its upper end near the SVC."
+},
+"Fossa ovalis": {
+"to": [
+"^Atrium dextrum"
+],
+"m": "on",
+"a": "Oval depression on the septal wall of the right atrium – remnant of the fetal foramen ovale.",
+"f": "In the fetus blood passes from the right to the left atrium here.",
+"k": "Patent foramen ovale (~25 %): paradoxical embolism; atrial septal defect."
+},
+"Septum interventriculare": {
+"to": [
+"^Ventriculus dexter",
+"^Ventriculus sinister",
+"^Musculus papillaris septalis"
+],
+"m": "near",
+"a": "Wall between the ventricles: thick muscular part and a small membranous part near the aortic valve.",
+"f": "Contains the bundle of His and its branches.",
+"k": "Ventricular septal defect (most common congenital heart defect)."
+},
+"Ostium sinus coronarii": {
+"to": [
+"^Sinus coronarius",
+"^Atrium dextrum"
+],
+"m": "on",
+"a": "Opening of the coronary sinus into the right atrium between the IVC opening and the tricuspid valve (Thebesian valve)."
+},
+"Fissura obliqua": {
+"to": [
+"^Lobus inferior pulmonis"
+],
+"m": "on",
+"a": "Oblique fissure: in both lungs, from about T3 behind to the 6th costal cartilage in front – separates the lower lobe."
+},
+"Fissura horizontalis": {
+"to": [
+"^Lobus medius pulmonis dextri",
+"^Lobus superior pulmonis dextri"
+],
+"m": "on",
+"a": "Horizontal fissure: right lung only, along the 4th rib/costal cartilage – separates upper and middle lobe."
+},
+"Hilum pulmonis": {
+"to": [
+"^Bronchus principalis",
+"^Arteria pulmonalis",
+"^Vena pulmonalis"
+],
+"m": "on",
+"a": "Hilum of the lung: where the root enters (main bronchus, pulmonary artery, pulmonary veins, bronchial vessels, nerves, lymph nodes).",
+"k": "Right: bronchus above the artery (eparterial); left: artery above the bronchus."
+},
+"Lingula pulmonis sinistri": {
+"to": [
+"^Bronchus lingularis",
+"lingularis"
+],
+"m": "on",
+"a": "Lingula: tongue-shaped lower part of the left upper lobe (segments 4 and 5) – the \"middle lobe\" of the left lung.",
+"k": "Lingular pneumonia → left heart border becomes blurred on X-ray."
+},
+"Incisura cardiaca pulmonis sinistri": {
+"to": [
+"^Lobus superior pulmonis sinistri"
+],
+"m": "on",
+"a": "Cardiac notch: indentation of the anterior border of the left upper lobe for the heart.",
+"k": "Pericardiocentesis is done where the pericardium is not covered by lung."
+},
+"Bifurcatio tracheae": {
+"to": [
+"^Trachea$",
+"^Bronchus principalis"
+],
+"m": "on",
+"a": "Division of the trachea into the two main bronchi at T4/T5 (sternal angle).",
+"k": "Widened carina on bronchoscopy → enlarged subcarinal lymph nodes or left atrium."
+},
+"Carina tracheae": {
+"to": [
+"^Trachea$"
+],
+"m": "on",
+"a": "Ridge inside the tracheal bifurcation.",
+"k": "Most sensitive spot for the cough reflex."
+},
+"Pleura parietalis": {
+"to": [
+"^Pleura$"
+],
+"m": "on",
+"a": "Parietal pleura (costal, diaphragmatic, mediastinal, cervical part) lines the thoracic cavity.",
+"f": "Pain-sensitive (intercostal and phrenic nerves).",
+"k": "Pleuritis → sharp pain on breathing; chest drain in the \"safe triangle\"."
+},
+"Pleura visceralis": {
+"to": [
+"^Pleura$",
+"^Lobus"
+],
+"m": "on",
+"a": "Visceral pleura covers the lung surface and dips into the fissures.",
+"f": "Not pain-sensitive (autonomic)."
+},
+"Recessus costodiaphragmaticus": {
+"to": [
+"^Pleura$",
+"^Diaphragma$"
+],
+"m": "on",
+"a": "Lowest part of the pleural cavity between costal and diaphragmatic pleura – not filled by lung in quiet breathing.",
+"k": "Fluid collects here first (blunted costophrenic angle on X-ray); thoracocentesis."
+},
+"N. splanchnicus major": {
+"to": [
+"^Truncus sympathicus",
+"^Truncus coeliacus"
+],
+"m": "near",
+"a": "Greater splanchnic nerve: preganglionic fibres from T5–T9 ganglia; pierces the crus to the coeliac ganglion.",
+"f": "Sympathetic to the foregut organs and the adrenal medulla.",
+"k": "Coeliac plexus block for pancreatic cancer pain."
+},
+"N. splanchnicus minor": {
+"to": [
+"^Truncus sympathicus"
+],
+"m": "near",
+"a": "Lesser splanchnic nerve: from T10–T11 to the aorticorenal ganglion.",
+"f": "Sympathetic to midgut and kidneys."
+},
+"N. intercostalis": {
+"to": [
+"^Nervi intercostales"
+],
+"m": "self",
+"a": "Intercostal nerves: ventral rami T1–T11 in the costal groove below vein and artery (VAN), between internal and innermost intercostal muscles.",
+"f": "Motor: intercostal and anterior abdominal muscles (T7–T11). Sensory: chest and abdominal wall in bands (dermatomes).",
+"k": "Intercostal block; herpes zoster follows one nerve; insert chest drains just ABOVE the rib."
+},
+"Plexus oesophageus": {
+"to": [
+"^Oesophagus",
+"^Nervus vagus"
+],
+"m": "near",
+"a": "Oesophageal plexus formed by both vagi on the oesophagus below the lung roots (left anterior, right posterior – LARP); re-forms into the vagal trunks.",
+"f": "Parasympathetic to the oesophagus."
+},
+"Plexus cardiacus": {
+"to": [
+"^Arcus aortae",
+"^Truncus pulmonalis"
+],
+"m": "near",
+"a": "Cardiac plexus below the aortic arch and in front of the tracheal bifurcation: sympathetic cardiac nerves + vagal cardiac branches.",
+"f": "Controls heart rate and force.",
+"k": "Heart pain goes with the sympathetic fibres to T1–T4 (arm, jaw)."
+},
+"Vagina musculi recti abdominis": {
+"to": [
+"^Musculus rectus abdominis",
+"^Linea alba"
+],
+"m": "on",
+"a": "Rectus sheath: formed by the aponeuroses of the three flat muscles; contains the rectus, pyramidalis, epigastric vessels and T7–T12 nerves.",
+"k": "Below the arcuate line all aponeuroses pass in front – only transversalis fascia behind."
+},
+"Intersectiones tendineae": {
+"to": [
+"^Musculus rectus abdominis"
+],
+"m": "on",
+"a": "Tendinous intersections: 3–4 transverse bands fused with the anterior rectus sheath (\"six-pack\")."
+},
+"Linea arcuata": {
+"to": [
+"^Musculus rectus abdominis"
+],
+"m": "on",
+"a": "Arcuate line: lower edge of the posterior rectus sheath, ~ midway between umbilicus and pubis; the inferior epigastric vessels enter the sheath here.",
+"k": "Spigelian hernia near it."
+},
+"Canalis inguinalis": {
+"to": [
+"^Ligamentum inguinale",
+"^Musculus obliquus externus abdominis",
+"^Musculus obliquus internus abdominis"
+],
+"m": "near",
+"a": "Inguinal canal (~4 cm) above the medial half of the inguinal ligament from the deep to the superficial ring. Contents: spermatic cord / round ligament of the uterus, ilioinguinal nerve.",
+"k": "Indirect hernia (through the deep ring, lateral to the inferior epigastric vessels) vs direct (Hesselbach triangle)."
+},
+"Anulus inguinalis superficialis": {
+"to": [
+"^Ligamentum inguinale",
+"^Musculus obliquus externus abdominis"
+],
+"m": "near",
+"a": "Superficial ring: opening in the external oblique aponeurosis above the pubic tubercle."
+},
+"Anulus inguinalis profundus": {
+"to": [
+"^Arteria epigastrica inferior",
+"^Ligamentum inguinale"
+],
+"m": "near",
+"a": "Deep ring: opening in the transversalis fascia above the middle of the inguinal ligament, LATERAL to the inferior epigastric vessels.",
+"k": "Indirect inguinal hernias enter here."
+},
+"Funiculus spermaticus": {
+"to": [
+"^Ductus deferens",
+"^Arteria testicularis",
+"^Vena testicularis"
+],
+"m": "parts",
+"a": "Spermatic cord: ductus deferens, testicular artery, pampiniform plexus, artery of the ductus, cremasteric artery, genital branch of the genitofemoral nerve, lymphatics – covered by three fascias.",
+"k": "Varicocele (pampiniform plexus), testicular torsion, hernia sac alongside."
+},
+"M. cremaster": {
+"to": [
+"^Ductus deferens",
+"^Musculus obliquus internus abdominis"
+],
+"m": "near",
+"a": "Cremaster: loops of the internal oblique (and transversus) around the spermatic cord.",
+"f": "Raises the testis (temperature regulation).",
+"k": "Cremasteric reflex (L1–L2, genitofemoral nerve) – absent in testicular torsion."
+},
+"A. gastrica dextra": {
+"to": [
+"^Arteria hepatica propria",
+"^Gaster$"
+],
+"m": "near",
+"a": "Right gastric artery: from the proper (or common) hepatic artery; runs along the lesser curvature to anastomose with the left gastric. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supplies the pyloric part of the lesser curvature."
+},
+"A. gastroomentalis dextra": {
+"to": [
+"^Arteria gastroduodenalis",
+"^Gaster$"
+],
+"m": "near",
+"a": "Right gastro-omental (gastroepiploic) artery: from the gastroduodenal artery; along the greater curvature in the greater omentum. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supplies the greater curvature and the greater omentum.",
+"k": "Used as a coronary bypass graft."
+},
+"A. gastroomentalis sinistra": {
+"to": [
+"^Arteria splenica",
+"^Gaster$"
+],
+"m": "near",
+"a": "Left gastro-omental artery: from the splenic artery near the hilum; along the greater curvature. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supplies the greater curvature and omentum."
+},
+"Aa. gastricae breves": {
+"to": [
+"^Arteria splenica",
+"^Gaster$"
+],
+"m": "near",
+"a": "Short gastric arteries: 4–5 branches of the splenic artery in the gastrosplenic ligament. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supply the fundus.",
+"k": "Bleeding source after splenectomy; fundal varices with splenic vein thrombosis."
+},
+"A. cystica": {
+"to": [
+"^Arteria hepatica propria",
+"^Vesica biliaris"
+],
+"m": "near",
+"a": "Cystic artery: usually from the right hepatic artery inside Calot triangle (cystic duct, common hepatic duct, liver). Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supplies the gallbladder and cystic duct.",
+"k": "Must be identified and clipped in cholecystectomy – variable origin."
+},
+"A. hepatica dextra": {
+"to": [
+"^Arteria hepatica propria",
+"^Hepar$"
+],
+"m": "near",
+"a": "Right hepatic artery: terminal branch of the proper hepatic artery, usually passes behind the common hepatic duct. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supplies the right liver and (via the cystic artery) the gallbladder.",
+"k": "Replaced right hepatic artery from the SMA in ~15 %."
+},
+"A. hepatica sinistra": {
+"to": [
+"^Arteria hepatica propria",
+"^Hepar$"
+],
+"m": "near",
+"a": "Left hepatic artery: terminal branch of the proper hepatic artery to the left liver. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supplies the left liver and caudate lobe.",
+"k": "Replaced left hepatic artery from the left gastric artery."
+},
+"A. pancreaticoduodenalis superior": {
+"to": [
+"^Arteria gastroduodenalis",
+"^Duodenum",
+"^Pancreas$"
+],
+"m": "near",
+"a": "Superior pancreaticoduodenal arteries (anterior and posterior): from the gastroduodenal artery; arcades around the head of the pancreas. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supply the head of the pancreas and duodenum; anastomose with the inferior pancreaticoduodenal artery (coeliac ↔ SMA)."
+},
+"Aa. jejunales": {
+"to": [
+"^Arteria mesenterica superior",
+"^Jejunum"
+],
+"m": "near",
+"a": "Jejunal arteries: from the left side of the SMA in the mesentery; few arcades, long vasa recta. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supply the jejunum."
+},
+"Aa. ileales": {
+"to": [
+"^Arteria mesenterica superior",
+"^Ramus ilealis arteriae ileocolicae",
+"^Jejunum"
+],
+"m": "near",
+"a": "Ileal arteries: from the left side of the SMA; many arcades, short vasa recta. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supply the ileum."
+},
+"A. rectalis superior": {
+"to": [
+"^Arteria anorectalis superior"
+],
+"m": "self",
+"a": "Superior rectal artery (in this model named A. anorectalis superior): continuation of the IMA into the pelvis behind the rectum.",
+"f": "Supplies the rectum and upper anal canal.",
+"k": "Portocaval anastomosis via the superior rectal vein."
+},
+"A. suprarenalis media": {
+"to": [
+"^Glandula suprarenalis",
+"^Aorta abdominalis|^Pars abdominalis aortae"
+],
+"m": "near",
+"a": "Middle suprarenal artery: directly from the abdominal aorta at L1. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supplies the adrenal gland (with the superior and inferior suprarenal arteries)."
+},
+"A. circumflexa ilium profunda": {
+"to": [
+"^Arteria iliaca externa",
+"^Musculus iliacus"
+],
+"m": "near",
+"a": "Deep circumflex iliac artery: from the external iliac artery, runs along the inner side of the iliac crest. Not drawn separately in this model – its parent vessel and target organ are highlighted.",
+"f": "Supplies iliacus and the lower abdominal muscles.",
+"k": "Pedicle of the iliac crest bone flap."
+},
+"V. suprarenalis": {
+"to": [
+"^Glandula suprarenalis",
+"^Vena renalis sinistra",
+"^Vena cava inferior"
+],
+"m": "near",
+"a": "Suprarenal vein: one per gland – right into the IVC (very short), left into the left renal vein.",
+"f": "Drains the adrenal gland.",
+"k": "Right one can tear in adrenalectomy."
+},
+"V. gastrica sinistra": {
+"to": [
+"^Arteria gastrica sinistra",
+"^Vena portae hepatis"
+],
+"m": "near",
+"a": "Left gastric (coronary) vein: along the lesser curvature into the portal vein.",
+"f": "Drains the lesser curvature and the lower oesophagus.",
+"k": "Portocaval anastomosis with oesophageal veins → oesophageal varices in portal hypertension."
+},
+"Vv. paraumbilicales": {
+"to": [
+"^Vena portae hepatis",
+"^Hepar$"
+],
+"m": "near",
+"a": "Paraumbilical veins in the round ligament of the liver, from the umbilicus to the portal vein.",
+"f": "Connect the anterior abdominal wall veins with the portal vein.",
+"k": "Caput medusae in portal hypertension."
+},
+"Plexus lumbalis": {
+"to": [
+"^Nervus femoralis",
+"^Nervus obturatorius",
+"^Nervus genitofemoralis",
+"^Nervus ilioinguinalis",
+"^Nervus iliohypogastricus",
+"^Musculus psoas major"
+],
+"m": "parts",
+"a": "Lumbar plexus: ventral rami T12–L4 inside the psoas major → iliohypogastric, ilioinguinal, genitofemoral, lateral femoral cutaneous, obturator, femoral nerve.",
+"f": "Lower abdominal wall, groin, anterior and medial thigh.",
+"k": "\"I, I Get Lunch On Fridays\"."
+},
+"N. subcostalis": {
+"to": [
+"^Arteria subcostalis",
+"^Musculus quadratus lumborum"
+],
+"m": "near",
+"a": "Subcostal nerve (T12): runs below the 12th rib with the subcostal vessels, in front of the quadratus lumborum.",
+"f": "Motor: lower abdominal muscles; sensory: skin above the iliac crest and hip."
+},
+"Truncus lumbosacralis": {
+"to": [
+"^Musculus psoas major",
+"^Nervus obturatorius",
+"^Nervus ischiadicus"
+],
+"m": "near",
+"a": "Lumbosacral trunk: L4 (part) + L5 – descends over the ala of the sacrum into the pelvis to join the sacral plexus.",
+"f": "Links the lumbar and sacral plexus.",
+"k": "Compressed by the fetal head in labour → foot drop."
+},
+"Plexus coeliacus": {
+"to": [
+"^Truncus coeliacus",
+"^Truncus sympathicus"
+],
+"m": "near",
+"a": "Coeliac (solar) plexus around the coeliac trunk: coeliac ganglia + greater/lesser splanchnic nerves + vagal fibres.",
+"f": "Autonomic supply of the foregut organs.",
+"k": "Coeliac plexus block for pancreatic cancer pain; \"solar plexus\" punch."
+},
+"Ganglion coeliacum": {
+"to": [
+"^Truncus coeliacus"
+],
+"m": "near",
+"a": "Coeliac ganglia: paired prevertebral sympathetic ganglia on either side of the coeliac trunk.",
+"f": "Postganglionic sympathetic neurons for stomach, liver, pancreas, spleen."
+},
+"Truncus vagalis anterior": {
+"to": [
+"^Gaster$",
+"^Oesophagus",
+"^Nervus vagus"
+],
+"m": "near",
+"a": "Anterior vagal trunk (mainly LEFT vagus) on the front of the abdominal oesophagus and stomach.",
+"f": "Parasympathetic: anterior stomach, liver, pylorus.",
+"k": "Vagotomy (old ulcer surgery)."
+},
+"Truncus vagalis posterior": {
+"to": [
+"^Gaster$",
+"^Oesophagus",
+"^Nervus vagus"
+],
+"m": "near",
+"a": "Posterior vagal trunk (mainly RIGHT vagus) behind the oesophagus; gives coeliac branches.",
+"f": "Parasympathetic: posterior stomach and, via the coeliac plexus, the gut to the left colic flexure."
+},
+"M. psoas minor": {
+"to": [
+"^Musculus psoas major"
+],
+"m": "near",
+"a": "Inconstant thin muscle (~50 %) on the front of the psoas major from T12–L1 to the iliopubic eminence.",
+"f": "Weak flexion of the lumbar spine."
+},
+"M. iliopsoas": {
+"to": [
+"^Musculus psoas major",
+"^Musculus iliacus"
+],
+"m": "parts",
+"a": "Iliopsoas = psoas major + iliacus; common tendon to the lesser trochanter.",
+"f": "Strongest hip flexor.",
+"k": "Psoas sign in appendicitis; psoas abscess tracks to the groin."
+},
+"Lig. arcuatum medianum": {
+"to": [
+"^Diaphragma$",
+"^Aorta abdominalis|^Pars abdominalis aortae"
+],
+"m": "near",
+"a": "Median arcuate ligament: fibrous arch joining both crura over the aorta at T12.",
+"f": "Origin of the lumbar part of the diaphragm.",
+"k": "Median arcuate ligament syndrome: compresses the coeliac trunk."
+},
+"Lig. arcuatum mediale": {
+"to": [
+"^Diaphragma$",
+"^Musculus psoas major"
+],
+"m": "near",
+"a": "Medial arcuate ligament: thickened psoas fascia from the L1 body to the L1 transverse process.",
+"f": "Origin of the lumbar part of the diaphragm."
+},
+"Lig. arcuatum laterale": {
+"to": [
+"^Diaphragma$",
+"^Musculus quadratus lumborum"
+],
+"m": "near",
+"a": "Lateral arcuate ligament: thickened quadratus lumborum fascia from the L1 transverse process to the 12th rib.",
+"f": "Origin of the lumbar part of the diaphragm."
+},
+"Cardia": {
+"to": [
+"^Gaster$"
+],
+"m": "on",
+"a": "Cardia: where the oesophagus enters the stomach (T11), left of the midline. Part of the stomach – the stomach is highlighted.",
+"k": "Cardia carcinoma; Barrett at the junction."
+},
+"Fundus gastricus": {
+"to": [
+"^Gaster$"
+],
+"m": "on",
+"a": "Fundus: dome above the cardia under the left diaphragm – gas bubble on X-ray. Part of the stomach – the stomach is highlighted.",
+"k": "Fundic varices; fundoplication for reflux."
+},
+"Corpus gastricum": {
+"to": [
+"^Gaster$"
+],
+"m": "on",
+"a": "Body: the large middle part of the stomach – parietal cells (acid, intrinsic factor). Part of the stomach – the stomach is highlighted.",
+"k": "Autoimmune gastritis → B12 deficiency."
+},
+"Pars pylorica": {
+"to": [
+"^Gaster$"
+],
+"m": "on",
+"a": "Pyloric part: antrum and pyloric canal – G cells (gastrin). Part of the stomach – the stomach is highlighted.",
+"k": "Most gastric ulcers on the lesser curvature near the antrum."
+},
+"Pylorus": {
+"to": [
+"^Gaster$"
+],
+"m": "on",
+"a": "Pylorus: sphincter between stomach and duodenum at L1 (transpyloric plane). Part of the stomach – the stomach is highlighted.",
+"k": "Hypertrophic pyloric stenosis in infants – projectile vomiting."
+},
+"Curvatura major": {
+"to": [
+"^Gaster$"
+],
+"m": "on",
+"a": "Greater curvature: left/lower border, gives attachment to the greater omentum; gastro-omental vessels. Part of the stomach – the stomach is highlighted."
+},
+"Curvatura minor": {
+"to": [
+"^Gaster$"
+],
+"m": "on",
+"a": "Lesser curvature: right/upper border, attachment of the lesser omentum; left and right gastric vessels. Part of the stomach – the stomach is highlighted."
+},
+"Flexura duodenojejunalis": {
+"to": [
+"^Duodenum",
+"^Jejunum"
+],
+"m": "on",
+"a": "Duodenojejunal flexure (L2, left): held by the suspensory muscle of the duodenum (ligament of Treitz).",
+"k": "Landmark: upper vs lower GI bleeding."
+},
+"Ileum": {
+"to": [
+"^Jejunum$"
+],
+"m": "near",
+"a": "Ileum: last 3/5 of the mesenteric small intestine, lower right; ends at the ileocaecal valve. In this model jejunum and ileum are one object (labelled Jejunum).",
+"f": "Absorbs vitamin B12 and bile salts (terminal ileum); Peyer patches.",
+"k": "Crohn disease; Meckel diverticulum."
+},
+"Caecum": {
+"to": [
+"^Colon ascendens",
+"^Arteria ileocolica",
+"^Arteria appendicularis"
+],
+"m": "near",
+"a": "Caecum: blind sac of the large intestine in the right iliac fossa below the ileocaecal valve; the appendix arises from it. Not drawn separately – the ascending colon and ileocolic vessels are highlighted.",
+"f": "Start of the large intestine.",
+"k": "Caecal volvulus; appendicitis next to it."
+},
+"Flexura coli dextra": {
+"to": [
+"^Colon ascendens",
+"^Colon transversum"
+],
+"m": "on",
+"a": "Right colic (hepatic) flexure under the right lobe of the liver."
+},
+"Flexura coli sinistra": {
+"to": [
+"^Colon transversum",
+"^Colon descendens"
+],
+"m": "on",
+"a": "Left colic (splenic) flexure under the spleen – higher than the right one; fixed by the phrenicocolic ligament.",
+"k": "Watershed area (Griffiths point) – ischaemic colitis."
+},
+"Appendices omentales": {
+"to": [
+"^Colon"
+],
+"m": "on",
+"a": "Epiploic appendages: small fat tags on the taeniae of the colon.",
+"k": "Epiploic appendagitis mimics diverticulitis."
+},
+"Lobus dexter hepatis": {
+"to": [
+"^Hepar$",
+"^Hepar$"
+],
+"m": "on",
+"a": "Right lobe: largest lobe, right of the falciform ligament (anatomical) – functionally segments V–VIII. Shown on the liver."
+},
+"Lobus sinister hepatis": {
+"to": [
+"^Hepar$",
+"^Hepar$"
+],
+"m": "on",
+"a": "Left lobe: left of the falciform ligament – segments II–III. Shown on the liver."
+},
+"Lobus quadratus": {
+"to": [
+"segment of liver \\(IV\\)|Segmentum mediale sinistrum|\\[IV\\]",
+"^Hepar$"
+],
+"m": "on",
+"a": "Quadrate lobe: between gallbladder and round ligament on the underside – part of segment IV. Shown on the liver."
+},
+"Porta hepatis": {
+"to": [
+"^Hepar$",
+"^Hepar$"
+],
+"m": "on",
+"a": "Porta hepatis: transverse fissure on the underside – portal vein, hepatic artery, hepatic ducts, nerves, lymph vessels. Shown on the liver.",
+"k": "Pringle manoeuvre clamps the hepatoduodenal ligament in front of it."
+},
+"Lig. falciforme": {
+"to": [
+"^Hepar$",
+"^Hepar$"
+],
+"m": "on",
+"a": "Falciform ligament: sickle-shaped peritoneal fold from the liver to the anterior abdominal wall; free edge = round ligament. Shown on the liver."
+},
+"Lig. teres hepatis": {
+"to": [
+"^Hepar$",
+"^Hepar$"
+],
+"m": "on",
+"a": "Round ligament of the liver: obliterated umbilical vein in the free edge of the falciform ligament. Shown on the liver.",
+"k": "Paraumbilical veins run in it – caput medusae; can be re-opened for access to the portal vein."
+},
+"Ductus cysticus": {
+"to": [
+"^Vesica biliaris",
+"^Ductus choledochus"
+],
+"m": "near",
+"a": "Cystic duct (~4 cm) from the neck of the gallbladder; spiral folds (Heister valve); joins the common hepatic duct to form the bile duct.",
+"f": "Carries bile into and out of the gallbladder.",
+"k": "Stone in the cystic duct → biliary colic / cholecystitis (no jaundice)."
+},
+"Ductus hepaticus communis": {
+"to": [
+"^Ductus choledochus",
+"^Hepar$"
+],
+"m": "near",
+"a": "Common hepatic duct: right + left hepatic duct at the porta hepatis; joins the cystic duct.",
+"f": "Carries bile from the liver.",
+"k": "Border of Calot triangle."
+},
+"Caput pancreatis": {
+"to": [
+"^Pancreas$"
+],
+"m": "on",
+"a": "Head of the pancreas in the C of the duodenum, with the uncinate process behind the SMV; the bile duct runs through it.",
+"k": "Cancer of the head → painless jaundice (Courvoisier sign)."
+},
+"Cauda pancreatis": {
+"to": [
+"^Pancreas$",
+"^Splen$"
+],
+"m": "on",
+"a": "Tail of the pancreas reaching the splenic hilum in the splenorenal ligament.",
+"k": "Injured in splenectomy → pancreatic fistula."
+},
+"Hilum renale": {
+"to": [
+"^Ren$|^Kidney",
+"^Arteria renalis",
+"^Vena renalis",
+"^Pelvis renalis"
+],
+"m": "on",
+"a": "Renal hilum at L1: from front to back Vein – Artery – Pelvis (VAP)."
+},
+"Capsula adiposa renis": {
+"to": [
+"^Ren$|^Kidney"
+],
+"m": "near",
+"a": "Perirenal fat inside the renal fascia.",
+"f": "Cushions and holds the kidney.",
+"k": "Weight loss → nephroptosis."
+},
+"Fascia renalis": {
+"to": [
+"^Ren$|^Kidney",
+"^Glandula suprarenalis"
+],
+"m": "near",
+"a": "Renal (Gerota) fascia: encloses kidney, adrenal gland and perirenal fat; open downwards.",
+"k": "Perirenal haematoma/abscess stays inside it."
+},
+"Lig. hepatoduodenale": {
+"to": [
+"^Hepar$",
+"^Duodenum",
+"^Vena portae hepatis",
+"^Arteria hepatica propria",
+"^Ductus choledochus"
+],
+"m": "on",
+"a": "Hepatoduodenal ligament: free right edge of the lesser omentum – portal triad (bile duct right in front, hepatic artery left in front, portal vein behind).",
+"k": "Pringle manoeuvre; epiploic foramen behind it."
+},
+"Lig. hepatogastricum": {
+"to": [
+"^Hepar$",
+"^Gaster$"
+],
+"m": "on",
+"a": "Hepatogastric ligament: thin part of the lesser omentum between lesser curvature and liver; left and right gastric vessels along its gastric edge."
+},
+"Lig. gastrocolicum": {
+"to": [
+"^Gaster$",
+"^Colon transversum"
+],
+"m": "on",
+"a": "Gastrocolic ligament: part of the greater omentum between greater curvature and transverse colon.",
+"k": "Opened to reach the lesser sac and pancreas."
+},
+"Lig. gastrosplenicum": {
+"to": [
+"^Gaster$",
+"^Splen$"
+],
+"m": "on",
+"a": "Gastrosplenic ligament: from the greater curvature to the splenic hilum; contains the short gastric and left gastro-omental vessels."
+},
+"Mesenterium": {
+"to": [
+"^Jejunum",
+"^Arteria mesenterica superior",
+"^Vena mesenterica superior"
+],
+"m": "on",
+"a": "Mesentery of the small intestine: root (~15 cm) from the duodenojejunal flexure (L2 left) to the right sacroiliac joint; contains SMA/SMV branches, nerves, lymph nodes.",
+"k": "Volvulus around the mesenteric root (malrotation)."
+},
+"Mesocolon transversum": {
+"to": [
+"^Colon transversum",
+"^Arteria colica media",
+"^Mesocolon$"
+],
+"m": "on",
+"a": "Transverse mesocolon: attaches the transverse colon to the posterior wall over the pancreas; contains the middle colic vessels.",
+"k": "Divides supracolic and infracolic compartments."
+},
+"Mesocolon sigmoideum": {
+"to": [
+"^Colon sigmoideum",
+"^Arteriae sigmoideae",
+"^Mesocolon$"
+],
+"m": "on",
+"a": "Sigmoid mesocolon: inverted V-shaped root; contains the sigmoid and superior rectal vessels; the left ureter lies behind its apex.",
+"k": "Long mesocolon → sigmoid volvulus."
+},
+"Bursa omentalis": {
+"to": [
+"^Gaster$",
+"^Pancreas$",
+"^Omentum minus"
+],
+"m": "on",
+"a": "Lesser sac: space behind the stomach and lesser omentum, in front of the pancreas; opens through the epiploic foramen.",
+"k": "Pancreatic pseudocyst collects here."
+},
+"Foramen omentale": {
+"to": [
+"^Ligamentum hepatoduodenale|^Omentum minus",
+"^Vena cava inferior",
+"^Duodenum"
+],
+"m": "on",
+"a": "Epiploic foramen (Winslow): opening behind the hepatoduodenal ligament, in front of the IVC, into the lesser sac.",
+"k": "Pringle manoeuvre: finger in the foramen, thumb on the ligament."
+},
+"A. umbilicalis": {
+"to": [
+"^Arteria iliaca interna",
+"^Vesica urinaria"
+],
+"m": "near",
+"a": "Umbilical artery: first branch of the anterior division of the internal iliac; patent part gives the superior vesical arteries, the rest becomes the medial umbilical ligament.",
+"f": "Fetus: carries blood to the placenta.",
+"k": "Single umbilical artery in the newborn → check for kidney anomalies."
+},
+"A. vesicalis superior": {
+"to": [
+"^Arteria iliaca interna",
+"^Vesica urinaria"
+],
+"m": "near",
+"a": "Superior vesical arteries from the patent part of the umbilical artery.",
+"f": "Supply the upper bladder and distal ureter."
+},
+"A. vesicalis inferior": {
+"to": [
+"^Arteria iliaca interna",
+"^Vesica urinaria",
+"^Prostata"
+],
+"m": "near",
+"a": "Inferior vesical artery (male) from the anterior division of the internal iliac.",
+"f": "Supplies bladder base, prostate, seminal glands."
+},
+"A. uterina": {
+"to": [
+"^Arteria iliaca interna",
+"^Ureter"
+],
+"m": "near",
+"a": "Uterine artery: from the anterior division of the internal iliac; in the base of the broad ligament crosses OVER the ureter 2 cm lateral to the cervix (\"water under the bridge\"). The female organs are not in this (male) model.",
+"f": "Supplies uterus, tube, ovary (anastomosis), vagina.",
+"k": "Ureter injury when the uterine artery is clamped in hysterectomy."
+},
+"A. ductus deferentis": {
+"to": [
+"^Ductus deferens",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Artery of the ductus deferens: from the superior/inferior vesical artery, runs with the ductus.",
+"f": "Supplies the ductus deferens; anastomoses with the testicular artery."
+},
+"A. rectalis media": {
+"to": [
+"^Arteria iliaca interna",
+"^Arteria pudendalis interna"
+],
+"m": "near",
+"a": "Middle rectal artery: from the anterior division of the internal iliac.",
+"f": "Supplies the muscular wall of the lower rectum (and prostate/vagina)."
+},
+"Aa. sacrales laterales": {
+"to": [
+"^Arteria iliaca interna",
+"^Os sacrum"
+],
+"m": "near",
+"a": "Lateral sacral arteries: posterior division of the internal iliac; enter the anterior sacral foramina.",
+"f": "Supply the sacral canal, sacral nerves, back muscles."
+},
+"Plexus venosus vesicalis": {
+"to": [
+"^Vesica urinaria",
+"^Vena iliaca interna"
+],
+"m": "near",
+"a": "Vesical venous plexus around the bladder base and prostate, draining into the internal iliac veins.",
+"k": "Connects with the vertebral venous plexus (Batson)."
+},
+"Plexus sacralis": {
+"to": [
+"^Nervus ischiadicus",
+"^Nervus pudendalis",
+"^Nervus gluteus",
+"^Musculus piriformis"
+],
+"m": "parts",
+"a": "Sacral plexus (L4–S4) on the piriformis: superior and inferior gluteal, sciatic, posterior femoral cutaneous, pudendal nerve and small nerves to the hip rotators.",
+"f": "Gluteal region, back of thigh, leg and foot, perineum."
+},
+"Nn. splanchnici pelvici": {
+"to": [
+"^Truncus sympathicus",
+"^Vesica urinaria"
+],
+"m": "near",
+"a": "Pelvic splanchnic nerves (nervi erigentes): parasympathetic S2–S4 into the inferior hypogastric plexus.",
+"f": "Bladder contraction, erection, gut from the left colic flexure to the rectum.",
+"k": "Injured in rectal surgery → urinary retention, erectile dysfunction."
+},
+"Plexus hypogastricus inferior": {
+"to": [
+"^Vesica urinaria",
+"^Prostata",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Inferior hypogastric (pelvic) plexus on the side wall of rectum and bladder: sympathetic (hypogastric nerves) + parasympathetic (pelvic splanchnic).",
+"f": "Autonomic supply of the pelvic organs."
+},
+"Uterus": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Uterus: between bladder and rectum, normally anteverted and anteflexed. The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation."
+},
+"Ovarium": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Ovary in the ovarian fossa on the lateral pelvic wall (obturator nerve behind it). The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation."
+},
+"Tuba uterina": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Uterine tube in the upper edge of the broad ligament: infundibulum, ampulla, isthmus, uterine part. The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation.",
+"k": "Ectopic pregnancy (ampulla)."
+},
+"Lig. latum uteri": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Broad ligament: peritoneal fold from the uterus to the pelvic side wall (mesometrium, mesosalpinx, mesovarium). The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation."
+},
+"Lig. teres uteri": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Round ligament of the uterus: through the inguinal canal to the labium majus. The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation.",
+"k": "Pain from stretching in pregnancy."
+},
+"Lig. ovarii proprium": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Ovarian ligament: from the ovary to the uterine angle. The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation."
+},
+"Lig. suspensorium ovarii": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Suspensory ligament of the ovary: from the ovary to the pelvic wall, carries the ovarian vessels. The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation.",
+"k": "Ovarian vessels are ligated here in oophorectomy – ureter nearby."
+},
+"Excavatio rectouterina": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Rectouterine pouch (Douglas): deepest point of the female peritoneal cavity. The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation.",
+"k": "Fluid, blood and pus collect here (culdocentesis)."
+},
+"Excavatio vesicouterina": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Vesicouterine pouch between bladder and uterus. The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation."
+},
+"Vagina": {
+"to": [
+"^Vesica urinaria",
+"^Arteria iliaca interna"
+],
+"m": "near",
+"a": "Vagina: from the cervix to the vestibule, between bladder/urethra and rectum. The 3D model is a male body – the female organs are not in it; bladder and internal iliac artery are highlighted for orientation."
+},
+"Rectum": {
+"to": [
+"^Colon sigmoideum",
+"^Arteria anorectalis superior",
+"^Vesica urinaria",
+"^Prostata"
+],
+"m": "near",
+"a": "Rectum: from S3 to the anal canal; no taeniae, no mesentery. Not in this model – sigmoid colon, superior rectal artery and the organs in front are highlighted.",
+"f": "Stores faeces before defecation.",
+"k": "Digital rectal examination: prostate in front; rectal cancer."
+},
+"Excavatio rectovesicalis": {
+"to": [
+"^Vesica urinaria",
+"^Glandula vesiculosa"
+],
+"m": "near",
+"a": "Rectovesical pouch: deepest point of the male peritoneal cavity between rectum and bladder.",
+"k": "Abscesses and fluid collect here."
+},
+"M. levator ani": {
+"to": [
+"^Musculus iliococcygeus",
+"^Musculus pubococcygeus",
+"^Arcus tendineus levatoris ani"
+],
+"m": "parts",
+"a": "Levator ani: pubococcygeus (with puborectalis) and iliococcygeus, from the pubis and the tendinous arch to the coccyx and anococcygeal body.",
+"f": "Main part of the pelvic floor; supports the pelvic organs, continence (puborectalis sling).",
+"k": "Torn in childbirth → prolapse, incontinence."
+},
+"Canalis pudendalis": {
+"to": [
+"^Nervus pudendalis",
+"^Arteria pudendalis interna"
+],
+"m": "near",
+"a": "Pudendal (Alcock) canal in the obturator fascia on the lateral wall of the ischioanal fossa: pudendal nerve, internal pudendal vessels.",
+"k": "Pudendal neuralgia (cyclists)."
+},
+"Fossa ischioanalis": {
+"to": [
+"^Musculus iliococcygeus",
+"^Musculus pubococcygeus",
+"^Nervus pudendalis"
+],
+"m": "near",
+"a": "Ischioanal fossa: fat-filled space beside the anal canal below the levator ani.",
+"k": "Ischioanal abscess."
+},
+"Fasciculus lateralis": {
+"to": [
+"^Divisio anterior trunci superioris",
+"^Divisio anterior trunci medii",
+"^Nervus musculocutaneus"
+],
+"m": "near",
+"a": "Lateral cord (C5–C7): anterior divisions of the upper and middle trunk, lateral to the axillary artery → lateral pectoral, musculocutaneous, lateral root of the median nerve. Not drawn in this model."
+},
+"Fasciculus medialis": {
+"to": [
+"^Divisio anterior trunci inferioris",
+"^Nervus ulnaris"
+],
+"m": "near",
+"a": "Medial cord (C8–T1): anterior division of the lower trunk, medial to the axillary artery → medial pectoral, medial cutaneous nerves, ulnar nerve, medial root of the median nerve. Not drawn in this model."
+},
+"Sinus transversus pericardii": {
+"to": [
+"^Aorta ascendens|^Pars ascendens aortae",
+"^Truncus pulmonalis",
+"^Vena cava superior"
+],
+"m": "near",
+"a": "Transverse pericardial sinus: passage inside the pericardium BEHIND the ascending aorta and pulmonary trunk and IN FRONT of the SVC and the atria.",
+"k": "Cardiac surgery: a clamp or ligature is passed through it to clamp the aorta and pulmonary trunk."
+},
+"A. transversa colli": {
+"to": [
+"^Arteria transversa cervicis"
+],
+"m": "self",
+"a": "Transverse cervical artery (in the model: A. transversa cervicis): branch of the thyrocervical trunk across the posterior triangle.",
+"f": "Supplies the trapezius and (deep branch) the rhomboids."
+},
+"A. vertebralis (pars atlantica)": {
+"to": [
+"^Arteria vertebralis"
+],
+"m": "on",
+"a": "Atlantic part of the vertebral artery: lies in the groove on the posterior arch of the atlas inside the suboccipital triangle before it enters the skull through the foramen magnum.",
+"f": "Supplies the brainstem, cerebellum and occipital lobes (via the basilar artery).",
+"k": "Vertebral artery dissection after neck manipulation."
+},
+"N. laryngeus recurrens sinister": {
+"to": [
+"^Nervus laryngeus recurrens"
+],
+"m": "self",
+"a": "Left recurrent laryngeal nerve: hooks under the aortic arch behind the ligamentum arteriosum and climbs in the tracheo-oesophageal groove.",
+"f": "Motor: all intrinsic laryngeal muscles except cricothyroid. Sensory: larynx below the vocal folds.",
+"k": "Hoarseness from a left hilar tumour, aortic aneurysm or giant left atrium (Ortner)."
+},
+"Truncus sympathicus (pars lumbalis)": {
+"to": [
+"^Truncus sympathicus"
+],
+"m": "on",
+"a": "Lumbar part of the sympathetic trunk: 4–5 ganglia on the lumbar vertebral bodies along the medial border of the psoas (right one behind the IVC).",
+"f": "Sympathetic supply of the lower limb vessels and (lumbar splanchnic nerves) the pelvic organs.",
+"k": "Lumbar sympathectomy / block for vascular pain."
+},
+"Taenia coli": {
+"to": [
+"^Taenia"
+],
+"m": "parts",
+"a": "Taeniae coli: three longitudinal muscle bands (libera, omentalis, mesocolica) that meet at the base of the appendix.",
+"f": "Shorten the colon → haustra.",
+"k": "Follow the taeniae down to the caecum to find the appendix."
+},
+"Mm. papillares": {
+"to": [
+"^Musculus papillaris"
+],
+"m": "parts",
+"a": "Papillary muscles: right ventricle anterior, posterior, septal; left ventricle anterior and posterior – connected by chordae tendineae to the AV cusps.",
+"f": "Contract in systole so the AV valves cannot evert.",
+"k": "Rupture after infarction → acute regurgitation."
+},
+"R. interventricularis anterior": {
+"to": [
+"interventricularis anterior arteriae coronariae"
+],
+"m": "self",
+"a": "LAD: branch of the left coronary artery in the anterior interventricular groove down to the apex.",
+"f": "Supplies the front of both ventricles and the anterior 2/3 of the septum.",
+"k": "\"Widow maker\" – occlusion → large anterior infarction."
+},
+"R. circumflexus": {
+"to": [
+"^Ramus circumflexus arteriae coronariae"
+],
+"m": "self",
+"a": "Circumflex branch of the left coronary artery in the left coronary groove around to the back of the heart.",
+"f": "Supplies the left atrium and lateral/posterior left ventricle.",
+"k": "Lateral infarction."
+},
+"A. pudenda interna": {
+"to": [
+"^Arteria pudendalis interna"
+],
+"m": "self",
+"a": "Internal pudendal artery (model: A. pudendalis interna): leaves the pelvis through the greater and re-enters through the lesser sciatic foramen into Alcock canal.",
+"f": "Supplies perineum, external genitalia, anal canal."
+},
+"N. pudendus": {
+"to": [
+"^Nervus pudendalis"
+],
+"m": "self",
+"a": "Pudendal nerve (S2–S4; model: N. pudendalis): around the ischial spine into Alcock canal.",
+"f": "Motor: external anal and urethral sphincters, perineal muscles. Sensory: perineum and genitalia.",
+"k": "Pudendal block at the ischial spine; \"S2, 3, 4 keeps the faeces off the floor\"."
+},
+"N. cutaneus femoris lateralis": {
+"to": [
+"^Nervus cutaneus lateralis femoris"
+],
+"m": "self",
+"a": "Lateral femoral cutaneous nerve (L2–L3): across the iliacus, under the inguinal ligament near the ASIS.",
+"f": "Sensory: lateral thigh.",
+"k": "Meralgia paraesthetica."
+},
+"Aa. sigmoideae": {
+"to": [
+"^Arteriae sigmoideae"
+],
+"m": "self",
+"a": "Sigmoid arteries: 2–4 branches of the IMA in the sigmoid mesocolon.",
+"f": "Supply the sigmoid colon."
+},
+"Aa. lumbales": {
+"to": [
+"^Arteriae lumbales"
+],
+"m": "self",
+"a": "Lumbar arteries: four pairs from the back of the abdominal aorta.",
+"f": "Supply the posterior abdominal wall, back muscles, spinal cord."
+},
+"Vv. lumbales": {
+"to": [
+"^Venae lumbales"
+],
+"m": "self",
+"a": "Lumbar veins into the IVC, linked by the ascending lumbar veins.",
+"f": "Drain the back and posterior abdominal wall."
+},
+"@Arteria angularis": {
+"a": "End of the facial artery at the medial angle of the eye; anastomoses with the dorsal nasal artery (ophthalmic).",
+"f": "Supplies the side of the nose and medial eyelids.",
+"k": "External–internal carotid anastomosis."
+},
+"@Arteria labialis superior": {
+"a": "Branch of the facial artery in the upper lip; joins the opposite one to a ring.",
+"f": "Supplies the upper lip and nasal septum (septal branch).",
+"k": "Pulse felt in the lip; bleeding in lip wounds from both sides."
+},
+"@Arteria labialis inferior": {
+"a": "Branch of the facial artery in the lower lip.",
+"f": "Supplies the lower lip."
+},
+"@Arteria transversa faciei": {
+"a": "Branch of the superficial temporal artery running forward across the masseter above the parotid duct.",
+"f": "Supplies parotid, masseter and skin of the face."
+},
+"@Arteria maxillaris": {
+"a": "Larger terminal branch of the external carotid; behind the neck of the mandible into the infratemporal and pterygopalatine fossa (three parts).",
+"f": "Supplies dura (middle meningeal), teeth, chewing muscles, nose, palate.",
+"k": "Epistaxis from its sphenopalatine branch (posterior nosebleed)."
+},
+"@Arteria meningea media": {
+"a": "Branch of the maxillary artery; enters the skull through the foramen spinosum and runs on the inner surface of the parietal/temporal bone (pterion).",
+"f": "Supplies the dura and skull bones.",
+"k": "Pterion fracture → EPIDURAL haematoma (lucid interval)."
+},
+"@Arteria supraorbitalis": {
+"a": "Branch of the ophthalmic artery leaving the orbit through the supraorbital notch with the nerve.",
+"f": "Supplies forehead and scalp."
+},
+"@Arteria infraorbitalis": {
+"a": "Branch of the maxillary artery through the infraorbital canal and foramen with the nerve.",
+"f": "Supplies lower eyelid, cheek, upper lip, upper front teeth."
+},
+"@Vena angularis": {
+"a": "Beginning of the facial vein at the medial angle of the eye; connects with the superior ophthalmic vein.",
+"f": "Drains the medial eye region and nose.",
+"k": "Danger triangle: infection → cavernous sinus thrombosis."
+},
+"@Arteria pharyngea ascendens": {
+"a": "Smallest branch of the external carotid, from its medial side, up along the pharynx.",
+"f": "Supplies pharynx, soft palate, tonsil, dura of the posterior fossa."
+},
+"@Truncus thyrocervicalis": {
+"a": "Short trunk from the 1st part of the subclavian artery at the medial border of the anterior scalene: inferior thyroid, transverse cervical, suprascapular (± ascending cervical) arteries.",
+"f": "Supplies thyroid, neck, shoulder region.",
+"k": "Collateral route in subclavian steal."
+},
+"@Arteria thyroidea inferior": {
+"a": "Branch of the thyrocervical trunk: up along the anterior scalene, then loops medially BEHIND the carotid sheath to the back of the thyroid – crossed by the recurrent laryngeal nerve.",
+"f": "Supplies thyroid, parathyroids, larynx (inferior laryngeal artery), trachea, oesophagus.",
+"k": "Ligated away from the gland in thyroidectomy to protect the RLN."
+},
+"@Arteria transversa cervicis (colli)": {
+"a": "Branch of the thyrocervical trunk running laterally across the posterior triangle in front of the plexus.",
+"f": "Supplies trapezius (superficial branch) and rhomboids (deep branch / dorsal scapular)."
+},
+"@Truncus costocervicalis": {
+"a": "Branch of the 2nd part of the subclavian artery behind the anterior scalene: deep cervical artery + supreme intercostal artery.",
+"f": "Supplies deep neck muscles and the first two intercostal spaces."
+},
+"@Truncus brachiocephalicus": {
+"a": "First and largest branch of the aortic arch; behind the manubrium to the right sternoclavicular joint, divides into the right subclavian and right common carotid arteries.",
+"f": "Supplies the right arm and the right side of the head and neck.",
+"k": "Can be eroded by a low tracheostomy tube (fatal bleeding)."
+},
+"@Vena jugularis anterior": {
+"a": "Begins below the chin, runs down near the midline, connects with the other side (jugular venous arch) and drains into the external jugular or subclavian vein.",
+"f": "Drains the front of the neck.",
+"k": "Bleeding in tracheostomy."
+},
+"@Vena brachiocephalica sinistra": {
+"a": "Formed by the left IJV and subclavian vein; long, crosses obliquely behind the manubrium in front of the arch branches to join the right one → SVC.",
+"f": "Drains left head, neck, arm, thyroid (inferior thyroid veins).",
+"k": "Can lie above the manubrium in children (tracheostomy)."
+},
+"@Vena brachiocephalica dextra": {
+"a": "Formed by the right IJV and subclavian vein behind the right sternoclavicular joint; short and vertical.",
+"f": "Drains the right head, neck and arm.",
+"k": "Direct path for central lines from the right IJV."
+},
+"@Vena thyroidea superior": {
+"a": "Runs with the superior thyroid artery into the internal jugular (or facial) vein.",
+"f": "Drains the upper thyroid and larynx."
+},
+"@Arteria cervicalis profunda": {
+"a": "Branch of the costocervical trunk running up between semispinalis capitis and cervicis.",
+"f": "Supplies the deep neck muscles; anastomoses with the occipital artery."
+},
+"@Arteria thoracodorsalis": {
+"a": "Continuation of the subscapular artery with the thoracodorsal nerve on the latissimus dorsi.",
+"f": "Supplies latissimus dorsi and serratus anterior.",
+"k": "Pedicle of the latissimus dorsi flap."
+},
+"@Arteria pulmonalis dextra": {
+"a": "Right pulmonary artery: passes under the aortic arch behind the ascending aorta and SVC to the right lung root.",
+"f": "Carries deoxygenated blood to the right lung.",
+"k": "Pulmonary embolism."
+},
+"@Arteria pulmonalis sinistra": {
+"a": "Left pulmonary artery: shorter; connected to the arch by the ligamentum arteriosum; arches over the left main bronchus.",
+"f": "Carries deoxygenated blood to the left lung."
+},
+"@Vena hemiazygos": {
+"a": "Left lower posterior intercostal and lumbar veins; crosses behind the aorta at ~T8 into the azygos.",
+"f": "Drains the left lower thoracic wall."
+},
+"@Vena hemiazygos accessoria": {
+"a": "Left upper posterior intercostal veins (4–8); crosses at ~T7 into the azygos.",
+"f": "Drains the left upper thoracic wall."
+},
+"@Arteria intercostalis posterior prima": {
+"a": "Posterior intercostal arteries: first two from the supreme intercostal (costocervical trunk), the rest from the thoracic aorta; run in the costal groove (VAN).",
+"f": "Supply the intercostal muscles, skin, spinal cord (spinal branches).",
+"k": "Coarctation → enlarged intercostal collaterals → rib notching."
+},
+"@Arteria musculophrenica": {
+"a": "Lateral terminal branch of the internal thoracic artery along the costal margin.",
+"f": "Supplies lower intercostal spaces and the diaphragm."
+},
+"@Arteria epigastrica superior": {
+"a": "Medial terminal branch of the internal thoracic artery; enters the rectus sheath and anastomoses with the inferior epigastric.",
+"f": "Supplies the upper rectus abdominis.",
+"k": "Collateral in aortic coarctation."
+},
+"@Atrium dextrum": {
+"a": "Right atrium: receives SVC, IVC and coronary sinus; smooth sinus venarum + pectinate part; fossa ovalis on the septum; sinus node at the SVC.",
+"f": "Collects venous blood of the body and passes it to the right ventricle.",
+"k": "Forms the right heart border on X-ray."
+},
+"@Atrium sinistrum": {
+"a": "Left atrium: receives the four pulmonary veins; most posterior chamber, directly in front of the oesophagus.",
+"f": "Collects oxygenated blood and passes it through the mitral valve.",
+"k": "Enlarged in mitral stenosis → dysphagia, hoarseness (Ortner); seen on oesophageal echo."
+},
+"@Ventriculus dexter": {
+"a": "Right ventricle: forms most of the FRONT of the heart; trabeculae, moderator band, three papillary muscles, conus arteriosus.",
+"f": "Pumps blood into the pulmonary trunk (low pressure).",
+"k": "Most exposed in stab wounds to the front of the chest."
+},
+"@Ventriculus sinister": {
+"a": "Left ventricle: thick wall (~3× right), forms the apex and left border; two papillary muscles.",
+"f": "Pumps blood into the aorta (high pressure).",
+"k": "LAD infarction; left ventricular hypertrophy in hypertension."
+},
+"@Vena cardiaca magna": {
+"a": "Great cardiac vein: in the anterior interventricular groove with the LAD, then in the left coronary groove → coronary sinus.",
+"f": "Drains the area of the left coronary artery."
+},
+"@Vena cardiaca media (Vena interventricularis posterior)": {
+"a": "Middle cardiac vein in the posterior interventricular groove with the PDA → coronary sinus.",
+"f": "Drains the back of both ventricles."
+},
+"@Musculus papillaris anterior ventriculi dextri": {
+"a": "Papillary muscles: cone-shaped muscles in the ventricles (right: anterior, posterior, septal; left: anterior and posterior) attached by chordae to the AV cusps.",
+"f": "Contract in systole to keep the AV valves closed.",
+"k": "Rupture after infarction → acute regurgitation."
+},
+"@Arteria epigastrica inferior": {
+"a": "From the external iliac artery above the inguinal ligament; runs up medial to the deep ring and enters the rectus sheath at the arcuate line.",
+"f": "Supplies the lower rectus; anastomoses with the superior epigastric.",
+"k": "Landmark: indirect hernia lateral, direct hernia medial to it; injured by laparoscopic ports."
+},
+"@Vena epigastrica inferior": {
+"a": "Accompanies the inferior epigastric artery into the external iliac vein.",
+"f": "Drains the lower anterior abdominal wall.",
+"k": "Collateral in IVC obstruction."
+},
+"@Arteria epigastrica superficialis": {
+"a": "From the femoral artery below the inguinal ligament, up in the subcutaneous tissue.",
+"f": "Supplies lower abdominal skin.",
+"k": "Basis of the SIEA flap."
+},
+"@Arteria pancreaticoduodenalis inferior": {
+"a": "First branch of the SMA (anterior and posterior branches) to the head of the pancreas.",
+"f": "Supplies pancreas head and duodenum; anastomosis coeliac ↔ SMA."
+},
+"@Arteria ileocolica": {
+"a": "Last branch from the right side of the SMA to the ileocaecal region; gives the appendicular artery.",
+"f": "Supplies terminal ileum, caecum, appendix, start of the ascending colon.",
+"k": "Ligated in right hemicolectomy."
+},
+"@Arteria appendicularis": {
+"a": "From the ileocolic artery behind the terminal ileum, in the meso-appendix – an end artery.",
+"f": "Supplies the appendix.",
+"k": "Thrombosis in appendicitis → gangrene and perforation."
+},
+"@Arteria testicularis sinistra": {
+"a": "Testicular (gonadal) artery from the aorta at L2; long course down on the psoas, through the inguinal canal in the spermatic cord.",
+"f": "Supplies the testis (ovary in women).",
+"k": "Testicular cancer spreads to para-aortic nodes."
+},
+"@Arteria phrenica inferior": {
+"a": "First paired branches of the abdominal aorta (T12).",
+"f": "Supply the underside of the diaphragm and (superior suprarenal arteries) the adrenals."
+},
+"@Arteriae lumbales": {
+"a": "Four pairs from the back of the abdominal aorta, behind the psoas.",
+"f": "Supply the posterior abdominal wall, back muscles, spinal cord.",
+"k": "Type II endoleak after EVAR."
+},
+"@Arteria sacralis mediana": {
+"a": "Small unpaired artery from the back of the aortic bifurcation, down the sacrum.",
+"f": "Supplies sacrum and coccyx."
+},
+"@Vena renalis sinistra": {
+"a": "Left renal vein: long, crosses IN FRONT of the aorta just below the SMA; receives the left gonadal and left suprarenal veins.",
+"f": "Drains the left kidney, adrenal, gonad.",
+"k": "Nutcracker syndrome; left varicocele."
+},
+"@Vena renalis dextra": {
+"a": "Right renal vein: short, directly into the IVC.",
+"f": "Drains the right kidney."
+},
+"@Vena testicularis sinistra (→ V. renalis sinistra)": {
+"a": "Left testicular vein from the pampiniform plexus; enters the LEFT RENAL VEIN at a right angle.",
+"f": "Drains the testis.",
+"k": "Varicocele mostly on the left."
+},
+"@Vena iliaca communis": {
+"a": "Formed by the internal and external iliac veins at the sacroiliac joint; both join to form the IVC at L5.",
+"f": "Drains pelvis and lower limb.",
+"k": "May–Thurner: left one compressed by the right common iliac artery."
+},
+"@Venae lumbales": {
+"a": "Lumbar veins from the posterior abdominal wall into the IVC; connected by the ascending lumbar veins.",
+"f": "Drain the back and posterior abdominal wall."
+},
+"@Vena lumbalis ascendens sinistra": {
+"a": "Ascending lumbar vein: vertical link between lumbar veins, continues as the hemiazygos (left) / azygos (right).",
+"f": "Connects the IVC with the azygos system.",
+"k": "Collateral in IVC obstruction."
+},
+"@Taenia libera": {
+"a": "Taeniae coli: three longitudinal muscle bands of the colon (libera, omentalis, mesocolica) that meet at the base of the appendix.",
+"f": "Shorten the colon → haustra.",
+"k": "Follow the taeniae to find the appendix."
+},
+"@Mesoappendix": {
+"a": "Meso-appendix: triangular fold of the mesentery to the appendix; contains the appendicular artery.",
+"k": "Ligated in appendectomy."
+},
+"@Arteria pudendalis interna": {
+"a": "Internal pudendal artery: anterior division of the internal iliac; leaves through the greater, re-enters through the lesser sciatic foramen into Alcock canal.",
+"f": "Supplies perineum, external genitalia (erection), anal canal (inferior rectal artery)."
+},
+"@Arteria obturatoria": {
+"a": "Obturator artery: along the lateral pelvic wall through the obturator canal.",
+"f": "Supplies adductors, hip joint (artery of the head of the femur).",
+"k": "\"Corona mortis\": an abnormal obturator artery from the inferior epigastric can bleed in hernia repair."
+},
+"@Arteria glutea superior": {
+"a": "Largest branch of the internal iliac (posterior division); leaves ABOVE the piriformis.",
+"f": "Supplies gluteus medius, minimus, TFL.",
+"k": "Injured in pelvic fractures."
+},
+"@Arteria glutea inferior": {
+"a": "Anterior division of the internal iliac; leaves BELOW the piriformis with the sciatic nerve.",
+"f": "Supplies gluteus maximus, back of the thigh."
+},
+"@Arteria iliolumbalis": {
+"a": "Posterior division of the internal iliac, up behind the psoas.",
+"f": "Supplies iliacus, psoas, quadratus lumborum, cauda equina."
+},
+"@Vena iliaca interna": {
+"a": "Formed near the greater sciatic foramen by the pelvic veins and plexuses; joins the external iliac vein.",
+"f": "Drains pelvic organs, walls, gluteal region.",
+"k": "Pelvic venous plexuses connect with the vertebral plexus."
+},
+"@Arteria subscapularis": {
+"a": "Largest branch of the axillary artery (3rd part) along the lower border of subscapularis: circumflex scapular + thoracodorsal arteries.",
+"f": "Supplies subscapularis, latissimus, scapular muscles.",
+"k": "Scapular anastomosis."
+},
+"@Arteria thoracoacromialis": {
+"a": "Short trunk of the 2nd part of the axillary artery; pierces the clavipectoral fascia → pectoral, acromial, clavicular, deltoid branches.",
+"f": "Supplies pectoral muscles, deltoid, acromion.",
+"k": "Pedicle of the pectoralis major flap."
+},
+"@Arteria thoracica lateralis": {
+"a": "2nd part of the axillary artery, along the lower border of pectoralis minor.",
+"f": "Supplies serratus anterior, pectorals, lateral breast."
+},
+"@Arteria circumflexa humeri posterior": {
+"a": "3rd part of the axillary artery; through the quadrangular space with the axillary nerve around the surgical neck.",
+"f": "Supplies deltoid, teres minor, shoulder joint.",
+"k": "Injured with the axillary nerve in surgical neck fractures."
+}
+}
+}

@@ -9,7 +9,7 @@ const $ = (s) => root.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ---------- names & search ----------
-const ABBR = [[/\bmusculi\b/g, 'mm'], [/\bmusculus\b/g, 'm'], [/\bligamenta\b/g, 'ligg'], [/\bligamentum\b/g, 'lig'], [/\bnervus\b/g, 'n'], [/\barteria\b/g, 'a'], [/\bvena\b/g, 'v']];
+const ABBR = [[/\bmusculi\b/g, 'mm'], [/\bmusculus\b/g, 'm'], [/\bligamenta\b/g, 'ligg'], [/\bligamentum\b/g, 'lig'], [/\bnervi\b/g, 'nn'], [/\bnervus\b/g, 'n'], [/\barteriae\b/g, 'aa'], [/\barteria\b/g, 'a'], [/\bvenae\b/g, 'vv'], [/\bvena\b/g, 'v'], [/\brami\b/g, 'rr'], [/\bramus\b/g, 'r'], [/\bglandula\b/g, 'gl']];
 function norm(s) {
   let t = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   t = t.replace(/[–—-]/g, ' ').replace(/[^a-z0-9\s.]/g, ' ');
@@ -29,7 +29,7 @@ function lev(a, b, max = 3) {
   return prev[b.length];
 }
 const short = (la) => la.replace(/^Musculus /, 'M. ').replace(/^Musculi /, 'Mm. ').replace(/^Ligamentum /, 'Lig. ').replace(/^Ligamenta /, 'Ligg. ');
-const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath', artery: 'Artery', vein: 'Vein', heart: 'Heart', nerve: 'Nerve', cns: 'Brain / spinal cord', sense: 'Sense organ', meninges: 'Meninges', gut: 'Digestive organ', liver: 'Liver', bile: 'Bile system', pancreas: 'Pancreas', gland: 'Gland / duct', peritoneum: 'Peritoneum', lung: 'Lung', airway: 'Airway', kidney: 'Kidney', urinary: 'Urinary tract', genital: 'Genital organ', endocrine: 'Endocrine gland', spleen: 'Spleen', lymphoid: 'Lymphoid organ', node: 'Lymph node' };
+const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath', artery: 'Artery', vein: 'Vein', heart: 'Heart', nerve: 'Nerve', cns: 'Brain / spinal cord', sense: 'Sense organ', meninges: 'Meninges', space: 'Space / triangle', organ: 'Organ / structure', gut: 'Digestive organ', liver: 'Liver', bile: 'Bile system', pancreas: 'Pancreas', gland: 'Gland / duct', peritoneum: 'Peritoneum', lung: 'Lung', airway: 'Airway', kidney: 'Kidney', urinary: 'Urinary tract', genital: 'Genital organ', endocrine: 'Endocrine gland', spleen: 'Spleen', lymphoid: 'Lymphoid organ', node: 'Lymph node' };
 const LAYER_OF_KIND = { bone: 'bones', cartilage: 'bones', tooth: 'bones', muscle: 'muscles', tendon: 'muscles', ligament: 'joints', capsule: 'joints', disc: 'joints', fascia: 'fascia', bursa: 'fascia', sheath: 'fascia', artery: 'arteries', heart: 'arteries', vein: 'veins', nerve: 'nerves', cns: 'brain', sense: 'brain', meninges: 'brain', gut: 'organs', liver: 'organs', bile: 'organs', pancreas: 'organs', gland: 'organs', peritoneum: 'organs', lung: 'organs', airway: 'organs', kidney: 'organs', urinary: 'organs', genital: 'organs', endocrine: 'organs', spleen: 'organs', lymphoid: 'organs', node: 'lymph' };
 
 // ---------- three.js ----------
@@ -253,13 +253,19 @@ function showCard() {
   const parent = !isG && o.g >= 0 ? GROUPS[o.g] : null;
   const kids = isG ? o.kids : parent ? parent.kids : [];
   const game = o.game || (parent && parent.game);
-  const chips = [KIND[st0.kind] || '', st0.region].filter(Boolean).map((c) => `<span class="bx-chip">${esc(c)}</span>`).join('');
+  const chips = [KIND[(isG && o.vkind) || st0.kind] || '', (isG && o.vregion) || st0.region].filter(Boolean).map((c) => `<span class="bx-chip">${esc(c)}</span>`).join('');
   let h = `<button type="button" class="bx-x" aria-label="Close">×</button>
   <div class="bx-la">${esc(short(o.la))}</div><div class="bx-en">${esc(o.en)}${o.la !== short(o.la) ? ` · <span class="bx-full">${esc(o.la)}</span>` : ''}</div>
   <div class="bx-chips">${chips}</div>`;
   if (st0.nl) h += `<div class="bx-nl">Latin name not in our list yet – learn the English name or look it up in your atlas.</div>`;
+  if (isG && o.virt) {
+    const names = [...new Set(o.kids.map((k) => short(STRUCTS[k].la)))];
+    const lst = names.slice(0, 4).join(', ') + (names.length > 4 ? ' …' : '');
+    const msg = { parts: `Drawn in ${names.length} parts in the model – all of them are highlighted.`, self: '', on: `Not a separate object – it lies on / is part of: <b>${esc(lst)}</b> (highlighted).`, near: `Not drawn separately in this 3D model – the structures around it are highlighted: <b>${esc(lst)}</b>.` }[o.virt];
+    if (msg) h += `<div class="bx-virt bx-virt-${o.virt}">${o.virt === 'near' ? '📍' : o.virt === 'on' ? '🎯' : '🧩'} ${msg}</div>`;
+  }
   if (parent) h += `<div class="bx-parent">Part of <button type="button" data-g="${o.g}">${esc(short(parent.la))} ›</button></div>`;
-  if (kids.length > 1) h += `<div class="bx-parts"><span>Parts:</span>${kids.map((k) => `<button type="button" data-s="${k}" class="${!isG && k === sel.i ? 'on' : ''}">${esc(short(STRUCTS[k].la))}</button>`).join('')}</div>`;
+  if (kids.length > 1) h += `<div class="bx-parts"><span>${isG && o.virt && o.virt !== 'parts' ? 'Highlighted:' : 'Parts:'}</span>${kids.map((k) => `<button type="button" data-s="${k}" class="${!isG && k === sel.i ? 'on' : ''}">${esc(short(STRUCTS[k].la))}</button>`).join('')}</div>`;
   h += `<div class="bx-sec">`;
   if (info.a) h += `<p class="bx-a">${esc(info.a)}</p>`;
   h += row('Origo', info.o) + row('Insertio', info.i) + row('Innervatio', info.n) + row('Functio', info.f);
@@ -379,7 +385,11 @@ const MISSING = [
 let ENTRIES = [], act = -1, results = [];
 function buildEntries() {
   ENTRIES = [];
-  GROUPS.forEach((g, i) => ENTRIES.push({ t: 'g', i, la: g.la, en: g.en, kind: STRUCTS[g.kids[0]].kind, region: STRUCTS[g.kids[0]].region, k: !!infoOf('g', i)?.k }));
+  GROUPS.forEach((g, i) => {
+    const kd = g.vkind || STRUCTS[g.kids[0]].kind, rg = g.vregion || STRUCTS[g.kids[0]].region;
+    ENTRIES.push({ t: 'g', i, la: g.la, en: g.en, kind: kd, region: rg, k: !!infoOf('g', i)?.k });
+    for (const al of g.alt || []) ENTRIES.push({ t: 'g', i, la: al, en: g.en, kind: kd, region: rg, k: !!infoOf('g', i)?.k, alias: g.la });
+  });
   STRUCTS.forEach((s, i) => { if (s.g >= 0 && GROUPS[s.g].la === s.la) return; ENTRIES.push({ t: 's', i, la: s.la, en: s.en, kind: s.kind, region: s.region, k: !!s.info?.k }); });
   for (const e of ENTRIES) { e.nl = norm(e.la); e.bl = bare(e.la); e.ne = norm(e.en); }
 }
@@ -402,7 +412,8 @@ function search(text) {
     }
     if (s < 99) out.push({ e, raw: s, s: s + (e.t === 'g' ? -0.5 : 0) + (e.k ? -0.2 : 0) + e.nl.length / 1000 });
   }
-  return out.sort((a, b) => a.s - b.s).slice(0, 9).map((o) => ({ ...o.e, fuzzy: o.raw >= 5 }));
+  const seen = new Set();
+  return out.sort((a, b) => a.s - b.s).filter((o) => { const k = o.e.t + o.e.i; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 9).map((o) => ({ ...o.e, la: o.e.alias || o.e.la, fuzzy: o.raw >= 5 }));
 }
 function renderList() {
   const t = q.value.trim(), miss = t ? MISSING.find(([re]) => re.test(t)) : null;
@@ -477,6 +488,7 @@ $('#bxRandom').addEventListener('click', () => {
   const G = IX.gbox; center = [(G[0] + G[3]) / 2, (G[1] + G[4]) / 2, (G[2] + G[5]) / 2];
   for (const s of IX.structs) STRUCTS.push({ ...s, objs: [] });
   for (const g of IX.groups) GROUPS.push(g);
+  for (const v of IX.virt || []) GROUPS.push({ la: v.la, en: v.en, alt: v.alt, kids: v.kids, info: v.info, virt: v.m, vkind: v.kind, vregion: v.region, game: null });
   buildEntries();
   $('#bxCount').textContent = `${ENTRIES.length} structures · ${ENTRIES.filter((e) => e.k).length} with clinical notes`;
   camera.position.set(0, 0.05, 4.2); controls.target.set(0, 0, 0);
