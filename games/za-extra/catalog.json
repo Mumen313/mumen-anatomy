@@ -1,0 +1,149 @@
+{
+ "source": "Mumen Anatomy \u2013 nerves missing in Z-Anatomy, modelled as tubes along Z-Anatomy landmarks (games/tools/nerves_extra.py)",
+ "bbox": [
+  -0.3354,
+  -0.1374,
+  0.0064,
+  0.3354,
+  0.1311,
+  1.7075
+ ],
+ "meshes": [
+  {
+   "id": "x00000",
+   "name": "Recurrent laryngeal nerve.l",
+   "type": "curve",
+   "colls": [
+    [
+     "7: Nervous system & Sense organs"
+    ],
+    [
+     "Bonus collection",
+     "Nervous system",
+     "Peripheral nervous system"
+    ]
+   ],
+   "by": "Mumen Anatomy (modelled on the Z-Anatomy landmarks)",
+   "region": "Neck"
+  },
+  {
+   "id": "x00001",
+   "name": "Recurrent laryngeal nerve.r",
+   "type": "curve",
+   "colls": [
+    [
+     "7: Nervous system & Sense organs"
+    ],
+    [
+     "Bonus collection",
+     "Nervous system",
+     "Peripheral nervous system"
+    ]
+   ],
+   "by": "Mumen Anatomy (modelled on the Z-Anatomy landmarks)",
+   "region": "Neck"
+  },
+  {
+   "id": "x00002",
+   "name": "Superior laryngeal nerve.r",
+   "type": "curve",
+   "colls": [
+    [
+     "7: Nervous system & Sense organs"
+    ],
+    [
+     "Bonus collection",
+     "Nervous system",
+     "Peripheral nervous system"
+    ]
+   ],
+   "by": "Mumen Anatomy (modelled on the Z-Anatomy landmarks)",
+   "region": "Neck"
+  },
+  {
+   "id": "x00003",
+   "name": "Superior laryngeal nerve.l",
+   "type": "curve",
+   "colls": [
+    [
+     "7: Nervous system & Sense organs"
+    ],
+    [
+     "Bonus collection",
+     "Nervous system",
+     "Peripheral nervous system"
+    ]
+   ],
+   "by": "Mumen Anatomy (modelled on the Z-Anatomy landmarks)",
+   "region": "Neck"
+  },
+  {
+   "id": "x00004",
+   "name": "Phrenic nerve.l",
+   "type": "curve",
+   "colls": [
+    [
+     "7: Nervous system & Sense organs"
+    ],
+    [
+     "Bonus collection",
+     "Nervous system",
+     "Peripheral nervous system"
+    ]
+   ],
+   "by": "Mumen Anatomy (modelled on the Z-Anatomy landmarks)",
+   "region": "Trunk \u203a Thorax"
+  },
+  {
+   "id": "x00005",
+   "name": "Phrenic nerve.r",
+   "type": "curve",
+   "colls": [
+    [
+     "7: Nervous system & Sense organs"
+    ],
+    [
+     "Bonus collection",
+     "Nervous system",
+     "Peripheral nervous system"
+    ]
+   ],
+   "by": "Mumen Anatomy (modelled on the Z-Anatomy landmarks)",
+   "region": "Trunk \u203a Thorax"
+  },
+  {
+   "id": "x00006",
+   "name": "Inferior gluteal nerve.r",
+   "type": "curve",
+   "colls": [
+    [
+     "7: Nervous system & Sense organs"
+    ],
+    [
+     "Bonus collection",
+     "Nervous system",
+     "Peripheral nervous system"
+    ]
+   ],
+   "by": "Mumen Anatomy (modelled on the Z-Anatomy landmarks)",
+   "region": "Trunk \u203a Pelvis"
+  },
+  {
+   "id": "x00007",
+   "name": "Inferior gluteal nerve.l",
+   "type": "curve",
+   "colls": [
+    [
+     "7: Nervous system & Sense organs"
+    ],
+    [
+     "Bonus collection",
+     "Nervous system",
+     "Peripheral nervous system"
+    ]
+   ],
+   "by": "Mumen Anatomy (modelled on the Z-Anatomy landmarks)",
+   "region": "Trunk \u203a Pelvis"
+  }
+ ]
+}

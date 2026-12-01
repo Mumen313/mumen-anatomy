@@ -211,6 +211,9 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   try { vcat = JSON.parse(await readFile(path.join(vsrc, 'catalog.json'), 'utf8')); } catch {}
   const vla = await readJ('explorer/vessels-latin.json', {});
   const vlaN = new Map(Object.entries(vla).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k.toLowerCase(), v]));
+  // nerves missing in Z-Anatomy, modelled as tubes along its landmarks (games/tools/nerves_extra.py → games/za-extra)
+  const xsrc = path.join(root, 'games', 'za-extra');
+  try { const xc = JSON.parse(await readFile(path.join(xsrc, 'catalog.json'), 'utf8')); if (vcat) for (const m of xc.meshes) vcat.meshes.push({ ...m, dir: xsrc }); } catch {}
   if (vcat) for (const m of vcat.meshes) {
     const sub = m.colls.filter((p) => p[0] === 'Bonus collection' && p[1] !== 'Regions of human body').map((p) => p.slice(1).join(' > ')).join(' | ');
     const top = (m.colls.find((p) => /^\d:/.test(p[0])) || [''])[0];
@@ -233,8 +236,8 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
     if (la) la = la.charAt(0).toUpperCase() + la.slice(1);
     const vkey = 'z:' + (la ? la.replace(/ \(.*\)$/, '') : en);
     let si = byKey.get(vkey);
-    if (si === undefined) si = addStruct({ key: vkey, en, la: la || en, noLatin: !la, kind, layer, region: regionOf(m) || vesselRegion(en), parent: kind === 'heart' ? { la: 'Cor', en: 'Heart' } : null, sys: kind === 'heart' ? 'Heart' : undefined, game: null, meshes: [] });
-    layers[layer].push({ m, si, side: sideOf(m.name), dir: vsrc });
+    if (si === undefined) si = addStruct({ key: vkey, en, la: la || en, noLatin: !la, kind, layer, region: m.region || regionOf(m) || vesselRegion(en), parent: kind === 'heart' ? { la: 'Cor', en: 'Heart' } : null, sys: kind === 'heart' ? 'Heart' : undefined, game: null, meshes: [] });
+    layers[layer].push({ m, si, side: sideOf(m.name), dir: m.dir || vsrc });
   }
 
   // ---------- inner organs + lymph nodes (Z-Anatomy "8: Visceral systems" + "6: Lymphoid organs") ----------

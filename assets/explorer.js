@@ -365,6 +365,17 @@ canvas.addEventListener('pointerleave', () => { tip.hidden = true; if (hovered !
 
 // ---------- search ----------
 const q = $('#bxQ'), list = $('#bxList');
+// structures the model does not contain yet → say so and point to the nearest ones
+const MISSING = [
+  [/lateral cord|fasciculus lateralis|medial cord|fasciculus medialis/i, 'The lateral and medial cord', 'The posterior cord and the divisions and terminal branches of the plexus are there.', ['Posterior cord', 'N. musculocutaneus', 'N. medianus', 'N. ulnaris']],
+  [/ansa cervicalis|cervical plexus|plexus cervicalis/i, 'The ansa cervicalis / cervical plexus', 'Its skin branches and the phrenic nerve are partly modelled.', ['N. phrenicus', 'N. hypoglossus', 'N. auricularis magnus']],
+  [/intercostal n|nervi intercostales|nervus intercostalis|subcostal n/i, 'The intercostal nerves', 'They run in the costal groove between the internal and innermost intercostal muscles, below the vein and artery (VAN).', ['Intercostal muscles', 'Posterior intercostal artery']],
+  [/spinal cord|medulla spinalis/i, 'The spinal cord', 'The cauda equina and the spinal nerves are there.', ['Cauda equina', 'Sympathetic trunk']],
+  [/splanchnic|splanchnicus/i, 'The splanchnic nerves', 'The sympathetic trunk is there.', ['Sympathetic trunk']],
+  [/lumbar plexus|plexus lumbalis|sacral plexus|plexus sacralis/i, 'The plexus as one structure', 'All its big branches are there – search them one by one.', ['N. femoralis', 'N. obturatorius', 'N. ischiadicus', 'N. pudendus']],
+  [/uter|ovar|vagin|fallopian|tuba uterina|cervix uteri/i, 'The female pelvic organs', 'The source model is a male body.', ['Urinary bladder', 'Ureter']],
+  [/rectum|caecum|cecum|anal canal|canalis analis|\bileum\b|pleura/i, 'This organ', 'It is missing in the source model (Z-Anatomy).', ['Sigmoid colon', 'Vermiform appendix', 'Jejunum']],
+];
 let ENTRIES = [], act = -1, results = [];
 function buildEntries() {
   ENTRIES = [];
@@ -394,8 +405,13 @@ function search(text) {
   return out.sort((a, b) => a.s - b.s).slice(0, 9).map((o) => ({ ...o.e, fuzzy: o.raw >= 5 }));
 }
 function renderList() {
-  if (!results.length) { list.innerHTML = q.value.trim() ? '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "A. radialis"). Not in the model yet: the spinal cord, rectum and the female pelvic organs.</li>' : ''; list.hidden = !q.value.trim(); return; }
-  list.innerHTML = results.map((r, n) => `<li role="option" id="bxo${n}" data-n="${n}" class="${n === act ? 'on' : ''}" aria-selected="${n === act}"><span class="bx-l">${esc(short(r.la))}${r.k ? ' <i title="Clinical notes">🩺</i>' : ''}</span><span class="bx-s">${esc(r.en)} · ${esc(KIND[r.kind] || '')}${r.fuzzy ? ' · did you mean?' : ''}</span></li>`).join('');
+  const t = q.value.trim(), miss = t ? MISSING.find(([re]) => re.test(t)) : null;
+  const note = miss && results.every((r) => r.fuzzy) ? `<li class="bx-none"><b>${esc(miss[1])}</b> is not in the 3D model yet. ${esc(miss[2])}${miss[3].length ? `<span class="bx-sugg">See instead: ${miss[3].map((x) => `<button type="button" data-sugg="${esc(x)}">${esc(x)}</button>`).join('')}</span>` : ''}</li>` : '';
+  if (!results.length) {
+    list.innerHTML = !t ? '' : note || '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "A. radialis", "N. phrenicus").</li>';
+    list.hidden = !t; return;
+  }
+  list.innerHTML = note + results.map((r, n) => `<li role="option" id="bxo${n}" data-n="${n}" class="${n === act ? 'on' : ''}" aria-selected="${n === act}"><span class="bx-l">${esc(short(r.la))}${r.k ? ' <i title="Clinical notes">🩺</i>' : ''}</span><span class="bx-s">${esc(r.en)} · ${esc(KIND[r.kind] || '')}${r.fuzzy ? ' · did you mean?' : ''}</span></li>`).join('');
   list.hidden = false; q.setAttribute('aria-activedescendant', act >= 0 ? `bxo${act}` : '');
 }
 function choose(r) { if (!r) return; q.value = short(r.la); list.hidden = true; q.blur(); select({ t: r.t, i: r.i }, true); }
@@ -407,6 +423,7 @@ q.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') { list.hidden = true; q.blur(); }
 });
 q.addEventListener('focus', () => { if (q.value.trim()) { results = search(q.value); renderList(); } });
+list.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-sugg]'); if (b) { e.preventDefault(); q.value = b.dataset.sugg; results = search(q.value); act = results.length ? 0 : -1; renderList(); } });
 list.addEventListener('pointerdown', (e) => { const li = e.target.closest('li[data-n]'); if (li) { e.preventDefault(); choose(results[+li.dataset.n]); } });
 document.addEventListener('click', (e) => { if (!e.target.closest('.bx-search')) list.hidden = true; });
 document.addEventListener('keydown', (e) => {
