@@ -376,10 +376,10 @@ ${qs}
   } catch (e) {
     stats.warnings.push('games skipped: ' + e.message);
   }
-  await write('about/index.html', layout({ site, title: 'About me', active: 'about', body: aboutPage({ site, html: aboutHtml }) }));
+  await write('about/index.html', layout({ site, title: 'About me', fullTitle: 'Mumen Uthman – medical student, creator of Mumen Anatomy', description: 'Mumen Uthman is a medical student and the creator of Mumen Anatomy: anatomy and physiology explained simply, with 3D models and clip-test games.', active: 'about', body: aboutPage({ site, html: aboutHtml }) }));
   await write('donate/index.html', layout({ site, title: 'Donate', active: 'donate', description: 'Support Mumen Anatomy with a coffee, help women and children in Sbeineh camp, or support my studies.', body: donatePage({ site }) }));
   await write('membership/index.html', layout({ site, title: 'Donate', active: 'donate', body: membershipPage({ site }) }));
-  await write('index.html', layout({ site, active: 'home', body: homePage({ site, regions, topics, phys, explorer }) }));
+  await write('index.html', layout({ site, active: 'home', description: `${site.tagline} Made by Mumen Uthman, medical student – free anatomy and physiology summaries, a 3D body explorer and clip-test games.`, body: homePage({ site, regions, topics, phys, explorer }) }));
   await write('404.html', layout({ site, title: 'Not found', body: notFoundPage({ site }) }));
   await writeFile(path.join(outDir, '.nojekyll'), '');
 

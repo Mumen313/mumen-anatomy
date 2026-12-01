@@ -18,9 +18,45 @@ function feelWidget(key, name, href) {
 </div>`;
 }
 
-export function layout({ site, title, description, body, active = '', depthBase }) {
+// Who stands behind the site – tells Google that "Mumen Uthman" and this website belong together.
+const OWNER = {
+  name: 'Mumen Uthman',
+  alternateName: ['Mumen Othman', 'مؤمن عثمان'],
+  sameAs: ['https://www.instagram.com/mumen_uthman/'],
+};
+
+function structuredData(site) {
+  const home = `https://mumen313.github.io${site.base}`;
+  const person = {
+    '@type': 'Person',
+    '@id': `${home}about/#mumen-uthman`,
+    name: OWNER.name,
+    alternateName: OWNER.alternateName,
+    url: `${home}about/`,
+    image: `${home}assets/logo.jpg`,
+    jobTitle: 'Medical student',
+    description: 'Mumen Uthman is a medical student and the creator of Mumen Anatomy – anatomy and physiology explained simply, with 3D models and clip-test games.',
+    knowsAbout: ['Anatomy', 'Physiology', 'Medicine'],
+    sameAs: OWNER.sameAs,
+  };
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${home}#website`,
+    name: site.name,
+    alternateName: ['Mumen Anatomy by Mumen Uthman', 'Mumen Uthman Anatomy'],
+    url: home,
+    description: site.tagline,
+    inLanguage: 'en',
+    author: { '@id': person['@id'] },
+    creator: { '@id': person['@id'] },
+    publisher: { '@id': person['@id'] },
+  };
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [website, person] }).replace(/</g, '\\u003c');
+}
+
+export function layout({ site, title, description, body, active = '', depthBase, fullTitle }) {
   const u = (p = '') => site.base + p;
-  const pageTitle = title ? `${title} · ${site.name}` : site.name;
+  const pageTitle = fullTitle || (title ? `${title} · ${site.name}` : `${site.name} – by ${OWNER.name}`);
   const nav = [
     ['', 'Anatomy', 'home'],
     ['explore/', '3D Body', 'explore'],
@@ -42,6 +78,10 @@ export function layout({ site, title, description, body, active = '', depthBase 
 <meta name="description" content="${esc(description || site.tagline)}">
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}<meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description || site.tagline)}">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:type" content="website">
+<meta name="author" content="${OWNER.name}">
+<script type="application/ld+json">${structuredData(site)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -65,7 +105,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 ${body.replace(/__BASE__/g, site.base)}
 </main>
 <footer>
-  <div class="wrap"><span>${esc(site.footer)}</span><span>Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a></span></div>
+  <div class="wrap"><span>${esc(site.footer)} · Made by <a href="${u('about/')}" rel="author">${OWNER.name}</a></span><span>Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a></span></div>
 </footer>
 <script src="${u('assets/site.js')}?v=${site.v || ''}" defer></script>
 <script src="${u('assets/prayer.js')}?v=${site.v || ''}" defer></script>
@@ -294,8 +334,9 @@ export function progressPage({ site, allTopics }) {
 
 export function aboutPage({ site, html }) {
   return `
-<div class="eyebrow">About</div>
-<h1>About me</h1>
+<div class="eyebrow">About me</div>
+<h1>Mumen Uthman</h1>
+<p class="lede">Medical student and creator of Mumen Anatomy. Instagram: <a href="https://www.instagram.com/mumen_uthman/" rel="me noopener" target="_blank">@mumen_uthman</a></p>
 <div class="prose">${html || '<p class="empty">This page is being written.</p>'}</div>`;
 }
 
