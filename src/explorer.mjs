@@ -105,7 +105,10 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   const readJ = async (f, d) => { try { return JSON.parse(await readFile(path.join(root, 'games', f), 'utf8')); } catch { return d; } };
   const m3d = await readJ('muscles3d.json', { regions: [] });
   const facts = await readJ('facts.json', {});
-  const clin = await readJ('explorer/clinical.json', {});
+  const clin0 = await readJ('explorer/clinical.json', {});
+  const organsJ = await readJ('explorer/organs.json', {});
+  const clin = { ...clin0 };
+  for (const [k, v] of Object.entries(organsJ)) if (!k.startsWith('_') && (v.a || v.k?.length || v.h || v.x)) clin[k] = { ...(v.a ? { a: v.a } : {}), ...(v.k?.length ? { k: v.k } : {}), ...(v.h ? { h: v.h } : {}), ...(v.x ? { x: v.x } : {}) };
   const extra = await readJ('explorer/muscles-extra.json', {});
   const nerveOwn = await readJ('explorer/nerves.json', {});
   // nerve knowledge from the games: Learn the Plexus (4 plexus files) + Cranial Nerve Metro
@@ -173,7 +176,7 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   // ---------- structures ----------
   const structs = []; const byKey = new Map();
   const addStruct = (o) => { const i = structs.length; structs.push(o); byKey.set(o.key, i); return i; };
-  const layers = { bones: [], muscles: [], joints: [], fascia: [], arteries: [], veins: [], nerves: [], brain: [] };
+  const layers = { bones: [], muscles: [], joints: [], fascia: [], arteries: [], veins: [], nerves: [], brain: [], organs: [], lymph: [] };
   for (const m of cat.meshes) {
     const sys = sysOf(m);
     if (sys.startsWith('2:')) continue; // origin/insertion paint – not part of the explorer
@@ -230,8 +233,47 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
     if (la) la = la.charAt(0).toUpperCase() + la.slice(1);
     const vkey = 'z:' + (la ? la.replace(/ \(.*\)$/, '') : en);
     let si = byKey.get(vkey);
-    if (si === undefined) si = addStruct({ key: vkey, en, la: la || en, noLatin: !la, kind, layer, region: regionOf(m) || vesselRegion(en), parent: null, game: null, meshes: [] });
+    if (si === undefined) si = addStruct({ key: vkey, en, la: la || en, noLatin: !la, kind, layer, region: regionOf(m) || vesselRegion(en), parent: kind === 'heart' ? { la: 'Cor', en: 'Heart' } : null, sys: kind === 'heart' ? 'Heart' : undefined, game: null, meshes: [] });
     layers[layer].push({ m, si, side: sideOf(m.name), dir: vsrc });
+  }
+
+  // ---------- inner organs + lymph nodes (Z-Anatomy "8: Visceral systems" + "6: Lymphoid organs") ----------
+  const osrc = path.join(root, 'games', 'za3-src');
+  let ocat = null;
+  try { ocat = JSON.parse(await readFile(path.join(osrc, 'catalog.json'), 'utf8')); } catch {}
+  const ORGAN_GROUPS = [
+    [/segment of liver/i, 'Segmenta hepatis', 'Liver segments (Couinaud)'],
+    [/lobe of right lung/i, 'Pulmo dexter', 'Right lung'], [/lobe of left lung/i, 'Pulmo sinister', 'Left lung'],
+    [/bronch|^Trachea$/i, 'Arbor bronchialis', 'Bronchial tree'],
+    [/colon$|^Vermiform appendix$|taenia$|^Mesocolon$|^Meso-appendix$/i, 'Intestinum crassum', 'Large intestine'],
+    [/^(Duodenum|Jejunum)$/i, 'Intestinum tenue', 'Small intestine'],
+    [/pharynx$/i, 'Pharynx', 'Pharynx'], [/penis/i, 'Penis', 'Penis'], [/hypophysis$/i, 'Hypophysis', 'Pituitary gland'],
+    [/lobe of thymus/i, 'Thymus', 'Thymus'], [/^(Kidney|Renal pelvis)$/i, 'Ren', 'Kidney'],
+  ];
+  if (ocat) for (const m of ocat.meshes) {
+    const sub = m.colls.filter((p) => p[0] === 'Bonus collection' && p[1] === 'Visceral systems').map((p) => p[2] || '').join('|');
+    const en0 = baseOf(m.name).replace(/^\((.*)\)$/, '$1').trim();
+    if (!/[a-z]{3}/i.test(en0)) continue;
+    const en = en0.charAt(0).toUpperCase() + en0.slice(1);
+    let kind, layer = 'organs', sys;
+    if (/\bnodes?\b/i.test(en)) { kind = 'node'; layer = 'lymph'; sys = 'Lymph nodes'; }
+    else if (/omentum|mesocolon|meso-appendix|taenia/i.test(en)) { kind = 'peritoneum'; sys = 'Digestive system'; }
+    else if (/Digestive/.test(sub)) { sys = 'Digestive system'; kind = /liver/i.test(en) ? 'liver' : /gallbladder|bile duct/i.test(en) ? 'bile' : /pancrea/i.test(en) ? 'pancreas' : /gland|duct/i.test(en) ? 'gland' : 'gut'; }
+    else if (/Respiratory/.test(sub)) { sys = 'Respiratory system'; kind = /lobe of/i.test(en) ? 'lung' : 'airway'; }
+    else if (/Urinary/.test(sub)) { sys = 'Urinary system'; kind = /^Kidney$/i.test(en) ? 'kidney' : 'urinary'; }
+    else if (/Genital/.test(sub)) { sys = 'Genital system'; kind = 'genital'; }
+    else if (/Endocrine/.test(sub)) { sys = 'Endocrine glands'; kind = 'endocrine'; }
+    else { sys = 'Lymphoid organs'; kind = /spleen/i.test(en) ? 'spleen' : 'lymphoid'; }
+    const oj = organsJ[en] || {};
+    let la = oj.la || taLookup(en) || taLookup(en.replace(/ \(.*\)$/, '')) || null;
+    if (la) la = la.charAt(0).toUpperCase() + la.slice(1);
+    const okey = 'o:' + en;
+    let si = byKey.get(okey);
+    if (si === undefined) {
+      const gr = ORGAN_GROUPS.find(([re]) => re.test(en));
+      si = addStruct({ key: okey, en, la: la || en, noLatin: !la, kind, layer, region: regionOf(m), parent: gr ? { la: gr[1], en: gr[2] } : null, sys, game: null, meshes: [] });
+    }
+    layers[layer].push({ m, si, side: sideOf(m.name), dir: osrc });
   }
 
   // parent groups (whole muscle) so "Musculus deltoideus" selects all three parts
@@ -284,7 +326,7 @@ export async function buildExplorer(root, outDir, warn = () => {}) {
   for (const s of structs) {
     const pin = s.parent ? null : infoFor(s);
     const part = s.parent ? infoFor({ la: s.la, en: s.en }) : null;
-    out.structs.push({ ...(s.noLatin ? { nl: 1 } : {}), la: s.la, en: s.en, kind: s.kind, layer: s.layer, region: s.region, g: s.parent ? [...groups.keys()].indexOf(s.parent.la) : -1, info: pin || part || null, game: s.game && !s.parent ? s.game.region : null });
+    out.structs.push({ ...(s.noLatin ? { nl: 1 } : {}), ...(s.sys ? { sys: s.sys } : {}), la: s.la, en: s.en, kind: s.kind, layer: s.layer, region: s.region, g: s.parent ? [...groups.keys()].indexOf(s.parent.la) : -1, info: pin || part || null, game: s.game && !s.parent ? s.game.region : null });
   }
   for (const g of groups.values()) out.groups.push({ la: g.la, en: g.en, kids: g.kids, info: infoFor({ la: g.la, en: g.en, game: g.game }), game: g.game?.region || null });
   for (const { k, used } of extraN.values()) if (!used) warn(`explorer: muscles-extra entry "${k}" matches no structure`);

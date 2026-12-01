@@ -1,0 +1,909 @@
+{
+ "_help": "Organs of the 3D Body Explorer: key = English Z-Anatomy name or group name. la = Latin (overrides TA), a = main info, k = clinical, h = hook, x = extra rows.",
+ "Tongue": {
+  "la": "Lingua",
+  "a": "Muscular organ of taste, chewing, swallowing and speech. Intrinsic muscles change its shape, extrinsic muscles (genio-, hyo-, stylo-, palatoglossus) move it. The sulcus terminalis divides the anterior 2/3 from the posterior 1/3.",
+  "k": [
+   "Motor: all muscles CN XII except palatoglossus (CN X) – lesion → tongue deviates TO the weak side.",
+   "Anterior 2/3: general sensation V3 (lingual nerve), taste VII (chorda tympani). Posterior 1/3: sensation and taste IX. Root near the epiglottis: X.",
+   "Sublingual veins absorb drugs fast (nitroglycerin under the tongue)."
+  ],
+  "x": {
+   "🔴 Arteria": "A. lingualis",
+   "🔵 Vena": "V. lingualis",
+   "⚡ Nerves": "CN XII (motor), V3, VII, IX, X",
+   "🟢 Lymph": "Tip → submental nodes, sides → submandibular, root → deep cervical nodes"
+  }
+ },
+ "Oesophagus": {
+  "la": "Oesophagus",
+  "a": "Muscular tube (~25 cm) from C6 (cricoid) to the cardia at T11; passes the diaphragm at T10. Upper third skeletal muscle, lower third smooth muscle.",
+  "k": [
+   "Three narrowings: cricoid (C6), aortic arch / left main bronchus (T4–T5), diaphragm (T10) – foreign bodies and caustic injuries stick there.",
+   "Oesophageal varices in portal hypertension (left gastric ↔ azygos veins).",
+   "Barrett oesophagus (chronic reflux) → adenocarcinoma at the lower end; squamous carcinoma higher up.",
+   "A big left atrium (mitral stenosis) presses on it → dysphagia."
+  ],
+  "h": "\"I ate 10 eggs at 12\": the oesophagus (8 letters) goes through the diaphragm at T10.",
+  "x": {
+   "🔴 Arteria": "Inferior thyroid a., oesophageal branches of the aorta, left gastric a.",
+   "🔵 Vena": "Inferior thyroid v., azygos/hemiazygos, left gastric v. (portal!)",
+   "⚡ Nerves": "Vagus (oesophageal plexus), sympathetic trunk"
+  }
+ },
+ "Stomach": {
+  "la": "Gaster",
+  "a": "J-shaped sac between the oesophagus and the duodenum: cardia, fundus, body, pyloric antrum, pylorus; lesser curvature (right/up) and greater curvature (left/down). Lies mainly in the left upper quadrant.",
+  "k": [
+   "Peptic ulcer: posterior wall ulcer of the duodenum/stomach can erode the gastroduodenal or splenic artery → massive bleeding; perforation → free air under the diaphragm.",
+   "Pyloric stenosis in infants (6 weeks): projectile vomiting, palpable \"olive\".",
+   "Gastric cancer can spread to the left supraclavicular node (Virchow) and the ovary (Krukenberg).",
+   "Fundus lies just under the left dome of the diaphragm – gastric bubble on X-ray."
+  ],
+  "x": {
+   "🔴 Arteria": "All from the coeliac trunk: left & right gastric (lesser curvature), left & right gastro-omental (greater curvature), short gastric (fundus)",
+   "🔵 Vena": "Into the portal vein (left & right gastric, gastro-omental, short gastric)",
+   "⚡ Nerves": "Vagus (anterior & posterior trunk) – acid and motility; sympathetic from the coeliac plexus (pain T6–T9)",
+   "🟢 Lymph": "Coeliac nodes"
+  }
+ },
+ "Duodenum": {
+  "la": "Duodenum",
+  "a": "First ~25 cm of the small intestine, C-shaped around the head of the pancreas: superior (bulb, intraperitoneal), descending (major papilla), horizontal and ascending part. Except the bulb it is retroperitoneal.",
+  "k": [
+   "Most duodenal ulcers are in the bulb (first 2 cm); posterior ulcers erode the gastroduodenal artery.",
+   "The bile duct and pancreatic duct open together at the major duodenal papilla (Vater) in the descending part – gallstone obstruction → jaundice ± pancreatitis.",
+   "Foregut/midgut border at the major papilla – blood supply changes from coeliac to SMA here.",
+   "The horizontal part lies between aorta and SMA (SMA syndrome after severe weight loss)."
+  ],
+  "x": {
+   "🔴 Arteria": "Gastroduodenal → superior pancreaticoduodenal (coeliac), inferior pancreaticoduodenal (SMA)",
+   "🔵 Vena": "Into the portal vein",
+   "⚡ Nerves": "Vagus, coeliac and superior mesenteric plexus"
+  }
+ },
+ "Jejunum": {
+  "la": "Jejunum",
+  "a": "Middle part of the small intestine (with the ileum ~6 m), intraperitoneal on the mesentery, mostly in the left upper abdomen. Jejunum: thick wall, high circular folds, long vasa recta and few arcades; ileum: thinner, more arcades, Peyer patches.",
+  "k": [
+   "Meckel diverticulum on the ileum: 2 % of people, 2 feet from the ileocaecal valve, 2 inches long – can bleed (gastric mucosa) or mimic appendicitis.",
+   "Mesenteric ischaemia (SMA embolism): pain out of proportion to the findings.",
+   "Crohn disease classically affects the terminal ileum (vitamin B12 and bile salts are absorbed there)."
+  ],
+  "x": {
+   "🔴 Arteria": "Jejunal and ileal arteries from the SMA",
+   "🔵 Vena": "Superior mesenteric vein → portal vein",
+   "⚡ Nerves": "Vagus and sympathetic (superior mesenteric plexus; pain referred to the navel T10)"
+  }
+ },
+ "Ascending colon": {
+  "la": "Colon ascendens",
+  "a": "From the caecum up the right side to the right colic (hepatic) flexure. Secondarily retroperitoneal. Has taeniae, haustra and epiploic appendages.",
+  "k": [
+   "Right-sided colon cancer often bleeds silently → iron-deficiency anaemia rather than obstruction."
+  ],
+  "x": {
+   "🔴 Arteria": "Ileocolic and right colic arteries (SMA)",
+   "🔵 Vena": "Into the superior mesenteric vein",
+   "⚡ Nerves": "Vagus + superior mesenteric plexus (midgut)"
+  }
+ },
+ "Transverse colon": {
+  "la": "Colon transversum",
+  "a": "From the right to the left colic flexure, intraperitoneal on the transverse mesocolon, hangs down variably; the greater omentum is attached to it.",
+  "k": [
+   "Midgut/hindgut border at the junction of its right 2/3 and left 1/3: blood supply changes from SMA (middle colic) to IMA (left colic), parasympathetic from vagus to pelvic splanchnic nerves (S2–S4).",
+   "Watershed area at the left colic (splenic) flexure (Griffiths point) – ischaemic colitis."
+  ],
+  "x": {
+   "🔴 Arteria": "Middle colic (SMA), left colic (IMA)",
+   "🔵 Vena": "Superior and inferior mesenteric veins",
+   "⚡ Nerves": "Vagus (right 2/3), pelvic splanchnic nerves (left 1/3)"
+  }
+ },
+ "Descending colon": {
+  "la": "Colon descendens",
+  "a": "From the left colic flexure down the left flank to the sigmoid colon. Secondarily retroperitoneal.",
+  "k": [
+   "Left-sided cancers narrow the lumen → change in bowel habit, obstruction, blood on the stool."
+  ],
+  "x": {
+   "🔴 Arteria": "Left colic artery (IMA)",
+   "🔵 Vena": "Inferior mesenteric vein",
+   "⚡ Nerves": "Pelvic splanchnic nerves (S2–S4), inferior mesenteric plexus"
+  }
+ },
+ "Sigmoid colon": {
+  "la": "Colon sigmoideum",
+  "a": "S-shaped loop from the pelvic brim to S3, intraperitoneal on the sigmoid mesocolon, continues as the rectum.",
+  "k": [
+   "Diverticulitis (\"left-sided appendicitis\") is most common here.",
+   "Volvulus of the sigmoid in the elderly (long mesocolon) → \"coffee bean\" sign.",
+   "Narrowest part of the colon – cancers obstruct early."
+  ],
+  "x": {
+   "🔴 Arteria": "Sigmoid arteries (IMA)",
+   "🔵 Vena": "Inferior mesenteric vein",
+   "⚡ Nerves": "Pelvic splanchnic nerves (S2–S4)"
+  }
+ },
+ "Vermiform appendix": {
+  "la": "Appendix vermiformis",
+  "a": "Blind worm-like tube (~8 cm) from the posteromedial wall of the caecum, where the three taeniae meet. Has its own mesentery (meso-appendix). Position varies – most often retrocaecal.",
+  "k": [
+   "Appendicitis: pain starts around the navel (visceral, T10) and moves to McBurney point (1/3 from ASIS to the navel) when the parietal peritoneum is irritated.",
+   "Signs: Rovsing, psoas sign (retrocaecal), obturator sign (pelvic).",
+   "Surgeons find it by following the taeniae coli down to the caecum."
+  ],
+  "x": {
+   "🔴 Arteria": "Appendicular artery (from the ileocolic a., SMA) – an end artery → gangrene, perforation",
+   "🔵 Vena": "Appendicular → ileocolic → superior mesenteric vein",
+   "⚡ Nerves": "Vagus, sympathetic T10 (periumbilical pain)"
+  }
+ },
+ "Liver": {
+  "la": "Hepar",
+  "a": "Largest gland of the body (~1.5 kg) in the right upper quadrant under the diaphragm. Anatomical lobes: right, left, caudate, quadrate; functional: 8 Couinaud segments, each with its own portal vein, hepatic artery and bile duct branch. Bare area touches the diaphragm.",
+  "k": [
+   "Dual blood supply: portal vein ~75 % (nutrients), hepatic artery ~25 % (oxygen).",
+   "Cirrhosis → portal hypertension: varices, caput medusae, splenomegaly, ascites.",
+   "Liver laceration in blunt trauma (right lower ribs) – Pringle manoeuvre: clamp the hepatoduodenal ligament.",
+   "Pain of liver capsule stretch → right upper quadrant, referred to the right shoulder (phrenic nerve)."
+  ],
+  "h": "Segments go clockwise in the front view starting at the caudate lobe: I caudate, II–III left lateral, IV left medial (quadrate), V–VIII right lobe.",
+  "x": {
+   "🔴 Arteria": "Proper hepatic artery (coeliac trunk)",
+   "🔵 Vena": "In: portal vein. Out: hepatic veins → IVC",
+   "⚡ Nerves": "Vagus, coeliac plexus; capsule: phrenic nerve"
+  }
+ },
+ "Posterior segment of liver (I)": {
+  "la": "Lobus caudatus; Segmentum posterius [I]",
+  "a": "One of the 8 functional (Couinaud) segments of the liver. Each segment has its own branch of the portal vein, hepatic artery and bile duct, the hepatic veins run between them – so one segment can be removed without harming the others. Caudate lobe – drains directly into the IVC by its own small veins, so it survives (and enlarges) in Budd–Chiari syndrome."
+ },
+ "Left posterior lateral segment of liver (II)": {
+  "la": "Segmentum posterius laterale sinistrum [II]",
+  "a": "One of the 8 functional (Couinaud) segments of the liver. Each segment has its own branch of the portal vein, hepatic artery and bile duct, the hepatic veins run between them – so one segment can be removed without harming the others. Left lateral section (II + III) is the part taken for a living-donor liver graft for a child."
+ },
+ "Left anterior lateral segment of liver (III)": {
+  "la": "Segmentum anterius laterale sinistrum [III]",
+  "a": "One of the 8 functional (Couinaud) segments of the liver. Each segment has its own branch of the portal vein, hepatic artery and bile duct, the hepatic veins run between them – so one segment can be removed without harming the others. With segment II it forms the left lateral section."
+ },
+ "Left medial segment of liver (IV)": {
+  "la": "Segmentum mediale sinistrum [IV]",
+  "a": "One of the 8 functional (Couinaud) segments of the liver. Each segment has its own branch of the portal vein, hepatic artery and bile duct, the hepatic veins run between them – so one segment can be removed without harming the others. Contains the quadrate lobe; lies next to the gallbladder bed."
+ },
+ "Anterior medial segment of liver (V)": {
+  "la": "Segmentum anterius mediale dextrum [V]",
+  "a": "One of the 8 functional (Couinaud) segments of the liver. Each segment has its own branch of the portal vein, hepatic artery and bile duct, the hepatic veins run between them – so one segment can be removed without harming the others. Gallbladder bed lies between segments IV and V – gallbladder cancer spreads here first."
+ },
+ "Anterior lateral segment of liver (VI)": {
+  "la": "Segmentum anterius laterale dextrum [VI]",
+  "a": "One of the 8 functional (Couinaud) segments of the liver. Each segment has its own branch of the portal vein, hepatic artery and bile duct, the hepatic veins run between them – so one segment can be removed without harming the others. Lowest part of the right lobe – often biopsied (percutaneous liver biopsy, right flank)."
+ },
+ "Posterior lateral segment of liver (VII)": {
+  "la": "Segmentum posterius laterale dextrum [VII]",
+  "a": "One of the 8 functional (Couinaud) segments of the liver. Each segment has its own branch of the portal vein, hepatic artery and bile duct, the hepatic veins run between them – so one segment can be removed without harming the others. Under the right dome of the diaphragm."
+ },
+ "Posterior medial segment of liver (VIII)": {
+  "la": "Segmentum posterius mediale dextrum [VIII]",
+  "a": "One of the 8 functional (Couinaud) segments of the liver. Each segment has its own branch of the portal vein, hepatic artery and bile duct, the hepatic veins run between them – so one segment can be removed without harming the others. Next to the hepatic veins and the IVC."
+ },
+ "Segmenta hepatis": {
+  "la": "Segmenta hepatis",
+  "a": "The 8 functional segments of the liver (Couinaud). The middle hepatic vein (Cantlie line: gallbladder → IVC) divides the functional right and left liver.",
+  "k": [
+   "Segmental resection of tumours and living-donor transplantation are possible because each segment has its own inflow and outflow."
+  ],
+  "h": "Clockwise from the caudate lobe (I) in the front view: II–III left lateral, IV medial, then V–VIII on the right."
+ },
+ "Gallbladder": {
+  "la": "Vesica biliaris",
+  "a": "Pear-shaped sac (~50 ml) under segments IV/V of the liver: fundus, body, neck → cystic duct. Stores and concentrates bile; contracts after fatty food (CCK).",
+  "k": [
+   "Gallstones: biliary colic, cholecystitis (Murphy sign), choledocholithiasis → jaundice, gallstone pancreatitis.",
+   "Fundus surface marking: tip of the right 9th costal cartilage (lateral border of rectus) – Murphy point.",
+   "Calot triangle (cystic duct, common hepatic duct, liver) contains the cystic artery – identify it before clipping in cholecystectomy.",
+   "Pain referred to the right shoulder/scapula."
+  ],
+  "h": "Risk factors of gallstones: Fat, Female, Fertile, Forty, Fair.",
+  "x": {
+   "🔴 Arteria": "Cystic artery (usually from the right hepatic artery, in Calot triangle)",
+   "🔵 Vena": "Cystic veins → directly into the liver / portal vein",
+   "⚡ Nerves": "Vagus, coeliac plexus; right phrenic nerve (shoulder pain)"
+  }
+ },
+ "Bile duct": {
+  "la": "Ductus choledochus",
+  "a": "Formed by the common hepatic duct and the cystic duct; runs in the free edge of the lesser omentum (in front of the portal vein, right of the hepatic artery), behind the duodenum and through the head of the pancreas to the major duodenal papilla.",
+  "k": [
+   "Stone in the bile duct → obstructive jaundice (pale stools, dark urine, itching); with fever = cholangitis (Charcot triad).",
+   "Cancer of the head of the pancreas compresses it → painless jaundice with a palpable gallbladder (Courvoisier sign)."
+  ],
+  "x": {
+   "🔴 Arteria": "Branches of the hepatic and gastroduodenal arteries"
+  }
+ },
+ "Pancreas": {
+  "la": "Pancreas",
+  "a": "Retroperitoneal gland behind the stomach at L1–L2: head (in the C of the duodenum, with the uncinate process behind the SMV), neck (in front of the portal vein), body, tail (in the splenic hilum). Exocrine (enzymes) and endocrine (islets: insulin, glucagon).",
+  "k": [
+   "Acute pancreatitis (gallstones, alcohol): epigastric pain radiating to the back, raised lipase.",
+   "Cancer of the head → painless jaundice; of the body/tail → late, back pain, weight loss.",
+   "Lies across the spine – injured by a steering wheel or bicycle handlebar (blunt trauma)."
+  ],
+  "x": {
+   "🔴 Arteria": "Pancreaticoduodenal arteries (gastroduodenal + SMA), pancreatic branches of the splenic artery",
+   "🔵 Vena": "Into the splenic and superior mesenteric veins → portal vein",
+   "⚡ Nerves": "Vagus, coeliac plexus (pain T6–T10, radiating to the back)"
+  }
+ },
+ "Pancreatic duct": {
+  "la": "Ductus pancreaticus",
+  "a": "Main duct (Wirsung) through the whole pancreas; joins the bile duct in the hepatopancreatic ampulla at the major papilla.",
+  "k": [
+   "A stone stuck in the common ampulla blocks both ducts → gallstone pancreatitis."
+  ]
+ },
+ "Accessory pancreatic duct": {
+  "la": "Ductus pancreaticus accessorius",
+  "a": "Duct of Santorini – drains part of the head and opens at the minor duodenal papilla, above the major one.",
+  "k": [
+   "Pancreas divisum (ducts do not fuse) – most pancreatic juice goes through the small minor papilla → recurrent pancreatitis."
+  ]
+ },
+ "Greater omentum": {
+  "la": "Omentum majus",
+  "a": "Fatty apron of peritoneum hanging from the greater curvature of the stomach over the intestines and attached to the transverse colon.",
+  "k": [
+   "\"Policeman of the abdomen\": it moves to and walls off inflamed organs (e.g. an inflamed appendix).",
+   "Common site of peritoneal metastases (omental cake in ovarian cancer)."
+  ]
+ },
+ "Lesser omentum": {
+  "la": "Omentum minus",
+  "a": "Peritoneal fold from the lesser curvature of the stomach and the duodenum to the liver (hepatogastric + hepatoduodenal ligament). Its free right edge contains the portal triad.",
+  "k": [
+   "Portal triad in the hepatoduodenal ligament: bile duct (right, front), hepatic artery (left, front), portal vein (behind) – Pringle manoeuvre clamps it.",
+   "Behind its free edge: the omental (epiploic) foramen into the lesser sac."
+  ]
+ },
+ "Parotid gland": {
+  "la": "Glandula parotidea",
+  "a": "Largest salivary gland, in front of the ear and over the masseter. The facial nerve, retromandibular vein and external carotid artery pass through it (superficial → deep). Serous saliva via the parotid duct.",
+  "k": [
+   "Facial nerve runs through it – parotid tumours (most often pleomorphic adenoma) and their surgery threaten it; a facial palsy with a parotid mass suggests malignancy.",
+   "Mumps: painful swelling, earache.",
+   "Frey syndrome after surgery (gustatory sweating).",
+   "Secretomotor supply is CN IX (via the otic ganglion and auriculotemporal nerve) – not VII!"
+  ],
+  "x": {
+   "🔴 Arteria": "External carotid branches (transverse facial a.)",
+   "🔵 Vena": "Retromandibular vein",
+   "⚡ Nerves": "Parasympathetic: CN IX → otic ganglion → auriculotemporal nerve; capsule: great auricular nerve"
+  }
+ },
+ "Accessory parotid gland": {
+  "la": "Glandula parotidea accessoria",
+  "a": "Small separate piece of parotid tissue along the parotid duct, above it on the masseter."
+ },
+ "Parotid duct": {
+  "la": "Ductus parotideus",
+  "a": "Stensen duct: runs over the masseter, pierces the buccinator and opens opposite the upper second molar.",
+  "k": [
+   "Can be cut in cheek lacerations; stones are rarer than in the submandibular duct."
+  ]
+ },
+ "Submandibular gland": {
+  "la": "Glandula submandibularis",
+  "a": "Mixed salivary gland in the submandibular triangle, wraps around the posterior border of the mylohyoid. Produces most of the resting saliva.",
+  "k": [
+   "Most common site of salivary stones (viscous saliva, duct runs uphill) → painful swelling at meals.",
+   "Excision endangers the marginal mandibular branch of VII, the lingual nerve and the hypoglossal nerve."
+  ],
+  "x": {
+   "🔴 Arteria": "Facial artery",
+   "🔵 Vena": "Facial vein",
+   "⚡ Nerves": "Chorda tympani (VII) → submandibular ganglion"
+  }
+ },
+ "Submandibular duct": {
+  "la": "Ductus submandibularis",
+  "a": "Wharton duct: runs forward on the floor of the mouth, crossed by the lingual nerve, opens at the sublingual caruncle next to the frenulum.",
+  "k": [
+   "Stones (sialolithiasis); the lingual nerve loops under it – care in duct surgery."
+  ]
+ },
+ "Sublingual gland": {
+  "la": "Glandula sublingualis",
+  "a": "Smallest of the major salivary glands, under the mucosa of the floor of the mouth; many small ducts.",
+  "k": [
+   "Ranula: mucous cyst of the floor of the mouth from this gland."
+  ]
+ },
+ "Soft palate": {
+  "la": "Palatum molle",
+  "a": "Mobile muscular fold behind the hard palate; closes the nasopharynx when swallowing and speaking.",
+  "k": [
+   "Lesion of CN X → the uvula deviates AWAY from the lesion; nasal regurgitation.",
+   "Cleft palate → feeding problems, nasal speech, middle-ear infections."
+  ]
+ },
+ "Uvula of palate": {
+  "la": "Uvula palatina",
+  "a": "Small conical process hanging from the soft palate.",
+  "k": [
+   "Look at it while the patient says \"Ah\": it moves away from the side of a vagus lesion."
+  ]
+ },
+ "Nasopharynx": {
+  "la": "Pars nasalis pharyngis",
+  "a": "Upper part of the pharynx behind the nasal cavity; contains the pharyngeal tonsil (adenoids) and the openings of the auditory tubes.",
+  "k": [
+   "Enlarged adenoids in children → mouth breathing, snoring, otitis media (tube blocked).",
+   "Nasopharyngeal carcinoma (EBV) – unilateral otitis media in an adult is a warning sign."
+  ]
+ },
+ "Oropharynx": {
+  "la": "Pars oralis pharyngis",
+  "a": "Middle part of the pharynx behind the mouth, from the soft palate to the epiglottis; contains the palatine tonsils.",
+  "k": [
+   "HPV-associated cancers of the tonsil and tongue base are increasing."
+  ]
+ },
+ "Laryngopharynx": {
+  "la": "Pars laryngea pharyngis",
+  "a": "Lowest part of the pharynx behind the larynx, down to C6; the piriform recesses lie on each side of the laryngeal inlet.",
+  "k": [
+   "Fish bones get stuck in the piriform recess; the internal laryngeal nerve under its mucosa can be injured.",
+   "Zenker diverticulum at its back wall (Killian triangle)."
+  ]
+ },
+ "Gingiva": {
+  "la": "Gingiva",
+  "a": "Gum – the mucosa covering the alveolar processes and the necks of the teeth.",
+  "k": [
+   "Gingivitis → periodontitis; gum hyperplasia from phenytoin, ciclosporin, nifedipine."
+  ]
+ },
+ "Trachea": {
+  "la": "Trachea",
+  "a": "Tube of 16–20 C-shaped cartilages from C6 to its bifurcation at T4/T5 (carina, sternal angle). The open back is closed by the trachealis muscle next to the oesophagus.",
+  "k": [
+   "Tracheostomy through rings 2–4 below the thyroid isthmus.",
+   "Carina: the most sensitive cough point; widening on bronchoscopy suggests enlarged subcarinal nodes.",
+   "Deviation of the trachea: tension pneumothorax (away), lung collapse (towards)."
+  ],
+  "x": {
+   "🔴 Arteria": "Inferior thyroid and bronchial arteries",
+   "🔵 Vena": "Inferior thyroid veins",
+   "⚡ Nerves": "Vagus (recurrent laryngeal n.), sympathetic"
+  }
+ },
+ "Right main bronchus": {
+  "la": "Bronchus principalis dexter",
+  "a": "Shorter (~2.5 cm), wider and more vertical than the left one.",
+  "k": [
+   "Aspirated foreign bodies and a too-deep endotracheal tube go into the RIGHT main bronchus (usually the lower lobe)."
+  ]
+ },
+ "Left main bronchus": {
+  "la": "Bronchus principalis sinister",
+  "a": "Longer (~5 cm), narrower and more horizontal; passes under the aortic arch and in front of the oesophagus.",
+  "k": [
+   "Compressed by an enlarged left atrium or an arch aneurysm."
+  ]
+ },
+ "Intermediate bronchus": {
+  "la": "Bronchus intermedius",
+  "a": "Part of the right main bronchus between the upper lobe bronchus and the middle/lower lobe bronchi."
+ },
+ "Superior lobe of right lung": {
+  "la": "Lobus superior pulmonis dextri",
+  "a": "Lobe of the lung with its own lobar bronchus. Right lung: 3 lobes (horizontal + oblique fissure), left lung: 2 lobes (oblique fissure). Pancoast tumour at its apex → Horner syndrome, brachial plexus pain (C8–T1). TB reactivation favours the apices.",
+  "k": [
+   "Surface marking of the oblique fissure: from T3 spinous process to the 6th costal cartilage – the lower lobes are mostly BEHIND, the upper lobes in FRONT."
+  ]
+ },
+ "Middle lobe of right lung": {
+  "la": "Lobus medius pulmonis dextri",
+  "a": "Lobe of the lung with its own lobar bronchus. Right lung: 3 lobes (horizontal + oblique fissure), left lung: 2 lobes (oblique fissure). Between the horizontal (4th rib) and oblique fissure; listen in front, lateral to the right sternal border. Middle lobe syndrome: collapse from compressed bronchus.",
+  "k": [
+   "Surface marking of the oblique fissure: from T3 spinous process to the 6th costal cartilage – the lower lobes are mostly BEHIND, the upper lobes in FRONT."
+  ]
+ },
+ "Inferior lobe of right lung": {
+  "la": "Lobus inferior pulmonis dextri",
+  "a": "Lobe of the lung with its own lobar bronchus. Right lung: 3 lobes (horizontal + oblique fissure), left lung: 2 lobes (oblique fissure). Most common site of aspiration (posterior basal or superior segment, depending on posture); best heard from the back.",
+  "k": [
+   "Surface marking of the oblique fissure: from T3 spinous process to the 6th costal cartilage – the lower lobes are mostly BEHIND, the upper lobes in FRONT."
+  ]
+ },
+ "Superior lobe of left lung": {
+  "la": "Lobus superior pulmonis sinistri",
+  "a": "Lobe of the lung with its own lobar bronchus. Right lung: 3 lobes (horizontal + oblique fissure), left lung: 2 lobes (oblique fissure). Includes the lingula (the left \"middle lobe\"); the cardiac notch makes room for the heart.",
+  "k": [
+   "Surface marking of the oblique fissure: from T3 spinous process to the 6th costal cartilage – the lower lobes are mostly BEHIND, the upper lobes in FRONT."
+  ]
+ },
+ "Inferior lobe of left lung": {
+  "la": "Lobus inferior pulmonis sinistri",
+  "a": "Lobe of the lung with its own lobar bronchus. Right lung: 3 lobes (horizontal + oblique fissure), left lung: 2 lobes (oblique fissure). Mostly behind; heard over the lower back.",
+  "k": [
+   "Surface marking of the oblique fissure: from T3 spinous process to the 6th costal cartilage – the lower lobes are mostly BEHIND, the upper lobes in FRONT."
+  ]
+ },
+ "Pulmo dexter": {
+  "la": "Pulmo dexter",
+  "a": "Right lung: 3 lobes, 10 bronchopulmonary segments; shorter (higher right dome of the diaphragm because of the liver) and wider than the left.",
+  "k": [
+   "Aspiration more often into the right lung (vertical right main bronchus).",
+   "Lung root from above (right): bronchus (eparterial upper lobe bronchus) above the pulmonary artery, veins below and in front."
+  ],
+  "x": {
+   "🔴 Arteria": "Pulmonary artery (deoxygenated, for gas exchange); bronchial arteries (nutrition)",
+   "🔵 Vena": "Pulmonary veins → left atrium",
+   "⚡ Nerves": "Pulmonary plexus: vagus (bronchoconstriction), sympathetic (bronchodilation)",
+   "🟢 Lymph": "Bronchopulmonary → tracheobronchial nodes"
+  }
+ },
+ "Pulmo sinister": {
+  "la": "Pulmo sinister",
+  "a": "Left lung: 2 lobes (upper with lingula, lower), 8–10 segments; cardiac notch for the heart.",
+  "k": [
+   "The left recurrent laryngeal nerve, aortic arch and lung root are close – a left hilar tumour can cause hoarseness."
+  ],
+  "x": {
+   "🔴 Arteria": "Pulmonary artery; bronchial arteries (from the aorta)",
+   "🔵 Vena": "Pulmonary veins → left atrium",
+   "⚡ Nerves": "Pulmonary plexus (vagus, sympathetic)",
+   "🟢 Lymph": "Bronchopulmonary → tracheobronchial nodes"
+  }
+ },
+ "Arbor bronchialis": {
+  "la": "Arbor bronchialis",
+  "a": "The bronchial tree: trachea → main bronchi → lobar bronchi → segmental bronchi (each supplies one bronchopulmonary segment, which can be removed alone).",
+  "k": [
+   "Know the right side by heart: upper lobe B1–B3, middle lobe B4–B5, lower lobe B6–B10. Left: B1+2, B3, lingula B4–B5, lower B6, B8–B10 (B7 often missing)."
+  ],
+  "h": "Aspiration lying on the back → superior segment (B6) of the lower lobe; standing → posterior basal (B10) on the right."
+ },
+ "Apical segmental bronchus of right lung (BI)": {
+  "la": "Bronchus segmentalis apicalis [B I] (pulmo dexter)",
+  "a": "Segmental bronchus B I – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Posterior segmental bronchus of right lung (BII)": {
+  "la": "Bronchus segmentalis posterior [B II] (pulmo dexter)",
+  "a": "Segmental bronchus B II – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Anterior segmental bronchus of right lung (BIII)": {
+  "la": "Bronchus segmentalis anterior [B III] (pulmo dexter)",
+  "a": "Segmental bronchus B III – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Lateral segmental bronchus of right lung (BIV)": {
+  "la": "Bronchus segmentalis lateralis [B IV]",
+  "a": "Segmental bronchus B IV – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Medial segmental bronchus of right lung (BV)": {
+  "la": "Bronchus segmentalis medialis [B V]",
+  "a": "Segmental bronchus B V – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Superior segmental bronchus of right lung (BVI)": {
+  "la": "Bronchus segmentalis superior [B VI] (pulmo dexter)",
+  "a": "Segmental bronchus B VI – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Medial basal segmental bronchus of right lung (BVII)": {
+  "la": "Bronchus segmentalis basalis medialis [B VII] (pulmo dexter)",
+  "a": "Segmental bronchus B VII – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Anterior basal segmental bronchus of right lung (BVIII)": {
+  "la": "Bronchus segmentalis basalis anterior [B VIII] (pulmo dexter)",
+  "a": "Segmental bronchus B VIII – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Lateral basal segmental bronchus of right lung (BIX)": {
+  "la": "Bronchus segmentalis basalis lateralis [B IX] (pulmo dexter)",
+  "a": "Segmental bronchus B IX – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Posterior basal segmental bronchus of right lung (BX)": {
+  "la": "Bronchus segmentalis basalis posterior [B X] (pulmo dexter)",
+  "a": "Segmental bronchus B X – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Apicoposterior segmental bronchus of left lung (BI+BII)": {
+  "la": "Bronchus segmentalis apicoposterior [B I + II]",
+  "a": "Segmental bronchus B I+II – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Anterior segmental bronchus of left lung (BIII)": {
+  "la": "Bronchus segmentalis anterior [B III] (pulmo sinister)",
+  "a": "Segmental bronchus B III – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Superior lingular segmental bronchus of left lung (BIV)": {
+  "la": "Bronchus lingularis superior [B IV]",
+  "a": "Segmental bronchus B IV – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Inferior lingular segmental bronchus of left lung (BV)": {
+  "la": "Bronchus lingularis inferior [B V]",
+  "a": "Segmental bronchus B V – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Superior segmental bronchus of left lung (BVI)": {
+  "la": "Bronchus segmentalis superior [B VI] (pulmo sinister)",
+  "a": "Segmental bronchus B VI – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Medial basal segmental bronchus of left lung (BVII)": {
+  "la": "Bronchus segmentalis basalis medialis [B VII] (pulmo sinister)",
+  "a": "Segmental bronchus B VII – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Anteromedial basal segmental bronchus of left lung": {
+  "la": "Bronchus segmentalis basalis anteromedialis [B VII + VIII]",
+  "a": "Segmental bronchus B VII+VIII – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Anterior basal segmental bronchus of left lung (BVIII)": {
+  "la": "Bronchus segmentalis basalis anterior [B VIII] (pulmo sinister)",
+  "a": "Segmental bronchus B VIII – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Lateral basal segmental bronchus of left lung (BIX)": {
+  "la": "Bronchus segmentalis basalis lateralis [B IX] (pulmo sinister)",
+  "a": "Segmental bronchus B IX – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Posterior basal segmental bronchus of left lung (BX)": {
+  "la": "Bronchus segmentalis basalis posterior [B X] (pulmo sinister)",
+  "a": "Segmental bronchus B X – it ventilates exactly one bronchopulmonary segment, the surgical unit of the lung (a segment can be removed alone)."
+ },
+ "Right superior lobar bronchus": {
+  "la": "Bronchus lobaris superior dexter",
+  "a": "Leaves the right main bronchus ABOVE the pulmonary artery (eparterial bronchus).",
+  "k": [
+   "The only bronchus that lies above its artery – helps tell left from right lung on specimens."
+  ]
+ },
+ "Epiglottis": {
+  "la": "Epiglottis",
+  "a": "Leaf-shaped elastic cartilage behind the tongue root; tips back over the laryngeal inlet when swallowing.",
+  "k": [
+   "Epiglottitis (H. influenzae b, now rare with vaccination): drooling, stridor, \"thumb sign\" on X-ray – do not examine the throat, secure the airway."
+  ]
+ },
+ "Mucosa of nasal cavity": {
+  "la": "Tunica mucosa nasi",
+  "a": "Lining of the nasal cavity: respiratory part warms and humidifies the air, olfactory part in the roof (CN I).",
+  "k": [
+   "Kiesselbach area on the front of the septum: source of 90 % of nosebleeds."
+  ]
+ },
+ "Kidney": {
+  "la": "Ren",
+  "a": "Bean-shaped retroperitoneal organs at T12–L3 (right one lower because of the liver), in perirenal fat and Gerota fascia. Hilum at L1: from front to back vein – artery – pelvis (VAP).",
+  "k": [
+   "Kidney stones cause colicky loin-to-groin pain.",
+   "Renal cell carcinoma: haematuria, flank pain, mass; can grow into the renal vein/IVC; a new LEFT varicocele is a warning sign.",
+   "Horseshoe kidney gets stuck under the inferior mesenteric artery.",
+   "Costovertebral angle tenderness in pyelonephritis."
+  ],
+  "h": "Hilum from front to back: Vein – Artery – Pelvis (VAP).",
+  "x": {
+   "🔴 Arteria": "Renal artery (from the aorta, L1) → segmental arteries (end arteries)",
+   "🔵 Vena": "Renal vein → IVC (left one crosses in front of the aorta)",
+   "⚡ Nerves": "Renal plexus (sympathetic T10–L1); pain to the loin and groin",
+   "🟢 Lymph": "Lumbar (para-aortic) nodes"
+  }
+ },
+ "Renal pelvis": {
+  "la": "Pelvis renalis",
+  "a": "Funnel formed by the major calyces inside the renal sinus; narrows into the ureter at the pelviureteric junction.",
+  "k": [
+   "Pelviureteric junction obstruction → hydronephrosis (often found antenatally); first narrowing where stones stick."
+  ]
+ },
+ "Ureter": {
+  "la": "Ureter",
+  "a": "Muscular tube (~25–30 cm) from the renal pelvis to the bladder; runs down on the psoas, crosses the pelvic brim in front of the common/external iliac artery, enters the bladder obliquely (valve against reflux). Peristalsis moves urine.",
+  "k": [
+   "Three narrowings where stones stick: pelviureteric junction, crossing of the iliac vessels (pelvic brim), entry into the bladder (vesicoureteric junction – the narrowest).",
+   "\"Water under the bridge\": in the pelvis the ureter passes UNDER the uterine artery (female) or the ductus deferens (male) – risk of ligating it in hysterectomy.",
+   "Stones visible on CT (KUB) along the tips of the transverse processes, sacroiliac joint and ischial spine.",
+   "Renal colic: loin-to-groin pain (T11–L2) radiating into the scrotum / labia."
+  ],
+  "h": "Water (ureter) flows under the bridge (uterine artery / ductus deferens).",
+  "x": {
+   "🔴 Arteria": "Segmental from renal, gonadal, common iliac, vesical arteries – longitudinal anastomoses (strip carefully, do not skeletonise)",
+   "🔵 Vena": "Corresponding veins",
+   "⚡ Nerves": "Sympathetic T11–L2 (pain loin → groin), parasympathetic S2–S4"
+  }
+ },
+ "Urinary bladder": {
+  "la": "Vesica urinaria",
+  "a": "Hollow muscular organ (detrusor) behind the pubic symphysis; the trigone between the two ureteric openings and the internal urethral orifice is smooth. Full bladder rises above the pubis into the extraperitoneal space.",
+  "k": [
+   "Suprapubic catheter through the abdominal wall without entering the peritoneum (full bladder lifts the peritoneum).",
+   "Rupture: dome → intraperitoneal (urine in the abdomen); pelvic fracture → extraperitoneal.",
+   "Bladder cancer: painless haematuria (smoking, aniline dyes).",
+   "Micturition: parasympathetic S2–S4 contracts the detrusor; sympathetic T11–L2 relaxes it; pudendal nerve controls the external sphincter."
+  ],
+  "x": {
+   "🔴 Arteria": "Superior and inferior vesical arteries (internal iliac)",
+   "🔵 Vena": "Vesical venous plexus → internal iliac veins",
+   "⚡ Nerves": "Pelvic splanchnic (S2–S4, contraction), hypogastric (T11–L2, storage), pudendal (external sphincter)",
+   "🟢 Lymph": "Internal and external iliac nodes"
+  }
+ },
+ "Urethra": {
+  "la": "Urethra",
+  "a": "Male: ~20 cm (prostatic, membranous, spongy part); female: ~4 cm, opens in front of the vagina.",
+  "k": [
+   "Short female urethra → more urinary tract infections.",
+   "Male catheterisation: two bends and three narrowings; membranous part is torn in pelvic fractures (blood at the meatus → no catheter!).",
+   "Straddle injury ruptures the spongy (bulbar) urethra → urine in the superficial perineal pouch, scrotum and abdominal wall – not the thigh."
+  ]
+ },
+ "Prostate": {
+  "la": "Prostata",
+  "a": "Gland around the first part of the urethra below the bladder, in front of the rectum. Zones: peripheral (most cancers), transition (benign hyperplasia), central.",
+  "k": [
+   "Benign prostatic hyperplasia (transition zone) → weak stream, nocturia, urinary retention.",
+   "Prostate cancer (peripheral zone) is palpable on digital rectal examination; spreads to the spine via the vertebral venous plexus (Batson).",
+   "PSA for monitoring."
+  ],
+  "x": {
+   "🔴 Arteria": "Inferior vesical and middle rectal arteries",
+   "🔵 Vena": "Prostatic venous plexus → internal iliac + vertebral venous plexus",
+   "⚡ Nerves": "Inferior hypogastric plexus",
+   "🟢 Lymph": "Internal iliac nodes"
+  }
+ },
+ "Testis": {
+  "la": "Testis",
+  "a": "Paired male gonad in the scrotum: sperm (seminiferous tubules) and testosterone (Leydig cells). Descends from the posterior abdominal wall through the inguinal canal – keeps its abdominal vessels, nerves and lymph.",
+  "k": [
+   "Testicular torsion: sudden pain, high-riding testis, absent cremasteric reflex – surgery within 6 hours.",
+   "Testicular cancer spreads to the PARA-AORTIC nodes (not inguinal) because of its origin.",
+   "Varicocele (pampiniform plexus) mostly on the left.",
+   "Undescended testis → infertility and cancer risk (orchidopexy)."
+  ],
+  "x": {
+   "🔴 Arteria": "Testicular artery (from the aorta at L2)",
+   "🔵 Vena": "Pampiniform plexus → testicular vein (right → IVC, left → left renal vein)",
+   "⚡ Nerves": "Sympathetic T10 (pain referred to the navel)",
+   "🟢 Lymph": "Para-aortic (lumbar) nodes"
+  }
+ },
+ "Epididymis": {
+  "la": "Epididymis",
+  "a": "Comma-shaped organ on the back of the testis (head, body, tail) where sperm mature and are stored.",
+  "k": [
+   "Epididymitis (chlamydia, gonorrhoea in young, E. coli in old men): pain relieved by lifting the testis (Prehn sign)."
+  ]
+ },
+ "Ductus deferens": {
+  "la": "Ductus deferens",
+  "a": "Thick muscular tube from the tail of the epididymis through the spermatic cord and inguinal canal, over the ureter (\"bridge\") to the back of the bladder, where it widens into the ampulla.",
+  "k": [
+   "Vasectomy: it is easy to feel as a hard cord in the scrotum.",
+   "Crosses ABOVE the ureter – \"water under the bridge\"."
+  ]
+ },
+ "Seminal gland": {
+  "la": "Glandula vesiculosa",
+  "a": "Paired gland behind the bladder; produces most of the seminal fluid (fructose).",
+  "k": [
+   "Its duct joins the ductus deferens to form the ejaculatory duct."
+  ]
+ },
+ "Ejaculatory duct": {
+  "la": "Ductus ejaculatorius",
+  "a": "Formed by the ductus deferens and the duct of the seminal gland; runs through the prostate and opens into the prostatic urethra on the seminal colliculus."
+ },
+ "Corpus cavernosum of penis": {
+  "la": "Corpus cavernosum penis",
+  "a": "Paired erectile body on the dorsal side of the penis; its crura attach to the ischiopubic rami. Fills with blood from the deep arteries in erection.",
+  "k": [
+   "Penile fracture: rupture of the tunica albuginea during erection.",
+   "Erection: parasympathetic (\"Point\" – S2–S4); ejaculation: sympathetic (\"Shoot\")."
+  ],
+  "h": "\"Point and Shoot\": Parasympathetic = erection, Sympathetic = ejaculation."
+ },
+ "Corpus spongiosum of penis": {
+  "la": "Corpus spongiosum penis",
+  "a": "Unpaired erectile body containing the spongy urethra; ends as the glans and starts as the bulb.",
+  "k": [
+   "Straddle injury of the bulb ruptures the urethra."
+  ]
+ },
+ "Glans penis": {
+  "la": "Glans penis",
+  "a": "Expanded end of the corpus spongiosum, very sensitive (dorsal nerve of the penis, pudendal nerve).",
+  "k": [
+   "Hypospadias: urethral opening on the underside."
+  ]
+ },
+ "Penis": {
+  "la": "Penis",
+  "a": "Two corpora cavernosa and one corpus spongiosum (with the urethra), root fixed in the perineum.",
+  "k": [
+   "Dorsal penile nerve block (S2–S4, pudendal nerve)."
+  ],
+  "x": {
+   "🔴 Arteria": "Internal pudendal artery: deep (erection), dorsal and bulbar arteries",
+   "🔵 Vena": "Deep dorsal vein → prostatic plexus",
+   "⚡ Nerves": "Pudendal nerve (sensation), pelvic splanchnic (erection), sympathetic (ejaculation)",
+   "🟢 Lymph": "Glans → deep inguinal nodes, skin → superficial inguinal nodes"
+  }
+ },
+ "Thyroid gland": {
+  "la": "Glandula thyroidea",
+  "a": "Two lobes joined by an isthmus over tracheal rings 2–4, inside the pretracheal fascia – moves up when swallowing. Thyroid hormones (T3/T4) and calcitonin (C cells).",
+  "k": [
+   "Thyroidectomy risks: recurrent laryngeal nerve (hoarseness, with the inferior thyroid artery), external laryngeal nerve (with the superior thyroid artery), parathyroids (hypocalcaemia, tetany).",
+   "A thyroglossal duct cyst moves up when the tongue is stuck out; ectopic lingual thyroid at the foramen caecum.",
+   "Goitre can compress the trachea; retrosternal goitre → SVC obstruction."
+  ],
+  "x": {
+   "🔴 Arteria": "Superior thyroid (ECA), inferior thyroid (thyrocervical trunk), ± thyroid ima artery",
+   "🔵 Vena": "Superior and middle thyroid → IJV; inferior thyroid → brachiocephalic",
+   "⚡ Nerves": "Sympathetic (cervical ganglia)",
+   "🟢 Lymph": "Prelaryngeal, pretracheal, paratracheal, deep cervical nodes"
+  }
+ },
+ "Superior parathyroid gland": {
+  "la": "Glandula parathyreoidea superior",
+  "a": "Small gland (from the 4th pharyngeal pouch) on the back of the upper thyroid; quite constant in position. Parathyroid hormone raises blood calcium.",
+  "k": [
+   "Removed or devascularised in thyroid surgery → hypocalcaemia (Chvostek, Trousseau signs, tetany)."
+  ]
+ },
+ "Inferior parathyroid gland": {
+  "la": "Glandula parathyreoidea inferior",
+  "a": "From the 3rd pharyngeal pouch (with the thymus) – migrates further, so its position varies (even into the mediastinum with the thymus).",
+  "k": [
+   "Ectopic adenoma (primary hyperparathyroidism: \"stones, bones, groans, moans\") may lie in the thymus."
+  ],
+  "h": "Pouch 3 → inferior parathyroid + thymus (they travel further down); pouch 4 → superior parathyroid."
+ },
+ "Suprarenal gland": {
+  "la": "Glandula suprarenalis",
+  "a": "Adrenal gland on the upper pole of each kidney (right pyramidal, left crescentic), inside Gerota fascia. Cortex (salt – sugar – sex: aldosterone, cortisol, androgens) and medulla (adrenaline – modified sympathetic ganglion).",
+  "k": [
+   "Phaeochromocytoma: episodic headache, sweating, palpitations, hypertension.",
+   "Cushing, Conn syndrome; Addison disease; Waterhouse–Friderichsen (bleeding in meningococcal sepsis).",
+   "The right suprarenal vein is very short and enters the IVC directly – dangerous in adrenalectomy."
+  ],
+  "h": "Cortex layers from outside: GFR – Glomerulosa (salt), Fasciculata (sugar), Reticularis (sex) – \"the deeper you go, the sweeter it gets\".",
+  "x": {
+   "🔴 Arteria": "Superior (inferior phrenic), middle (aorta), inferior (renal) suprarenal arteries",
+   "🔵 Vena": "Single suprarenal vein: right → IVC, left → left renal vein",
+   "⚡ Nerves": "Preganglionic sympathetic fibres directly to the medulla (greater splanchnic nerve)"
+  }
+ },
+ "Adenohypophysis": {
+  "la": "Adenohypophysis",
+  "a": "Anterior lobe of the pituitary (from Rathke pouch): GH, prolactin, ACTH, TSH, FSH, LH – controlled by hypothalamic hormones through the portal vessels of the pituitary stalk.",
+  "k": [
+   "Pituitary adenoma presses on the optic chiasm above → bitemporal hemianopia.",
+   "Sheehan syndrome: infarction after big postpartum bleeding.",
+   "Transsphenoidal surgery through the sphenoid sinus."
+  ]
+ },
+ "Neurohypophysis": {
+  "la": "Neurohypophysis",
+  "a": "Posterior lobe of the pituitary – axon endings of hypothalamic neurons release ADH and oxytocin.",
+  "k": [
+   "Damage (trauma, surgery) → central diabetes insipidus: large volumes of dilute urine, thirst."
+  ]
+ },
+ "Hypophysis": {
+  "la": "Hypophysis",
+  "a": "Pituitary gland in the sella turcica of the sphenoid, below the optic chiasm, between the two cavernous sinuses.",
+  "k": [
+   "Adenoma → bitemporal hemianopia (chiasm), hormone excess or lack, can grow into the cavernous sinus (CN III, IV, VI)."
+  ]
+ },
+ "Pineal gland": {
+  "la": "Glandula pinealis",
+  "a": "Small gland on the roof of the third ventricle; makes melatonin (day–night rhythm). Often calcified in adults – a midline marker on X-ray/CT.",
+  "k": [
+   "Pineal tumour compresses the tectum → Parinaud syndrome (cannot look up) and hydrocephalus (aqueduct)."
+  ]
+ },
+ "Spleen": {
+  "la": "Splen",
+  "a": "Largest lymphoid organ (~150 g) in the left upper quadrant under ribs 9–11, intraperitoneal; filters blood (old red cells, encapsulated bacteria). Hilum touches the tail of the pancreas.",
+  "k": [
+   "Most often injured organ in blunt abdominal trauma (left lower ribs) → bleeding, pain referred to the left shoulder (Kehr sign).",
+   "After splenectomy: risk of overwhelming infection by encapsulated bacteria (pneumococcus, meningococcus, Hib) → vaccinate.",
+   "Splenomegaly (portal hypertension, mononucleosis – no contact sport!) is felt below the left costal margin, moving towards the right iliac fossa."
+  ],
+  "h": "Spleen: 1 × 3 × 5 × 7 × 9 × 11 – 1 inch thick, 3 wide, 5 long, 7 ounces, lies under ribs 9–11.",
+  "x": {
+   "🔴 Arteria": "Splenic artery (coeliac trunk) – tortuous, along the upper border of the pancreas",
+   "🔵 Vena": "Splenic vein → portal vein",
+   "⚡ Nerves": "Coeliac plexus"
+  }
+ },
+ "Right lobe of thymus": {
+  "la": "Lobus dexter thymi",
+  "a": "Thymus: in the anterior superior mediastinum behind the manubrium; T cells mature here. Large in children, replaced by fat after puberty.",
+  "k": [
+   "Thymoma is associated with myasthenia gravis – thymectomy helps.",
+   "DiGeorge syndrome (22q11): no thymus (and parathyroids) → T-cell deficiency, hypocalcaemia."
+  ]
+ },
+ "Left lobe of thymus": {
+  "la": "Lobus sinister thymi",
+  "a": "Left lobe of the thymus."
+ },
+ "Palatine tonsil": {
+  "la": "Tonsilla palatina",
+  "a": "Lymphoid tissue in the tonsillar fossa between the palatoglossal and palatopharyngeal arches (Waldeyer ring).",
+  "k": [
+   "Tonsillitis; peritonsillar abscess (quinsy) pushes the uvula to the other side, trismus.",
+   "Post-tonsillectomy bleeding from the external palatine vein or tonsillar artery; the internal carotid lies ~2.5 cm behind.",
+   "Referred otalgia after tonsillectomy (CN IX)."
+  ],
+  "x": {
+   "🔴 Arteria": "Tonsillar branch of the facial artery (main), others",
+   "🔵 Vena": "External palatine (paratonsillar) vein",
+   "⚡ Nerves": "CN IX (and lesser palatine nerves)",
+   "🟢 Lymph": "Jugulodigastric node"
+  }
+ },
+ "Cor": {
+  "la": "Cor",
+  "a": "Muscular pump in the middle mediastinum inside the pericardium, two thirds left of the midline. Right heart → lungs (low pressure), left heart → body (high pressure). Apex in the 5th left intercostal space, mid-clavicular line.",
+  "k": [
+   "Borders on the chest X-ray: right border = right atrium; left border = left ventricle (+ left auricle, pulmonary trunk, aortic knob); the back = left atrium (enlarges towards the oesophagus).",
+   "Auscultation points: aortic 2nd right ICS, pulmonary 2nd left ICS, tricuspid lower left sternal border, mitral apex.",
+   "Cardiac tamponade: Beck triad – low blood pressure, distended neck veins, muffled heart sounds.",
+   "Heart pain (T1–T4) is referred to the left arm, jaw and epigastrium."
+  ],
+  "h": "The blood: body → RA → tricuspid → RV → pulmonary valve → lungs → LA → mitral → LV → aortic valve → body.",
+  "x": {
+   "🔴 Arteria": "Right and left coronary arteries (from the aortic sinuses)",
+   "🔵 Vena": "Coronary sinus, anterior and smallest cardiac veins → right atrium",
+   "⚡ Nerves": "Cardiac plexus: vagus slows, sympathetic T1–T4 speeds up (and carries pain)"
+  }
+ },
+ "Thymus": {
+  "la": "Thymus",
+  "a": "Bilobed lymphoid organ in the anterior superior mediastinum; T-cell school. Large in children, mostly fat in adults.",
+  "k": [
+   "Thymoma ↔ myasthenia gravis; DiGeorge syndrome (no thymus, no parathyroids)."
+  ]
+ },
+ "Pharynx": {
+  "la": "Pharynx",
+  "a": "Muscular tube (~12 cm) from the skull base to C6 behind the nose, mouth and larynx: nasopharynx, oropharynx, laryngopharynx. Constrictor muscles (CN X) push the bolus down.",
+  "k": [
+   "Gag reflex: IX afferent, X efferent.",
+   "Zenker diverticulum (Killian triangle between the parts of the inferior constrictor)."
+  ],
+  "x": {
+   "🔴 Arteria": "Ascending pharyngeal, ascending palatine, branches of the maxillary and lingual arteries",
+   "🔵 Vena": "Pharyngeal plexus → IJV",
+   "⚡ Nerves": "Pharyngeal plexus (IX sensory, X motor)"
+  }
+ },
+ "Intestinum crassum": {
+  "la": "Intestinum crassum",
+  "a": "Large intestine (~1.5 m): caecum + appendix, ascending, transverse, descending and sigmoid colon, rectum, anal canal. Taeniae coli, haustra and epiploic appendages tell it from the small intestine. Absorbs water and salt.",
+  "k": [
+   "Midgut (SMA, vagus) to the left third of the transverse colon, then hindgut (IMA, pelvic splanchnic nerves).",
+   "Colorectal cancer: right side → anaemia, left side → obstruction, change of bowel habit."
+  ],
+  "x": {
+   "🔴 Arteria": "SMA (ileocolic, right colic, middle colic), IMA (left colic, sigmoid, superior rectal)",
+   "🔵 Vena": "Superior and inferior mesenteric veins → portal vein",
+   "⚡ Nerves": "Vagus to the left colic flexure, then pelvic splanchnic nerves S2–S4"
+  }
+ },
+ "Intestinum tenue": {
+  "la": "Intestinum tenue",
+  "a": "Small intestine (~6 m): duodenum (retroperitoneal, C around the pancreas), jejunum and ileum (on the mesentery). Main site of digestion and absorption.",
+  "k": [
+   "Jejunum vs ileum: jejunum wider, thicker, redder, long vasa recta, few arcades; ileum more arcades, more fat, Peyer patches.",
+   "B12 and bile salts are absorbed only in the terminal ileum – resection or Crohn disease → B12 deficiency."
+  ],
+  "x": {
+   "🔴 Arteria": "Coeliac trunk (duodenum to the papilla), then SMA",
+   "🔵 Vena": "Superior mesenteric vein → portal vein",
+   "⚡ Nerves": "Vagus, superior mesenteric plexus (pain at the navel)"
+  }
+ }
+}

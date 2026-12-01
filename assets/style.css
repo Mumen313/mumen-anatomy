@@ -983,6 +983,14 @@ header.site .prayer-top .wrap{min-height:0;justify-content:flex-end;padding-top:
 .bx-acts button,.bx-acts a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#e7ecf1;border-radius:8px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none}
 .bx-acts a{border-color:#f2c94c;color:#f2c94c}
 .bx-acts button:hover{border-color:#f2c94c}
+.bx-iso{position:absolute;left:12px;bottom:64px;max-width:min(560px,calc(100% - 24px));z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(15,20,26,.92);border:1px solid #33e08a;border-radius:12px;padding:8px 12px;font-size:.88rem}
+@media (max-width:760px){.bx-iso{top:64px;bottom:auto;left:8px;right:8px}}
+.bx-iso[hidden]{display:none}
+.bx-iso b{color:#7dedb3}
+.bx-iso label{display:flex;gap:5px;align-items:center;color:#c9d3dc;cursor:pointer}
+.bx-iso button{background:#33e08a;color:#0c2a1b;border:0;border-radius:8px;padding:5px 10px;font:inherit;font-weight:700;cursor:pointer}
+.bx-acts .bx-iso-b{border-color:#33e08a;color:#7dedb3;font-weight:700}
+.bx-iso-acts{margin-top:10px}
 .bx-tip{position:absolute;pointer-events:none;background:rgba(15,20,26,.92);border:1px solid rgba(242,201,76,.45);border-radius:8px;padding:4px 8px;font-size:.82rem;z-index:6;display:flex;flex-direction:column;max-width:260px}
 .bx-tip[hidden]{display:none}
 .bx-tip b{color:#fff}.bx-tip span{color:#9aa7b4;font-size:.76rem}

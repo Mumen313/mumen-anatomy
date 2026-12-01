@@ -758,7 +758,7 @@ function explorePromo(site, ex) {
     <div class="bx-promo-text">
       <div class="eyebrow">New · 3D Body Explorer</div>
       <h2 id="h-3d">Explore the whole body in 3D</h2>
-      <p>The complete skeleton, every muscle, the joints, arteries, veins, nerves and the brain – one model you can turn, zoom and take apart. Search any structure by its Latin name and it lights up, with the main facts and the famous clinical things every good doctor knows.</p>
+      <p>The complete skeleton, every muscle, the joints, arteries, veins, nerves, the brain and the inner organs – one model you can turn, zoom and take apart. Search any structure by its Latin name and it lights up, with the main facts and the famous clinical things every good doctor knows.</p>
       <form class="bx-promo-form" action="${u('explore/')}" method="get" role="search">
         <label class="sr-only" for="bxHomeQ">Search a structure</label>
         <input id="bxHomeQ" name="q" type="search" placeholder="Search in Latin – e.g. M. supraspinatus, Os scaphoideum" autocomplete="off" spellcheck="false">
@@ -792,7 +792,7 @@ export function explorePage({ site, stats }) {
     <details class="bx-panel" open>
       <summary>Layers & view</summary>
       <div class="bx-layers">
-        ${layer('bones', 'Skeleton', true)}${layer('muscles', 'Muscles', true)}${layer('joints', 'Joints & ligaments', false)}${layer('fascia', 'Fasciae, bursae, sheaths', false)}${layer('arteries', '<span class="bx-dot" style="background:#d8332c"></span>Arteries & heart', false)}${layer('veins', '<span class="bx-dot" style="background:#3d6fd6"></span>Veins', false)}${layer('nerves', '<span class="bx-dot" style="background:#f0d24a"></span>Nerves', false)}${layer('brain', '<span class="bx-dot" style="background:#e7c9b8"></span>Brain & sense organs', false)}
+        ${layer('bones', 'Skeleton', true)}${layer('muscles', 'Muscles', true)}${layer('joints', 'Joints & ligaments', false)}${layer('fascia', 'Fasciae, bursae, sheaths', false)}${layer('arteries', '<span class="bx-dot" style="background:#d8332c"></span>Arteries & heart', false)}${layer('veins', '<span class="bx-dot" style="background:#3d6fd6"></span>Veins', false)}${layer('nerves', '<span class="bx-dot" style="background:#f0d24a"></span>Nerves', false)}${layer('brain', '<span class="bx-dot" style="background:#e7c9b8"></span>Brain & sense organs', false)}${layer('organs', '<span class="bx-dot" style="background:#c9826b"></span>Organs (gut, lungs, kidneys, ureter …)', false)}${layer('lymph', '<span class="bx-dot" style="background:#6fbf73"></span>Lymph nodes', false)}
         <hr>
         <label><input type="checkbox" id="bxFocus" checked> Focus: dim the rest</label>
         <label><input type="checkbox" id="bxXray"> See-through muscles</label>
@@ -803,12 +803,13 @@ export function explorePage({ site, stats }) {
       <div class="bx-views"><button type="button" data-view="front">Front</button><button type="button" data-view="back">Back</button><button type="button" data-view="left">Left</button><button type="button" data-view="right">Right</button><button type="button" data-view="top">Top</button></div>
       <div class="bx-hidebar"><button type="button" id="bxHide" aria-pressed="false" title="Then click structures to hide them (or Alt+click)">✋ Peel away</button><button type="button" id="bxUndo" disabled title="Bring back the last one (U)">↶ Undo</button><button type="button" id="bxShowAll" disabled>Show all</button><button type="button" id="bxRandom" title="A random structure with clinical notes">🎲 Surprise me</button></div>
     </div>
+    <div class="bx-iso" id="bxIso" hidden></div>
     <aside class="bx-card" id="bxCard" hidden aria-live="polite"></aside>
     <div class="bx-tip" id="bxTip" hidden></div>
     <div class="bx-loading" id="bxLoading"><div><div class="bx-lt">Loading the 3D body …</div><div class="bx-lb"><i></i></div></div></div>
   </div>
-  <p class="bx-help">Drag to turn · scroll or pinch to zoom · right-drag (two fingers) to move · click a structure to select it – a muscle first, click again for its part · <kbd>/</kbd> search · <kbd>H</kbd> hide selected · <kbd>U</kbd> undo · <kbd>Esc</kbd> clear.</p>
-  <p class="m3-credit">3D model: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a> by Lluís Vinent, based on BodyParts3D (© The Database Center for Life Science) – licensed CC BY-SA 4.0. Vessels, nerves and brain come from the same Z-Anatomy file (curves turned into 3D tubes by our own exporter). Latin names: Terminologia Anatomica (TA2) with corrections. Notes and clinical pearls: Mumen Uthman – for learning, always check with your textbook.</p>
+  <p class="bx-help">Drag to turn · scroll or pinch to zoom · right-drag (two fingers) to move · click a structure to select it – a muscle first, click again for its part · <kbd>/</kbd> search · <kbd>I</kbd> take the selected structure out (isolate) · <kbd>H</kbd> hide selected · <kbd>U</kbd> undo · <kbd>Esc</kbd> clear.</p>
+  <p class="m3-credit">3D model: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a> by Lluís Vinent, based on BodyParts3D (© The Database Center for Life Science) – licensed CC BY-SA 4.0. Vessels, nerves, brain, organs and lymph nodes come from the same Z-Anatomy file (a male body – the female pelvic organs, rectum and caecum are not in it yet) (curves turned into 3D tubes by our own exporter). Latin names: Terminologia Anatomica (TA2) with corrections. Notes and clinical pearls: Mumen Uthman – for learning, always check with your textbook.</p>
 </div>
 <script type="module" src="__BASE__assets/explorer.js?v=${stats.ver || site.v || ''}"></script>`;
 }

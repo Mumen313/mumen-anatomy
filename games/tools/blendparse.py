@@ -5,7 +5,7 @@ class Blend:
         assert s.m[:7] == b'BLENDER'
         s.ps = 8 if s.m[7:8] == b'-' else 4
         s.e = '<' if s.m[8:9] == b'v' else '>'
-        off = 12; s.blocks = []; s.byptr = {}
+        off = 12; s.blocks = []; s.byptr = {}; s.allptr = {}
         while True:
             code = s.m[off:off+4]
             size, = struct.unpack_from(s.e+'i', s.m, off+4)
@@ -14,7 +14,7 @@ class Blend:
             data = off + 24
             b = (code, size, ptr, sdna, cnt, data)
             if code == b'ENDB': break
-            s.blocks.append(b); s.byptr[ptr] = b
+            s.blocks.append(b); s.byptr[ptr] = b; s.allptr.setdefault(ptr, []).append(b)
             if code == b'DNA1': s.parse_dna(data)
             off = data + size
     def parse_dna(s, o):
@@ -56,5 +56,13 @@ class Blend:
         if fmt: return struct.unpack_from(s.e+'%d%s' % (sz // s.tlen[s.types.index(ft)], fmt), s.m, a)
         return a  # nested struct: return address
     def block(s, ptr): return s.byptr.get(ptr)
+    def block_as(s, ptr, sname=None, count=None):
+        # old memory addresses can repeat in a .blend – pick the block with the expected struct and element count
+        c = s.allptr.get(ptr, [])
+        for b in c:
+            if (sname is None or s.structs[b[3]][0] == sname) and (count is None or b[4] == count): return b
+        for b in c:
+            if sname is None or s.structs[b[3]][0] == sname: return b
+        return c[-1] if c else None
     def by_code(s, code): return [b for b in s.blocks if b[0] == code]
     def sname(s, b): return s.structs[b[3]][0]

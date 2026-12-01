@@ -47,11 +47,13 @@ def mesh_geom(me):
     nv = b.get('Mesh', me, 'totvert'); npo = b.get('Mesh', me, 'totpoly')
     mv = b.get('Mesh', me, 'mvert'); mp = b.get('Mesh', me, 'mpoly'); ml = b.get('Mesh', me, 'mloop')
     if not (nv and npo and mv and mp and ml): return None
-    va = b.block(mv)[5]
+    bv, bp, bl = b.block_as(mv, 'MVert', nv), b.block_as(mp, 'MPoly', npo), b.block_as(ml, 'MLoop', b.get('Mesh', me, 'totloop'))
+    if not (bv and bp and bl) or bv[4] < nv or bp[4] < npo: return None
+    va = bv[5]
     V = np.frombuffer(b.m, dtype=[('co', '<f4', 3), ('x', 'V4')], count=nv, offset=va)['co'].astype(float)
-    P = np.frombuffer(b.m, dtype=[('ls', '<i4'), ('tl', '<i4'), ('x', 'V4')], count=npo, offset=b.block(mp)[5])
+    P = np.frombuffer(b.m, dtype=[('ls', '<i4'), ('tl', '<i4'), ('x', 'V4')], count=npo, offset=bp[5])
     nl = b.get('Mesh', me, 'totloop')
-    L = np.frombuffer(b.m, dtype=[('v', '<u4'), ('e', '<u4')], count=nl, offset=b.block(ml)[5])['v']
+    L = np.frombuffer(b.m, dtype=[('v', '<u4'), ('e', '<u4')], count=nl, offset=bl[5])['v']
     tris = []
     ls, tl = P['ls'].astype(np.int64), P['tl'].astype(np.int64)
     for k in range(3, int(tl.max()) + 1):

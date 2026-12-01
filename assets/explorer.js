@@ -29,8 +29,8 @@ function lev(a, b, max = 3) {
   return prev[b.length];
 }
 const short = (la) => la.replace(/^Musculus /, 'M. ').replace(/^Musculi /, 'Mm. ').replace(/^Ligamentum /, 'Lig. ').replace(/^Ligamenta /, 'Ligg. ');
-const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath', artery: 'Artery', vein: 'Vein', heart: 'Heart', nerve: 'Nerve', cns: 'Brain / spinal cord', sense: 'Sense organ', meninges: 'Meninges' };
-const LAYER_OF_KIND = { bone: 'bones', cartilage: 'bones', tooth: 'bones', muscle: 'muscles', tendon: 'muscles', ligament: 'joints', capsule: 'joints', disc: 'joints', fascia: 'fascia', bursa: 'fascia', sheath: 'fascia', artery: 'arteries', heart: 'arteries', vein: 'veins', nerve: 'nerves', cns: 'brain', sense: 'brain', meninges: 'brain' };
+const KIND = { bone: 'Bone', cartilage: 'Cartilage', tooth: 'Tooth', muscle: 'Muscle', tendon: 'Tendon / aponeurosis', ligament: 'Ligament', capsule: 'Joint capsule', disc: 'Disc / meniscus / labrum', fascia: 'Fascia', bursa: 'Bursa', sheath: 'Tendon sheath', artery: 'Artery', vein: 'Vein', heart: 'Heart', nerve: 'Nerve', cns: 'Brain / spinal cord', sense: 'Sense organ', meninges: 'Meninges', gut: 'Digestive organ', liver: 'Liver', bile: 'Bile system', pancreas: 'Pancreas', gland: 'Gland / duct', peritoneum: 'Peritoneum', lung: 'Lung', airway: 'Airway', kidney: 'Kidney', urinary: 'Urinary tract', genital: 'Genital organ', endocrine: 'Endocrine gland', spleen: 'Spleen', lymphoid: 'Lymphoid organ', node: 'Lymph node' };
+const LAYER_OF_KIND = { bone: 'bones', cartilage: 'bones', tooth: 'bones', muscle: 'muscles', tendon: 'muscles', ligament: 'joints', capsule: 'joints', disc: 'joints', fascia: 'fascia', bursa: 'fascia', sheath: 'fascia', artery: 'arteries', heart: 'arteries', vein: 'veins', nerve: 'nerves', cns: 'brain', sense: 'brain', meninges: 'brain', gut: 'organs', liver: 'organs', bile: 'organs', pancreas: 'organs', gland: 'organs', peritoneum: 'organs', lung: 'organs', airway: 'organs', kidney: 'organs', urinary: 'organs', genital: 'organs', endocrine: 'organs', spleen: 'organs', lymphoid: 'organs', node: 'lymph' };
 
 // ---------- three.js ----------
 const canvas = $('#bxCanvas');
@@ -52,6 +52,11 @@ const MAT = {
   fascia: std(0xeeeeee, { transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }), bursa: std(0x7fb6e0, { transparent: true, opacity: 0.7 }), sheath: std(0x9fc7e6, { transparent: true, opacity: 0.6 }),
   artery: std(0xd8332c, { roughness: 0.4 }), vein: std(0x3d6fd6, { roughness: 0.45 }), heart: std(0xb23a3a, { transparent: true, opacity: 0.55, depthWrite: false, roughness: 0.5 }),
   nerve: std(0xf0d24a, { roughness: 0.45 }), cns: std(0xe7c9b8, { roughness: 0.7 }), sense: std(0xd9e4ee, { roughness: 0.4 }), meninges: std(0xc9b6a6, { transparent: true, opacity: 0.25, depthWrite: false, side: THREE.DoubleSide }),
+  gut: std(0xd9927e, { roughness: 0.5 }), liver: std(0x8a3324, { roughness: 0.45 }), bile: std(0x5e9e4c, { roughness: 0.4 }), pancreas: std(0xe3bb83, { roughness: 0.6 }), gland: std(0xe6b98f, { roughness: 0.6 }),
+  peritoneum: std(0xf0d9a0, { transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }),
+  lung: std(0xeba3a5, { transparent: true, opacity: 0.6, depthWrite: false, roughness: 0.7 }), airway: std(0xe8e1cf, { roughness: 0.45 }),
+  kidney: std(0x8f3b2e, { roughness: 0.45 }), urinary: std(0xe8c35a, { roughness: 0.4 }), genital: std(0xc77b8b, { roughness: 0.5 }), endocrine: std(0x9b6fc7, { roughness: 0.45 }),
+  spleen: std(0x6b2a3e, { roughness: 0.45 }), lymphoid: std(0x7aa65a, { roughness: 0.5 }), node: std(0x6fbf73, { roughness: 0.45 }),
   sel: std(0x33e08a, { emissive: 0x0b5a33, roughness: 0.4 }), selPart: std(0x7dedb3, { emissive: 0x06381f, roughness: 0.45 }),
   hover: std(0xd9784e, { emissive: 0x3a1500, roughness: 0.5 }),
   ghost: std(0x9aa7b4, { transparent: true, opacity: 0.08, depthWrite: false }),
@@ -108,6 +113,8 @@ const LAYERS = {
   veins: { label: 'Veins', on: false, loaded: false, loading: null, group: new THREE.Group() },
   nerves: { label: 'Nerves', on: false, loaded: false, loading: null, group: new THREE.Group() },
   brain: { label: 'Brain & senses', on: false, loaded: false, loading: null, group: new THREE.Group() },
+  organs: { label: 'Organs', on: false, loaded: false, loading: null, group: new THREE.Group() },
+  lymph: { label: 'Lymph nodes', on: false, loaded: false, loading: null, group: new THREE.Group() },
 };
 for (const L of Object.values(LAYERS)) scene.add(L.group);
 const STRUCTS = []; // {la,en,kind,layer,region,g,info,game,objs:[]}
@@ -168,7 +175,7 @@ function loadLayer(name) {
       const st = STRUCTS[si];
       const mesh = new THREE.Mesh(g, MAT[st.kind] || MAT.muscle);
       mesh.userData = { si, side };
-      if (st.kind === 'fascia' || st.kind === 'capsule' || st.kind === 'meninges' || st.kind === 'heart') mesh.renderOrder = 2;
+      if ((MAT[st.kind] || {}).transparent) mesh.renderOrder = 2;
       st.objs.push(mesh); L.group.add(mesh);
     }
     L.loaded = true; L.group.visible = L.on;
@@ -183,17 +190,22 @@ function selObjs() {
   const ids = sel.t === 'g' ? GROUPS[sel.i].kids : [sel.i];
   return new Set(ids);
 }
+let iso = null; // isolation: { ids:Set, label, ctx }
 function paint() {
   const S = selObjs();
-  const focus = $('#bxFocus').checked && S.size;
+  const focus = $('#bxFocus').checked && S.size && !iso;
+  // inside an isolated organ the selection is only highlighted when it is a PART of it
+  const hl = iso ? S.size && S.size < iso.ids.size && [...S].every((i) => iso.ids.has(i)) : S.size;
   for (const [si, st] of STRUCTS.entries()) {
     if (!st.objs.length) continue;
-    const isSel = S.has(si);
-    const hide = hidden.has(si) && !isSel;
+    const member = iso ? iso.ids.has(si) : true;
+    const isSel = S.has(si) && hl;
+    const hide = (hidden.has(si) && !S.has(si)) || (iso && !member && (!iso.ctx || !LAYERS[st.layer].on));
     for (const o of st.objs) {
       o.visible = !hide;
       let m = MAT[st.kind] || MAT.muscle;
-      if (isSel) m = sel.t === 'g' ? MAT.sel : MAT.sel;
+      if (iso && !member) m = st.layer === 'bones' ? MAT.ghostBone : MAT.ghost;
+      else if (isSel) m = MAT.sel;
       else if (si === hovered) m = MAT.hover;
       else if (focus) m = st.layer === 'bones' ? MAT.ghostBone : MAT.ghost;
       else if (xray && st.layer === 'muscles') m = MAT.ghost;
@@ -202,8 +214,9 @@ function paint() {
     }
   }
   for (const [k, L] of Object.entries(LAYERS)) L.group.visible = L.on;
+  if (iso) { for (const si of iso.ids) LAYERS[STRUCTS[si].layer].group.visible = true; }
   // a selected structure is always visible, even if its layer is switched off
-  if (S.size) for (const si of S) { const L = LAYERS[STRUCTS[si].layer]; if (!L.on) { L.group.visible = true; for (const [sj, st] of STRUCTS.entries()) if (st.layer === STRUCTS[si].layer && !S.has(sj)) for (const o of st.objs) o.visible = false; } }
+  else if (S.size) for (const si of S) { const L = LAYERS[STRUCTS[si].layer]; if (!L.on) { L.group.visible = true; for (const [sj, st] of STRUCTS.entries()) if (st.layer === STRUCTS[si].layer && !S.has(sj)) for (const o of st.objs) o.visible = false; } }
   $('#bxUndo').disabled = !hiddenStack.length; $('#bxShowAll').disabled = !hidden.size;
   $('#bxShowAll').textContent = hidden.size ? `Show all (${hidden.size})` : 'Show all';
   dirty = true;
@@ -257,6 +270,8 @@ function showCard() {
   h += `</div>`;
   if (info.k?.length) h += `<div class="bx-clin"><div class="bx-clin-h">🩺 Clinical – must know</div><ul>${info.k.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if (info.h) h += `<div class="bx-hook">💡 ${esc(info.h)}</div>`;
+  const sysIds = st0.sys ? STRUCTS.map((s, i) => [s, i]).filter(([s]) => s.sys === st0.sys).map(([, i]) => i) : [];
+  h += `<div class="bx-acts bx-iso-acts"><button type="button" data-act="iso" class="bx-iso-b">🔍 Take it out</button>${sysIds.length > 1 && st0.sys !== 'Lymph nodes' ? `<button type="button" data-act="isosys" class="bx-iso-b">🔍 Whole ${esc(st0.sys.toLowerCase())}</button>` : ''}</div>`;
   h += `<div class="bx-acts"><button type="button" data-act="hide">Hide it</button><button type="button" data-act="frame">Zoom to it</button><button type="button" data-act="link">Copy link</button>${game ? `<a href="${BASE}games/muscle-3d/?region=${encodeURIComponent(game)}">Train in 3D game ›</a>` : ''}</div>`;
   card.innerHTML = h; card.hidden = false; card.scrollTop = 0; resize();
   if (innerWidth <= 760) $('.bx-panel').open = false;
@@ -269,6 +284,8 @@ card.addEventListener('click', (e) => {
   const act = b.dataset.act;
   if (act === 'hide') { const ids = [...selObjs()]; hideIds(ids); select(null); }
   if (act === 'frame') zoomSel();
+  if (act === 'iso') isolate([...selObjs()], (sel.t === 'g' ? GROUPS[sel.i] : STRUCTS[sel.i]).la);
+  if (act === 'isosys') { const s0 = STRUCTS[[...selObjs()][0]]; isolate(STRUCTS.map((s, i) => [s, i]).filter(([s]) => s.sys === s0.sys).map(([, i]) => i), s0.sys); }
   if (act === 'link') { const u = location.href; navigator.clipboard?.writeText(u).then(() => { b.textContent = 'Copied ✓'; setTimeout(() => (b.textContent = 'Copy link'), 1500); }); }
 });
 function zoomSel() { if (!sel) return; const ids = [...selObjs()]; const box = boxOf(ids); if (!box.isEmpty()) frame(box, null, 1.6); }
@@ -286,6 +303,25 @@ async function select(s, zoom = false) {
   } else { try { history.replaceState(null, '', location.pathname); } catch {} }
   showCard(); paint();
 }
+// ---------- isolate: take one organ / structure out of the body and turn it alone ----------
+const isoBar = $('#bxIso');
+async function isolate(ids, label) {
+  if (!ids.length) return;
+  await Promise.all([...new Set(ids.map((i) => STRUCTS[i].layer))].filter((l) => !LAYERS[l].loaded).map(loadLayer));
+  iso = { ids: new Set(ids), label, ctx: iso ? iso.ctx : false };
+  for (const i of ids) hidden.delete(i);
+  renderIso(); paint();
+  const box = boxOf(ids, false); if (!box.isEmpty()) frame(box, null, 1.6);
+}
+function renderIso() {
+  if (!iso) { isoBar.hidden = true; return; }
+  const n = iso.ids.size;
+  isoBar.innerHTML = `<span>🔍 <b>${esc(short(iso.label))}</b> taken out${n > 1 ? ` · ${n} parts` : ''} – turn it, click its parts</span><label><input type="checkbox" id="bxIsoCtx" ${iso.ctx ? 'checked' : ''}> body faintly</label><button type="button" id="bxIsoBack">⟲ Back to the body</button>`;
+  isoBar.hidden = false;
+  $('#bxIsoCtx').onchange = (e) => { iso.ctx = e.target.checked; paint(); };
+  $('#bxIsoBack').onclick = unisolate;
+}
+function unisolate() { if (!iso) return; iso = null; renderIso(); paint(); if (sel) zoomSel(); else frame(bodyBox(), new THREE.Vector3(0, 0.05, 1), 1.05); }
 function hideIds(ids) { ids = ids.filter((i) => !hidden.has(i)); if (!ids.length) return; for (const i of ids) hidden.add(i); hiddenStack.push(ids); paint(); }
 
 // ---------- picking ----------
@@ -306,7 +342,7 @@ canvas.addEventListener('pointerup', (e) => {
   if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) { down = null; return; }
   down = null;
   const si = pick(e);
-  if (si == null) { if (!hideMode) select(null); return; }
+  if (si == null) { if (!hideMode && !iso) select(null); return; }
   if (hideMode || e.altKey) { hideIds([si]); return; }
   const st = STRUCTS[si];
   // first click on a part of a muscle selects the whole muscle, a second click the part
@@ -358,7 +394,7 @@ function search(text) {
   return out.sort((a, b) => a.s - b.s).slice(0, 9).map((o) => ({ ...o.e, fuzzy: o.raw >= 5 }));
 }
 function renderList() {
-  if (!results.length) { list.innerHTML = q.value.trim() ? '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "A. radialis"). Not in the model yet: the inner organs (lungs, liver, gut …) and the spinal cord.</li>' : ''; list.hidden = !q.value.trim(); return; }
+  if (!results.length) { list.innerHTML = q.value.trim() ? '<li class="bx-none">Nothing found – try the Latin or English name (e.g. "deltoideus", "scaphoid", "A. radialis"). Not in the model yet: the spinal cord, rectum and the female pelvic organs.</li>' : ''; list.hidden = !q.value.trim(); return; }
   list.innerHTML = results.map((r, n) => `<li role="option" id="bxo${n}" data-n="${n}" class="${n === act ? 'on' : ''}" aria-selected="${n === act}"><span class="bx-l">${esc(short(r.la))}${r.k ? ' <i title="Clinical notes">🩺</i>' : ''}</span><span class="bx-s">${esc(r.en)} · ${esc(KIND[r.kind] || '')}${r.fuzzy ? ' · did you mean?' : ''}</span></li>`).join('');
   list.hidden = false; q.setAttribute('aria-activedescendant', act >= 0 ? `bxo${act}` : '');
 }
@@ -376,7 +412,8 @@ document.addEventListener('click', (e) => { if (!e.target.closest('.bx-search'))
 document.addEventListener('keydown', (e) => {
   if (e.target.closest('input,textarea,select')) return;
   if (e.key === '/') { q.focus(); q.select(); e.preventDefault(); }
-  else if (e.key === 'Escape') select(null);
+  else if (e.key === 'Escape') { if (iso) unisolate(); else select(null); }
+  else if (e.key.toLowerCase() === 'i' && sel) isolate([...selObjs()], (sel.t === 'g' ? GROUPS[sel.i] : STRUCTS[sel.i]).la);
   else if (e.key.toLowerCase() === 'h' && sel) { hideIds([...selObjs()]); select(null); }
   else if (e.key.toLowerCase() === 'u') undo();
 });
@@ -400,7 +437,7 @@ $('#bxRegion').addEventListener('change', (e) => {
 for (const [k, L] of Object.entries(LAYERS)) {
   const cb = $(`#bxL-${k}`);
   cb.checked = L.on;
-  cb.addEventListener('change', async () => { L.on = cb.checked; if (L.on && !L.loaded) await loadLayer(k); paint(); });
+  cb.addEventListener('change', async () => { L.on = cb.checked; if (k === 'organs' && L.on && !xray) { xray = true; $('#bxXray').checked = true; } if (L.on && !L.loaded) await loadLayer(k); paint(); });
 }
 $('#bxXray').addEventListener('change', (e) => { xray = e.target.checked; paint(); });
 $('#bxFocus').addEventListener('change', paint);
@@ -434,7 +471,7 @@ $('#bxRandom').addEventListener('click', () => {
   if (want) target = ENTRIES.find((e) => slugOf(e.la) === want) || search(want.replace(/-/g, ' '))[0] || null;
   if (!target && text) { q.value = text; target = search(text)[0] || null; }
   const musclesP = loadLayer('muscles');
-  if (target) { await select({ t: target.t, i: target.i }, true); q.value = short(target.la); }
+  if (target) { await select({ t: target.t, i: target.i }, true); q.value = short(target.la); if (p.get('iso')) isolate([...selObjs()], target.la); }
   await musclesP;
   if (text && !target) { results = search(text); act = 0; renderList(); q.focus(); }
 })().catch((e) => setLoading('Could not start the 3D explorer: ' + e.message, 0));
