@@ -3,3 +3,4 @@ dist/
 test/out/
 node_modules/
 games/plates-src/
+__pycache__/
