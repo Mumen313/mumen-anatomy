@@ -156,9 +156,12 @@
       return `<button type="button" class="nm-card${mastered(n) ? ' done' : ''}${due(n) ? ' due' : ''}" data-n="${n.id}"><span class="nm-c-la">${esc(short(n.la))}</span><span class="nm-c-en">${esc(n.en)}</span><span class="nm-c-st">${k.map((x) => `<i class="${S.n[n.id]?.sk?.[x] ? 'on' : ''}" title="${SK[x].t}">${SK[x].icon}</i>`).join('')}</span>${mastered(n) ? `<span class="nm-badge">${due(n) ? '🔁 review' : '✓ mastered'}</span>` : s ? `<span class="nm-badge part">${s}/${k.length}</span>` : ''}</button>`;
     }).join('')}</div></section>`).join('');
   }
+  const imgOf = (n) => `${BASE}assets/maps/nerves-${n.id}.webp`;
+  const figHTML = (n, small) => `<figure class="mp-fig${small ? ' sm' : ' wide'}"><button type="button" class="mp-zoom" data-zoom="${imgOf(n)}" data-cap="${esc(short(n.la))} – ${esc(n.en)}" data-q="${esc(n.en)}" aria-label="Enlarge the picture"><img src="${imgOf(n)}" alt="${esc(n.en)} – where it runs in the body" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>${small ? 'Where it runs' : 'Where it runs in the body · tap to enlarge'}</figcaption></figure>`;
   function learnHTML(n) {
     return `<div class="nm-learn">
       <div class="nm-l-head"><div><div class="nm-la">${esc(n.la)}</div><div class="nm-en">${esc(n.en)}</div></div><a class="nm-3d" href="${BASE}explore/?q=${encodeURIComponent(n.en)}">See it in 3D ↗</a></div>
+      ${figHTML(n)}
       <div class="nm-l-grid">
         <div>
           <h4>🌱 ${n.origin === 'foramen' ? 'Leaves the skull through' : 'Roots'}</h4><p class="nm-chips">${n.roots.map((r) => `<span>${esc(r)}</span>`).join('')}</p>
@@ -335,7 +338,7 @@
   function caseDone(ok, head, slot = '#nmFb') {
     clinic.step = 3;
     const { n, c } = clinic.pool[clinic.i];
-    $(slot).innerHTML = `<div class="nm-fb ${ok ? 'ok' : 'bad'}">${head}<p>${esc(c.why)}</p>${n.hook ? `<p class="nm-hook-s">💡 ${esc(n.hook)}</p>` : ''}<div class="nm-row"><button type="button" class="nm-btn go" data-act="cnext" id="nmNext">${clinic.lives > 0 ? 'Next patient ›' : 'See the result ›'}</button><button type="button" class="nm-btn" data-n="${n.id}">📖 ${esc(short(n.la))}</button></div></div>`;
+    $(slot).innerHTML = `<div class="nm-fb ${ok ? 'ok' : 'bad'} has-fig">${figHTML(n, true)}${head}<p>${esc(c.why)}</p>${n.hook ? `<p class="nm-hook-s">💡 ${esc(n.hook)}</p>` : ''}<div class="nm-row"><button type="button" class="nm-btn go" data-act="cnext" id="nmNext">${clinic.lives > 0 ? 'Next patient ›' : 'See the result ›'}</button><button type="button" class="nm-btn" data-n="${n.id}">📖 ${esc(short(n.la))}</button></div></div>`;
     setTimeout(() => $('#nmNext')?.focus(), 30);
   }
   function endClinic() {
@@ -359,6 +362,7 @@
   }
 
   // ---------- events ----------
+  root.addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]'); if (z) { e.stopPropagation(); window.MAZoom && window.MAZoom(z.dataset.zoom, z.dataset.cap, BASE + 'explore/?q=' + encodeURIComponent(z.dataset.q || '')); } }, true);
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button, a[data-act], path.nm-z');
     if (!b) return;

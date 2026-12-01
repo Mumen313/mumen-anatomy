@@ -492,3 +492,50 @@ $('#bxRandom').addEventListener('click', () => {
   await musclesP;
   if (text && !target) { results = search(text); act = 0; renderList(); q.focus(); }
 })().catch((e) => setLoading('Could not start the 3D explorer: ' + e.message, 0));
+
+// ---------- render mode (used by games/tools/render_maps.py to make the "where in the body" pictures) ----------
+if (new URLSearchParams(location.search).get('render') === '1') {
+  const DIRS = { front: [0, 0.02, 1], back: [0, 0.02, -1], right: [-1, 0.02, 0.12], left: [1, 0.02, 0.12] };
+  window.__bxR = {
+    count: () => STRUCTS.length,
+    async show(ids, view = 'front', minR = 0.1, pad = 1.18, oneSide = true) {
+      for (const k of ['bones', 'muscles']) { LAYERS[k].on = true; }
+      await Promise.all(Object.keys(LAYERS).filter((k) => LAYERS[k].on || ids.some((i) => STRUCTS[i].layer === k)).filter((k) => !LAYERS[k].loaded).map(loadLayer));
+      sel = null; hidden.clear();
+      for (const st of STRUCTS) for (const o of st.objs) if (o.userData.g0) o.geometry = o.userData.g0;
+      iso = { ids: new Set(ids), label: '', ctx: true }; isoBar.hidden = true; paint();
+      // show one side only (body's right; in a left view the left side) so the picture can zoom onto one limb
+      const hideSide = view === 'left' ? 2 : oneSide ? 1 : 0;
+      const box = new THREE.Box3(), objs = [];
+      const ctr = new THREE.Vector3();
+      for (const i of ids) for (const o of STRUCTS[i].objs) {
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        o.geometry.boundingBox.getCenter(ctr);
+        // +x = body's left: unlabelled structures far out on the hidden side (e.g. hand branches) go too
+        const far = hideSide === 1 ? ctr.x > 0.09 : hideSide === 2 ? ctr.x < -0.09 : false;
+        if (hideSide && (o.userData.side === hideSide || (!o.userData.side && far))) { o.visible = false; continue; }
+        objs.push(o);
+        const bb = o.geometry.boundingBox;
+        if (hideSide && !o.userData.side && bb.max.x - bb.min.x > 0.18) continue; // one mesh for both limbs: shown, but not used for framing
+        box.expandByObject(o);
+      }
+      if (box.isEmpty()) return false;
+      const c = box.getCenter(new THREE.Vector3()), r = Math.max(box.getSize(new THREE.Vector3()).length() / 2, minR);
+      // thin nerves and vessels: draw them a little thicker and brighter, so they stay visible in a small picture
+      const grow = r * 0.007;
+      for (const o of objs) {
+        if (!['nerve', 'artery', 'vein'].includes(STRUCTS[o.userData.si]?.kind)) continue;
+        if (!o.userData.g0) o.userData.g0 = o.geometry;
+        const g = o.userData.g0.clone(), P = g.attributes.position, Nn = g.attributes.normal;
+        for (let k = 0; k < P.count; k++) P.setXYZ(k, P.getX(k) + Nn.getX(k) * grow, P.getY(k) + Nn.getY(k) * grow, P.getZ(k) + Nn.getZ(k) * grow);
+        o.geometry = g;
+        const m = o.material.clone(); m.emissive = m.color.clone().multiplyScalar(0.5); m.depthTest = false; m.depthWrite = false; m.transparent = true; m.opacity = 1; o.material = m; o.renderOrder = 10; // drawn on top of the faint body
+      }
+      const fov = (camera.fov * Math.PI) / 180, dist = (r * pad) / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
+      fly = null; camera.clearViewOffset();
+      camera.position.copy(c.clone().add(new THREE.Vector3(...DIRS[view]).normalize().multiplyScalar(dist))); controls.target.copy(c); controls.update(); camera.updateProjectionMatrix();
+      renderer.render(scene, camera); dirty = true;
+      return true;
+    },
+  };
+}

@@ -714,7 +714,7 @@ export function veinsPage({ site, data }) {
   return treeGamePage({ site, data, title: 'Venous Tree', eyebrow: 'Games · veins', theme: 'vein',
     lede: `Learn the veins of the whole body as drainage trees – every tree ends at the right atrium. Build each one from the big trunk out to the small tributaries, and for every vein learn what it drains and why it matters (varices, thrombosis, central lines, portosystemic anastomoses). ${data.chapters.length} trees, ${total} veins.`,
     routeBtn: '🧭 Back to the heart', quizBtn: '🩺 What does it drain?',
-    cfg: { key: 'ma-veins', title: 'Venous tree', noun: 'vein', sup: 'Drains', from: 'Drains into', kids: 'Tributaries', ask: 'Which vein drains …', example: 'V. facialis', up: true },
+    cfg: { key: 'ma-veins', title: 'Venous tree', noun: 'vein', sup: 'Drains', from: 'Drains into', kids: 'Tributaries', ask: 'Which vein drains …', example: 'V. facialis', up: true, maps: 'veins' },
     credit: 'Trees, texts and memory hooks: Mumen Anatomy (Latin after the Terminologia Anatomica; veins vary much more than arteries – learn the textbook pattern first). Read every line as blood flowing towards the heart.' });
 }
 

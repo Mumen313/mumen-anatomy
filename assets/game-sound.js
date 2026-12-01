@@ -101,3 +101,17 @@
   };
   window.MAGame = G;
 })();
+
+// ---------- picture zoom (the 'where in the body' pictures of the tree and nerve games) ----------
+window.MAZoom = function (src, cap, link) {
+  let box = document.getElementById('maZoom');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'maZoom'; box.className = 'ma-zoom'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    document.body.appendChild(box);
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('[data-close]')) box.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') box.hidden = true; });
+  }
+  const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  box.innerHTML = `<figure><img src="${esc(src)}" alt="${esc(cap)}"><figcaption><b>${esc(cap)}</b>${link ? ` · <a href="${esc(link)}">Turn it around in the 3D body ↗</a>` : ''}<button type="button" data-close aria-label="Close">✕</button></figcaption></figure>`;
+  box.hidden = false;
+};

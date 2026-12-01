@@ -4,7 +4,7 @@
   if (!root) return;
   const BASE = root.dataset.base || '/';
   const DATA = JSON.parse(document.getElementById('arData').textContent);
-  const CFG = Object.assign({ key: 'ma-arteries', title: 'Arterial tree', noun: 'artery', sup: 'Supplies', from: 'Comes from', kids: 'Branches', ask: 'Which artery supplies …', example: 'A. lingualis', origin: 'the heart', up: false }, DATA.cfg || {});
+  const CFG = Object.assign({ key: 'ma-arteries', title: 'Arterial tree', noun: 'artery', sup: 'Supplies', from: 'Comes from', kids: 'Branches', ask: 'Which artery supplies …', example: 'A. lingualis', origin: 'the heart', up: false, maps: 'arteries' }, DATA.cfg || {});
   const G = window.MAGame || { sfx: {}, shuffle: (a) => a.slice().sort(() => Math.random() - 0.5), esc: (s) => String(s), confetti() {} };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (s) => root.querySelector(s);
@@ -140,7 +140,8 @@
     sel = null; Q = null;
     try { history.replaceState(null, '', `?tree=${c.id}${mode !== 'learn' ? '&mode=' + mode : ''}`); } catch {}
     renderChapters();
-    $('#arTitle').innerHTML = `<h2>${esc(c.title)}</h2><p>${esc(c.intro)}</p>`;
+    const img = `${BASE}assets/maps/${CFG.maps}-${c.id}.webp`;
+    $('#arTitle').innerHTML = `<div class="ar-title-t"><h2>${esc(c.title)}</h2><p>${esc(c.intro)}</p></div><figure class="mp-fig"><button type="button" class="mp-zoom" data-zoom="${img}" data-cap="${esc(c.title)}" data-q="${esc(c.root.en)}" aria-label="Enlarge the picture"><img src="${img}" alt="${esc(c.title)} – where it lies in the body" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Where in the body · tap to enlarge</figcaption></figure>`;
     startMode(mode);
   }
   function startMode(m) {
@@ -376,6 +377,8 @@
   }
 
   // ---------- events ----------
+  // picture of the chapter in the body → enlarge
+  root.addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]'); if (z) { e.stopPropagation(); window.MAZoom && window.MAZoom(z.dataset.zoom, z.dataset.cap, BASE + 'explore/?q=' + encodeURIComponent(z.dataset.q || '')); } }, true);
   root.addEventListener('click', (e) => {
     const t = e.target.closest('button, g.ar-node');
     if (!t) return;
