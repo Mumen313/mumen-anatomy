@@ -1,0 +1,1270 @@
+{
+ "_help": "Nerve Master: 27 nerves – roots/foramina, course, motor, skin map zones, lesion cases.",
+ "foramina": [
+  "Lamina cribrosa",
+  "Canalis opticus",
+  "Fissura orbitalis superior",
+  "Foramen rotundum",
+  "Foramen ovale",
+  "Foramen spinosum",
+  "Porus acusticus internus",
+  "Foramen stylomastoideum",
+  "Foramen jugulare",
+  "Canalis nervi hypoglossi",
+  "Foramen magnum"
+ ],
+ "nerves": [
+  {
+   "id": "thoracicus-longus",
+   "la": "Nervus thoracicus longus",
+   "en": "Long thoracic nerve",
+   "region": "upper",
+   "map": null,
+   "roots": [
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "course": [
+    "Ventral rami C5–C7 (directly from the roots)",
+    "Pierces / passes through M. scalenus medius",
+    "Behind the brachial plexus and axillary artery, over the 1st rib",
+    "Down the lateral chest wall ON the outer surface of M. serratus anterior (mid-axillary line)"
+   ],
+   "motor": [
+    "M. serratus anterior"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Lateral chest wall (mid-axillary line)",
+     "text": "After a mastectomy with axillary lymph node dissection, the patient’s scapula sticks out like a wing when she pushes against a wall, and she cannot lift the arm above the horizontal.",
+     "why": "The nerve lies superficially on serratus anterior in the mid-axillary line – injured in axillary surgery, by chest drains or heavy backpacks. Serratus can no longer hold the scapula on the thorax or rotate it upwards for abduction above 90°."
+    }
+   ],
+   "hook": "C5, 6, 7 raise the wings to heaven – lesion = winged scapula.",
+   "test": "Push against a wall → the medial border of the scapula lifts off.",
+   "stext": "No skin area – purely motor."
+  },
+  {
+   "id": "thoracodorsalis",
+   "la": "Nervus thoracodorsalis",
+   "en": "Thoracodorsal nerve",
+   "region": "upper",
+   "map": null,
+   "roots": [
+    "C6",
+    "C7",
+    "C8"
+   ],
+   "course": [
+    "Posterior cord",
+    "Down the POSTERIOR axillary wall with the thoracodorsal artery",
+    "Enters the deep surface of M. latissimus dorsi"
+   ],
+   "motor": [
+    "M. latissimus dorsi"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Posterior axillary wall",
+     "text": "After axillary lymph node dissection the patient cannot pull the arm down and back strongly – pull-ups and climbing are weak, and she cannot reach her back pocket.",
+     "why": "Latissimus dorsi = extension, adduction and internal rotation of the arm. The nerve lies on the posterior wall of the axilla and must be spared in axillary surgery (it also carries the latissimus flap for breast reconstruction)."
+    }
+   ],
+   "hook": "Posterior cord from top to bottom: upper subscapular – thoracodorsal – lower subscapular.",
+   "test": "Cough while palpating the posterior axillary fold – latissimus contracts.",
+   "stext": "No skin area – purely motor."
+  },
+  {
+   "id": "suprascapularis",
+   "la": "Nervus suprascapularis",
+   "en": "Suprascapular nerve",
+   "region": "upper",
+   "map": null,
+   "roots": [
+    "C5",
+    "C6"
+   ],
+   "course": [
+    "Upper trunk of the brachial plexus",
+    "Across the posterior triangle of the neck, above the plexus",
+    "Through the SCAPULAR NOTCH, UNDER the superior transverse scapular ligament (the artery runs above it)",
+    "Supraspinous fossa → M. supraspinatus",
+    "Around the spinoglenoid notch into the infraspinous fossa → M. infraspinatus"
+   ],
+   "motor": [
+    "M. supraspinatus",
+    "M. infraspinatus"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Suprascapular notch",
+     "text": "A volleyball player has a deep ache behind the shoulder, a weak START of abduction AND weak external rotation; both the supraspinous and infraspinous fossae look hollow.",
+     "why": "Entrapment under the superior transverse ligament affects both muscles."
+    },
+    {
+     "site": "Spinoglenoid notch",
+     "text": "A weight-lifter has wasting of infraspinatus only, with weak external rotation; abduction is normal. MRI shows a ganglion cyst behind the glenoid.",
+     "why": "Below the spinoglenoid notch only the infraspinatus branch is left – supraspinatus is spared."
+    }
+   ],
+   "hook": "Army (artery) goes OVER the bridge, Navy (nerve) goes UNDER the bridge (the ligament).",
+   "test": "Abduction from 0–15° and external rotation against resistance.",
+   "stext": "No real skin area – sensory only to the shoulder and AC joints.",
+   "alt": [
+    [
+     "C4",
+     "C5",
+     "C6"
+    ]
+   ]
+  },
+  {
+   "id": "axillaris",
+   "la": "Nervus axillaris",
+   "en": "Axillary nerve",
+   "region": "upper",
+   "map": "upper",
+   "roots": [
+    "C5",
+    "C6"
+   ],
+   "course": [
+    "Posterior cord (terminal branch)",
+    "Behind the axillary artery, in front of subscapularis",
+    "Through the QUADRANGULAR SPACE with the posterior circumflex humeral artery",
+    "Around the SURGICAL NECK of the humerus",
+    "Under the deltoid → deltoid, teres minor; skin over the lower deltoid"
+   ],
+   "motor": [
+    "M. deltoideus",
+    "M. teres minor"
+   ],
+   "zones": [
+    "ul-badge"
+   ],
+   "cases": [
+    {
+     "site": "Surgical neck of the humerus",
+     "text": "An elderly woman falls on her shoulder and breaks the surgical neck of the humerus. She cannot abduct the arm (15–90°) and the skin over the lower deltoid is numb.",
+     "why": "The nerve winds around the surgical neck – the classic site. Deltoid paralysis, \"regimental badge\" anaesthesia."
+    },
+    {
+     "site": "Shoulder joint (anterior dislocation)",
+     "text": "A young rugby player dislocates his shoulder anteriorly. Before reduction you test the skin over the lateral shoulder – it is numb.",
+     "why": "The humeral head stretches the nerve below the joint. Always test the regimental badge BEFORE and after reduction."
+    },
+    {
+     "site": "Quadrangular space",
+     "text": "A baseball pitcher has vague posterior shoulder pain and a weak deltoid at the end of throwing; fibrous bands are found between teres minor, teres major, the long head of triceps and the humerus.",
+     "why": "Quadrilateral space syndrome compresses the axillary nerve and posterior circumflex humeral artery."
+    }
+   ],
+   "hook": "Axillary nerve: Deltoid + Teres minor, around the surgical neck; skin = the \"regimental badge\".",
+   "test": "Abduct against resistance; pinprick over the lower deltoid.",
+   "stext": "Skin over the lower half of the deltoid (superior lateral cutaneous nerve of the arm)."
+  },
+  {
+   "id": "musculocutaneus",
+   "la": "Nervus musculocutaneus",
+   "en": "Musculocutaneous nerve",
+   "region": "upper",
+   "map": "upper",
+   "roots": [
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "course": [
+    "Lateral cord",
+    "PIERCES M. coracobrachialis",
+    "Between biceps brachii and brachialis (supplies both)",
+    "Emerges lateral to the biceps tendon at the elbow",
+    "As the lateral antebrachial cutaneous nerve → skin of the lateral forearm"
+   ],
+   "motor": [
+    "M. coracobrachialis",
+    "M. biceps brachii",
+    "M. brachialis"
+   ],
+   "zones": [
+    "ul-fa-lat"
+   ],
+   "cases": [
+    {
+     "site": "Upper arm",
+     "text": "After a stab wound to the upper arm: weak elbow flexion, especially with the forearm supinated, absent biceps reflex and numbness of the lateral forearm.",
+     "why": "Biceps and brachialis are lost; brachioradialis (radial nerve) can still flex the elbow a little."
+    },
+    {
+     "site": "Elbow (lateral antebrachial cutaneous nerve)",
+     "text": "After a blood sample from the cephalic vein at the elbow the patient has burning numbness of the lateral forearm, but normal strength.",
+     "why": "Only the sensory end lateral to the biceps tendon is injured."
+    }
+   ],
+   "hook": "BBC: Biceps, Brachialis, Coracobrachialis.",
+   "test": "Biceps reflex (C5–C6); elbow flexion in supination.",
+   "stext": "Lateral forearm (lateral antebrachial cutaneous nerve).",
+   "alt": [
+    [
+     "C5",
+     "C6"
+    ]
+   ]
+  },
+  {
+   "id": "radialis",
+   "la": "Nervus radialis",
+   "en": "Radial nerve",
+   "region": "upper",
+   "map": "upper",
+   "roots": [
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "T1"
+   ],
+   "course": [
+    "Posterior cord (its largest branch)",
+    "Behind the axillary artery, then through the triangular interval with the profunda brachii artery",
+    "In the RADIAL (spiral) GROOVE of the humerus between the heads of triceps",
+    "Pierces the lateral intermuscular septum, between brachialis and brachioradialis",
+    "In front of the lateral epicondyle: splits into the superficial (sensory) and deep branch",
+    "Deep branch pierces the supinator (arcade of Frohse) → posterior interosseous nerve"
+   ],
+   "motor": [
+    "M. triceps brachii",
+    "M. anconeus",
+    "M. brachioradialis",
+    "M. extensor carpi radialis longus",
+    "M. extensor carpi radialis brevis",
+    "M. supinator",
+    "M. extensor digitorum",
+    "M. extensor carpi ulnaris",
+    "M. abductor pollicis longus",
+    "M. extensor pollicis longus",
+    "M. extensor pollicis brevis",
+    "M. extensor indicis"
+   ],
+   "zones": [
+    "ul-arm-post",
+    "ul-arm-lat",
+    "ul-fa-post",
+    "h-d-rad",
+    "f-dp-1",
+    "f-dp-2",
+    "f-dp-3",
+    "f-dp-4r"
+   ],
+   "cases": [
+    {
+     "site": "Axilla (crutch palsy)",
+     "text": "A man has used badly fitted crutches for weeks. He cannot extend the elbow, wrist or fingers, the triceps reflex is gone and the back of the arm and hand are numb.",
+     "why": "The lesion is above the branches to triceps – everything the nerve does is lost."
+    },
+    {
+     "site": "Radial groove (midshaft humerus)",
+     "text": "After a midshaft fracture of the humerus (or sleeping with the arm over a chair – \"Saturday night palsy\") the patient has WRIST DROP and numbness of the back of the hand at the first web space, but can still extend the elbow.",
+     "why": "The triceps branches leave before the groove → elbow extension is spared."
+    },
+    {
+     "site": "Supinator – posterior interosseous nerve",
+     "text": "A violinist cannot extend the fingers at the knuckles (\"finger drop\") but CAN extend the wrist (with radial deviation). There is no numbness at all.",
+     "why": "Brachioradialis and ECRL are supplied before the split → wrist extension (radially deviated) still works; the PIN is purely motor."
+    },
+    {
+     "site": "Wrist (superficial branch)",
+     "text": "A man wore tight handcuffs overnight. He has tingling over the back of the thumb and first web space, but no weakness.",
+     "why": "Wartenberg syndrome – only the superficial branch, which is purely sensory."
+    }
+   ],
+   "hook": "Radial nerve = the extensor nerve: BEST – Brachioradialis, Extensors, Supinator, Triceps.",
+   "test": "Wrist and finger extension; pinprick on the first dorsal web space.",
+   "stext": "Back of the arm and forearm, radial back of the hand and the back of the radial 3½ fingers up to the middle phalanx.",
+   "alt": [
+    [
+     "C5",
+     "C6",
+     "C7",
+     "C8"
+    ]
+   ]
+  },
+  {
+   "id": "medianus",
+   "la": "Nervus medianus",
+   "en": "Median nerve",
+   "region": "upper",
+   "map": "upper",
+   "roots": [
+    "C6",
+    "C7",
+    "C8",
+    "T1"
+   ],
+   "course": [
+    "Lateral + medial root (lateral and medial cord) join in front of the axillary artery – the \"M\"",
+    "Arm: runs with the brachial artery, crossing it from lateral to medial – NO branches in the arm",
+    "Cubital fossa: medial to the brachial artery, under the bicipital aponeurosis",
+    "Between the two heads of pronator teres (gives the anterior interosseous nerve)",
+    "Forearm: under flexor digitorum superficialis",
+    "Palmar branch leaves above the wrist and runs OVER the flexor retinaculum",
+    "Through the CARPAL TUNNEL → recurrent (thenar) branch + palmar digital nerves"
+   ],
+   "motor": [
+    "M. pronator teres",
+    "M. flexor carpi radialis",
+    "M. palmaris longus",
+    "M. flexor digitorum superficialis",
+    "M. flexor pollicis longus",
+    "M. flexor digitorum profundus (radial half)",
+    "M. pronator quadratus",
+    "M. abductor pollicis brevis",
+    "M. opponens pollicis",
+    "M. flexor pollicis brevis (superficial head)",
+    "Mm. lumbricales I–II"
+   ],
+   "zones": [
+    "h-p-rad",
+    "f-p-1",
+    "f-p-2",
+    "f-p-3",
+    "f-p-4r",
+    "f-dd-1",
+    "f-dd-2",
+    "f-dd-3",
+    "f-dd-4r"
+   ],
+   "cases": [
+    {
+     "site": "Elbow (supracondylar fracture)",
+     "text": "A 7-year-old with a supracondylar fracture: when asked to make a fist, the index and middle finger stay straight (\"hand of benediction\"); the thumb cannot oppose and the radial palm and fingers are numb.",
+     "why": "The lesion is above all forearm branches – FDS, the radial half of FDP, FPL and the thenar muscles are lost."
+    },
+    {
+     "site": "Anterior interosseous nerve",
+     "text": "A patient cannot make an \"OK\" sign – the tips of thumb and index finger stay straight and form a flat pinch. Sensation is completely normal.",
+     "why": "AIN = FPL, radial half of FDP, pronator quadratus. It is purely motor."
+    },
+    {
+     "site": "Carpal tunnel",
+     "text": "A pregnant woman wakes at night with tingling in the thumb, index and middle finger and shakes her hand to relieve it. Tinel and Phalen tests are positive; the PALM is not numb. Later the thenar wastes.",
+     "why": "The palmar cutaneous branch runs over the retinaculum → the palm is spared. The long flexors are fine."
+    },
+    {
+     "site": "Wrist laceration",
+     "text": "A girl cuts the front of her wrist on glass. Afterwards she cannot oppose the thumb (\"ape hand\") and the radial 3½ fingers are numb, but she can flex all her fingers normally.",
+     "why": "The long flexors are supplied in the forearm; at the wrist only the thenar muscles, lumbricals 1–2 and the skin are lost."
+    }
+   ],
+   "hook": "In the hand the median nerve supplies LOAF: Lumbricals 1–2, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis.",
+   "test": "\"OK\" sign (AIN), thumb abduction (APB), sensation of the index fingertip.",
+   "stext": "Radial part of the palm and the palmar side of the radial 3½ fingers, plus their nail beds on the back.",
+   "alt": [
+    [
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "T1"
+    ]
+   ]
+  },
+  {
+   "id": "ulnaris",
+   "la": "Nervus ulnaris",
+   "en": "Ulnar nerve",
+   "region": "upper",
+   "map": "upper",
+   "roots": [
+    "C8",
+    "T1"
+   ],
+   "course": [
+    "Medial cord",
+    "Arm: medial to the brachial artery, then through the medial intermuscular septum – NO branches in the arm",
+    "BEHIND the MEDIAL EPICONDYLE in the cubital tunnel (\"funny bone\")",
+    "Between the two heads of FCU into the forearm, under FCU",
+    "Dorsal branch leaves ~5 cm above the wrist",
+    "Through GUYON’S CANAL – over the flexor retinaculum, next to the pisiform",
+    "Splits into the superficial (skin) and deep branch (most small hand muscles)"
+   ],
+   "motor": [
+    "M. flexor carpi ulnaris",
+    "M. flexor digitorum profundus (ulnar half)",
+    "Mm. interossei",
+    "Mm. lumbricales III–IV",
+    "M. adductor pollicis",
+    "M. abductor digiti minimi",
+    "M. flexor digiti minimi brevis",
+    "M. opponens digiti minimi",
+    "M. flexor pollicis brevis (deep head)",
+    "M. palmaris brevis"
+   ],
+   "zones": [
+    "h-p-uln",
+    "f-p-4u",
+    "f-p-5",
+    "h-d-uln",
+    "f-dp-4u",
+    "f-dp-5",
+    "f-dd-4u",
+    "f-dd-5"
+   ],
+   "cases": [
+    {
+     "site": "Elbow (cubital tunnel)",
+     "text": "A man who leans on his elbows at work has numb ring and little fingers on BOTH the palm and the back of the hand, weak finger spreading and a positive Froment sign; the claw is only mild.",
+     "why": "\"Ulnar paradox\": FDP to the ring and little finger is weak too, so the fingers curl less. The back of the hand is numb because the dorsal branch is lost as well."
+    },
+    {
+     "site": "Guyon’s canal (wrist)",
+     "text": "A cyclist after a long tour: claw of the ring and little finger, weak spreading, numb palmar little finger – but the back of the hand on the ulnar side feels normal.",
+     "why": "The dorsal branch left before the wrist → back of the hand spared. FDP is intact → stronger claw (the paradox)."
+    },
+    {
+     "site": "Deep branch (palm)",
+     "text": "A carpenter who presses tools into his palm has wasting of the first dorsal interosseous and a weak pinch, but NO numbness at all.",
+     "why": "The deep branch is purely motor."
+    }
+   ],
+   "hook": "Ulnar paradox: the higher (more proximal) the lesion, the LESS the claw.",
+   "test": "Froment sign (paper between thumb and index), finger spreading, sensation of the little finger.",
+   "stext": "Ulnar 1½ fingers on the palm and the back, and the ulnar part of the palm and back of the hand.",
+   "alt": [
+    [
+     "C7",
+     "C8",
+     "T1"
+    ]
+   ]
+  },
+  {
+   "id": "cutaneus-femoris-lateralis",
+   "la": "Nervus cutaneus femoris lateralis",
+   "en": "Lateral femoral cutaneous nerve",
+   "region": "lower",
+   "map": "lower",
+   "roots": [
+    "L2",
+    "L3"
+   ],
+   "course": [
+    "Lumbar plexus (L2–L3)",
+    "From the lateral border of psoas across iliacus",
+    "Under (or through) the inguinal ligament just medial to the ASIS",
+    "Skin of the lateral thigh"
+   ],
+   "motor": [],
+   "zones": [
+    "ll-th-lat"
+   ],
+   "cases": [
+    {
+     "site": "Inguinal ligament near the ASIS",
+     "text": "An overweight man with a tight belt (or a pregnant woman) has burning numbness on the outer thigh; no weakness, normal knee reflex.",
+     "why": "Meralgia paraesthetica – this purely sensory nerve is compressed just medial to the ASIS."
+    }
+   ],
+   "hook": "Meralgia paraesthetica: tight belts, obesity, pregnancy → burning lateral thigh.",
+   "test": "Pinprick on the lateral thigh; pressure medial to the ASIS reproduces symptoms.",
+   "stext": "Lateral thigh."
+  },
+  {
+   "id": "femoralis",
+   "la": "Nervus femoralis",
+   "en": "Femoral nerve",
+   "region": "lower",
+   "map": "lower",
+   "roots": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "course": [
+    "Lumbar plexus – formed INSIDE psoas major",
+    "Emerges at the LATERAL border of psoas, in the groove between psoas and iliacus",
+    "Under the inguinal ligament, LATERAL to the femoral artery and OUTSIDE the femoral sheath",
+    "Femoral triangle: splits within 2–3 cm into muscular and cutaneous branches",
+    "Saphenous nerve continues through the adductor canal, then with the great saphenous vein to the medial foot"
+   ],
+   "motor": [
+    "M. iliacus",
+    "M. pectineus",
+    "M. sartorius",
+    "M. quadriceps femoris"
+   ],
+   "zones": [
+    "ll-th-ant",
+    "ll-knee-med",
+    "ll-leg-med",
+    "ft-med"
+   ],
+   "cases": [
+    {
+     "site": "Femoral triangle / groin",
+     "text": "After a femoral artery catheter with a large haematoma, the patient cannot extend the knee and falls on stairs; the patellar reflex is absent, the front of the thigh and the medial leg are numb.",
+     "why": "Quadriceps lost (reflex L3–L4). Hip flexion is only slightly weak – psoas is supplied directly from the plexus."
+    },
+    {
+     "site": "Saphenous nerve (medial leg)",
+     "text": "After harvesting the great saphenous vein for a bypass, the patient has numbness along the medial leg and the medial border of the foot. Strength is normal.",
+     "why": "The saphenous nerve is the sensory end of the femoral nerve and runs with the great saphenous vein."
+    }
+   ],
+   "hook": "NAVY from lateral: Nerve – Artery – Vein – Y-fronts (the nerve is outside the femoral sheath).",
+   "test": "Knee extension; patellar reflex (L3–L4).",
+   "stext": "Front of the thigh, medial knee, medial leg and medial border of the foot (saphenous nerve)."
+  },
+  {
+   "id": "obturatorius",
+   "la": "Nervus obturatorius",
+   "en": "Obturator nerve",
+   "region": "lower",
+   "map": "lower",
+   "roots": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "course": [
+    "Lumbar plexus",
+    "Emerges at the MEDIAL border of psoas",
+    "Along the lateral wall of the pelvis (close to the ovary)",
+    "Through the OBTURATOR CANAL",
+    "Anterior and posterior branch around adductor brevis"
+   ],
+   "motor": [
+    "M. adductor longus",
+    "M. adductor brevis",
+    "M. adductor magnus (adductor part)",
+    "M. gracilis",
+    "M. obturator externus"
+   ],
+   "zones": [
+    "ll-th-med"
+   ],
+   "cases": [
+    {
+     "site": "Lateral pelvic wall / obturator canal",
+     "text": "After a difficult pelvic operation (or an obturator hernia in a thin elderly woman) the patient swings the leg outwards when walking, cannot squeeze the knees together, and a small area on the inner thigh is numb.",
+     "why": "Adductors lost. In obturator hernia: pain down the medial thigh to the knee (Howship–Romberg sign)."
+    }
+   ],
+   "hook": "Obturator = adductors; it is the only nerve leaving at the MEDIAL border of psoas.",
+   "test": "Adduction of the thigh against resistance.",
+   "stext": "A small area of skin on the medial thigh."
+  },
+  {
+   "id": "gluteus-superior",
+   "la": "Nervus gluteus superior",
+   "en": "Superior gluteal nerve",
+   "region": "lower",
+   "map": null,
+   "roots": [
+    "L4",
+    "L5",
+    "S1"
+   ],
+   "course": [
+    "Sacral plexus",
+    "Leaves the pelvis through the greater sciatic foramen ABOVE the piriformis (with the superior gluteal vessels)",
+    "Between gluteus medius and minimus",
+    "Ends in tensor fasciae latae"
+   ],
+   "motor": [
+    "M. gluteus medius",
+    "M. gluteus minimus",
+    "M. tensor fasciae latae"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Buttock (wrong IM injection)",
+     "text": "After an injection into the lower medial buttock the patient walks with a waddling gait: when he stands on the RIGHT leg, the LEFT side of the pelvis drops.",
+     "why": "Positive Trendelenburg sign on the right: the abductors of the standing leg cannot keep the pelvis level. Inject into the upper outer quadrant."
+    }
+   ],
+   "hook": "Trendelenburg: the pelvis drops on the HEALTHY side – the lesion is on the side of the standing leg.",
+   "test": "Stand on one leg (Trendelenburg test).",
+   "stext": "No skin area – purely motor."
+  },
+  {
+   "id": "gluteus-inferior",
+   "la": "Nervus gluteus inferior",
+   "en": "Inferior gluteal nerve",
+   "region": "lower",
+   "map": null,
+   "roots": [
+    "L5",
+    "S1",
+    "S2"
+   ],
+   "course": [
+    "Sacral plexus",
+    "Greater sciatic foramen BELOW the piriformis",
+    "Deep surface of gluteus maximus"
+   ],
+   "motor": [
+    "M. gluteus maximus"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Below the piriformis / buttock",
+     "text": "After a posterior approach to the hip, the patient walks normally on flat ground but has great difficulty getting up from a chair and climbing stairs.",
+     "why": "Gluteus maximus is the powerful hip extensor needed to rise and climb – not for normal walking."
+    }
+   ],
+   "hook": "Inferior gluteal = only gluteus maximus.",
+   "test": "Hip extension in prone position; rising from a chair.",
+   "stext": "No skin area – purely motor."
+  },
+  {
+   "id": "ischiadicus",
+   "la": "Nervus ischiadicus",
+   "en": "Sciatic nerve",
+   "region": "lower",
+   "map": "lower",
+   "roots": [
+    "L4",
+    "L5",
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "course": [
+    "Sacral plexus (L4–S3)",
+    "Greater sciatic foramen BELOW the piriformis",
+    "Between the ischial tuberosity and the greater trochanter, deep to gluteus maximus",
+    "Back of the thigh on adductor magnus, under the long head of biceps femoris (supplies the hamstrings)",
+    "Splits above the popliteal fossa into the tibial and common fibular nerves"
+   ],
+   "motor": [
+    "M. semitendinosus",
+    "M. semimembranosus",
+    "M. biceps femoris",
+    "M. adductor magnus (hamstring part)"
+   ],
+   "zones": [
+    "ll-leg-latup",
+    "ll-leg-lat",
+    "ll-calf",
+    "ft-d",
+    "ft-web1",
+    "ft-lat",
+    "sole-med",
+    "sole-lat",
+    "heel"
+   ],
+   "cases": [
+    {
+     "site": "Buttock (posterior hip dislocation)",
+     "text": "After a car crash with a posterior hip dislocation (knee hit the dashboard), the patient has weak knee flexion, a foot drop, cannot stand on tiptoe, and everything below the knee is numb EXCEPT the medial side of the leg.",
+     "why": "Whole sciatic nerve: hamstrings + tibial + common fibular. The medial leg is supplied by the saphenous nerve (femoral)."
+    },
+    {
+     "site": "Piriformis",
+     "text": "A runner has buttock pain going down the back of the thigh, worse when sitting and when the flexed hip is rotated inwards; MRI of the spine is normal.",
+     "why": "Piriformis syndrome – compression where the nerve passes below (or partly through) the piriformis."
+    }
+   ],
+   "hook": "Sciatic = hamstrings + everything below the knee, except the medial leg (saphenous).",
+   "test": "Knee flexion, foot drop, ankle reflex.",
+   "stext": "Everything below the knee except the medial side of the leg and foot."
+  },
+  {
+   "id": "tibialis",
+   "la": "Nervus tibialis",
+   "en": "Tibial nerve",
+   "region": "lower",
+   "map": "lower",
+   "roots": [
+    "L4",
+    "L5",
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "course": [
+    "From the sciatic nerve at the top of the popliteal fossa",
+    "Middle of the popliteal fossa – the most superficial of nerve, vein and artery",
+    "Under the tendinous arch of soleus, deep to soleus with the posterior tibial artery",
+    "Behind the MEDIAL MALLEOLUS in the tarsal tunnel (under the flexor retinaculum)",
+    "Splits into the medial and lateral plantar nerves"
+   ],
+   "motor": [
+    "M. gastrocnemius",
+    "M. soleus",
+    "M. plantaris",
+    "M. popliteus",
+    "M. tibialis posterior",
+    "M. flexor digitorum longus",
+    "M. flexor hallucis longus",
+    "Small muscles of the sole"
+   ],
+   "zones": [
+    "ll-calf",
+    "ft-lat",
+    "sole-med",
+    "sole-lat",
+    "heel"
+   ],
+   "cases": [
+    {
+     "site": "Popliteal fossa",
+     "text": "After a knee dislocation the patient cannot plantarflex or stand on his toes, cannot invert the foot or curl the toes, and the sole is numb; the Achilles reflex is absent.",
+     "why": "Calf muscles, tibialis posterior, the long toe flexors and the sole are all lost."
+    },
+    {
+     "site": "Tarsal tunnel (behind the medial malleolus)",
+     "text": "A runner has burning pain and numbness in the sole, worse at night; tapping behind the medial malleolus sends tingling into the sole. The calf is strong.",
+     "why": "Tarsal tunnel syndrome – only the plantar nerves (sole skin and small foot muscles) are affected."
+    }
+   ],
+   "hook": "Behind the medial malleolus: Tom, Dick And Very Nervous Harry – Tibialis posterior, flexor Digitorum longus, Artery, Vein, Nerve, flexor Hallucis longus.",
+   "test": "Stand on tiptoe; Achilles reflex (S1); sensation of the sole.",
+   "stext": "Back of the calf and lateral foot (sural nerve), heel and the whole sole (plantar nerves)."
+  },
+  {
+   "id": "fibularis-communis",
+   "la": "Nervus fibularis communis",
+   "en": "Common fibular (peroneal) nerve",
+   "region": "lower",
+   "map": "lower",
+   "roots": [
+    "L4",
+    "L5",
+    "S1",
+    "S2"
+   ],
+   "course": [
+    "From the sciatic nerve at the top of the popliteal fossa",
+    "Along the medial border of biceps femoris (lateral side of the fossa)",
+    "Winds around the NECK OF THE FIBULA – just under the skin",
+    "Pierces fibularis longus and splits into the superficial and deep fibular nerves"
+   ],
+   "motor": [
+    "M. tibialis anterior",
+    "M. extensor hallucis longus",
+    "M. extensor digitorum longus",
+    "M. fibularis tertius",
+    "M. fibularis longus",
+    "M. fibularis brevis",
+    "M. extensor digitorum brevis",
+    "M. biceps femoris (caput breve)"
+   ],
+   "zones": [
+    "ll-leg-latup",
+    "ll-leg-lat",
+    "ft-d",
+    "ft-web1"
+   ],
+   "cases": [
+    {
+     "site": "Neck of the fibula",
+     "text": "After a tight plaster cast below the knee (or sitting cross-legged for hours) the patient has a FOOT DROP with a high-stepping gait, cannot evert the foot, and the lateral leg and back of the foot are numb. Inversion and plantarflexion are normal.",
+     "why": "Both the deep (dorsiflexion) and superficial (eversion) branches are lost at the fibular neck; the tibial nerve is intact – that is why inversion is normal (an L5 root lesion would also weaken inversion)."
+    }
+   ],
+   "hook": "The most often injured nerve of the leg: fibular neck → foot drop.",
+   "test": "Dorsiflexion and eversion; normal INVERSION separates it from an L5 radiculopathy.",
+   "stext": "Upper lateral leg, lower lateral leg and back of the foot including the first web space."
+  },
+  {
+   "id": "fibularis-profundus",
+   "la": "Nervus fibularis profundus",
+   "en": "Deep fibular nerve",
+   "region": "lower",
+   "map": "lower",
+   "roots": [
+    "L4",
+    "L5",
+    "S1"
+   ],
+   "course": [
+    "Common fibular nerve at the neck of the fibula",
+    "Pierces the anterior intermuscular septum and extensor digitorum longus",
+    "Anterior compartment with the anterior tibial artery on the interosseous membrane",
+    "Under the extensor retinaculum onto the back of the foot (with the dorsalis pedis artery)",
+    "Ends in the skin of the FIRST WEB SPACE"
+   ],
+   "motor": [
+    "M. tibialis anterior",
+    "M. extensor hallucis longus",
+    "M. extensor digitorum longus",
+    "M. fibularis tertius",
+    "M. extensor digitorum brevis",
+    "M. extensor hallucis brevis"
+   ],
+   "zones": [
+    "ft-web1"
+   ],
+   "cases": [
+    {
+     "site": "Anterior compartment",
+     "text": "A footballer with a tibial fracture has severe pain in the front of the leg, worse when the toes are passively flexed; numbness only between the big and second toe and weak dorsiflexion.",
+     "why": "Anterior compartment syndrome – the deep fibular nerve runs inside the compartment; the first web space is its only skin area. Emergency fasciotomy."
+    },
+    {
+     "site": "Ankle (anterior tarsal tunnel)",
+     "text": "Tight ski boots: numbness only in the first web space and a weak extensor digitorum brevis, everything else normal.",
+     "why": "Anterior tarsal tunnel syndrome – compression under the inferior extensor retinaculum."
+    }
+   ],
+   "hook": "Deep fibular = dorsiflexors + the first web space only.",
+   "test": "Dorsiflexion of ankle and big toe; sensation of the first web space.",
+   "stext": "Only the first web space (between big and second toe).",
+   "alt": [
+    [
+     "L4",
+     "L5"
+    ]
+   ]
+  },
+  {
+   "id": "fibularis-superficialis",
+   "la": "Nervus fibularis superficialis",
+   "en": "Superficial fibular nerve",
+   "region": "lower",
+   "map": "lower",
+   "roots": [
+    "L4",
+    "L5",
+    "S1"
+   ],
+   "course": [
+    "Common fibular nerve at the neck of the fibula",
+    "Lateral compartment between fibularis longus and brevis (supplies both)",
+    "Pierces the deep fascia in the lower third of the leg",
+    "Skin of the lower lateral leg and most of the back of the foot"
+   ],
+   "motor": [
+    "M. fibularis longus",
+    "M. fibularis brevis"
+   ],
+   "zones": [
+    "ll-leg-lat",
+    "ft-d"
+   ],
+   "cases": [
+    {
+     "site": "Lower lateral leg (where it pierces the fascia)",
+     "text": "After an inversion ankle sprain the patient has tingling over the back of the foot, but the first web space feels normal; eversion is a little weak.",
+     "why": "Only the superficial branch: eversion (fibularis longus and brevis) and the back of the foot except the first web space."
+    }
+   ],
+   "hook": "Superficial fibular = eversion + back of the foot (not the first web space).",
+   "test": "Eversion against resistance.",
+   "stext": "Lower lateral leg and most of the back of the foot (not the first web space).",
+   "alt": [
+    [
+     "L5",
+     "S1"
+    ]
+   ]
+  },
+  {
+   "id": "pudendus",
+   "la": "Nervus pudendus",
+   "en": "Pudendal nerve",
+   "region": "lower",
+   "map": null,
+   "roots": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "course": [
+    "Sacral plexus (S2–S4)",
+    "Leaves the pelvis through the greater sciatic foramen below the piriformis",
+    "Hooks around the ISCHIAL SPINE / sacrospinous ligament",
+    "Re-enters through the lesser sciatic foramen into the pudendal (Alcock) canal",
+    "Inferior rectal nerve, perineal nerve, dorsal nerve of the penis/clitoris"
+   ],
+   "motor": [
+    "M. sphincter ani externus",
+    "M. sphincter urethrae externus",
+    "M. bulbospongiosus",
+    "M. ischiocavernosus",
+    "M. transversus perinei"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Ischial spine (stretched in childbirth)",
+     "text": "After a long vaginal delivery of a big baby, a woman has faecal and urinary incontinence and numbness of the perineum.",
+     "why": "The pudendal nerve is stretched around the ischial spine."
+    },
+    {
+     "site": "Pudendal (Alcock) canal",
+     "text": "A competitive cyclist has burning pain in the perineum and genitals, worse when sitting, better when standing.",
+     "why": "Pudendal neuralgia – compression in Alcock’s canal on the saddle."
+    }
+   ],
+   "hook": "\"S2, 3, 4 keeps the faeces off the floor.\"",
+   "test": "Anal reflex (S2–S4); pudendal block is given at the ischial spine.",
+   "stext": "Perineum, external genitalia and the anal canal below the pectinate line (not shown on the map)."
+  },
+  {
+   "id": "phrenicus",
+   "la": "Nervus phrenicus",
+   "en": "Phrenic nerve",
+   "region": "trunk",
+   "map": null,
+   "roots": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "course": [
+    "Cervical plexus, mainly C4",
+    "Down ON the front of scalenus anterior, under the prevertebral fascia",
+    "Between the subclavian artery and vein into the thorax",
+    "In FRONT of the lung root, between fibrous pericardium and mediastinal pleura (with the pericardiacophrenic vessels)",
+    "Supplies the diaphragm from its underside"
+   ],
+   "motor": [
+    "Diaphragma"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Neck (scalenus anterior)",
+     "text": "After an interscalene block for shoulder surgery, a patient with COPD becomes short of breath; X-ray shows a raised right hemidiaphragm.",
+     "why": "The interscalene block always spreads to the phrenic nerve lying on scalenus anterior."
+    },
+    {
+     "site": "Mediastinum (in front of the lung root)",
+     "text": "A smoker with a tumour at the left lung hilum has a paradoxically moving left hemidiaphragm on the sniff test.",
+     "why": "The tumour invades the phrenic nerve in front of the lung root."
+    }
+   ],
+   "hook": "\"C3, 4, 5 keeps the diaphragm alive.\"",
+   "test": "Sniff test on fluoroscopy; raised hemidiaphragm on X-ray.",
+   "stext": "Sensory to the central diaphragm, pericardium and pleura – pain is referred to the shoulder tip (C4)."
+  },
+  {
+   "id": "facialis",
+   "la": "Nervus facialis (CN VII)",
+   "en": "Facial nerve",
+   "region": "head",
+   "map": null,
+   "roots": [
+    "Porus acusticus internus",
+    "Foramen stylomastoideum"
+   ],
+   "course": [
+    "Brainstem at the cerebellopontine angle (with CN VIII)",
+    "Internal acoustic meatus",
+    "Facial canal: geniculate ganglion (greater petrosal), nerve to stapedius, chorda tympani",
+    "Exits through the STYLOMASTOID FORAMEN",
+    "Enters the parotid gland → 5 branches: temporal, zygomatic, buccal, marginal mandibular, cervical"
+   ],
+   "motor": [
+    "Muscles of facial expression",
+    "M. buccinator",
+    "M. platysma",
+    "M. stapedius",
+    "M. digastricus (venter posterior)",
+    "M. stylohyoideus"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Stylomastoid foramen (Bell palsy)",
+     "text": "A man wakes up with his whole right face drooping: he cannot wrinkle the forehead, close the eye or smile on the right. Taste and hearing are normal.",
+     "why": "The lesion is after the chorda tympani has left – only the motor branches are affected."
+    },
+    {
+     "site": "Facial canal (above stapedius and chorda tympani)",
+     "text": "A patient with a whole-face palsy on one side also has lost taste on the front of the tongue and finds sounds painfully loud on that side; tears are normal.",
+     "why": "In the facial canal above the nerve to stapedius and the chorda tympani, but below the geniculate ganglion (greater petrosal → tears still work)."
+    },
+    {
+     "site": "Cortex (upper motor neuron – stroke)",
+     "text": "An old woman after a stroke: the lower half of her left face droops, but she can wrinkle her forehead on both sides.",
+     "why": "Central lesion: the forehead has bilateral cortical supply → spared."
+    },
+    {
+     "site": "Parotid gland",
+     "text": "After removal of a parotid tumour the patient cannot close the eye and the corner of the mouth droops on that side; taste and tears are normal.",
+     "why": "The branches run through the parotid gland."
+    }
+   ],
+   "hook": "Five branches: \"To Zanzibar By Motor Car\" – Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical.",
+   "test": "Raise eyebrows, close eyes tightly, show teeth; forehead spared = central lesion.",
+   "stext": "No skin area worth testing – taste from the anterior 2/3 of the tongue (chorda tympani).",
+   "origin": "foramen"
+  },
+  {
+   "id": "trigeminus",
+   "la": "Nervus trigeminus (CN V)",
+   "en": "Trigeminal nerve",
+   "region": "head",
+   "map": "face",
+   "roots": [
+    "Fissura orbitalis superior",
+    "Foramen rotundum",
+    "Foramen ovale"
+   ],
+   "course": [
+    "Pons (large sensory + small motor root)",
+    "Trigeminal ganglion in Meckel’s cave on the apex of the petrous bone",
+    "V1 → lateral wall of the cavernous sinus → superior orbital fissure",
+    "V2 → lateral wall of the cavernous sinus → foramen rotundum → pterygopalatine fossa",
+    "V3 (with the whole motor root) → foramen ovale → infratemporal fossa"
+   ],
+   "motor": [
+    "M. masseter",
+    "M. temporalis",
+    "M. pterygoideus medialis",
+    "M. pterygoideus lateralis",
+    "M. mylohyoideus",
+    "M. digastricus (venter anterior)",
+    "M. tensor tympani",
+    "M. tensor veli palatini"
+   ],
+   "zones": [
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "cases": [
+    {
+     "site": "V1 – ophthalmic division",
+     "text": "An elderly man has a painful band of blisters on the forehead and on the TIP OF THE NOSE; his eye is red.",
+     "why": "Herpes zoster ophthalmicus – the Hutchinson sign (nasociliary nerve) predicts that the eye is involved."
+    },
+    {
+     "site": "V3 – foramen ovale",
+     "text": "After a skull-base tumour the jaw deviates to the right on opening, the right masseter is wasted and the right chin and lower lip are numb.",
+     "why": "V3 is motor and sensory; the jaw deviates TO the weak side (lateral pterygoid)."
+    },
+    {
+     "site": "Root / ganglion (trigeminal neuralgia)",
+     "text": "A woman has seconds-long electric-shock pains in the cheek and jaw when she brushes her teeth or feels the wind; the examination is normal.",
+     "why": "Trigeminal neuralgia (V2/V3), often a blood vessel pressing on the root – treated with carbamazepine."
+    }
+   ],
+   "hook": "\"Standing Room Only\": V1 Superior orbital fissure, V2 Rotundum, V3 Ovale.",
+   "test": "Corneal reflex (V1 in, VII out), clench the teeth, jaw jerk.",
+   "stext": "V1 forehead, upper eyelid and nose; V2 cheek, lower eyelid, upper lip; V3 lower lip, chin and jaw (not the angle of the jaw – that is C2/C3).",
+   "origin": "foramen"
+  },
+  {
+   "id": "oculomotorius",
+   "la": "Nervus oculomotorius (CN III)",
+   "en": "Oculomotor nerve",
+   "region": "head",
+   "map": null,
+   "roots": [
+    "Fissura orbitalis superior"
+   ],
+   "course": [
+    "Midbrain (interpeduncular fossa)",
+    "Between the posterior cerebral and superior cerebellar arteries, next to the POSTERIOR COMMUNICATING artery",
+    "Lateral wall of the cavernous sinus (top)",
+    "Superior orbital fissure, inside the common tendinous ring",
+    "Superior branch (superior rectus, levator) + inferior branch (medial and inferior rectus, inferior oblique, parasympathetic to the ciliary ganglion)"
+   ],
+   "motor": [
+    "M. levator palpebrae superioris",
+    "M. rectus superior",
+    "M. rectus medialis",
+    "M. rectus inferior",
+    "M. obliquus inferior",
+    "M. sphincter pupillae",
+    "M. ciliaris"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Posterior communicating artery aneurysm",
+     "text": "A woman with a sudden severe headache has a drooping left eyelid; the left eye looks \"down and out\" and the left pupil is large and does not react to light.",
+     "why": "Compression from outside hits the superficial parasympathetic fibres first → a dilated pupil means a surgical cause."
+    },
+    {
+     "site": "Inside the nerve (diabetic, ischaemic)",
+     "text": "A diabetic man has ptosis and his eye is down and out, but the pupil is normal.",
+     "why": "Microvascular ischaemia damages the core of the nerve and spares the superficial pupil fibres – \"pupil-sparing\"."
+    },
+    {
+     "site": "Uncal herniation",
+     "text": "After a head injury with a growing epidural haematoma the patient becomes drowsy and the pupil on the side of the haematoma dilates.",
+     "why": "The uncus herniates over the tentorium and compresses CN III – neurosurgical emergency."
+    }
+   ],
+   "hook": "CN III palsy: ptosis, eye down and out, big pupil.",
+   "test": "Eye movements, pupil light reflex, eyelid.",
+   "stext": "Purely motor (and parasympathetic to the pupil).",
+   "origin": "foramen"
+  },
+  {
+   "id": "abducens",
+   "la": "Nervus abducens (CN VI)",
+   "en": "Abducens nerve",
+   "region": "head",
+   "map": null,
+   "roots": [
+    "Fissura orbitalis superior"
+   ],
+   "course": [
+    "Pontomedullary junction",
+    "Long course up the clivus through Dorello’s canal",
+    "INSIDE the cavernous sinus, next to the internal carotid artery",
+    "Superior orbital fissure, inside the common tendinous ring",
+    "Lateral rectus"
+   ],
+   "motor": [
+    "M. rectus lateralis"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Raised intracranial pressure (long course)",
+     "text": "A young obese woman with headaches and papilloedema sees double when looking into the distance; the right eye cannot move outwards.",
+     "why": "A \"false localising sign\" – the long intracranial course is stretched by raised pressure."
+    },
+    {
+     "site": "Cavernous sinus",
+     "text": "A patient with an infected spot next to the nose develops fever and a bulging eye that first cannot look outwards; later all eye movements are lost.",
+     "why": "CN VI lies free inside the sinus next to the ICA and is hit first in cavernous sinus thrombosis."
+    }
+   ],
+   "hook": "LR6 SO4 – the rest 3.",
+   "test": "Look to the side – horizontal double vision, worse at distance.",
+   "stext": "Purely motor.",
+   "origin": "foramen"
+  },
+  {
+   "id": "accessorius",
+   "la": "Nervus accessorius (CN XI)",
+   "en": "Accessory nerve",
+   "region": "head",
+   "map": null,
+   "roots": [
+    "Foramen magnum",
+    "Foramen jugulare"
+   ],
+   "course": [
+    "Spinal root from the anterior horn of C1–C5",
+    "Ascends through the FORAMEN MAGNUM",
+    "Leaves the skull through the JUGULAR FORAMEN",
+    "Pierces and supplies sternocleidomastoid",
+    "Crosses the POSTERIOR TRIANGLE superficially (on levator scapulae)",
+    "Ends in trapezius"
+   ],
+   "motor": [
+    "M. sternocleidomastoideus",
+    "M. trapezius"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Posterior triangle of the neck",
+     "text": "After a lymph node biopsy in the posterior triangle the patient cannot shrug that shoulder and struggles to raise the arm above the head; SCM is normal.",
+     "why": "The nerve was cut after it left SCM – only trapezius is lost. The most common iatrogenic nerve injury in the neck."
+    },
+    {
+     "site": "Jugular foramen",
+     "text": "A skull-base tumour: hoarseness, difficulty swallowing, no gag reflex AND weak head turning and shoulder shrug on the same side.",
+     "why": "Jugular foramen syndrome (Vernet): IX, X and XI together."
+    }
+   ],
+   "hook": "XI = shrug (trapezius) + turn the head (SCM); superficial in the posterior triangle.",
+   "test": "Shrug against resistance; turn the head against your hand.",
+   "stext": "Purely motor.",
+   "alt": [
+    [
+     "Foramen jugulare"
+    ]
+   ],
+   "origin": "foramen"
+  },
+  {
+   "id": "hypoglossus",
+   "la": "Nervus hypoglossus (CN XII)",
+   "en": "Hypoglossal nerve",
+   "region": "head",
+   "map": null,
+   "roots": [
+    "Canalis nervi hypoglossi"
+   ],
+   "course": [
+    "Medulla (between pyramid and olive)",
+    "Hypoglossal canal",
+    "Down between the internal carotid artery and internal jugular vein",
+    "Loops forward around the occipital artery, OVER both carotids (C1 fibres leave as the superior root of the ansa cervicalis)",
+    "On the hyoglossus (the lingual artery runs deep to it) into the tongue"
+   ],
+   "motor": [
+    "M. genioglossus",
+    "M. hyoglossus",
+    "M. styloglossus",
+    "Intrinsic muscles of the tongue"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Neck (carotid surgery)",
+     "text": "After a left carotid endarterectomy the tongue deviates to the LEFT when the patient sticks it out.",
+     "why": "The healthy genioglossus pushes the tongue towards the weak side; the nerve crosses the carotids high in the neck."
+    },
+    {
+     "site": "Medulla (medial medullary syndrome)",
+     "text": "After a stroke the tongue deviates to the right, and the left arm and leg are weak with loss of vibration sense.",
+     "why": "Right XII nucleus/fibres + the pyramid and medial lemniscus before they cross – anterior spinal artery territory."
+    }
+   ],
+   "hook": "The tongue LICKS the lesion (deviates towards the weak side).",
+   "test": "Stick the tongue out; push it into the cheek.",
+   "stext": "Purely motor.",
+   "origin": "foramen"
+  },
+  {
+   "id": "laryngeus-recurrens",
+   "la": "Nervus laryngeus recurrens",
+   "en": "Recurrent laryngeal nerve",
+   "region": "trunk",
+   "map": null,
+   "roots": [
+    "Foramen jugulare"
+   ],
+   "course": [
+    "Branch of the vagus nerve (CN X leaves through the jugular foramen)",
+    "Right: loops under the right subclavian artery; left: under the AORTIC ARCH behind the ligamentum arteriosum",
+    "Ascends in the groove between trachea and oesophagus",
+    "Close to the inferior thyroid artery behind the thyroid lobe",
+    "Enters the larynx under the inferior constrictor (as the inferior laryngeal nerve)"
+   ],
+   "motor": [
+    "M. cricoarytenoideus posterior",
+    "M. cricoarytenoideus lateralis",
+    "M. arytenoideus transversus",
+    "M. thyroarytenoideus (vocalis)"
+   ],
+   "zones": [],
+   "cases": [
+    {
+     "site": "Thyroid (thyroidectomy)",
+     "text": "After a thyroidectomy the patient has a hoarse, breathy voice; laryngoscopy shows the right vocal fold fixed near the midline.",
+     "why": "Injury near the inferior thyroid artery. Both sides injured → both folds near the midline → stridor and airway emergency."
+    },
+    {
+     "site": "Aortic arch / left lung hilum",
+     "text": "A smoker with a left upper lobe tumour (or an aortic arch aneurysm, or mitral stenosis with a giant left atrium) becomes hoarse.",
+     "why": "Only the LEFT nerve loops under the arch – its long thoracic course is exposed (Ortner syndrome)."
+    }
+   ],
+   "hook": "Supplies all intrinsic laryngeal muscles EXCEPT cricothyroid (external laryngeal nerve).",
+   "test": "Voice, laryngoscopy; the only abductor of the vocal folds is the posterior cricoarytenoid.",
+   "stext": "Mucosa of the larynx below the vocal folds.",
+   "origin": "foramen"
+  }
+ ]
+}

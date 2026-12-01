@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nervesPage, prayerPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, prayerPage } from './src/templates.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -331,15 +331,17 @@ ${qs}
       await write('games/arterial-tree/index.html', layout({ site, title: 'Arterial Tree – draw the arteries of the body step by step', active: 'games', description: 'Learn the arteries of the whole body by drawing them step by step from the heart to the terminal branches – with what each branch supplies, why it matters and spaced repetition.', body: arteriesPage({ site, data: arteries }) }));
     } catch (e) { arteries = null; stats.warnings.push('arterial tree skipped: ' + e.message); }
     // ---- Venous Tree + Nerve Tree: games/veins/tree.json, games/nerves/tree.json ----
-    let veins = null, nerves = null;
+    let veins = null;
     try {
       veins = JSON.parse(await readFile(path.join(ROOT, 'games', 'veins', 'tree.json'), 'utf8'));
       await write('games/venous-tree/index.html', layout({ site, title: 'Venous Tree – learn the veins of the body back to the heart', active: 'games', description: 'Learn the veins of the whole body as drainage trees ending in the right atrium – what each vein drains, why it matters, and spaced repetition.', body: veinsPage({ site, data: veins }) }));
     } catch (e) { veins = null; stats.warnings.push('venous tree skipped: ' + e.message); }
+    let nervemaster = null;
     try {
-      nerves = JSON.parse(await readFile(path.join(ROOT, 'games', 'nerves', 'tree.json'), 'utf8'));
-      await write('games/nerve-tree/index.html', layout({ site, title: 'Nerve Tree – draw the plexuses and nerves step by step', active: 'games', description: 'Draw the cervical, brachial, lumbar and sacral plexus and the trigeminal, facial and vagus nerves step by step – with muscles, skin areas, injuries and spaced repetition.', body: nervesPage({ site, data: nerves }) }));
-    } catch (e) { nerves = null; stats.warnings.push('nerve tree skipped: ' + e.message); }
+      nervemaster = JSON.parse(await readFile(path.join(ROOT, 'games', 'nerve-master', 'nerves.json'), 'utf8'));
+      await write('games/nerve-master/index.html', layout({ site, title: 'Nerve Master – master the nerves of the body like a clinician', active: 'games', description: 'Master 27 key nerves: roots, course, muscles, skin areas and lesions – then diagnose patients in the Neuro Clinic. With stars, ranks and spaced reviews.', body: nerveMasterPage({ site, data: nervemaster }) }));
+      await write('games/nerve-tree/index.html', `<!doctype html><meta charset="utf-8"><title>Nerve Master</title><meta http-equiv="refresh" content="0; url=${site.base}games/nerve-master/"><link rel="canonical" href="${site.base}games/nerve-master/"><a href="${site.base}games/nerve-master/">The Nerve Tree is now Nerve Master ›</a>`);
+    } catch (e) { nervemaster = null; stats.warnings.push('nerve master skipped: ' + e.message); }
     // ---- Cranial Nerve Metro: games/cranial/nerves.json ----
     let cranial = null;
     try {
@@ -353,7 +355,7 @@ ${qs}
       clipcoach = await buildClipTest(ROOT, (w) => stats.warnings.push(w));
       await write('games/clip-test-coach/index.html', layout({ site, title: 'Clip Test Coach – are you ready for the practical test?', active: 'games', description: 'Step-by-step path through every structure of the anatomy clip test with Latin spelling, a 60-second simulation and a readiness score.', body: clipCoachPage({ site, data: clipcoach }) }));
     } catch (e) { clipcoach = null; stats.warnings.push('clip test coach skipped: ' + e.message); }
-    await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d, plexus, cranial, clipcoach, arteries, veins, nerves }) }));
+    await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d, plexus, cranial, clipcoach, arteries, veins, nervemaster }) }));
     await write('games/name-it/index.html', layout({ site, title: 'Name it! – anatomy spelling game', active: 'games', description: 'Read the clue, type the anatomical term.', body: nameItPage({ site, decks }) }));
     await write('games/pin-test/index.html', layout({ site, title: 'Pin test – clip-test practice', active: 'games', description: 'Name the pinned muscle – practise for the anatomy clip test.', body: pinTestPage({ site, plates }) }));
     // ---- private Cadaver Atlas: encrypted files in games/atlas (AES-GCM, unlocked in the browser by password) ----
@@ -384,7 +386,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-tree/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
+    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)
