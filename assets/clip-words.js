@@ -140,13 +140,15 @@
     if (run.kind === 'learn' && run.phase === 'see') {
       main().innerHTML = `${top}${promptHTML(w, true)}<p class="cw-hint">Look at the spelling, then copy it once:</p>${inputHTML('Copy the Latin name')}<div id="cwFb"></div>`;
     } else {
-      main().innerHTML = `${top}${run.kind === 'sim' ? '<div class="cw-timer"><i id="cwT"></i><span id="cwTs">60</span></div>' : ''}${promptHTML(w, false)}${inputHTML('Write the Latin name')}<div class="cw-row"><button type="button" class="cw-btn sm" data-act="hint">💡 First letters</button><button type="button" class="cw-btn sm" data-act="skip">I don’t know</button></div><div id="cwFb"></div>`;
+      main().innerHTML = `${top}${run.kind === 'sim' ? '<div class="cw-timer" id="cwTimer"><span class="cw-tnum">⏱ <b id="cwTs">60</b> s</span><span class="cw-ttrack"><i id="cwT"></i></span></div>' : ''}${promptHTML(w, false)}${inputHTML('Write the Latin name')}<div class="cw-row"><button type="button" class="cw-btn sm" data-act="hint">💡 First letters</button><button type="button" class="cw-btn sm" data-act="skip">I don’t know</button></div><div id="cwFb"></div>`;
       if (run.kind === 'sim') {
         const t0 = Date.now();
         run.timer = setInterval(() => {
+          if (!document.getElementById('cwTimer')) { clearInterval(run.timer); return; }
           const left = Math.max(0, 60 - (Date.now() - t0) / 1000);
-          const T = $('#cwT'); if (T) T.style.width = `${(left / 60) * 100}%`;
+          const T = $('#cwT'); if (T) T.style.transform = `scaleX(${left / 60})`;
           const Ts = $('#cwTs'); if (Ts) Ts.textContent = Math.ceil(left);
+          const box = $('#cwTimer'); if (box) box.className = `cw-timer${left <= 10 ? ' red' : left <= 30 ? ' amber' : ''}`;
           if (left <= 0) { clearInterval(run.timer); if (!run.done) check(true); }
         }, 250);
       }
