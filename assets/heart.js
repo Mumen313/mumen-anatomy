@@ -1,0 +1,672 @@
+"use strict";
+(function(){
+const ROOT=document.getElementById("hg");if(!ROOT)return;
+const SITE=ROOT.dataset.base||"/";
+/* =====================================================================
+   Heart Physiology Games – Mumen Anatomy (L8–L11, cardiovascular)
+   One page, no dependencies. Progress: localStorage "ma-heart".
+   Deep links: ?l=8 or #l8 (lecture), ?l=9&s=detective or #l9-detective (stage), &embed=1
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const STORE="ma-heart";
+const GAPS=[1,3,7,14,30,60];
+const DAY=864e5;
+let S=load();
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||{st:{},rv:{}}}catch(e){return{st:{},rv:{}}}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+S.st=S.st||{};S.rv=S.rv||{};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,x)=>a+(b-a)*x;
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const gauss=(t,c,w,a)=>{const x=(t-c)/w;return a*Math.exp(-x*x/2)};
+function rng(seed){let s=seed%2147483647||1;return()=>{s=s*16807%2147483647;return(s-1)/2147483646}}
+
+const WORDS={ok:"Alhamdulillah ✓",almost:"SubhanAllah — almost",bad:"Astaghfirullah ✗"};
+function toast(kind,msg){const t=$("#hgToast");t.className="show "+kind;t.innerHTML="<b>"+WORDS[kind]+"</b>"+(msg?"<span>"+msg+"</span>":"");clearTimeout(toast.h);toast.h=setTimeout(()=>t.className=kind,kind==="ok"?1200:2600)}
+
+/* ---------- answer checking (typed) ---------- */
+function norm(s){return String(s).toLowerCase().replace(/[−–—]/g,"-").replace(/β/g,"beta").replace(/,/g,".").replace(/[^a-z0-9.\-]/g,"")}
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function judge(input,answers){const v=norm(input);if(!v)return"bad";let best="bad";for(const a of answers){const n=norm(a);if(v===n)return"ok";if(n.length>=5&&lev(v,n)<=(n.length>=9?2:1))best="almost"}return best}
+
+/* =====================================================================
+   FIGURES
+   ===================================================================== */
+const FIG={};
+/* conduction system, lights up to step i */
+FIG.conduction=i=>{
+ const on=k=>i>k,c=k=>on(k)?"#d6303f":"#c7cdd8",w=k=>on(k)?3.2:2;
+ const glow=k=>on(k)?' filter="url(#gl)"':"";
+ const lab=(k,x,y,t,anc)=>on(k)?`<text x="${x}" y="${y}" font-size="9.5" fill="#13284b" font-weight="700" text-anchor="${anc||"start"}">${t}</text>`:"";
+ return `<svg viewBox="0 0 260 230"><defs><filter id="gl"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <path d="M70 30 Q40 30 38 70 Q36 120 70 165 Q100 205 130 220 Q160 205 190 165 Q224 120 222 70 Q220 30 190 30 Q150 26 130 50 Q110 26 70 30Z" fill="${on(6)?"#fde3e6":"#fafbfd"}" stroke="#9aa3b5" stroke-width="2"/>
+ <line x1="44" y1="98" x2="216" y2="98" stroke="#b7bfcd" stroke-dasharray="4 3"/>
+ <text x="50" y="22" font-size="9" fill="#667085">RA</text><text x="200" y="22" font-size="9" fill="#667085">LA</text>
+ <text x="60" y="205" font-size="9" fill="#667085">RV</text><text x="188" y="205" font-size="9" fill="#667085">LV</text>
+ <path d="M80 50 Q100 70 124 96 M80 50 Q115 55 124 96 M80 50 Q90 85 124 96 M80 50 Q140 40 185 55" fill="none" stroke="${c(1)}" stroke-width="${w(1)}"${glow(1)}/>
+ <circle cx="80" cy="50" r="8" fill="${c(0)}"${glow(0)}/>${lab(0,92,44,"SA node")}
+ <circle cx="126" cy="100" r="7" fill="${c(2)}"${glow(2)}/>${lab(2,138,96,"AV node · 0.1 s")}
+ ${lab(1,150,70,"internodal tracts")}
+ <line x1="126" y1="107" x2="130" y2="128" stroke="${c(3)}" stroke-width="${w(3)+1}"${glow(3)}/>${lab(3,136,124,"His")}
+ <path d="M130 128 Q118 160 110 190 M130 128 Q142 160 150 190" fill="none" stroke="${c(4)}" stroke-width="${w(4)}"${glow(4)}/>${lab(4,154,160,"bundle branches")}
+ <path d="M110 190 Q80 190 62 160 Q48 135 50 110 M150 190 Q180 190 198 160 Q212 135 210 110 M100 180 Q78 170 70 150 M160 180 Q182 170 190 150" fill="none" stroke="${c(5)}" stroke-width="${w(5)}"${glow(5)}/>${lab(5,212,120,"Purkinje",)}
+ ${on(6)?'<text x="130" y="175" font-size="11" fill="#d6303f" font-weight="800" text-anchor="middle">SQUEEZE!</text>':""}
+ </svg>`;};
+
+/* ECG waveform model ------------------------------------------------ */
+function ecgEvents(spec){
+ const L=spec.len||6,ev=[];let base=null;const R=rng(spec.seed||11);
+ const beat=(tq,o={})=>{if(!o.noP)ev.push({k:"P",t:tq-(o.pr||0.16)});ev.push({k:"QRS",t:tq,wide:o.wide});if(o.st)ev.push({k:"ST",t:tq});ev.push({k:"T",t:tq+(o.qt||0.3),a:o.ta!=null?o.ta:0.3,w:o.tw||0.05,wide:o.wide})};
+ const st0=spec.start||0.4;
+ switch(spec.r){
+  case"nsr":{const rr=spec.rr||0.8;for(let t=st0;t<L;t+=rr)beat(t,{qt:rr<0.6?0.26:0.3,st:spec.st,ta:spec.ta,tw:spec.tw,pr:spec.pr});break}
+  case"mob1":{const pr=[0.16,0.26,0.34,null];let n=0;for(let p=0.2;p<L;p+=0.8,n++){const x=pr[n%4];if(x==null)ev.push({k:"P",t:p});else beat(p+x,{pr:x})}break}
+  case"mob2":{let n=0;for(let p=0.2;p<L;p+=0.8,n++){if(n%3===2)ev.push({k:"P",t:p});else beat(p+0.16)}break}
+  case"chb":{for(let p=0.1;p<L;p+=0.7)ev.push({k:"P",t:p});for(let q=0.55;q<L;q+=1.6)beat(q,{noP:true,wide:true,qt:0.38});break}
+  case"af":{const ph=[R()*6,R()*6,R()*6];base=t=>0.045*Math.sin(2*Math.PI*6.3*t+ph[0])+0.035*Math.sin(2*Math.PI*8.9*t+ph[1])+0.025*Math.sin(2*Math.PI*11.7*t+ph[2]);let t=0.25;while(t<L){beat(t,{noP:true,ta:0.22});t+=0.38+R()*0.62}break}
+  case"flutter":{base=t=>{const x=(t*5)%1;return x<0.8?0.22-0.4*(x/0.8):-0.18+0.4*((x-0.8)/0.2)};for(let t=0.33;t<L;t+=0.4)beat(t,{noP:true,ta:0.12,qt:0.25});break}
+  case"pvc":{let t=st0;const rr=0.8;for(let n=0;t<L;n++){if(n===3){ev.push({k:"QRS",t:t-0.3,wide:true,big:true});ev.push({k:"T",t:t-0.3+0.36,a:-0.45,w:0.07,wide:true});t+=rr;continue}beat(t);t+=rr}break}
+  case"vf":{const ph=[R()*6,R()*6,R()*6];base=t=>(0.35+0.2*Math.sin(2*Math.PI*0.6*t+ph[2]))*Math.sin(2*Math.PI*4.7*t+ph[0])+0.2*Math.sin(2*Math.PI*6.9*t+ph[1]);break}
+ }
+ return{ev,base,L};
+}
+function ecgValue(t,m){let v=m.base?m.base(t):0;for(const e of m.ev){if(Math.abs(t-e.t)>0.5)continue;
+ if(e.k==="P")v+=gauss(t,e.t,0.025,0.15);
+ else if(e.k==="QRS"){if(e.wide)v+=gauss(t,e.t-0.02,0.032,e.big?1.25:0.95)+gauss(t,e.t+0.065,0.035,-0.6);else v+=gauss(t,e.t-0.025,0.008,-0.12)+gauss(t,e.t,0.011,1.2)+gauss(t,e.t+0.026,0.01,-0.3)}
+ else if(e.k==="ST")v+=gauss(t,e.t+0.16,0.075,0.38);
+ else if(e.k==="T")v+=gauss(t,e.t,e.w,e.a);}
+ return v}
+function ecgGrid(W,H){let g="";for(let x=0;x<=W;x+=1)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${x%5?"#f7d4d4":"#eba3a3"}" stroke-width="${x%5?0.08:0.22}"/>`;for(let y=0;y<=H;y+=1)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${y%5?"#f7d4d4":"#eba3a3"}" stroke-width="${y%5?0.08:0.22}"/>`;return g}
+function ecgSVG(spec){const m=ecgEvents(spec),W=m.L*25,H=30,b=19;let pts="";for(let t=0;t<=m.L;t+=0.004)pts+=(t*25).toFixed(2)+","+(b-ecgValue(t,m)*10).toFixed(2)+" ";
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><rect width="${W}" height="${H}" fill="#fff7f7"/>${ecgGrid(W,H)}<polyline points="${pts}" fill="none" stroke="#111" stroke-width="0.32" stroke-linejoin="round"/><text x="1.5" y="3.6" font-size="2.4" fill="#a33">25 mm/s · 10 mm/mV${spec.lead?" · lead "+spec.lead:""}</text></svg>`}
+const countQRS=spec=>ecgEvents(spec).ev.filter(e=>e.k==="QRS"&&e.t>=0&&e.t<6).length;
+
+/* one beat built step by step */
+FIG.ecgbuild=i=>{const m={ev:[{k:"P",t:0.12},{k:"QRS",t:0.32},{k:"T",t:0.62,a:0.32,w:0.055}],base:null};
+ const segs=[[0.04,0.2,"P"],[0.2,0.29,"PR seg"],[0.29,0.36,"QRS"],[0.36,0.53,"ST"],[0.53,0.74,"T"]];
+ const W=20,H=26,b=17;const path=(a,z)=>{let p="";for(let t=a;t<=z+1e-9;t+=0.003)p+=(t*25).toFixed(2)+","+(b-ecgValue(t,m)*10).toFixed(2)+" ";return p};
+ let s=`<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff7f7"/>${ecgGrid(W,H)}<polyline points="${path(0,0.8)}" fill="none" stroke="#c9cfdb" stroke-width="0.25" stroke-dasharray="0.6 0.4"/>`;
+ const cols=["#2c6fd1","#7a5af8","#d6303f","#2a9d6f","#c9a227"];
+ for(let k=0;k<i&&k<5;k++){const[a,z,n]=segs[k];s+=`<polyline points="${path(a,z)}" fill="none" stroke="${cols[k]}" stroke-width="0.45"/><text x="${((a+z)/2*25).toFixed(1)}" y="${k%2?24.6:22.4}" font-size="1.55" text-anchor="middle" fill="${cols[k]}" font-weight="700">${n}</text>`}
+ return s+"</svg>"};
+
+/* mini lead complexes for axis questions */
+function leadsFig(spec){let s=`<svg viewBox="0 0 ${Object.keys(spec).length*84} 66">`;let x=0;
+ for(const[k,p]of Object.entries(spec)){const d=p>0?"M8 38 L26 38 L30 41 L35 12 L41 46 L45 38 L76 38":"M8 38 L26 38 L30 35 L35 62 L41 30 L45 38 L76 38";
+ s+=`<g transform="translate(${x},0)"><rect x="3" y="2" width="78" height="62" rx="8" fill="#fff7f7" stroke="#eba3a3"/><text x="42" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#13284b">${k}</text><path d="${d}" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/></g>`;x+=84}
+ return s+"</svg>"}
+
+/* action potentials */
+const AP={
+ ventricular:{xs:0.7,base:[[0,-90],[40,-90]],tail:[],thr:null,segs:[
+  [[40,-90],[44,25]],
+  [[44,25],[50,10],[60,5]],
+  [[60,5],[100,3],[150,0],[200,-6],[222,-12]],
+  [[222,-12],[245,-30],[270,-62],[292,-84],[305,-90]],
+  [[305,-90],[400,-90]]]},
+ pacemaker:{xs:0.62,base:[],tail:[[420,-60],[470,-55],[500,-52]],thr:-40,segs:[
+  [[0,-60],[60,-56.5],[120,-53],[180,-50]],
+  [[180,-50],[215,-46.5],[245,-42.5],[262,-40]],
+  [[262,-40],[275,-22],[290,-2],[302,8]],
+  [[302,8],[330,-4],[370,-34],[420,-60]]]}};
+function apSVG(kind,done,labels){const a=AP[kind],X=ms=>24+ms*a.xs,Y=mv=>14+(40-mv)*1.08;
+ const pl=(pts,col,wd,dash)=>`<polyline points="${pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="4 3"':""}/>`;
+ const cols=["#d6303f","#7a5af8","#2c6fd1","#2a9d6f","#c9a227"];
+ let s=`<svg viewBox="0 0 330 175"><line x1="24" y1="${Y(0)}" x2="320" y2="${Y(0)}" stroke="#e3e7ef"/><text x="2" y="${Y(0)+3}" font-size="8" fill="#667085">0</text><text x="0" y="${Y(-90)+3}" font-size="8" fill="#667085">−90</text><line x1="24" y1="${Y(-90)}" x2="320" y2="${Y(-90)}" stroke="#f1f3f7"/><text x="2" y="${Y(-60)+3}" font-size="8" fill="#667085">−60</text><line x1="24" y1="${Y(-60)}" x2="320" y2="${Y(-60)}" stroke="#f1f3f7"/><text x="300" y="170" font-size="8" fill="#667085">ms</text><text x="26" y="10" font-size="8" fill="#667085">mV</text>`;
+ if(a.thr!=null)s+=`<line x1="24" y1="${Y(a.thr)}" x2="320" y2="${Y(a.thr)}" stroke="#c9a227" stroke-dasharray="3 3"/><text x="318" y="${Y(a.thr)-3}" font-size="8" text-anchor="end" fill="#b9770e">threshold</text>`;
+ if(a.base.length)s+=pl(a.base,"#9aa3b5",2.5);
+ a.segs.forEach(sg=>s+=pl(sg,"#d5dae4",2,true));if(a.tail.length)s+=pl(a.tail,"#d5dae4",2,true);
+ for(let k=0;k<done;k++){const sg=a.segs[k];s+=pl(sg,cols[k],3.4);const m=sg[Math.floor(sg.length/2)];const lx=X(m[0]),ly=Y(m[1]);
+  s+=`<text x="${clamp(lx+(kind==="ventricular"&&k===0?6:0),30,300)}" y="${clamp(ly+(k===4||(kind==="pacemaker"&&k<2)?-8:(k===2&&kind==="ventricular"?-8:14)),12,168)}" font-size="8.5" font-weight="700" fill="${cols[k]}" text-anchor="middle">${labels[k]}</text>`}
+ return s+"</svg>"}
+
+/* pressure–volume loop (order game) */
+FIG.pv=i=>{const X=v=>30+v*1.55,Y=p=>150-p*1.05;
+ const A=[50,5],B=[120,10],C=[120,80],D=[50,100];
+ const seg=[`M${X(50)} ${Y(5)} C ${X(80)} ${Y(4)}, ${X(105)} ${Y(5)}, ${X(120)} ${Y(10)}`,`M${X(120)} ${Y(10)} L ${X(120)} ${Y(80)}`,`M${X(120)} ${Y(80)} C ${X(110)} ${Y(128)}, ${X(70)} ${Y(124)}, ${X(50)} ${Y(100)}`,`M${X(50)} ${Y(100)} L ${X(50)} ${Y(5)}`];
+ const cols=["#2c6fd1","#d6303f","#c9a227","#2a9d6f"];
+ let s=`<svg viewBox="0 0 280 175"><line x1="30" y1="150" x2="270" y2="150" stroke="#9aa3b5"/><line x1="30" y1="150" x2="30" y2="10" stroke="#9aa3b5"/><text x="262" y="164" font-size="9" fill="#667085" text-anchor="end">LV volume (mL)</text><text x="34" y="14" font-size="9" fill="#667085">LV pressure (mmHg)</text>`;
+ for(const v of[50,120])s+=`<text x="${X(v)}" y="162" font-size="8" text-anchor="middle" fill="#667085">${v}</text>`;
+ seg.forEach((d,k)=>s+=`<path d="${d}" fill="none" stroke="${k<i?cols[k]:"#d5dae4"}" stroke-width="${k<i?3.4:2}" ${k<i?"":'stroke-dasharray="4 3"'}/>`);
+ if(i>=4)s+=`<path d="${seg.join(" ").replace(/M/g,"L").replace(/^L/,"M")}" fill="rgba(201,162,39,.12)" stroke="none"/><text x="${X(85)}" y="${Y(55)}" font-size="9" text-anchor="middle" fill="#b9770e" font-weight="700">area = stroke work</text>`;
+ [["A",A,-10,12],["B",B,8,6],["C",C,8,4],["D",D,-12,-2]].forEach(([n,p,dx,dy])=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="#13284b"/><text x="${X(p[0])+dx}" y="${Y(p[1])+dy}" font-size="10" font-weight="700" fill="#13284b">${n}</text>`);
+ return s+"</svg>"};
+
+/* =====================================================================
+   CONTENT – built from Mumen's lecture summaries L8–L11
+   ===================================================================== */
+const LECTURES=[
+{id:8,icon:"⚡",title:"Cardiac muscle & excitation",short:"Spark of the heart",slug:"cardiac-muscle-and-excitation-of-the-heart",
+ q:"Where does each beat start, how does it spread in the right order, and why can the heart never cramp (tetanize)?",
+ stages:[
+ {id:"path",type:"order",title:"Light the conduction path",sub:"Order the stations – watch the heart light up",fig:"conduction",
+  intro:"Tap the stations in the order the impulse travels. Each correct tap lights up the heart.",
+  items:[{t:"SA node",i:"Right atrium, near the superior vena cava. Normal pacemaker – intrinsic ≈100/min."},
+   {t:"Atria (internodal tracts)",i:"Anterior, middle and posterior tracts + gap junctions spread the wave over both atria."},
+   {t:"AV node",i:"Lower interatrial septum. Delay ≈0.1 s so the ventricles can fill. Intrinsic 40–60/min."},
+   {t:"Bundle of His",i:"The ONLY electrical bridge between the atrial and the ventricular syncytium."},
+   {t:"Bundle branches",i:"Right and left branches run down the interventricular septum."},
+   {t:"Purkinje fibres",i:"Fastest conduction. Intrinsic 30–40/min."},
+   {t:"Ventricular muscle",i:"All ventricular cells are excited almost together → one strong squeeze."}],
+  take:"SA → atria → AV node (0.1 s delay) → His → bundle branches → Purkinje → ventricles. The fastest pacemaker wins (sinus rhythm)."},
+ {id:"rates",type:"match",title:"Who sets the pace?",sub:"Rates and numbers to know by heart",
+  intro:"Match each item to its number.",
+  pairs:[["SA node (intrinsic)","≈100/min"],["AV node (intrinsic)","40–60/min"],["Purkinje fibres (intrinsic)","30–40/min"],["AV nodal delay","≈0.1 s"],["Resting heart rate","60–80/min"],["Maximum heart rate","220 − age"],["Bradycardia","< 60/min"],["Tachycardia","> 100/min"]],
+  take:"If the SA node fails, the next fastest takes over: AV node (40–60), then Purkinje (30–40) – the latent pacemakers."},
+ {id:"vap",type:"curve",kind:"ventricular",title:"Build the ventricular action potential",sub:"Draw it phase by phase with the right ion",
+  intro:"The curve grows as you choose the ion behind each phase. Say the phase out loud before you tap.",
+  steps:[{ph:"Phase 0 – upstroke",a:"Na⁺ in",l:"0: Na⁺ in",why:"Fast voltage-gated Na⁺ channels open → rapid depolarisation."},
+   {ph:"Phase 1 – small notch",a:"K⁺ out (transient)",l:"1: K⁺ out",why:"A short transient K⁺ efflux makes the notch."},
+   {ph:"Phase 2 – plateau",a:"Ca²⁺ in = K⁺ out",l:"2: Ca²⁺ in = K⁺ out",why:"L-type Ca²⁺ influx balances K⁺ efflux → the long plateau. This Ca²⁺ also triggers contraction."},
+   {ph:"Phase 3 – repolarisation",a:"K⁺ out",l:"3: K⁺ out",why:"Ca²⁺ channels close, K⁺ efflux wins → the cell goes back down."},
+   {ph:"Phase 4 – rest",a:"Stable at −90 mV",l:"4: rest −90 mV",why:"Contractile cells have a stable resting potential of ≈ −90 mV."}],
+  extra:["Ca²⁺ in (T-type)","I_f: Na⁺ in"],
+  take:"Na⁺ up → K⁺ notch → Ca²⁺ plateau → K⁺ down → rest −90 mV. Ventricular AP ≈ 250–300 ms (nerve 1–2 ms) – long because of the Ca²⁺ plateau."},
+ {id:"pap",type:"curve",kind:"pacemaker",title:"Build the pacemaker potential",sub:"SA-node cell: no stable rest",
+  intro:"An SA-node cell never rests. Choose what drives each part of the curve.",
+  steps:[{ph:"Early prepotential (slow climb)",a:"I_f – Na⁺ in (funny current)",l:"I_f (Na⁺ in)",why:"Opened by HYPERpolarisation – that is why it is 'funny'. It starts the slow climb."},
+   {ph:"Late prepotential (to threshold)",a:"T-type Ca²⁺ in",l:"T-type Ca²⁺",why:"Transient Ca²⁺ channels push the cell up to threshold."},
+   {ph:"Upstroke",a:"L-type Ca²⁺ in",l:"L-type Ca²⁺",why:"There are no fast Na⁺ channels at work here – the upstroke is Ca²⁺, so it is slower."},
+   {ph:"Repolarisation",a:"K⁺ out",l:"K⁺ out",why:"K⁺ efflux brings the cell back down and the next prepotential starts. No plateau."}],
+  extra:["Fast Na⁺ in","Cl⁻ in"],
+  take:"I_f (Na⁺) → T-type Ca²⁺ → L-type Ca²⁺ upstroke → K⁺ out. The SLOPE of the prepotential sets the heart rate."},
+ {id:"tetanus",type:"mcq",title:"Why the heart never cramps",sub:"Structure, refractory period, Ca²⁺",
+  qs:[{q:"The absolute refractory period of a ventricular cell is ≈200 ms. Why does that matter?",o:["It lasts about as long as the contraction, so beats cannot summate → no tetanus","It makes the heart beat faster","It allows recruitment of more fibres","It shortens the plateau"],why:"ARP ≈ contraction time → a new AP cannot start until the muscle relaxes. The pump cycle (contract–relax) is protected."},
+   {q:"An extra stimulus arrives during diastole. What do you see?",o:["An extrasystole followed by a compensatory pause","Tetanus","Nothing – the heart is always refractory","A permanently faster rhythm"],why:"In diastole the cell is excitable again → extrasystole; the next normal impulse falls into its refractory period → compensatory pause."},
+   {q:"Which part of the intercalated disc couples cells ELECTRICALLY?",o:["Gap junctions","Desmosomes","T-tubules","Z-lines"],why:"Gap junctions = electrical coupling (functional syncytium). Desmosomes = mechanical coupling."},
+   {q:"Atria and ventricles are two separate syncytia. They are connected electrically only through…",o:["the AV node and the bundle of His","gap junctions in the valve rings","the internodal tracts","the Purkinje fibres"],why:"The fibrous valve plane insulates. Only AV node + His bundle cross it."},
+   {q:"Cardiomyocytes have a small sarcoplasmic reticulum. Consequence?",o:["They depend on extracellular Ca²⁺","They cannot contract","They need many nuclei","They use Na⁺ to contract"],why:"Small SR → the Ca²⁺ entering during the plateau is essential (it triggers CICR)."},
+   {q:"What is calcium-induced calcium release (CICR)?",o:["A small L-type Ca²⁺ influx triggers a large Ca²⁺ release from the SR","Ca²⁺ leaving the cell through SERCA","Na⁺ releasing Ca²⁺ from troponin","Ca²⁺ entering through gap junctions"],why:"Trigger Ca²⁺ → big SR release → Ca²⁺ binds troponin C → cross-bridges."},
+   {q:"Which one does NOT help the heart RELAX?",o:["L-type Ca²⁺ channels","SERCA pump (back into SR)","Na⁺/Ca²⁺ exchanger","Membrane Ca²⁺-ATPase"],why:"Relaxation = remove Ca²⁺: SERCA, NCX, membrane Ca²⁺-ATPase. L-type channels bring Ca²⁺ IN."},
+   {q:"The heart cannot use tetanus or recruitment. How does it grade its force?",o:["Through the intracellular Ca²⁺ concentration","By recruiting more motor units","By summating twitches","By changing the resting potential"],why:"Force ∝ number of active cross-bridges ∝ [Ca²⁺]ᵢ. Digoxin ↑, Ca²⁺ blockers ↓."}],
+  take:"ARP ≈ 200 ms ≈ contraction → no tetanus. Gap junctions = electrical, desmosomes = mechanical. CICR → troponin C. Force depends on [Ca²⁺]ᵢ."},
+ {id:"symp",type:"order",title:"Build the sympathetic chain",sub:"From nerve to faster, stronger beat",
+  intro:"Tap the steps in order – from the sympathetic nerve ending to the result.",
+  items:[{t:"Noradrenaline released",i:"Sympathetic nerve ending (dominant during exercise)."},
+   {t:"β1 receptor",i:"On SA node and myocardium."},
+   {t:"Adenylate cyclase activated",i:"Converts ATP → cAMP."},
+   {t:"cAMP ↑ (second messenger)",i:"The messenger inside the cell."},
+   {t:"More I_f and Ca²⁺ current",i:"Funny current ↑ and Ca²⁺ channels ↑."},
+   {t:"Steeper prepotential + more Ca²⁺",i:"Threshold is reached sooner; more Ca²⁺ for contraction."},
+   {t:"Faster AND stronger beat",i:"+ chronotropy, + inotropy."}],
+  take:"NA → β1 → adenylate cyclase → cAMP → ↑ I_f & Ca²⁺ → faster + stronger. Vagus: ACh → M2 → ↑ K⁺ efflux → slower (dominant at rest)."},
+ {id:"control",type:"sort",title:"Faster or slower?",sub:"Nerves and drugs on the heart",
+  intro:"Does it make the heart faster/stronger or slower/weaker?",buckets:["⬆ Faster / stronger","⬇ Slower / weaker"],
+  items:[["Noradrenaline on β1",0,"Sympathetic: ↑ I_f and Ca²⁺ → faster and stronger."],["ACh on M2 receptors",1,"Vagus: ↑ K⁺ efflux → hyperpolarised, flatter prepotential → slower."],["More K⁺ efflux in the SA node",1,"Cell starts lower; it takes longer to reach threshold."],["Steeper prepotential slope",0,"Threshold reached sooner → higher rate."],["Digoxin",0,"Raises intracellular Ca²⁺ → positive inotropy."],["Ca²⁺ channel blocker",1,"Less Ca²⁺ → negative inotropy."],["cAMP rises",0,"Second messenger of β1 stimulation."],["Vagal tone at rest",1,"Parasympathetic dominates at rest: pulls the SA node from ~100 down to 60–80/min."],["Exercise",0,"Sympathetic dominates during exercise."],["β-blocker",1,"Blocks β1 → slower and weaker."]],
+  take:"Sympathetic (β1) = faster + stronger. Vagus (M2) = slower. Digoxin = stronger (↑ Ca²⁺ᵢ). Ca²⁺ blockers = weaker."},
+ {id:"five",type:"match",title:"The five properties",sub:"Bathmo-, chrono-, dromo-, ino-, lusi-",
+  intro:"Match each -tropy to what it describes.",
+  pairs:[["Bathmotropy","Excitability"],["Chronotropy","Heart rate"],["Dromotropy","Conduction velocity"],["Inotropy","Contractility (force)"],["Lusitropy","Relaxation"]],
+  take:"Bathmo = excitability, Chrono = rate, Dromo = conduction, Ino = force, Lusi = relaxation. Engelmann (1897) gave four; lusitropy was added in 1982."},
+ {id:"recall",type:"recall",title:"Rebuild it from scratch",sub:"The whole story from memory",
+  text:"Every beat starts in the {{SA node|sinoatrial node|SAN|SA}} in the {{right}} atrium. Its cells have no stable resting potential: the {{funny|I_f|If|funny current}} current (Na⁺ in) and then {{T-type|T}} Ca²⁺ channels slowly depolarise them; the upstroke is carried by {{L-type|L}} Ca²⁺ channels, and the {{slope}} of the prepotential sets the heart rate. The impulse spreads over the atria, is delayed about {{0.1}} s in the {{AV node|atrioventricular node|AVN}} so the ventricles can fill, then races through the bundle of {{His}}, the bundle branches and the {{Purkinje}} fibres. In a ventricular cell the upstroke is {{Na|sodium}}⁺ influx, the plateau is {{Ca|calcium}}²⁺ influx balanced by K⁺ efflux, and the resting potential is about {{-90|−90}} mV. The absolute refractory period (≈ {{200}} ms) lasts as long as the contraction, so the heart cannot {{tetanize|tetanise|tetanus|summate}}. A little Ca²⁺ entry triggers a big Ca²⁺ release from the SR ({{CICR|calcium-induced calcium release}}); Ca²⁺ then binds troponin {{C}}. Sympathetic noradrenaline acts on {{β1|beta1|b1|beta 1}} receptors to speed up and strengthen the heart; the vagus releases ACh on {{M2}} receptors to slow it."}
+ ]},
+
+{id:9,icon:"📈",title:"The electrocardiogram (ECG)",short:"ECG detective",slug:"the-electrocardiogram-ecg",
+ q:"How can a few skin electrodes and one printed line reveal heart rate, beat origin, blocks and an ongoing heart attack?",
+ stages:[
+ {id:"build",type:"order",title:"Draw the normal ECG",sub:"Wave by wave, with its meaning",fig:"ecgbuild",
+  intro:"Tap the parts of one beat in order. The beat draws itself as you go.",
+  items:[{t:"P wave",i:"Atrial depolarisation (< 0.12 s)."},{t:"PR segment",i:"AV-node delay. PR interval (start P → start QRS) = 0.12–0.20 s."},{t:"QRS complex",i:"Ventricular depolarisation (< 0.10 s). Atrial repolarisation hides inside it."},{t:"ST segment",i:"The plateau (phase 2): all ventricular cells depolarised → flat, isoelectric."},{t:"T wave",i:"Ventricular repolarisation. Same direction as QRS because repolarisation runs epicardium → endocardium."}],
+  take:"P = atria · PR = AV delay · QRS = ventricles depolarise · ST = plateau · T = ventricles repolarise · QT = whole ventricular AP (QTc < 0.42 s)."},
+ {id:"values",type:"match",title:"Normal values & paper",sub:"Numbers every ECG reader must know",
+  intro:"Match each item to its normal value.",
+  pairs:[["PR interval","0.12–0.20 s"],["QRS duration","< 0.10 s"],["QTc","< 0.42 s"],["Normal Q wave","< 0.04 s and < 25 % of R"],["1 small box (25 mm/s)","0.04 s"],["1 large box (25 mm/s)","0.2 s"],["10 mm height","1 mV"],["ST segment","within 0.5 mm of baseline"]],
+  take:"Small box 0.04 s, large box 0.2 s. PR 0.12–0.20, QRS < 0.10, QTc < 0.42 (QTc = QT / √RR)."},
+ {id:"leads",type:"match",title:"The 12 cameras",sub:"Leads, angles and electrode positions",
+  intro:"A lead is a camera looking at the heart from one direction. Match them.",
+  pairs:[["Lead I","RA → LA, 0°"],["Lead II","RA → LL, +60°"],["Lead III","LA → LL, +120°"],["aVR","−150°"],["aVL","−30°"],["aVF","+90°"],["V1–V2","4th ICS beside the sternum"],["V4","5th ICS, midclavicular line"],["V6","Midaxillary line"],["Right leg electrode","Ground"]],
+  take:"Limb leads = frontal plane (II = I + III). V1–V6 = horizontal plane; R grows to V5, transition V3–V4. Wave toward the + electrode = upward deflection."},
+ {id:"rate",type:"num",title:"Count the rate",sub:"300 / large boxes – fast and safe",
+  intro:"Use HR = 300 / number of large boxes between two R waves. For an irregular strip: R waves in 6 s × 10.",
+  qs:[{q:"Regular rhythm. Heart rate?",fig:{ecg:{r:"nsr",rr:0.8}},a:75,tol:3,u:"bpm",why:"4 large boxes between R waves → 300 / 4 = 75 bpm."},
+   {q:"Regular rhythm. Heart rate?",fig:{ecg:{r:"nsr",rr:0.6}},a:100,tol:4,u:"bpm",why:"3 large boxes → 300 / 3 = 100 bpm (upper limit of normal)."},
+   {q:"Regular rhythm. Heart rate?",fig:{ecg:{r:"nsr",rr:1.2}},a:50,tol:3,u:"bpm",why:"6 large boxes → 300 / 6 = 50 bpm → bradycardia."},
+   {q:"Regular rhythm. Heart rate?",fig:{ecg:{r:"nsr",rr:0.4,start:0.2}},a:150,tol:6,u:"bpm",why:"2 large boxes → 300 / 2 = 150 bpm → tachycardia."},
+   {q:"Irregular rhythm (6 s strip). Count the R waves × 10.",fig:{ecg:{r:"af",seed:7}},a:()=>countQRS({r:"af",seed:7})*10,tol:5,u:"bpm",why:"Irregular → don't use 300/boxes. Count QRS in 6 s and multiply by 10."},
+   {q:"RR interval = 0.75 s. Heart rate? (60 / RR)",a:80,tol:1,u:"bpm",why:"HR = 60 / 0.75 = 80 bpm."},
+   {q:"20 small boxes between R waves. Heart rate? (1500 / small boxes)",a:75,tol:1,u:"bpm",why:"1500 / 20 = 75 bpm."}],
+  take:"HR = 300 / large boxes = 1500 / small boxes = 60 / RR(s). Irregular: R waves in 6 s × 10."},
+ {id:"axis",type:"mcq",title:"Find the axis",sub:"Two leads are enough",
+  intro:"Normal axis −30° to +90°. Look at QRS in lead I and aVF (and II if needed).",
+  qs:[{q:"Where is the axis?",fig:{leads:{"I":1,"aVF":1}},o:["Normal","Left axis deviation","Right axis deviation","Extreme axis"],why:"I + and aVF + → between 0° and +90° → normal."},
+   {q:"Where is the axis?",fig:{leads:{"I":1,"aVF":-1,"II":1}},o:["Normal","Left axis deviation","Right axis deviation","Extreme axis"],why:"I +, aVF − → check II. II + → between 0° and −30° → still normal."},
+   {q:"Where is the axis?",fig:{leads:{"I":1,"aVF":-1,"II":-1}},o:["Left axis deviation","Normal","Right axis deviation","Extreme axis"],why:"I +, aVF −, II − → beyond −30° → left axis deviation (−30° to −90°)."},
+   {q:"Where is the axis?",fig:{leads:{"I":-1,"aVF":1}},o:["Right axis deviation","Left axis deviation","Normal","Extreme axis"],why:"I −, aVF + → +90° to +180° → right axis deviation."},
+   {q:"A depolarisation wave moves AWAY from the positive electrode. The deflection is…",o:["Downward (negative)","Upward (positive)","Flat","Biphasic always"],why:"Toward + = up; away from + = down; perpendicular = biphasic/small."},
+   {q:"Lead I is +5 mm and lead III is +7 mm. Lead II is…",o:["+12 mm","+2 mm","−2 mm","+35 mm"],why:"Einthoven: II = I + III."}],
+  take:"I + & aVF + = normal. I + & aVF − → look at II (II + normal, II − LAD). I − & aVF + = RAD. II = I + III."},
+ {id:"detective",type:"mcq",title:"ECG detective",sub:"Name the rhythm on real-looking strips",
+  intro:"Read like a doctor: rate → P before every QRS? → PR → QRS width → regular? → ST/T.",
+  qs:[{q:"Name the rhythm.",fig:{ecg:{r:"nsr",rr:0.8,lead:"II"}},o:["Normal sinus rhythm","Sinus tachycardia","1st-degree AV block","Atrial fibrillation"],why:"Rate 75, a P before every QRS, PR normal, narrow QRS, regular → normal sinus rhythm."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"nsr",rr:0.48,start:0.25,lead:"II"}},o:["Sinus tachycardia","Atrial flutter","Normal sinus rhythm","Ventricular fibrillation"],why:"P before every QRS, but rate ≈ 125 > 100 → sinus tachycardia (sympathetic drive)."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"nsr",rr:1.4,lead:"II"}},o:["Sinus bradycardia","3rd-degree AV block","Normal sinus rhythm","Mobitz II"],why:"Normal P-QRS-T but rate ≈ 43 < 60 → sinus bradycardia (athletes, hypothyroidism, ↑ ICP, β-blockers, digoxin)."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"nsr",rr:0.9,pr:0.32,lead:"II"}},o:["1st-degree AV block","Mobitz I (Wenckebach)","Normal sinus rhythm","Bundle branch block"],why:"Every P is conducted, but PR ≈ 0.32 s > 0.20 s → 1st-degree AV block."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"mob1",lead:"II"}},o:["Mobitz I (Wenckebach)","Mobitz II","3rd-degree AV block","1st-degree AV block"],why:"PR gets longer and longer until a P is not followed by a QRS → Mobitz I."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"mob2",lead:"II"}},o:["Mobitz II","Mobitz I (Wenckebach)","Sinus arrhythmia","PVC"],why:"PR constant, then suddenly a P without QRS → Mobitz II (more dangerous)."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"chb",lead:"II"}},o:["3rd-degree (complete) AV block","Mobitz I (Wenckebach)","Atrial flutter","Sinus bradycardia"],why:"P waves march on their own (~85/min), wide QRS at their own slow rate (~38/min) – no relation → complete AV block with escape rhythm."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"af",seed:3,lead:"II"}},o:["Atrial fibrillation","Atrial flutter","Sinus arrhythmia","Ventricular fibrillation"],why:"No P waves, wavy baseline, irregularly irregular QRS → AF. CO falls ≈15 %, stroke risk ↑."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"flutter",lead:"II"}},o:["Atrial flutter (2:1)","Atrial fibrillation","Sinus tachycardia","Ventricular tachycardia"],why:"Saw-tooth waves at ~300/min, every 2nd conducted → ventricular rate ~150."},
+   {q:"Name the rhythm.",fig:{ecg:{r:"pvc",lead:"II"}},o:["Ventricular premature complex (PVC)","Atrial premature complex (PAC)","Mobitz II","Bundle branch block"],why:"Early, wide bizarre QRS (> 0.12 s) with no P, T opposite, then a full compensatory pause → PVC."},
+   {q:"Name the rhythm. The patient has no pulse.",fig:{ecg:{r:"vf",seed:5,lead:"II"}},o:["Ventricular fibrillation","Atrial fibrillation","Atrial flutter","Asystole"],why:"Chaotic waves, no QRS → VF, cardiac output 0. Defibrillate: all cells refractory → SA node restarts."},
+   {q:"Chest pain for 1 hour. What does this strip show?",fig:{ecg:{r:"nsr",rr:0.85,st:true,lead:"II"}},o:["ST elevation → myocardial injury (acute MI)","ST depression → ischaemia","Hyperkalaemia","Normal"],why:"ST raised above baseline = injury → acute MI. Troponin is the best blood marker."},
+   {q:"Lab: K⁺ = 7.0 mmol/L. Which ECG fits?",fig:{ecg:{r:"nsr",rr:0.8,ta:0.75,tw:0.028,lead:"II"}},o:["Peaked (tall, narrow) T waves – hyperkalaemia","Flat T waves – hypokalaemia","ST elevation – MI","Normal ECG"],why:"Hyperkalaemia → peaked T. Hypokalaemia → flat T."}],
+  take:"Tachy > 100, brady < 60. AV1: PR > 0.20. Mobitz I: PR grows → drop. Mobitz II: PR fixed → sudden drop. 3rd: P and QRS independent. AF: no P, irregularly irregular. PVC: wide, no P, compensatory pause. VF: defibrillate."},
+ {id:"mi",type:"order",title:"Evolution of an infarct",sub:"Put the ECG changes in time order",
+  intro:"A coronary artery closes. Tap the ECG changes in the order they appear.",
+  items:[{t:"Tall (hyperacute) T wave",i:"Minutes – the very first sign."},{t:"ST elevation",i:"Injury current – the acute phase."},{t:"Pathological Q wave",i:"Necrosis: Q > 0.04 s and > 25 % of R."},{t:"T wave inversion",i:"Hours to days."},{t:"Q wave persists",i:"Old infarct – the Q stays for life."}],
+  take:"T tall → ST up → Q → T inverted → Q stays. ST depression = ischaemia, ST elevation = injury, pathological Q = necrosis."},
+ {id:"st",type:"match",title:"ST, Q, T – what it means",sub:"Ischaemia, injury, necrosis, K⁺",
+  intro:"Match the ECG finding to its meaning.",
+  pairs:[["ST depression","Ischaemia"],["ST elevation","Injury (acute MI)"],["Pathological Q wave","Necrosis"],["Peaked T waves","Hyperkalaemia"],["Flat T waves","Hypokalaemia"],["Best blood marker of MI","Troponin"],["QRS > 0.12 s","Complete BBB or ventricular origin"],["Defibrillation","Treatment of ventricular fibrillation"]],
+  take:"Depression = ischaemia, elevation = injury, Q = necrosis. K⁺ high → peaked T, K⁺ low → flat T."},
+ {id:"recall",type:"recall",title:"Rebuild it from scratch",sub:"The whole ECG story from memory",
+  text:"The ECG is the {{sum}} of all cardiac potentials seen from the skin (≈1 mV versus ≈100 mV for one action potential). A wave moving toward the {{positive|+}} electrode gives an upward deflection. P = {{atrial}} depolarisation; the PR interval is the AV delay, normal {{0.12}} – {{0.20|0.2}} s; QRS = ventricular {{depolarisation|depolarization}}, normal < {{0.10|0.1}} s; the ST segment is the {{plateau}} and is isoelectric; T = ventricular {{repolarisation|repolarization}}; QTc < {{0.42}} s. At 25 mm/s one small box = {{0.04}} s and one large box = {{0.2|0.20}} s, so HR = {{300}} / large boxes between two R waves. The limb leads view the {{frontal}} plane, V1–V6 the {{horizontal}} plane, and II = I + {{III|3}}. The normal axis is −30° to {{+90|90}}°; if lead I and {{aVF}} are both positive, the axis is normal. 1st-degree AV block: PR > 0.20 s. Mobitz {{I|1}}: PR lengthens until a beat drops. 3rd-degree block: P waves and QRS are {{independent}}. ST {{depression}} = ischaemia, ST {{elevation}} = injury, a pathological {{Q}} wave = necrosis. Hyperkalaemia gives {{peaked|tall}} T waves."}
+ ]},
+
+{id:10,icon:"🫀",title:"Cardiac cycle & hemodynamics",short:"Valve commander",slug:"cardiac-cycle-and-hemodynamics",
+ q:"Who opens and closes the valves – and how do pressure, flow and resistance move the blood?",
+ stages:[
+ {id:"guided",type:"valves",mode:"guided",title:"Walk through one heartbeat",sub:"The cycle pauses at every valve event",
+  intro:"Golden rule: valves are passive. A valve opens when the pressure behind it is higher than the pressure in front of it. Watch the curves cross.",
+  take:"P → atrial kick. QRS → mitral closes (S1) → isovolumetric contraction → aortic opens (~80 mmHg) → ejection (~70 mL) → aortic closes (S2, dicrotic notch) → isovolumetric relaxation → mitral opens → filling."},
+ {id:"commander",type:"valves",mode:"commander",title:"You are the valves",sub:"Open and close them at the right moment",
+  intro:"Now nobody pauses for you. Tap MITRAL or AORTIC exactly when its valve should open or close. Watch where the pressure curves cross. 3 heartbeats, each a bit faster.",
+  take:"Mitral closes when LV > LA · Aortic opens when LV > Aorta · Aortic closes when LV < Aorta · Mitral opens when LV < LA."},
+ {id:"numbers",type:"match",title:"Volumes, pressures, times",sub:"The numbers of one beat",
+  intro:"Match each item to its typical value (left heart, 75 bpm).",
+  pairs:[["End-diastolic volume (EDV)","≈120 mL"],["End-systolic volume (ESV)","≈50 mL"],["Stroke volume (EDV − ESV)","≈70 mL"],["Ejection fraction","55–60 %"],["Aortic valve opens at","≈80 mmHg"],["Peak LV pressure","≈120 mmHg"],["Peak RV pressure","≈25 mmHg"],["One cycle at 75 bpm","0.8 s (0.3 systole + 0.5 diastole)"],["Isovolumetric contraction","≈0.05 s"],["Atrial kick adds","10–15 % of filling"]],
+  take:"EDV 120 − ESV 50 = SV 70 mL, EF 55–60 %. LV 120 / RV 25 mmHg. 0.8 s = 0.3 systole + 0.5 diastole."},
+ {id:"pv",type:"order",title:"Draw the pressure–volume loop",sub:"A → B → C → D",fig:"pv",
+  intro:"Start at A (mitral valve just opened). Tap the phases in the order the loop is drawn.",
+  items:[{t:"Filling (A → B)",i:"Mitral open: volume 50 → 120 mL at low pressure."},{t:"Isovolumetric contraction (B → C)",i:"All valves closed: pressure rises, volume stays 120 mL."},{t:"Ejection (C → D)",i:"Aortic open: volume 120 → 50 mL, pressure peaks ~120 mmHg."},{t:"Isovolumetric relaxation (D → A)",i:"All valves closed: pressure falls, volume stays 50 mL."}],
+  take:"Loop width = stroke volume. Loop area = stroke work (P × V). Efficiency ≈ 20–25 %. Pressure work costs more O₂ than volume work."},
+ {id:"murmurs",type:"sort",title:"Systolic or diastolic murmur?",sub:"Think: which valve should be open now?",
+  intro:"Systole: semilunar valves OPEN, AV valves CLOSED. A narrow open valve or a leaking closed valve makes turbulence.",buckets:["Systolic murmur","Diastolic murmur"],
+  items:[["Aortic stenosis",0,"In systole the aortic valve should be wide open – it is narrow."],["Mitral insufficiency",0,"In systole the mitral valve should be closed – it leaks back."],["Pulmonary stenosis",0,"Open in systole, but narrow."],["Tricuspid insufficiency",0,"Closed in systole, but leaks."],["Mitral stenosis",1,"In diastole the mitral valve should be open – it is narrow."],["Aortic insufficiency",1,"In diastole the aortic valve should be closed – it leaks back."],["Tricuspid stenosis",1,"Open in diastole, but narrow."],["Pulmonary insufficiency",1,"Closed in diastole, but leaks."]],
+  take:"Systolic: AS, PS, MI, TI. Diastolic: MS, TS, AI, PI. Murmur = turbulent flow."},
+ {id:"sounds",type:"mcq",title:"Heart sounds",sub:"S1–S4 and where to listen",
+  qs:[{q:"S1 is caused by…",o:["Closure of the AV (mitral + tricuspid) valves","Closure of the semilunar valves","Rapid filling","Atrial contraction"],why:"S1 = AV valves close = start of systole, just after QRS."},
+   {q:"S2 is caused by…",o:["Closure of the semilunar (aortic + pulmonary) valves","Opening of the AV valves","Closure of the AV valves","Atrial contraction"],why:"S2 = semilunar valves close = end of systole, at the end of the T wave."},
+   {q:"S3 in a 20-year-old athlete…",o:["Can be normal (rapid filling)","Is always pathological","Means aortic stenosis","Is caused by atrial contraction"],why:"S3 = rapid filling: normal in young people, pathological in older adults."},
+   {q:"S4 means…",o:["Atrial contraction into a stiff ventricle – always pathological","A normal sound in children","Mitral valve opening","Semilunar valve closure"],why:"S4 is always pathological. S3 + S4 = gallop rhythm."},
+   {q:"Where do you listen to the AORTIC valve?",o:["2nd ICS right sternal border","2nd ICS left sternal border","4th–5th ICS left sternal border","5th ICS midclavicular line (apex)"],why:"Aortic 2nd ICS right · pulmonary 2nd ICS left · tricuspid 4th–5th left sternal border · mitral 5th ICS MCL (apex)."},
+   {q:"Where do you listen to the MITRAL valve?",o:["5th ICS midclavicular line (apex)","2nd ICS right","2nd ICS left","4th ICS right"],why:"Mitral = apex, 5th ICS midclavicular line."},
+   {q:"In the left atrial pressure curve, the v wave is…",o:["Atrial filling against a closed AV valve","Atrial contraction","Bulging of the AV valve","Ventricular ejection"],why:"a = atrial contraction · c = AV valve bulging/closure · v = venous filling of the atrium while the AV valve is closed."}],
+  take:"S1 AV valves close · S2 semilunar close · S3 rapid filling (normal if young) · S4 stiff ventricle (always abnormal)."},
+ {id:"lab",type:"num",title:"Hemodynamics lab",sub:"Ohm, Poiseuille, MAP – calculate",
+  intro:"Flow = ΔP / R · R = 8ηL / πr⁴ · MAP = DP + ⅓ PP",
+  qs:[{q:"An arteriole narrows to half its radius. Resistance rises how many times?",a:16,tol:0,u:"×",why:"R ∝ 1/r⁴ → (½)⁻⁴ = 16. Small radius change = huge effect."},
+   {q:"The vessel length doubles (radius unchanged). Resistance rises how many times?",a:2,tol:0,u:"×",why:"R ∝ L → doubling length doubles R."},
+   {q:"BP 120/80 mmHg. Pulse pressure?",a:40,tol:0,u:"mmHg",why:"PP = SP − DP = 120 − 80 = 40."},
+   {q:"BP 120/80 mmHg. Mean arterial pressure?",a:93,tol:1,u:"mmHg",why:"MAP = DP + ⅓PP = 80 + 13.3 ≈ 93."},
+   {q:"BP 150/90 mmHg. Mean arterial pressure?",a:110,tol:1,u:"mmHg",why:"MAP = 90 + ⅓ × 60 = 110."},
+   {q:"MAP 93 mmHg, CVP 3 mmHg, TPR 18 mmHg·min/L. Cardiac output?",a:5,tol:0.1,u:"L/min",why:"CO = (MAP − CVP) / TPR = 90 / 18 = 5 L/min."},
+   {q:"EDV 140 mL, ESV 60 mL. Stroke volume?",a:80,tol:0,u:"mL",why:"SV = EDV − ESV = 80 mL."}],
+  take:"R ∝ 1/r⁴ – arterioles rule resistance. MAP ≈ CO × TPR ≈ DP + ⅓PP. Flow depends on the pressure DIFFERENCE."},
+ {id:"vessels",type:"mcq",title:"Vessels, flow and the cuff",sub:"Where, why and how fast",
+  qs:[{q:"Where is the steepest pressure drop in the circulation?",o:["Arterioles","Aorta","Capillaries","Veins"],why:"Arterioles are the main resistance vessels (sympathetic tone, metabolites, hormones)."},
+   {q:"Why is blood slowest in the capillaries (~0.3 mm/s)?",o:["Their TOTAL cross-sectional area is the largest","They are the narrowest single tubes","Viscosity is highest there","Pressure is zero there"],why:"Velocity = flow / total cross-sectional area. Slow = time for exchange."},
+   {q:"Reynolds number 5000. Flow is…",o:["Turbulent – noisy","Laminar – silent","Stopped","Always pulsatile"],why:"Re < 2000 laminar, > 4000 turbulent (murmurs, Korotkoff sounds)."},
+   {q:"With the cuff, the FIRST Korotkoff sound marks…",o:["Systolic pressure","Diastolic pressure","Mean pressure","Pulse pressure"],why:"First turbulent spurts = SP. Sound disappears = DP (flow laminar again)."},
+   {q:"Anaemia does what to vascular resistance?",o:["Lowers it (lower viscosity)","Raises it","No effect","Raises it 16-fold"],why:"Viscosity depends on haematocrit. Low Hct → low η → low R (and functional murmurs)."},
+   {q:"Which vessels are the 'capacitance' (blood reservoir)?",o:["Veins","Elastic arteries","Arterioles","Capillaries"],why:"Elastic arteries = pressure reservoir · arterioles = resistance · capillaries = exchange · veins = capacitance."},
+   {q:"What keeps diastolic pressure at ~80 mmHg?",o:["Elastic recoil of the aorta","Atrial contraction","Venous valves","Capillary pressure"],why:"The aorta stretches in systole and recoils in diastole (Windkessel)."},
+   {q:"Hypertension starts at…",o:["> 130/80 mmHg","> 160/100 mmHg","> 120/60 mmHg","> 90/60 mmHg"],why:"Hypertension > 130/80 · hypotension < 90/60."}],
+  take:"Arterioles = steepest drop. Capillaries = slowest (largest total area). Turbulence = sound. 1st Korotkoff = SP, silence = DP."},
+ {id:"recall",type:"recall",title:"Rebuild it from scratch",sub:"The whole cycle from memory",
+  text:"Valves are {{passive}}: they open and close only because of {{pressure}} differences. After the QRS the ventricle contracts, the {{AV|mitral|atrioventricular|mitral and tricuspid}} valves close ({{S1}}), and for ≈0.05 s all valves are closed: {{isovolumetric|isovolumic}} contraction. When LV pressure exceeds aortic pressure (≈ {{80}} mmHg) the aortic valve opens and about {{70}} mL is ejected; LV pressure peaks near {{120}} mmHg. When LV pressure falls below aortic pressure the aortic valve closes ({{S2}}) and the dicrotic {{notch}} appears. Isovolumetric {{relaxation}} follows, then the mitral valve opens and the ventricle fills – mostly by rapid filling, topped up by the atrial {{kick|contraction}}. EDV ≈ {{120}} mL, ESV ≈ {{50}} mL, EF ≈ 55–60 %. Outside the heart, flow = ΔP / {{R|resistance}}; by Poiseuille, resistance depends on 1 / r to the power {{4|four}}, so the {{arterioles}} control resistance. MAP ≈ CO × {{TPR|total peripheral resistance}} ≈ DP + ⅓ {{PP|pulse pressure}} ≈ 93 mmHg. With the cuff, the first Korotkoff sound = {{systolic|SP|systolic pressure}} pressure, and the sound disappears at {{diastolic|DP|diastolic pressure}} pressure."}
+ ]},
+
+{id:11,icon:"💪",title:"Cardiac output",short:"Pump manager",slug:"cardiac-output",
+ q:"Who decides how much the heart pumps – the heart, the nerves, or the tissues that need the blood?",
+ stages:[
+ {id:"values",type:"match",title:"Definitions & values",sub:"The core numbers",
+  intro:"Match each term to its definition or value.",
+  pairs:[["Cardiac output","HR × SV ≈ 5 L/min"],["Cardiac index","≈3 L/min/m²"],["Cardiac reserve","100–400 % (up to 20–30 L/min)"],["Ejection fraction","SV / EDV = 55–70 %"],["EF of a failing heart","≈30 %"],["Fick principle","CO = VO₂ / (CaO₂ − CvO₂)"],["Venous return","(MCP − RAP) / R"],["Mean circulatory pressure","≈7 mmHg"]],
+  take:"CO = HR × SV ≈ 5 L/min. EF = SV/EDV. Fick: CO = VO₂ / (CaO₂ − CvO₂). VR = (MCP − RAP)/R and CO = VR."},
+ {id:"fick",type:"num",title:"Measure the output",sub:"Fick, HR × SV, EF",
+  intro:"Calculate. Units in brackets.",
+  qs:[{q:"VO₂ = 250 mL/min, CaO₂ = 200 mL/L, CvO₂ = 150 mL/L. CO? (L/min)",a:5,tol:0.1,u:"L/min",why:"250 / (200 − 150) = 5 L/min."},
+   {q:"VO₂ = 300 mL/min, CaO₂ = 200 mL/L, CvO₂ = 140 mL/L. CO? (L/min)",a:5,tol:0.1,u:"L/min",why:"300 / 60 = 5 L/min."},
+   {q:"Exercise: VO₂ = 1500 mL/min, CaO₂ = 200 mL/L, CvO₂ = 100 mL/L. CO? (L/min)",a:15,tol:0.2,u:"L/min",why:"1500 / 100 = 15 L/min – tissues extract more O₂ AND flow rises."},
+   {q:"HR 70/min, SV 70 mL. CO? (L/min)",a:4.9,tol:0.1,u:"L/min",why:"70 × 70 = 4900 mL ≈ 4.9 L/min."},
+   {q:"SV 70 mL, EDV 120 mL. EF? (%)",a:58,tol:1,u:"%",why:"70 / 120 ≈ 58 % – normal (55–70 %)."},
+   {q:"EDV 150 mL, ESV 105 mL. EF? (%)",a:30,tol:1,u:"%",why:"SV 45 / 150 = 30 % → typical failing heart."}],
+  take:"CO = HR × SV. Fick: VO₂ / (a−v O₂ difference). EF = SV / EDV."},
+ {id:"levers",type:"sort",title:"Which lever does it pull?",sub:"HR, preload, afterload or contractility",
+  intro:"CO = HR × SV, and SV = preload + afterload + contractility. Which lever does each item move first?",buckets:["Heart rate","Preload","Afterload","Contractility"],
+  items:[["Vagal (M2) stimulation",0,"↓ HR."],["Atropine",0,"Blocks M2 → ↑ HR."],["Fever / thyroid hormones",0,"↑ HR."],["Skeletal muscle pump",1,"↑ venous return → ↑ EDV."],["Haemorrhage",1,"↓ blood volume → ↓ VR → ↓ EDV."],["Respiratory pump",1,"Inspiration lowers thoracic pressure → ↑ VR."],["Aortic stenosis",2,"The ventricle must overcome more pressure → ↑ afterload."],["High aortic pressure",2,"LV afterload = aortic pressure."],["Digoxin",3,"↑ Ca²⁺ᵢ → ↑ contractility."],["Hypoxia / acidosis",3,"↓ contractility."],["Adrenaline on β1",3,"↑ Ca²⁺ → ↑ contractility (and ↑ HR too)."],["Aortic insufficiency",1,"Blood leaks back in diastole → ↑ EDV (preload)."]],
+  take:"HR: ANS, thyroid, temperature, drugs. Preload = EDV (venous return). Afterload = aortic pressure. Contractility = force at a given length (β1, Ca²⁺, digoxin)."},
+ {id:"predict",type:"cosim",mode:"predict",title:"Predict the patient",sub:"Arrows first – then watch the PV loop",
+  intro:"Read the case, predict the arrows (immediate effect, before reflexes), then see the loop change."},
+ {id:"pump",type:"cosim",mode:"lab",title:"Run the pump",sub:"Missions with live PV loop",
+  intro:"Move the levers. Complete the missions. Watch how the loop and CO react."},
+ {id:"concepts",type:"mcq",title:"Starling, Anrep, Bowditch",sub:"Concepts that are always asked",
+  qs:[{q:"Frank–Starling: ↑ EDV leads to ↑ force because…",o:["More stretch → better actin–myosin overlap and ↑ Ca²⁺ sensitivity","More Ca²⁺ enters through β1","The heart rate rises","Afterload falls"],why:"Preload = fibre length before contraction. Stretch → better overlap + Ca²⁺ sensitivity → ↑ SV."},
+   {q:"The main job of Frank–Starling is…",o:["Beat-to-beat balance of right and left ventricular output","Raising HR in exercise","Measuring CO","Lowering TPR"],why:"If RV pumps a bit more, LV receives more → LV pumps more. Outputs stay matched."},
+   {q:"'Homeometric' regulation means…",o:["Same fibre length, different force","Different length, same force","Same heart rate","Same pressure"],why:"Homeometric = same length. Examples: Anrep and Bowditch."},
+   {q:"Anrep effect:",o:["↑ aortic pressure → ↑ contractility","↑ HR → ↑ force","↑ EDV → ↑ force","↑ vagus → ↓ HR"],why:"Anrep = afterload ↑ → contractility ↑ (the heart fights back)."},
+   {q:"Bowditch effect (Treppe):",o:["↑ HR → ↑ force","↑ aortic pressure → ↑ force","↑ EDV → ↑ force","↑ K⁺ → ↑ force"],why:"Treppe = staircase: faster rate → stronger beats."},
+   {q:"Why does CO fall when HR goes above ~180/min?",o:["Too little filling time → EDV and SV fall","Contractility falls to zero","Afterload disappears","The vagus takes over"],why:"Diastole shortens most at high HR → poor filling."},
+   {q:"At rest, who mainly decides the cardiac output?",o:["The tissues (sum of local flows = venous return)","The SA node alone","The vagus nerve","The aortic valve"],why:"Each organ controls its own flow; the sum is VR; the heart pumps out what returns. CO = VR."},
+   {q:"Long-term, CO is roughly…",o:["Inversely proportional to TPR","Proportional to TPR","Independent of TPR","Equal to MAP"],why:"CO ~ 1/TPR. ↓ TPR (anaemia, hyperthyroidism, beriberi, AV fistula) → high CO."},
+   {q:"Which causes LOW cardiac output?",o:["Haemorrhage","AV fistula","Hyperthyroidism","Anaemia"],why:"Low CO: heart disease or ↓ VR (haemorrhage, venous dilation, bed rest, hypothyroidism) → shock."},
+   {q:"Standing up suddenly does what to venous return?",o:["Decreases it","Increases it","No change","Doubles it"],why:"Blood pools in leg veins → ↓ VR → ↓ EDV → ↓ SV (until reflexes act)."}],
+  take:"Starling = heterometric (length). Anrep (pressure) & Bowditch (rate) = homeometric. HR > 180 → CO falls. At rest the tissues decide CO; CO ~ 1/TPR."},
+ {id:"recall",type:"recall",title:"Rebuild it from scratch",sub:"The whole story from memory",
+  text:"Cardiac output = {{HR|heart rate}} × {{SV|stroke volume}} ≈ {{5}} L/min (cardiac index ≈ 3 L/min/m²). It can be measured with the {{Fick}} principle: CO = VO₂ / (CaO₂ − CvO₂). Heart rate is raised by sympathetic {{β1|beta1|b1|beta 1}} stimulation and lowered by vagal {{M2}} stimulation; above about {{180}} bpm the filling time is too short and CO falls. Stroke volume depends on {{preload}} (EDV), {{afterload}} (aortic pressure) and {{contractility|inotropy}}. Frank–Starling: more {{stretch|EDV|filling}} → better actin–myosin overlap → stronger beat; it balances the {{right}} and left ventricles beat by beat. Higher afterload → {{lower|less|decreased|reduced|smaller}} SV and higher ESV. Same length, different force is {{homeometric}} regulation: the {{Anrep}} effect (↑ aortic pressure → ↑ contractility) and the {{Bowditch|Treppe}} effect (↑ HR → ↑ force). Venous return = (MCP − RAP) / R, with MCP ≈ {{7}} mmHg; in steady state CO = {{VR|venous return}}. At rest the {{tissues|organs}} decide the CO: each organ sets its own flow, and the heart pumps out what returns."}
+ ]}
+];
+
+/* =====================================================================
+   STATE HELPERS
+   ===================================================================== */
+const lecById=id=>LECTURES.find(l=>l.id===+id);
+const stKey=(l,s)=>l+"."+s;
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+function lecProgress(L){const d=L.stages.filter(s=>S.st[stKey(L.id,s.id)]).length;return d/L.stages.length}
+function dueInfo(L){const r=S.rv[L.id];if(!r)return null;return{due:r.due<=Date.now(),days:Math.ceil((r.due-Date.now())/DAY),box:r.box}}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+const app=$("#hgApp");
+const params=new URLSearchParams(location.search);
+if(!location.hash&&params.get("l"))location.hash="l"+params.get("l")+(params.get("s")?"-"+params.get("s"):"");
+window.addEventListener("hashchange",route);
+let stopAnim=null;
+function route(){if(stopAnim){stopAnim();stopAnim=null}$("#hgToast").className="";const h=location.hash.slice(1).split("-");document.body.classList.toggle("g-playing",!!h[0]);if(h[0])ROOT.scrollIntoView({block:"start"});
+ if(!h[0])return home();const L=lecById(h[0].slice(1));if(!L)return home();
+ if(!h[1])return lecture(L);if(h[1]==="cards")return cards(L);const st=L.stages.find(s=>s.id===h[1]);if(!st)return lecture(L);play(L,st)}
+
+function home(){
+ app.innerHTML=`<p class="mute">Pick a lecture. Every game ends with <b>“Rebuild it from scratch”</b>: if you can fill that in from memory, you own the topic.</p>`+
+ LECTURES.map(L=>{const p=lecProgress(L),d=dueInfo(L);return `<div class="card lec" data-l="${L.id}"><div class="ic">${L.icon}</div><div style="flex:1"><div class="sub">Lecture ${L.id} · ${esc(L.title)}</div><h3>${esc(L.short)}${d?(d.due?'<span class="badge">review due</span>':'<span class="badge ok">next review in '+d.days+' d</span>'):""}</h3><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div></div>`}).join("")+
+ `<p class="foot">Progress is saved only in this browser.</p>`;
+ app.querySelectorAll(".lec").forEach(c=>c.onclick=()=>location.hash="l"+c.dataset.l);
+}
+
+function lecture(L){
+ const nextIdx=L.stages.findIndex(s=>!S.st[stKey(L.id,s.id)]);const d=dueInfo(L);
+ app.innerHTML=`<a class="hg-nav" href="#">‹ All heart lectures</a><div class="mute">Lecture ${L.id} · ${esc(L.title)}</div><h1>${L.icon} ${esc(L.short)}</h1><div class="bigq"><b>Big question:</b> ${esc(L.q)}</div>
+ ${d&&d.due?'<div class="take"><b>Review due.</b> Your memory needs a refresh today – play “Rebuild it from scratch”.</div>':""}
+ <div id="stages"></div>
+ <div style="margin-top:14px"><button class="btn ghost" id="cardsBtn">🃏 Must-know cards</button> <a class="btn ghost" style="text-decoration:none" href="${SITE}physiology/${L.slug}/">📖 Read the lecture</a></div>`;
+ $("#stages").innerHTML=L.stages.map((s,i)=>{const r=S.st[stKey(L.id,s.id)];return `<button class="stage ${r?"done":""} ${i===nextIdx?"next":""}" data-s="${s.id}"><span class="n">${i+1}</span><span class="t"><b>${esc(s.title)}</b><span>${esc(s.sub||"")}</span></span>${r?'<span class="stars">'+stars(r.best)+"</span>":""}</button>`}).join("");
+ app.querySelectorAll(".stage").forEach(b=>b.onclick=()=>location.hash="l"+L.id+"-"+b.dataset.s);
+ $("#cardsBtn").onclick=()=>location.hash="l"+L.id+"-cards";
+}
+
+function cards(L){
+ const list=[];L.stages.forEach(s=>{if(s.type==="match")s.pairs.forEach(p=>list.push([p[0],p[1]]))});
+ app.innerHTML=`<a class="hg-nav" href="#l${L.id}">‹ Back to lecture ${L.id}</a><h1>🃏 Must-know cards</h1><p class="mute">Say the answer out loud, then tap to check. These are the facts to learn by heart.</p>
+ <button class="btn ghost" id="shuf">Shuffle</button><div id="cl"></div><h2>Key takeaways</h2>${L.stages.filter(s=>s.take).map(s=>`<div class="take"><b>${esc(s.title)}:</b> ${esc(s.take)}</div>`).join("")}`;
+ const draw=a=>{$("#cl").innerHTML=a.map(([q,a2])=>`<div class="flip"><b>${esc(q)}</b><div class="a">${esc(a2)}</div></div>`).join("");app.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("open"))};
+ draw(list);$("#shuf").onclick=()=>draw(shuffle(list));
+}
+
+function play(L,st){
+ app.innerHTML=`<a class="hg-nav" href="#l${L.id}">‹ Lecture ${L.id} · stage ${L.stages.indexOf(st)+1} of ${L.stages.length}</a><h1>${esc(st.title)}</h1><div id="box"></div>`;
+ const box=$("#box");
+ const api={finish:(mis,total,wrongs)=>finish(L,st,mis,total,wrongs||[])};
+ R[st.type](box,st,api,L);
+}
+
+function finish(L,st,mis,total,wrongs){
+ if(stopAnim){stopAnim();stopAnim=null}
+ const n=mis===0?3:mis<=Math.max(2,Math.round(total*0.2))?2:1;const k=stKey(L.id,st.id);
+ const prev=S.st[k];S.st[k]={best:Math.max(n,prev?prev.best:0),plays:(prev?prev.plays:0)+1,last:Date.now()};
+ let extra="";
+ if(st.type==="recall"){const r=S.rv[L.id]||{box:0};if(mis<=2){r.box=Math.min((r.box||0)+1,GAPS.length);r.due=Date.now()+GAPS[r.box-1]*DAY;extra=`<p>Next review in <b>${GAPS[r.box-1]} day${GAPS[r.box-1]>1?"s":""}</b>. Each successful review pushes it further away (1 → 3 → 7 → 14 → 30 → 60 days).</p>`}else{r.box=0;r.due=Date.now()+DAY;extra="<p>Come back <b>tomorrow</b> and rebuild it again – the gaps will grow once you get it nearly perfect.</p>"}S.rv[L.id]=r}
+ save();
+ const idx=L.stages.indexOf(st),next=L.stages[idx+1];
+ const words=n===3?"Alhamdulillah – perfect!":n===2?"Very good – a few slips.":"Keep going – repeat it once more.";
+ ROOT.scrollIntoView({block:"start"});
+ app.innerHTML=`<a class="hg-nav" href="#l${L.id}">‹ Back to lecture ${L.id}</a><h1>${esc(st.title)}</h1><div class="card" style="text-align:center"><div class="stars" style="font-size:2rem">${stars(n)}</div><b>${words}</b><p class="mute">${mis} mistake${mis===1?"":"s"}${total?" · "+total+" items":""}</p></div>${extra}
+ ${st.take?`<div class="take"><b>Learn by heart:</b> ${esc(st.take)}</div>`:""}
+ ${wrongs.length?`<h2>Look at these again</h2>${[...new Set(wrongs)].map(w=>`<div class="why bad">${w}</div>`).join("")}`:""}
+ <div style="margin-top:14px">${next?`<button class="btn gold" id="nx">Next: ${esc(next.title)} →</button>`:`<button class="btn gold" id="nx">Back to lecture</button>`}<button class="btn ghost" id="again">Play again</button></div>`;
+ $("#nx").onclick=()=>location.hash="l"+L.id+(next?"-"+next.id:"");
+ $("#again").onclick=()=>route();
+}
+
+/* =====================================================================
+   STAGE RENDERERS
+   ===================================================================== */
+const R={};
+
+R.order=(box,st,api)=>{
+ let i=0,mis=0,miss=0;const wr=[],items=st.items;
+ box.innerHTML=`<p class="intro">${esc(st.intro)}</p>${st.fig?'<div class="fig" id="fig"></div>':""}<ol class="chain" id="chain"></ol><div class="chips" id="chips"></div>`;
+ const fig=()=>{if(st.fig)$("#fig").innerHTML=FIG[st.fig](i)};fig();
+ shuffle(items.map((_,k)=>k)).forEach(k=>{const b=document.createElement("button");b.className="chip";b.textContent=items[k].t;b.dataset.k=k;
+  b.onclick=()=>{if(k===i){b.remove();miss=0;const li=document.createElement("li");li.innerHTML=`<b>${esc(items[k].t)}</b><small>${esc(items[k].i)}</small>`;$("#chain").append(li);i++;fig();
+    if(i===items.length){toast("ok","Complete!");setTimeout(()=>api.finish(mis,items.length,wr),1300)}else toast("ok")}
+   else{mis++;miss++;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");wr.push(`After “${esc(i?items[i-1].t:"the start")}” comes <b>${esc(items[i].t)}</b>, not “${esc(items[k].t)}”.`);
+    toast("bad",i?`What comes right after “${items[i-1].t}”?`:"What comes first?");
+    if(miss>=2){const h=box.querySelector(`.chip[data-k="${i}"]`);if(h)h.classList.add("hint")}}};
+  $("#chips").append(b)});
+};
+
+function seqQuiz(box,st,api,list,render){ /* generic one-by-one runner */
+ let n=0,mis=0;const wr=[];
+ const step=()=>{if(n>=list.length)return api.finish(mis,list.length,wr);
+  box.innerHTML=`${st.intro&&n===0||st.intro?`<p class="intro">${esc(st.intro||"")}</p>`:""}<div class="prog">${list.map((_,k)=>`<i class="${k<n?"d":""}"></i>`).join("")}</div><div id="qb"></div>`;
+  render($("#qb"),list[n],(ok,wrongTxt,auto)=>{if(!ok){mis++;if(wrongTxt)wr.push(wrongTxt)}n++;if(auto)setTimeout(step,auto);});
+  if(n>0)box.scrollIntoView({block:"start"});};
+ step();
+ return{next:()=>{}};
+}
+function optButtons(el,opts,correct,onAnswer,why,q){
+ el.innerHTML+=`<div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="whyb"></div>`;
+ let tries=0;
+ el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.disabled)return;const k=+b.dataset.k;
+  if(k===correct){b.classList.add("right");el.querySelectorAll(".opt").forEach(x=>x.disabled=true);toast("ok");
+   el.querySelector("#whyb").innerHTML=`<div class="why ok">${why?esc(why):"Correct."}</div><button class="btn" id="nb" style="margin-top:10px">Next →</button>`;
+   el.querySelector("#nb").onclick=()=>onAnswer(tries===0,`${esc(q)} → <b>${esc(opts[correct])}</b>`,1);}
+  else{tries++;b.classList.add("wrong");b.disabled=true;toast("bad");if(tries>=2)el.querySelectorAll(".opt")[correct].classList.add("hint")}});
+}
+
+R.mcq=(box,st,api)=>{const list=shuffle(st.qs);seqQuiz(box,st,api,list,(el,q,done)=>{
+ const order=shuffle(q.o.map((_,k)=>k));let fig="";
+ if(q.fig){if(q.fig.ecg)fig=`<div class="fig ecg">${ecgSVG(q.fig.ecg)}</div><div class="mute" style="font-size:.75rem">↔ swipe the strip to see all 6 seconds</div>`;else if(q.fig.leads)fig=`<div class="fig" style="max-width:${Object.keys(q.fig.leads).length*120}px">${leadsFig(q.fig.leads)}</div>`}
+ el.innerHTML=`${fig}<div class="q">${esc(q.q)}</div>`;
+ optButtons(el,order.map(k=>q.o[k]),order.indexOf(0),(ok,w,a)=>done(ok,w,a),q.why,q.q)})};
+
+R.match=(box,st,api)=>{const list=shuffle(st.pairs);const rights=st.pairs.map(p=>p[1]);
+ seqQuiz(box,st,api,list,(el,p,done)=>{const others=shuffle(rights.filter(r=>r!==p[1])).slice(0,4);const opts=shuffle([p[1],...others]);
+  el.innerHTML=`<div class="q">${esc(p[0])}</div>`;optButtons(el,opts,opts.indexOf(p[1]),(ok,w,a)=>done(ok,`${esc(p[0])} → <b>${esc(p[1])}</b>`,a),p[2]||`${p[0]}: ${p[1]}`,p[0])})};
+
+R.sort=(box,st,api)=>{const list=shuffle(st.items);
+ seqQuiz(box,st,api,list,(el,it,done)=>{el.innerHTML=`<div class="q">${esc(it[0])}</div>`;
+  optButtons(el,st.buckets,it[1],(ok,w,a)=>done(ok,`${esc(it[0])} → <b>${esc(st.buckets[it[1]])}</b>`,a),it[2],it[0])})};
+
+R.num=(box,st,api)=>{seqQuiz(box,st,api,st.qs,(el,q,done)=>{
+ const ans=typeof q.a==="function"?q.a():q.a;let tries=0;
+ el.innerHTML=`${q.fig&&q.fig.ecg?`<div class="fig ecg">${ecgSVG(q.fig.ecg)}</div><div class="mute" style="font-size:.75rem">↔ swipe the strip to see all 6 seconds</div>`:""}<div class="q">${esc(q.q)}</div><div class="prow"><input class="numin" type="number" inputmode="decimal" step="any" id="ni" placeholder="?"> <b>${esc(q.u||"")}</b> <button class="btn" id="ck">Check</button></div><div id="whyb"></div>`;
+ const fin=ok=>{$("#ck").disabled=true;$("#ni").disabled=true;$("#whyb").innerHTML=`<div class="why ${ok?"ok":"bad"}">Answer: <b>${ans} ${esc(q.u||"")}</b><br>${esc(q.why)}</div><button class="btn" id="nb" style="margin-top:10px">Next →</button>`;$("#nb").onclick=()=>done(ok&&tries===0,`${esc(q.q)} → <b>${ans} ${esc(q.u||"")}</b>`,1)};
+ const go=()=>{const v=parseFloat(String($("#ni").value).replace(",","."));if(isNaN(v))return;
+  if(Math.abs(v-ans)<=q.tol+1e-9){toast("ok");fin(true)}
+  else if(Math.abs(v-ans)<=Math.max(q.tol*2.5,Math.abs(ans)*0.08)&&tries===0){tries++;toast("almost","Close – recheck your counting.")}
+  else{tries++;toast("bad");if(tries>=2)fin(false)}};
+ $("#ck").onclick=go;$("#ni").onkeydown=e=>{if(e.key==="Enter")go()};})};
+
+R.curve=(box,st,api)=>{let i=0,mis=0;const wr=[];const opts=[...st.steps.map(s=>s.a),...(st.extra||[])];const labels=st.steps.map(s=>s.l);
+ const draw=()=>{box.innerHTML=`<p class="intro">${esc(st.intro)}</p><div class="fig">${apSVG(st.kind,i,labels)}</div><div id="qb"></div>`;
+  if(i>=st.steps.length){$("#qb").innerHTML=`<div class="why ok">Curve complete. Trace it once with your finger and say every phase out loud.</div><button class="btn gold" id="fn" style="margin-top:10px">Finish</button>`;$("#fn").onclick=()=>api.finish(mis,st.steps.length,wr);return}
+  const s=st.steps[i],order=shuffle(opts);const qb=$("#qb");qb.innerHTML=`<div class="q">${esc(s.ph)}: what drives it?</div>`;
+  optButtons(qb,order,order.indexOf(s.a),(ok)=>{if(!ok){mis++;wr.push(`${esc(s.ph)} → <b>${esc(s.a)}</b>`)}i++;draw()},s.why,s.ph)};
+ draw()};
+
+R.recall=(box,st,api)=>{
+ const parts=[];let idx=0;const html=esc(st.text).replace(/\{\{([^}]+)\}\}/g,(_,a)=>{const ans=a.split("|");parts.push(ans);const w=Math.max(4,Math.min(13,ans[0].length+2));return `<input data-i="${idx++}" style="width:${w*0.62+1}em" autocomplete="off" autocapitalize="off" spellcheck="false">`});
+ box.innerHTML=`<p class="intro">Fill every gap from memory – no peeking. Small spelling slips count as “almost”. Wrong gaps stay open so you can fix them, but only your first try counts.</p><div class="card recall">${html}</div><div id="res"></div><button class="btn" id="hint">Hint (first letter)</button><button class="btn gold" id="ck">Check</button>`;
+ const inputs=[...box.querySelectorAll("input")];let first=true,mis=0;const wr=[];
+ inputs.forEach((x,k)=>x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(inputs[k+1]||$("#ck")).focus()}});
+ $("#hint").onclick=()=>{const x=inputs.find(x=>!x.classList.contains("ok")&&!x.value);if(x){x.value=parts[+x.dataset.i][0][0];x.focus();x.dataset.h=1}};
+ $("#ck").onclick=()=>{let wrong=0,alm=0;inputs.forEach(x=>{if(x.classList.contains("ok"))return;const i=+x.dataset.i;const j=judge(x.value,parts[i]);x.classList.remove("bad","almost");
+   const f=x.nextElementSibling&&x.nextElementSibling.classList.contains("fix")?x.nextElementSibling:null;if(f)f.remove();
+   if(j==="ok"||j==="almost"){x.classList.add(j==="ok"?"ok":"almost");x.disabled=true;if(j==="almost"){alm++;x.insertAdjacentHTML("afterend",`<span class="fix" style="color:var(--alm)">(${esc(parts[i][0])})</span>`)}if(x.dataset.h&&first)mis+=0.5}
+   else{wrong++;x.classList.add("bad");if(first){mis++;wr.push(`Gap: <b>${esc(parts[i][0])}</b>${x.value?" (you wrote “"+esc(x.value)+"”)":""}`)}if(!first)x.insertAdjacentHTML("afterend",`<span class="fix">${esc(parts[i][0])}</span>`)}});
+  first=false;
+  if(!wrong){toast(alm?"almost":"ok",alm?"Check the spelling in orange.":"Rebuilt from scratch!");$("#res").innerHTML=`<button class="btn gold" id="fn">See result →</button>`;$("#fn").onclick=()=>api.finish(Math.round(mis),parts.length,wr);$("#ck").disabled=true;$("#hint").disabled=true}
+  else{toast("bad",`${wrong} gap${wrong>1?"s":""} to fix. Press Check again to see the answers.`)}};
+};
+
+/* =====================================================================
+   VALVE COMMANDER (cardiac cycle, left heart)
+   ===================================================================== */
+const CY=0.8;
+function cyc(t){t=((t%CY)+CY)%CY;return t}
+function pLV(t){t=cyc(t);if(t<0.05)return lerp(10,80,smooth(t/0.05));
+ if(t<0.30){const x=(t-0.05)/0.25;return x<0.4?80+40*smooth(x/0.4):120-20*smooth((x-0.4)/0.6)}
+ if(t<0.38)return lerp(100,13.5,smooth((t-0.30)/0.08));
+ if(t<0.68)return t<0.45?lerp(13.5,3,smooth((t-0.38)/0.07)):lerp(3,6,(t-0.45)/0.23);
+ if(t<0.78)return lerp(6,8.3,smooth((t-0.68)/0.1));return lerp(8.3,10,(t-0.78)/0.02)}
+function pAo(t){t=cyc(t);if(t<0.05)return lerp(82,80,t/0.05);
+ if(t<0.30)return pLV(t)-2+4*smooth((t-0.27)/0.03);
+ return lerp(102,82,Math.pow((t-0.30)/0.5,0.6))-6*Math.exp(-Math.pow((t-0.304)/0.006,2)/2)}
+function pLA(t){t=cyc(t);let v;if(t<0.05)v=8+3*Math.exp(-Math.pow((t-0.025)/0.012,2)/2);else if(t<0.38)v=lerp(8,14,smooth((t-0.05)/0.33));else if(t<0.48)v=lerp(14,6.5,smooth((t-0.38)/0.1));else v=lerp(6.5,8,(t-0.48)/0.32);
+ return v+5*Math.exp(-Math.pow((t-0.72)/0.025,2)/2)}
+function vLV(t){t=cyc(t);if(t<0.05)return 120;if(t<0.30){const x=(t-0.05)/0.25;return 120-70*(1-Math.pow(1-x,1.8))}if(t<0.38)return 50;
+ if(t<0.55)return 50+55*smooth((t-0.38)/0.17);if(t<0.68)return lerp(105,108,(t-0.55)/0.13);if(t<0.78)return lerp(108,120,smooth((t-0.68)/0.1));return 120}
+function phaseAt(t){t=cyc(t);if(t<0.05)return"Isovolumetric contraction";if(t<0.30)return"Ejection";if(t<0.38)return"Isovolumetric relaxation";if(t<0.68)return t<0.55?"Rapid filling":"Diastasis";return"Atrial contraction (kick)"}
+const T0=0.55;
+function wiggersBase(){const X=t=>22+(t-T0)/CY*296,YP=p=>112-p*0.78,YV=v=>176-(v-40)*0.5;
+ let lv="",ao="",la="",vol="",ecg="";for(let t=T0;t<=T0+CY+1e-9;t+=0.004){const x=X(t).toFixed(1);lv+=x+","+YP(pLV(t)).toFixed(1)+" ";ao+=x+","+YP(pAo(t)).toFixed(1)+" ";la+=x+","+YP(pLA(t)).toFixed(1)+" ";vol+=x+","+YV(vLV(t)).toFixed(1)+" ";
+  const m={ev:[{k:"P",t:0.64},{k:"QRS",t:0.775},{k:"T",t:1.05,a:0.3,w:0.05}]};ecg+=x+","+(205-ecgValue(t,m)*9).toFixed(1)+" "}
+ const ev=[[0.80,"S1"],[1.10,"S2"]];
+ let s=`<svg viewBox="0 0 330 222" id="wsvg"><rect x="22" y="10" width="296" height="104" fill="#fbfcfe"/>
+ <text x="2" y="${YP(120)+3}" font-size="7" fill="#667085">120</text><text x="6" y="${YP(80)+3}" font-size="7" fill="#667085">80</text><text x="6" y="${YP(0)+3}" font-size="7" fill="#667085">0</text>
+ <line x1="22" y1="${YP(80)}" x2="318" y2="${YP(80)}" stroke="#eef1f6"/><line x1="22" y1="${YP(120)}" x2="318" y2="${YP(120)}" stroke="#eef1f6"/>
+ <polyline points="${ao}" fill="none" stroke="#d6303f" stroke-width="1.8"/><polyline points="${lv}" fill="none" stroke="#2c6fd1" stroke-width="2"/><polyline points="${la}" fill="none" stroke="#2a9d6f" stroke-width="1.6"/>
+ <text x="2" y="132" font-size="7" fill="#667085">mL</text><text x="2" y="${YV(120)+3}" font-size="7" fill="#667085">120</text><text x="6" y="${YV(50)+3}" font-size="7" fill="#667085">50</text>
+ <polyline points="${vol}" fill="none" stroke="#7a5af8" stroke-width="1.8"/><polyline points="${ecg}" fill="none" stroke="#111" stroke-width="1"/>
+ ${ev.map(([t,n])=>`<g id="snd${n}" opacity="0.25"><rect x="${X(t)-9}" y="211" width="18" height="10" rx="3" fill="#c9a227"/><text x="${X(t)}" y="219" font-size="7" text-anchor="middle" font-weight="700">${n}</text></g>`).join("")}
+ <line id="cur" x1="22" y1="8" x2="22" y2="221" stroke="#13284b" stroke-width="1.2"/><circle id="dLV" r="3" fill="#2c6fd1"/><circle id="dAo" r="3" fill="#d6303f"/><circle id="dLA" r="3" fill="#2a9d6f"/><circle id="dV" r="3" fill="#7a5af8"/></svg>`;
+ return{svg:s,X,YP,YV}}
+function pvMini(){const X=v=>18+(v-30)*1.35,Y=p=>120-p*0.85;let d="";for(let t=0;t<=CY;t+=0.004)d+=X(vLV(t)).toFixed(1)+","+Y(pLV(t)).toFixed(1)+" ";
+ return{svg:`<svg viewBox="0 0 160 130"><line x1="18" y1="120" x2="156" y2="120" stroke="#9aa3b5"/><line x1="18" y1="120" x2="18" y2="6" stroke="#9aa3b5"/><text x="154" y="128" font-size="7" text-anchor="end" fill="#667085">volume</text><text x="21" y="12" font-size="7" fill="#667085">LV pressure</text><polyline points="${d}" fill="rgba(201,162,39,.12)" stroke="#c9a227" stroke-width="1.6"/><circle id="pvd" r="4" fill="#13284b"/></svg>`,X,Y}}
+
+R.valves=(box,st,api)=>{
+ const W=wiggersBase(),P=pvMini();
+ box.innerHTML=`<p class="intro">${esc(st.intro)}</p>
+ <div class="fig">${W.svg}<div class="legend"><span><i style="background:#2c6fd1"></i>LV pressure</span><span><i style="background:#d6303f"></i>Aorta</span><span><i style="background:#2a9d6f"></i>LA</span><span><i style="background:#7a5af8"></i>LV volume</span><span><i style="background:#111"></i>ECG</span></div></div>
+ <div class="phase" id="ph"></div>
+ <div class="gauges"><div class="gauge"><b id="gLV">0</b><span>LV mmHg</span></div><div class="gauge"><b id="gAo">0</b><span>Aorta mmHg</span></div><div class="gauge"><b id="gLA">0</b><span>LA mmHg</span></div><div class="gauge"><b id="gV">0</b><span>LV mL</span></div></div>
+ <div class="valves"><button class="vbtn open" id="vM">Mitral valve<span class="st">OPEN</span></button><button class="vbtn closed" id="vA">Aortic valve<span class="st">CLOSED</span></button></div>
+ <div class="grid2"><div class="fig" style="margin:0">${P.svg}</div><div id="qb"></div></div>`;
+ let t=T0,mitral=true,aortic=false,paused=false,raf=0,last=0,slow=st.mode==="guided"?11:14,mis=0,cycleN=0;const wr=[];
+ const setV=()=>{const m=$("#vM"),a=$("#vA");if(!m)return;m.className="vbtn "+(mitral?"open":"closed");m.querySelector(".st").textContent=mitral?"OPEN":"CLOSED";a.className="vbtn "+(aortic?"open":"closed");a.querySelector(".st").textContent=aortic?"OPEN":"CLOSED"};
+ const upd=()=>{const tt=T0+((t-T0)%CY);const x=W.X(tt);const c=$("#cur");if(!c)return;c.setAttribute("x1",x);c.setAttribute("x2",x);
+  const set=(id,y)=>{const e=$(id);e.setAttribute("cx",x);e.setAttribute("cy",y)};set("#dLV",W.YP(pLV(t)));set("#dAo",W.YP(pAo(t)));set("#dLA",W.YP(pLA(t)));set("#dV",W.YV(vLV(t)));
+  $("#gLV").textContent=Math.round(pLV(t));$("#gAo").textContent=Math.round(pAo(t));$("#gLA").textContent=Math.round(pLA(t));$("#gV").textContent=Math.round(vLV(t));
+  $("#ph").textContent=phaseAt(t);const pd=$("#pvd");pd.setAttribute("cx",P.X(vLV(t)));pd.setAttribute("cy",P.Y(pLV(t)));
+  const c2=cyc(t);$("#sndS1").setAttribute("opacity",Math.abs(c2-0)<0.03||Math.abs(c2-CY)<0.03?1:0.25);$("#sndS2").setAttribute("opacity",Math.abs(c2-0.30)<0.03?1:0.25)};
+ setV();upd();
+ stopAnim=()=>cancelAnimationFrame(raf);
+
+ if(st.mode==="guided"){
+  const EV=[{t:0.66,qs:[{q:"The P wave fired – the atria contract. What happens to the ventricle?",o:["It gets the last 10–15 % of its filling (atrial kick)","It starts to eject","The mitral valve closes","Nothing – the atria do not matter"],why:"The atrial kick tops up EDV to ≈120 mL – more important at high heart rates. In the LA curve this is the a wave."}]},
+   {t:0.80,v:()=>{mitral=false},qs:[{q:"QRS fired. LV pressure rises above LA pressure. Which valve moves?",o:["Mitral valve closes → S1","Aortic valve opens","Mitral valve opens","Aortic valve closes → S2"],why:"LV > LA pushes the mitral leaflets shut = S1, the start of systole."},{q:"Both valves are now closed. Pressure climbs, volume stays 120 mL. This phase is…",o:["Isovolumetric contraction (≈0.05 s)","Ejection","Isovolumetric relaxation","Rapid filling"],why:"Iso-volumetric = same volume. All valves closed."}]},
+   {t:0.85,v:()=>{aortic=true},qs:[{q:"LV pressure just passed aortic pressure (~80 mmHg). What happens?",o:["Aortic valve opens → ejection","Mitral valve opens","Aortic valve closes","Nothing until 120 mmHg"],why:"LV > aorta pushes the aortic valve open. Ejection is rapid first, then slower."},{q:"How much blood will leave the LV in this ejection?",o:["≈70 mL (120 − 50)","≈120 mL (all of it)","≈5 L","≈20 mL"],why:"SV = EDV − ESV = 120 − 50 ≈ 70 mL. EF ≈ 58 %."}]},
+   {t:1.10,v:()=>{aortic=false},qs:[{q:"LV pressure falls below aortic pressure. What happens?",o:["Aortic valve closes → S2 + dicrotic notch","Mitral valve opens","Mitral valve closes","Aortic valve opens"],why:"Blood tries to flow back, snaps the aortic valve shut = S2. The little dip in the aortic curve = dicrotic notch."},{q:"Where are we on the ECG?",o:["End of the T wave","Middle of the P wave","Start of the QRS","PR segment"],why:"T = ventricular repolarisation → relaxation starts → S2 at the end of T."}]},
+   {t:1.18,v:()=>{mitral=true},qs:[{q:"LV pressure falls below LA pressure. What happens?",o:["Mitral valve opens → rapid filling","Aortic valve opens","Mitral valve closes","Aortic valve closes"],why:"LA > LV pushes the mitral valve open. Rapid filling gives ≈70 % of the filling."},{q:"Which phase just ended?",o:["Isovolumetric relaxation (≈0.08 s)","Ejection","Isovolumetric contraction","Atrial contraction"],why:"Between S2 and mitral opening all valves were closed and pressure fell at constant volume (50 mL = ESV)."}]}];
+  let e=0;const total=EV.reduce((a,b)=>a+b.qs.length,0);
+  const ask=(qs,k)=>{if(k>=qs.length){$("#qb").innerHTML="";paused=false;last=0;raf=requestAnimationFrame(loop);return}const q=qs[k],ord=shuffle(q.o.map((_,j)=>j));const qb=$("#qb");qb.innerHTML=`<div class="q">${esc(q.q)}</div>`;
+   optButtons(qb,ord.map(j=>q.o[j]),ord.indexOf(0),ok=>{if(!ok){mis++;wr.push(`${esc(q.q)} → <b>${esc(q.o[0])}</b>`)}ask(qs,k+1)},q.why,q.q);qb.scrollIntoView({block:"nearest",behavior:"smooth"})};
+  const loop=ts=>{if(paused)return;if(last)t+=(ts-last)/1000/slow;last=ts;
+   if(e<EV.length&&t>=EV[e].t){t=EV[e].t;if(EV[e].v)EV[e].v();setV();upd();paused=true;const ev=EV[e++];ask(ev.qs,0);return}
+   if(t>=T0+CY){t=T0+CY-0.0001;upd();return api.finish(mis,total,wr)}upd();raf=requestAnimationFrame(loop)};
+  $("#qb").innerHTML=`<div class="why">Press start. The heartbeat will stop at each important moment and ask you what happens.</div><button class="btn gold" id="go" style="margin-top:10px">▶ Start</button>`;
+  $("#go").onclick=()=>{$("#qb").innerHTML="";raf=requestAnimationFrame(loop)};
+  $("#vM").onclick=$("#vA").onclick=()=>toast("almost","In this round just watch – in the next stage YOU move the valves.");
+ } else {
+  const TARGET=[{t:0.80,v:"M",to:false,n:"Mitral closes (S1)"},{t:0.85,v:"A",to:true,n:"Aortic opens"},{t:1.10,v:"A",to:false,n:"Aortic closes (S2)"},{t:1.18,v:"M",to:true,n:"Mitral opens"}];
+  const SPEEDS=[14,10,7],CYCLES=3,total=TARGET.length*CYCLES;let k=0,hits=0;const tgt=()=>TARGET[k%4];
+  const evT=()=>tgt().t+Math.floor(k/4)*CY;
+  const press=v=>{if(k>=total||!started)return;const g=tgt(),dt=t-evT();
+   if(v===g.v&&dt>=-0.035&&dt<=0.05){if(v==="M")mitral=g.to;else aortic=g.to;setV();hits++;k++;toast("ok",g.n);}
+   else{mis++;const msg=v!==g.v?`Wrong valve – watch the ${g.v==="M"?"LV vs LA":"LV vs aorta"} crossing.`:dt<0?"Too early – pressures have not crossed yet.":"Too late!";toast("bad",msg);wr.push(`${esc(g.n)}: ${msg}`)}};
+  $("#vM").onclick=()=>press("M");$("#vA").onclick=()=>press("A");
+  let started=false;
+  const loop=ts=>{if(last)t+=(ts-last)/1000/slow;last=ts;
+   if(k<total&&t>evT()+0.05){const g=tgt();if(g.v==="M")mitral=g.to;else aortic=g.to;setV();mis++;wr.push(`Missed: ${esc(g.n)}`);toast("bad","Missed: "+g.n);k++}
+   const nc=Math.floor((t-T0)/CY);if(nc!==cycleN){cycleN=nc;slow=SPEEDS[Math.min(nc,2)];if(nc<CYCLES)$("#qb").innerHTML=`<div class="why">Heartbeat ${nc+1} of ${CYCLES} – faster now.</div>`}
+   if(t>=T0+CY*CYCLES){upd();return api.finish(mis,total,wr)}upd();raf=requestAnimationFrame(loop)};
+  $("#qb").innerHTML=`<div class="why"><b>Rules</b><br>Mitral closes: LV &gt; LA<br>Aortic opens: LV &gt; Aorta<br>Aortic closes: LV &lt; Aorta<br>Mitral opens: LV &lt; LA</div><button class="btn gold" id="go" style="margin-top:10px">▶ Start (heartbeat 1 of 3)</button>`;
+  $("#go").onclick=()=>{started=true;$("#qb").innerHTML=`<div class="why">Heartbeat 1 of ${CYCLES}. Watch the blue line (LV).</div>`;raf=requestAnimationFrame(loop)};
+ }
+};
+
+/* =====================================================================
+   PUMP MANAGER (cardiac output simulator)
+   ===================================================================== */
+const BASE={symp:0,vagus:0,vol:0,after:0,ino:0,hrMul:1,pace:0};
+function heart(p){p=Object.assign({},BASE,p);
+ let HR=p.pace||72*(1+0.55*p.symp)*(1-0.22*p.vagus)*p.hrMul;HR=clamp(HR,35,220);
+ const fill=HR>150?Math.max(0.45,1-(HR-150)/100):1;
+ const EDV=(120+22*p.vol+5*p.symp)*fill;
+ const contr=1+0.25*p.symp+0.2*p.ino-0.05*p.vagus;
+ const ESV=clamp(50+14*p.after-28*(contr-1)+0.15*(EDV-120),15,EDV-8);
+ const SV=EDV-ESV,CO=HR*SV/1000,EF=SV/EDV;
+ const Pp=120+20*p.after+8*(contr-1),Po=80+15*p.after,Pes=Pp-18,EDP=4+10*Math.pow(Math.max(EDV-50,0)/90,2);
+ return{HR,EDV,ESV,SV,CO,EF,Pp,Po,Pes,EDP}}
+function loopPath(h){const X=v=>34+v*1.25,Y=p=>162-p*0.92;
+ return `M${X(h.ESV)} ${Y(3)} C ${X(h.ESV+(h.EDV-h.ESV)*0.45)} ${Y(2)}, ${X(h.EDV-6)} ${Y(h.EDP*0.6)}, ${X(h.EDV)} ${Y(h.EDP)} L ${X(h.EDV)} ${Y(h.Po)} C ${X(h.EDV-(h.EDV-h.ESV)*0.15)} ${Y(h.Pp+12)}, ${X(h.ESV+(h.EDV-h.ESV)*0.3)} ${Y(h.Pp+8)}, ${X(h.ESV)} ${Y(h.Pes)} Z`}
+function loopSVG(h,base){return `<svg viewBox="0 0 300 180"><line x1="34" y1="162" x2="296" y2="162" stroke="#9aa3b5"/><line x1="34" y1="162" x2="34" y2="8" stroke="#9aa3b5"/>
+ ${[50,100,150,200].map(v=>`<text x="${34+v*1.25}" y="174" font-size="8" text-anchor="middle" fill="#667085">${v}</text>`).join("")}${[50,100,150].map(p=>`<text x="30" y="${162-p*0.92+3}" font-size="8" text-anchor="end" fill="#667085">${p}</text>`).join("")}
+ <text x="292" y="156" font-size="8" text-anchor="end" fill="#667085">volume mL</text><text x="38" y="14" font-size="8" fill="#667085">mmHg</text>
+ ${base?`<path d="${loopPath(base)}" fill="none" stroke="#b7bfcd" stroke-width="2" stroke-dasharray="4 3"/>`:""}<path d="${loopPath(h)}" fill="rgba(201,162,39,.15)" stroke="#c9a227" stroke-width="2.6"/></svg>`}
+function statRow(h,b){const f=(v,d)=>v.toFixed(d);const cell=(lab,v,bv,d,u)=>`<div class="gauge"><b>${f(v,d)}</b><span>${lab}${u?" "+u:""}${b?`<br>${bv>v+1e-6?"▼":bv<v-1e-6?"▲":"="} was ${f(bv,d)}`:""}</span></div>`;
+ return `<div class="gauges">${cell("HR",h.HR,b&&b.HR,0,"/min")}${cell("SV",h.SV,b&&b.SV,0,"mL")}${cell("CO",h.CO,b&&b.CO,1,"L/min")}${cell("EF",h.EF*100,b&&b.EF*100,0,"%")}</div><div class="gauges">${cell("EDV",h.EDV,b&&b.EDV,0,"mL")}${cell("ESV",h.ESV,b&&b.ESV,0,"mL")}${cell("LV peak",h.Pp,b&&b.Pp,0,"mmHg")}${cell("Filling",Math.min(100,h.EDV/120*100),b&&Math.min(100,b.EDV/120*100),0,"%")}</div>`}
+
+const SCEN=[
+ {n:"Running for the bus",d:"Sympathetic drive ↑↑, muscle pump and venoconstriction push more blood back.",p:{symp:2,vol:1},ask:["HR","EDV","SV","CO"],why:"β1 → ↑ HR and ↑ contractility (↓ ESV). More venous return → ↑ EDV → Frank–Starling → ↑ SV. Both factors rise → CO ×3–4."},
+ {n:"Bleeding: 1.5 L blood loss",d:"Haemorrhage – look only at the immediate effect, before reflexes.",p:{vol:-2},ask:["EDV","SV","CO"],why:"↓ blood volume → ↓ venous return → ↓ EDV (preload) → Frank–Starling in reverse → ↓ SV → ↓ CO. (Then the baroreflex raises HR.)"},
+ {n:"Strong vagal stimulation",d:"ACh floods the M2 receptors of the SA node.",p:{vagus:2},ask:["HR","CO"],why:"M2 → ↑ K⁺ efflux → flatter prepotential → ↓ HR → ↓ CO. The vagus has only a weak effect on ventricular force."},
+ {n:"Aortic stenosis",d:"The ventricle must squeeze through a narrow aortic valve.",p:{after:2},ask:["ESV","SV","CO"],why:"↑ afterload → the ventricle stops ejecting earlier → ↑ ESV, ↓ SV, ↓ CO. Long-term: hypertrophy (pressure work costs much O₂)."},
+ {n:"Digoxin is given",d:"A positive inotropic drug.",p:{ino:2},ask:["ESV","SV","EF"],why:"↑ Ca²⁺ᵢ → ↑ contractility → ejects more → ↓ ESV → ↑ SV and ↑ EF."},
+ {n:"β-blocker is given",d:"β1 receptors are blocked.",p:{ino:-1.2,hrMul:0.78},ask:["HR","SV","CO"],why:"β1 blocked → ↓ HR (chronotropy) and ↓ contractility (inotropy) → ↓ SV and ↓ CO."},
+ {n:"IV fluid infusion",d:"1 L saline goes into the veins.",p:{vol:1.5},ask:["EDV","SV","CO"],why:"↑ blood volume → ↑ VR → ↑ EDV → Frank–Starling → ↑ SV → ↑ CO."},
+ {n:"Tachycardia at 200/min",d:"A fast arrhythmia drives the ventricle at 200 beats per minute.",p:{pace:200},ask:["EDV","SV","CO"],why:"Above ~180/min diastole is too short to fill → ↓ EDV → ↓ SV. The fall in SV beats the rise in HR → ↓ CO."},
+ {n:"Atropine is given",d:"M2 receptors are blocked – vagal brake removed.",p:{hrMul:1.4},ask:["HR","CO"],why:"Atropine blocks M2 → the SA node runs closer to its intrinsic ~100/min → ↑ HR → ↑ CO."},
+ {n:"Severe anaemia / AV fistula",d:"Total peripheral resistance falls, more blood rushes back to the heart.",p:{after:-1.5,vol:1},ask:["SV","CO"],why:"↓ TPR → ↓ afterload and ↑ venous return → ↑ SV → high cardiac output (CO ~ 1/TPR)."}];
+function dir(a,b,rel){const d=(a-b)/Math.max(Math.abs(b),1e-6);return d>rel?1:d<-rel?-1:0}
+
+R.cosim=(box,st,api)=>{
+ const B=heart({});
+ if(st.mode==="predict"){
+  const list=shuffle(SCEN).slice(0,7);let n=0,mis=0,total=0;const wr=[];
+  const show=()=>{if(n>=list.length)return api.finish(mis,total,wr);const sc=list[n];const H=heart(sc.p);const pred={};
+   box.innerHTML=`<p class="intro">${esc(st.intro)}</p><div class="prog">${list.map((_,k)=>`<i class="${k<n?"d":""}"></i>`).join("")}</div><div class="card"><b style="color:var(--navy)">Case: ${esc(sc.n)}</b><p>${esc(sc.d)}</p></div>
+   ${sc.ask.map(v=>`<div class="prow"><label>${v}</label><div class="arrows" data-v="${v}"><button data-d="-1">↓</button><button data-d="0">↔</button><button data-d="1">↑</button></div></div>`).join("")}
+   <button class="btn gold" id="ck" disabled>Check</button><div id="out"></div>`;
+   box.querySelectorAll(".arrows").forEach(a=>a.querySelectorAll("button").forEach(b=>b.onclick=()=>{if($("#ck").dataset.done)return;a.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");pred[a.dataset.v]=+b.dataset.d;$("#ck").disabled=Object.keys(pred).length<sc.ask.length}));
+   $("#ck").onclick=()=>{$("#ck").dataset.done=1;$("#ck").style.display="none";let bad=0;
+    sc.ask.forEach(v=>{const truth=dir(H[v],B[v],0.03);total++;const a=box.querySelector(`.arrows[data-v="${v}"]`);a.querySelector(`[data-d="${truth}"]`).classList.add("right");if(pred[v]!==truth){bad++;mis++;a.querySelector(`[data-d="${pred[v]}"]`).classList.add("wrong");wr.push(`${esc(sc.n)}: ${v} ${truth>0?"↑":truth<0?"↓":"↔"}`)}});
+    toast(bad?"bad":"ok",bad?`${bad} arrow${bad>1?"s":""} wrong – look at the loop.`:"All arrows right!");
+    $("#out").innerHTML=`<div class="why ${bad?"bad":"ok"}">${esc(sc.why)}</div><div class="fig">${loopSVG(H,B)}<div class="legend"><span><i style="background:#b7bfcd"></i>normal (dashed)</span><span><i style="background:#c9a227"></i>this case</span></div></div>${statRow(H,B)}<button class="btn" id="nb">Next case →</button>`;
+    $("#nb").onclick=()=>{n++;show();ROOT.scrollIntoView({block:"start"})};$("#out").scrollIntoView({behavior:"smooth",block:"start"})}};
+  show();
+ } else {
+  const p=Object.assign({},BASE);
+  const SL=[["symp","Sympathetic (β1)",0,2,0.1],["vagus","Vagus (M2)",0,2,0.1],["vol","Blood volume / venous return",-2,2,0.1],["after","Afterload (aortic pressure)",-2,2,0.1],["ino","Inotropic drug (− blocker … + digoxin)",-2,2,0.1],["pace","Pacemaker rate (0 = off)",0,220,10]];
+  const MIS=[["Exercise like an athlete: reach CO ≥ 18 L/min",h=>h.CO>=18],["Make the heart efficient: EF ≥ 70 %",h=>h.EF>=0.7],["Show the danger of tachycardia: pace ≥ 190/min AND CO below 5 L/min",(h,q)=>q.pace>=190&&h.CO<5],["Simulate shock after bleeding: CO < 3 L/min with only blood volume moved",(h,q)=>h.CO<3&&q.vol<0&&q.symp===0&&q.vagus===0&&q.after===0&&q.ino===0&&!q.pace],["Pure Frank–Starling: raise SV ≥ 90 mL with ONLY blood volume",(h,q)=>h.SV>=90&&q.vol>0&&q.symp===0&&q.ino===0&&q.after<=0&&!q.pace&&q.vagus===0]];
+  const done=new Set();
+  box.innerHTML=`<p class="intro">${esc(st.intro)}</p><div id="ms"></div><div class="fig" id="lp"></div><div id="sr"></div>${SL.map(([k,lab,mn,mx,stp])=>`<div class="slider"><label><span>${lab}</span><span id="v_${k}">0</span></label><input type="range" min="${mn}" max="${mx}" step="${stp}" value="0" data-k="${k}"></div>`).join("")}<button class="btn ghost" id="rs">Reset to normal</button><button class="btn gold" id="fn">Finish</button>`;
+  const draw=()=>{const h=heart(p);$("#lp").innerHTML=loopSVG(h,B);$("#sr").innerHTML=statRow(h,B);
+   MIS.forEach((m,i)=>{if(!done.has(i)&&m[1](h,p)){done.add(i);toast("ok","Mission complete: "+m[0])}});
+   $("#ms").innerHTML=MIS.map((m,i)=>`<div class="mission ${done.has(i)?"done":""}">${done.has(i)?"✓":"○"} ${esc(m[0])}</div>`).join("")};
+  box.querySelectorAll("input[type=range]").forEach(r=>r.oninput=()=>{p[r.dataset.k]=+r.value;$("#v_"+r.dataset.k).textContent=r.dataset.k==="pace"?(+r.value?r.value+"/min":"off"):(+r.value>0?"+":"")+(+r.value).toFixed(1);draw()});
+  $("#rs").onclick=()=>{Object.assign(p,BASE);box.querySelectorAll("input[type=range]").forEach(r=>{r.value=0;$("#v_"+r.dataset.k).textContent=r.dataset.k==="pace"?"off":"0"});draw()};
+  $("#fn").onclick=()=>api.finish(MIS.length-done.size,MIS.length,MIS.filter((_,i)=>!done.has(i)).map(m=>"Mission not done: "+esc(m[0])));
+  draw();box.querySelector('[data-k="pace"]').nextElementSibling;$("#v_pace").textContent="off";
+ }
+};
+
+route();
+})();
