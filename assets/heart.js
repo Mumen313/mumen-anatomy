@@ -375,8 +375,9 @@ function dueInfo(L){const r=S.rv[L.id];if(!r)return null;return{due:r.due<=Date.
    ===================================================================== */
 const app=$("#hgApp");
 const params=new URLSearchParams(location.search);
-if(!location.hash&&params.get("l"))location.hash="l"+params.get("l")+(params.get("s")?"-"+params.get("s"):"");
-window.addEventListener("hashchange",route);
+const CURVES=+ROOT.dataset.curves||0;
+if(!CURVES){if(!location.hash&&params.get("l"))location.hash="l"+params.get("l")+(params.get("s")?"-"+params.get("s"):"");
+window.addEventListener("hashchange",route);}
 let stopAnim=null;
 function route(){if(stopAnim){stopAnim();stopAnim=null}$("#hgToast").className="";const h=location.hash.slice(1).split("-");document.body.classList.toggle("g-playing",!!h[0]);if(h[0])ROOT.scrollIntoView({block:"start"});
  if(!h[0])return home();const L=lecById(h[0].slice(1));if(!L)return home();
@@ -813,5 +814,27 @@ ROOT.addEventListener("click",ev=>{const svg=ev.target.closest&&ev.target.closes
  const p=svgPt(svg,ev);let r=null;try{r=f(svg,p.x,p.y)}catch(e){console.error(e)}if(r)exShow(svg,r)});
 
 
-route();
+
+/* =====================================================================
+   CURVES ONLY – the important graphs of one lecture, embedded on the lecture page
+   ===================================================================== */
+function curvesGallery(id){
+ const lab=k=>{const L=lecById(id)||{stages:[]};const st=L.stages&&L.stages.find(s=>s.kind===k);return st?st.steps.map(x=>x.l):[]};
+ const fig=(h,cap,svg,extra="",cls="")=>`<h3 class="hgc-h">${h}</h3><p class="hgc-cap">${cap}</p><div class="fig ${cls}">${svg}</div>${extra}`;
+ let html="";
+ if(id===8)html=fig("Ventricular action potential","Contractile cell: fast Na⁺ upstroke, Ca²⁺ plateau, rest at −90 mV.",apSVG("ventricular",5,lab("ventricular")))
+  +fig("Pacemaker potential (SA node)","No stable rest: I<sub>f</sub> and T-type Ca²⁺ climb to threshold, L-type Ca²⁺ upstroke.",apSVG("pacemaker",4,lab("pacemaker")));
+ if(id===9)html=fig("One normal ECG beat","P · PR · QRS · ST · T – what each part means.",FIG.ecgbuild(5),"","small")
+  +fig("Normal sinus rhythm (lead II)","Tap a P, a QRS or a T: the strip measures PR, RR, heart rate and QT for you.",ecgSVG({r:"nsr",len:4,lead:"II"}),"","ecg");
+ if(id===10){const W=wiggersBase();html=fig("Wiggers diagram – one heartbeat","LV, aorta, LA pressure, LV volume and ECG on one time axis. Tap any moment.",W.svg.replace(/<line id="cur"[^>]*\/>/,"").replace(/<circle id="d\w+"[^>]*\/>/g,"").replace(/opacity="0.25"/g,'opacity="1"')+`<div class="legend"><span><i style="background:#2c6fd1"></i>LV pressure</span><span><i style="background:#d6303f"></i>Aorta</span><span><i style="background:#2a9d6f"></i>LA</span><span><i style="background:#7a5af8"></i>LV volume</span><span><i style="background:#111"></i>ECG</span></div>`)
+  +fig("Pressure–volume loop","A → B filling · B → C isovolumetric contraction · C → D ejection · D → A isovolumetric relaxation.",FIG.pv(4),"","small");}
+ if(id===11){const B=heart({});const CASES=[["Normal",{}],["↑ Preload",{vol:1.5}],["↑ Afterload",{after:1.5}],["↑ Contractility",{ino:1.5}],["↓ Contractility",{ino:-1.5}],["Tachycardia 200/min",{pace:200}]];
+  html=fig("Pressure–volume loop – what changes the pump?","Pick a change, then tap the loop. The dashed loop is normal.",`<div id="hgcLoop"></div>`,`<div class="hgc-btns">${CASES.map((c,k)=>`<button class="btn${k?" ghost":""}" data-c="${k}">${c[0]}</button>`).join("")}</div><div id="hgcStat"></div>`);
+  ROOT.innerHTML=`<div class="hgc">${html}</div>`;
+  const show=k=>{const h=heart(CASES[k][1]);$("#hgcLoop").innerHTML=loopSVG(h,k?B:null);$("#hgcStat").innerHTML=statRow(h,k?B:null);const ox=$("#hgcLoop").closest(".fig").nextElementSibling;if(ox&&ox.classList.contains("exbox"))ox.remove();
+   ROOT.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("ghost",+b.dataset.c!==k))};
+  ROOT.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>show(+b.dataset.c));show(0);
+ } else ROOT.innerHTML=`<div class="hgc">${html}</div>`;
+ ROOT.insertAdjacentHTML("beforeend",`<p class="hgc-cap" style="margin-top:12px">Schematic curves drawn by the game. Want to build them yourself? <a href="${SITE}games/heart-games/#l${id}">Play the game ›</a></p>`)}
+if(CURVES)curvesGallery(CURVES);else route();
 })();

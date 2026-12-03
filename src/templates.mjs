@@ -696,7 +696,8 @@ export function heartGamePromo(slug) {
   const id = HEART_GAME_LECTURES[slug];
   if (!id) return '';
   const [icon, name, text] = HEART_GAME_NAMES[id];
-  return `<a class="hg-promo" href="__BASE__games/heart-games/#l${id}"><span class="hg-pi" aria-hidden="true">${icon}</span><span><b>🎮 Play the game: ${name}</b><span>${text}</span></span><span class="hg-pgo">Play ›</span></a>`;
+  return `<details class="hg-curves"><summary><span class="hg-pi" aria-hidden="true">📈</span><span><b>Interactive curves of this lecture</b><span>Open, then tap any point of a graph – it tells you exactly what happens there.</span></span></summary><div class="hg hg-embed" id="hg" data-base="__BASE__" data-curves="${id}"><p class="mute">Loading the curves…</p></div></details><script src="__BASE__assets/heart.js" defer></script>
+<a class="hg-promo" href="__BASE__games/heart-games/#l${id}"><span class="hg-pi" aria-hidden="true">${icon}</span><span><b>🎮 Play the game: ${name}</b><span>${text}</span></span><span class="hg-pgo">Play ›</span></a>`;
 }
 
 export function heartGamesPage({ site }) {
