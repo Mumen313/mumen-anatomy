@@ -124,7 +124,7 @@ CH_B = {
     'The six chest (precordial) leads V1–V6 have the exploring electrode on the chest and look at the heart in the horizontal plane: V1–V2 septal, V3–V4 anterior, V5–V6 lateral. The QRS changes from mostly negative in V1 to mostly positive in V6.',
     ['Bipolar I (RA−,LA+), II (RA−,LL+), III (LA−,LL+); Einthoven: I + III = II', 'Augmented unipolar aVR, aVL, aVF', 'Chest V1–V6 horizontal plane', 'Inferior II, III, aVF; lateral I, aVL, V5–V6; septal V1–V2; anterior V3–V4', 'aVR normally negative; R wave grows V1 → V6'],
     '🧠 “Two plus three equals two” – I + III = II.',
-    [R(9, 'limb-leads-einthoven-s-triangle-and-the-augmented-leads', 'Limb leads: Einthoven’s triangle'), R(9, 'chest-precordial-leads', 'Chest (precordial) leads'), G(9, 'leads', 'Game: The 12 cameras')]),
+    [R(9, 'limb-leads-einthoven-s-triangle-and-the-augmented-leads', 'Limb leads: Einthoven’s triangle'), R(9, 'chest-precordial-leads', 'Chest (precordial) leads'), G(9, 'lab12', 'Game: 12-lead lab (wire the patient)'), G(9, 'leads', 'Game: The 12 cameras'), C(9, 'Interactive 12-lead explorer')]),
   I('ecg-axis', 'Mean electrical axis: determining it, normal position',
     'How do you determine the mean electrical axis from the ECG, and what is normal, left and right axis deviation with causes?',
     'The mean electrical axis is the average direction of ventricular depolarisation in the frontal plane. It is normally about +60°, with a normal range from about −30° to +90° (some books +110°). '

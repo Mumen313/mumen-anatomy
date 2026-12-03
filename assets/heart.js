@@ -215,6 +215,9 @@ const LECTURES=[
   intro:"Match each item to its normal value.",
   pairs:[["PR interval","0.12–0.20 s"],["QRS duration","< 0.10 s"],["QTc","< 0.42 s"],["Normal Q wave","< 0.04 s and < 25 % of R"],["1 small box (25 mm/s)","0.04 s"],["1 large box (25 mm/s)","0.2 s"],["10 mm height","1 mV"],["ST segment","within 0.5 mm of baseline"]],
   take:"Small box 0.04 s, large box 0.2 s. PR 0.12–0.20, QRS < 0.10, QTc < 0.42 (QTc = QT / √RR)."},
+ {id:"lab12",type:"leads12",title:"12-lead lab",sub:"Wire the patient, find every camera, name wall and artery",
+  intro:"Each lead is a camera looking at the heart from one direction. Tap the leads, electrodes and cameras below: the body shows where the electrodes go, the two circles show the direction of each camera, and the card tells you the wall and the artery it watches.",
+  take:"Limb leads: I (RA−→LA+, 0°), II (RA−→LL+, +60°), III (LA−→LL+, +120°), aVR −150°, aVL −30°, aVF +90°. Chest: V1 4th ICS right sternal border, V2 4th ICS left, V3 between, V4 5th ICS MCL, V5 AAL, V6 MAL (level with V4). Inferior II, III, aVF = RCA · lateral I, aVL, V5, V6 = LCx · septal V1–V2 and anterior V3–V4 = LAD. Right leg = ground. Ride Your Green Bike."},
  {id:"leads",type:"match",title:"The 12 cameras",sub:"Leads, angles and electrode positions",
   intro:"A lead is a camera looking at the heart from one direction. Match them.",
   pairs:[["Lead I","RA → LA, 0°"],["Lead II","RA → LL, +60°"],["Lead III","LA → LL, +120°"],["aVR","−150°"],["aVL","−30°"],["aVF","+90°"],["V1–V2","4th ICS beside the sternum"],["V4","5th ICS, midclavicular line"],["V6","Midaxillary line"],["Right leg electrode","Ground"]],
@@ -816,6 +819,132 @@ ROOT.addEventListener("click",ev=>{const svg=ev.target.closest&&ev.target.closes
 
 
 /* =====================================================================
+   12-LEAD LAB – electrodes on the body, cameras on the heart, walls & arteries
+   ===================================================================== */
+const WALL={inferior:{c:"#d6303f",n:"Inferior wall",a:"Right coronary artery (RCA) – in most people"},lateral:{c:"#2a9d6f",n:"Lateral wall",a:"Left circumflex (LCx) / diagonal branches of the LAD"},septal:{c:"#7a5af8",n:"Septum",a:"Left anterior descending (LAD) – septal branches"},anterior:{c:"#2c6fd1",n:"Anterior wall",a:"Left anterior descending (LAD)"},cavity:{c:"#667085",n:"No wall – looks into the cavity",a:"Diffuse ST↓ with ST↑ in aVR → think left main / 3-vessel disease"}};
+const LEADS=[
+ {n:"I",g:"limb",t:"Standard bipolar limb lead (Einthoven)",neg:"RA",pos:"LA",ang:0,w:"lateral",q:"Upright (positive)",x:"Looks from the left side. Lead I + lead III = lead II (Einthoven’s law)."},
+ {n:"II",g:"limb",t:"Standard bipolar limb lead (Einthoven)",neg:"RA",pos:"LL",ang:60,w:"inferior",q:"Upright, usually the tallest QRS – the axis (+60°) runs almost parallel to it",x:"Best lead for P waves and the rhythm strip. Looks from below (inferior wall)."},
+ {n:"III",g:"limb",t:"Standard bipolar limb lead (Einthoven)",neg:"LA",pos:"LL",ang:120,w:"inferior",q:"Usually upright, smaller; can be negative normally",x:"Looks from below and right (inferior wall)."},
+ {n:"aVR",g:"aug",t:"Augmented unipolar limb lead (Goldberger)",neg:"LA + LL",pos:"RA",ang:-150,w:"cavity",q:"Negative – P, QRS and T all point down (the whole heart moves away from the right shoulder)",x:"‘a’ = augmented, ‘V’ = voltage, ‘R’ = right arm. If aVR is upright, check for swapped arm electrodes or dextrocardia."},
+ {n:"aVL",g:"aug",t:"Augmented unipolar limb lead (Goldberger)",neg:"RA + LL",pos:"LA",ang:-30,w:"lateral",q:"Variable, often upright",x:"Looks from the upper left: high lateral wall."},
+ {n:"aVF",g:"aug",t:"Augmented unipolar limb lead (Goldberger)",neg:"RA + LA",pos:"LL",ang:90,w:"inferior",q:"Upright",x:"‘F’ = foot. Looks straight up from below (+90°): inferior wall."},
+ {n:"V1",g:"chest",t:"Unipolar chest (precordial) lead – Wilson",pos:"V1",loc:"4th intercostal space, RIGHT sternal border",h:-112,w:"septal",q:"rS – small r (septum), deep S (big left ventricle moving away)",x:"Sits over the right ventricle and septum. Best lead to see P-wave shape and right bundle branch block (rSR′)."},
+ {n:"V2",g:"chest",t:"Unipolar chest (precordial) lead – Wilson",pos:"V2",loc:"4th intercostal space, LEFT sternal border",h:-88,w:"septal",q:"rS, the r a little bigger than in V1",x:"Septum. Find the angle of Louis (sternal angle) = 2nd rib → count down to the 4th space."},
+ {n:"V3",g:"chest",t:"Unipolar chest (precordial) lead – Wilson",pos:"V3",loc:"Midway between V2 and V4",h:-65,w:"anterior",q:"RS – transition zone (R ≈ S) is usually V3–V4",x:"Place V4 first, then V3 halfway between V2 and V4."},
+ {n:"V4",g:"chest",t:"Unipolar chest (precordial) lead – Wilson",pos:"V4",loc:"5th intercostal space, LEFT midclavicular line",h:-45,w:"anterior",q:"Rs – R now bigger than S",x:"Near the apex. V5 and V6 go on the SAME horizontal line as V4 (not in the 5th space further out)."},
+ {n:"V5",g:"chest",t:"Unipolar chest (precordial) lead – Wilson",pos:"V5",loc:"Left anterior axillary line, level with V4",h:-20,w:"lateral",q:"qR – tallest R wave",x:"Lateral wall of the left ventricle."},
+ {n:"V6",g:"chest",t:"Unipolar chest (precordial) lead – Wilson",pos:"V6",loc:"Left midaxillary line, level with V4",h:0,w:"lateral",q:"qR – small septal q, tall R",x:"Lateral wall. The R wave grows from V1 to V5 (R-wave progression)."}];
+const ELEC={RA:{c:"#d6303f",cn:"red",ca:"white",loc:"Right arm (wrist or forearm)",p:[40,196]},LA:{c:"#e7b416",cn:"yellow",ca:"black",loc:"Left arm (wrist or forearm)",p:[220,196]},LL:{c:"#2a9d6f",cn:"green",ca:"red",loc:"Left leg (ankle or lower leg)",p:[158,292]},RL:{c:"#222",cn:"black",ca:"green",loc:"Right leg – NEUTRAL / ground electrode, it is NOT part of any lead",p:[102,292]},
+ V1:{c:"#d6303f",cn:"red (C1)",ca:"red",p:[121,121]},V2:{c:"#e7b416",cn:"yellow (C2)",ca:"yellow",p:[139,121]},V3:{c:"#2a9d6f",cn:"green (C3)",ca:"green",p:[155,130]},V4:{c:"#8b5a2b",cn:"brown (C4)",ca:"blue",p:[171,139]},V5:{c:"#222",cn:"black (C5)",ca:"orange",p:[192,139]},V6:{c:"#7a5af8",cn:"violet (C6)",ca:"purple",p:[211,139]}};
+const SPOTS={RA:[40,196],LA:[220,196],LL:[158,292],RL:[102,292],V1:[121,121],V2:[139,121],V3:[155,130],V4:[171,139],V5:[192,139],V6:[211,139],
+ d1:[121,105],d2:[139,105],d3:[171,123],d4:[121,139],d5:[192,155],d6:[211,156],d7:[171,155],d8:[88,139],d9:[40,120],d10:[220,120]};
+function bodySVG(sel,placed,spots){
+ const ics=[[72,"1"],[89,"2"],[105,"3"],[121,"4"],[139,"5"],[156,"6"]];
+ let s=`<svg viewBox="0 0 260 304" class="l12-body" data-l12="body">
+ <path d="M70 58 Q130 40 190 58 L214 92 L218 228 Q130 246 42 228 L46 92 Z" fill="#fde9dc" stroke="#d9b8a3"/>
+ <path d="M70 58 Q46 70 40 110 L30 200 L48 202 L58 120" fill="#fde9dc" stroke="#d9b8a3"/><path d="M190 58 Q214 70 220 110 L230 200 L212 202 L202 120" fill="#fde9dc" stroke="#d9b8a3"/>
+ <path d="M80 230 L92 300 L114 300 L124 238 M136 238 L146 300 L168 300 L180 230" fill="#fde9dc" stroke="#d9b8a3"/>
+ <path d="M100 26 Q130 4 160 26 Q166 50 150 58 L110 58 Q94 50 100 26 Z" fill="#fde9dc" stroke="#d9b8a3"/>
+ <path d="M126 62 L134 62 L134 172 L126 172 Z" fill="#f3d5c2" stroke="#d9b8a3"/><path d="M76 64 L126 66 M134 66 L184 64" stroke="#c9a58f" stroke-width="3" stroke-linecap="round"/>
+ ${ics.map(([y])=>`<path d="M${y<100?78:64} ${y} Q100 ${y+5} 126 ${y} M134 ${y} Q160 ${y+5} ${y<100?182:200} ${y}" stroke="#e8cbb8" fill="none"/>`).join("")}
+ ${ics.map(([y,t])=>`<text x="62" y="${y+3}" font-size="6.5" fill="#b08a72" text-anchor="end">${t}</text>`).join("")}<text x="62" y="160" font-size="6" fill="#b08a72" text-anchor="end">ribs/ICS</text>
+ <path d="M140 118 Q172 108 184 128 Q190 150 168 168 Q150 178 138 160 Q128 140 140 118 Z" fill="#f4b4b4" opacity=".55"/>
+ <line x1="171" y1="70" x2="171" y2="225" stroke="#9aa3b5" stroke-dasharray="3 3" stroke-width=".7"/><text x="171" y="232" font-size="6" text-anchor="middle" fill="#667085">MCL</text>
+ <line x1="192" y1="92" x2="192" y2="225" stroke="#9aa3b5" stroke-dasharray="3 3" stroke-width=".7"/><text x="192" y="240" font-size="6" text-anchor="middle" fill="#667085">AAL</text>
+ <line x1="211" y1="92" x2="211" y2="225" stroke="#9aa3b5" stroke-dasharray="3 3" stroke-width=".7"/><text x="211" y="232" font-size="6" text-anchor="middle" fill="#667085">MAL</text>
+ <text x="130" y="186" font-size="6" text-anchor="middle" fill="#b08a72">sternum</text><text x="130" y="60" font-size="5.5" text-anchor="middle" fill="#b08a72">angle of Louis = 2nd rib ↓</text>
+ <text x="8" y="296" font-size="7" fill="#667085">patient’s RIGHT</text><text x="252" y="296" font-size="7" fill="#667085" text-anchor="end">patient’s LEFT</text>`;
+ if(spots)for(const[k,[x,y]]of Object.entries(spots))s+=`<circle class="l12-spot" data-spot="${k}" cx="${x}" cy="${y}" r="6.5" fill="#fff" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="2 1.5"/>`;
+ const L=sel&&LEADS.find(l=>l.n===sel),act=new Set();if(L){if(L.g==="chest")act.add(L.pos);else{act.add(L.pos);L.neg.split(" + ").forEach(e=>act.add(e))}}
+ if(L&&L.g!=="chest"){const P=ELEC[L.pos].p;L.neg.split(" + ").forEach(e=>{const N=ELEC[e].p;s+=`<line x1="${N[0]}" y1="${N[1]}" x2="${P[0]}" y2="${P[1]}" stroke="${WALL[L.w].c}" stroke-width="2.4" stroke-dasharray="5 3" opacity=".8"/>`})}
+ if(L&&L.g==="chest"){const P=ELEC[L.pos].p;s+=`<line x1="160" y1="142" x2="${P[0]}" y2="${P[1]}" stroke="${WALL[L.w].c}" stroke-width="2.4" stroke-dasharray="4 3"/>`}
+ for(const[k,e]of Object.entries(ELEC)){if(placed&&!placed.has(k))continue;const[x,y]=e.p,on=act.has(k),sg=L&&L.g!=="chest"?(k===L.pos?"+":act.has(k)?"−":""):"";
+  s+=`<g class="l12-el" data-el="${k}"><circle cx="${x}" cy="${y}" r="${on?8.5:7}" fill="${e.c}" stroke="${on?"#13284b":"#fff"}" stroke-width="${on?2.2:1.4}"/><text x="${x}" y="${y+2.6}" font-size="${k.length>2?5:6.4}" text-anchor="middle" fill="#fff" font-weight="700">${k}</text>${sg?`<text x="${x+10}" y="${y-7}" font-size="11" font-weight="800" fill="#13284b">${sg}</text>`:""}</g>`}
+ return s+"</svg>"}
+function wheelSVG(sel){const cx=120,cy=112,r=84,P=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy+rr*Math.sin(a*Math.PI/180)];
+ let s=`<svg viewBox="0 0 240 242" data-l12="wheel"><text x="120" y="10" font-size="8" text-anchor="middle" fill="#667085">FRONTAL PLANE – limb leads (hexaxial)</text><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e3e6ee"/>
+ <path d="M${cx-20} ${cy-10} Q${cx} ${cy-22} ${cx+18} ${cy-8} Q${cx+30} ${cy+10} ${cx+12} ${cy+24} Q${cx-8} ${cy+30} ${cx-22} ${cy+12} Q${cx-30} ${cy} ${cx-20} ${cy-10} Z" fill="#f4b4b4" opacity=".5"/>`;
+ const L=sel&&LEADS.find(l=>l.n===sel);
+ if(L&&L.g!=="chest"){const w=WALL[L.w].c;if(L.w==="inferior")s+=`<path d="M${cx-22} ${cy+12} Q${cx-8} ${cy+30} ${cx+12} ${cy+24}" stroke="${w}" stroke-width="6" fill="none" stroke-linecap="round"/>`;else if(L.w==="lateral")s+=`<path d="M${cx+18} ${cy-8} Q${cx+30} ${cy+10} ${cx+12} ${cy+24}" stroke="${w}" stroke-width="6" fill="none" stroke-linecap="round"/>`}
+ LEADS.filter(l=>l.g!=="chest").forEach(l=>{const[a1,b1]=P(l.ang,r),[a2,b2]=P(l.ang+180,r),on=l.n===sel,c=on?WALL[l.w].c:"#9aa3b5",[tx,ty]=P(l.ang,r+16);
+  s+=`<line x1="${a2}" y1="${b2}" x2="${cx}" y2="${cy}" stroke="${c}" stroke-dasharray="3 3" stroke-width="${on?2:1}"/><line x1="${cx}" y1="${cy}" x2="${a1}" y2="${b1}" stroke="${c}" stroke-width="${on?3.4:1.4}"/>
+  <g class="l12-tap" data-lead="${l.n}"><circle cx="${a1}" cy="${b1}" r="${on?7:5}" fill="${on?c:"#fff"}" stroke="${c}" stroke-width="1.6"/><text x="${tx}" y="${ty+3}" font-size="${on?10:8.5}" font-weight="700" text-anchor="middle" fill="${on?c:"#13284b"}">${l.n}</text><text x="${tx}" y="${ty+12}" font-size="6.5" text-anchor="middle" fill="#667085">${l.ang>0?"+":""}${l.ang}°</text></g>`});
+ return s+`<text x="6" y="238" font-size="6.5" fill="#667085">0° = patient’s left · + angles go DOWN (clockwise)</text></svg>`}
+function transSVG(sel){const cx=110,cy=96,r=70,P=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy+rr*Math.sin(a*Math.PI/180)];
+ const L=sel&&LEADS.find(l=>l.n===sel),wc=k=>L&&L.g==="chest"&&L.w===k?WALL[k].c:"#f4b4b4";
+ let s=`<svg viewBox="0 0 220 176" data-l12="trans"><text x="110" y="10" font-size="8" text-anchor="middle" fill="#667085">HORIZONTAL PLANE – chest leads (seen from the feet)</text>
+ <ellipse cx="${cx}" cy="${cy+8}" rx="96" ry="62" fill="none" stroke="#e3e6ee"/><text x="${cx}" y="${cy+66}" font-size="6.5" text-anchor="middle" fill="#9aa3b5">spine (back)</text><text x="8" y="40" font-size="6.5" fill="#9aa3b5">↑ front (sternum)</text>
+ <ellipse cx="${cx+8}" cy="${cy+4}" rx="26" ry="22" fill="${wc("lateral")}" opacity=".55"/><ellipse cx="${cx+8}" cy="${cy+4}" rx="15" ry="12" fill="#fff"/>
+ <path d="M${cx-12} ${cy-14} Q${cx-34} ${cy-6} ${cx-26} ${cy+14} Q${cx-16} ${cy+6} ${cx-8} ${cy-2} Z" fill="#f8cfcf"/>
+ <path d="M${cx-8} ${cy-14} L${cx-6} ${cy+12}" stroke="${wc("septal")}" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+ <path d="M${cx-2} ${cy-17} Q${cx+12} ${cy-22} ${cx+24} ${cy-12}" stroke="${wc("anterior")}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+ <text x="${cx-22}" y="${cy+4}" font-size="6" fill="#667085">RV</text><text x="${cx+8}" y="${cy+6}" font-size="6" fill="#667085" text-anchor="middle">LV</text>`;
+ LEADS.filter(l=>l.g==="chest").forEach(l=>{const on=l.n===sel,c=on?WALL[l.w].c:"#9aa3b5",[a,b]=P(l.h,r),[tx,ty]=P(l.h,r+13);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${on?3:1.2}"/><g class="l12-tap" data-lead="${l.n}"><circle cx="${a}" cy="${b}" r="${on?7:5}" fill="${on?c:"#fff"}" stroke="${c}" stroke-width="1.6"/><text x="${tx}" y="${ty+3}" font-size="${on?10:8.5}" font-weight="700" text-anchor="middle" fill="${on?c:"#13284b"}">${l.n}</text></g>`});
+ return s+`<text x="4" y="172" font-size="6.5" fill="#667085">patient’s right</text><text x="216" y="172" font-size="6.5" text-anchor="end" fill="#667085">patient’s left</text></svg>`}
+function leadCard(n){const l=LEADS.find(x=>x.n===n),W=WALL[l.w];
+ const how=l.g==="chest"?`<b>Electrode:</b> ${esc(l.loc)} · colour <b>${ELEC[l.pos].cn}</b> (Europe/IEC; USA: ${ELEC[l.pos].ca})`:l.g==="limb"?`<b>Negative:</b> ${l.neg} (${ELEC[l.neg].cn}) → <b>positive:</b> ${l.pos} (${ELEC[l.pos].cn}) · angle <b>${l.ang>0?"+":""}${l.ang}°</b>`:`<b>Positive:</b> ${l.pos} (${ELEC[l.pos].cn}) against the average of ${l.neg} · angle <b>${l.ang>0?"+":""}${l.ang}°</b>`;
+ return `<div class="l12-card" style="border-color:${W.c}"><div class="l12-h"><b style="background:${W.c}">${l.n}</b><span>${esc(l.t)}</span></div>
+ <p>${how}</p><p><b>Looks at:</b> <span style="color:${W.c};font-weight:700">${W.n}</span> · <b>Artery:</b> ${esc(W.a)}</p><p><b>Normal QRS:</b> ${esc(l.q)}</p><p class="mute">${esc(l.x)}</p></div>`}
+const GROUPS=[["Inferior","II, III, aVF","inferior"],["Lateral","I, aVL, V5, V6","lateral"],["Septal","V1, V2","septal"],["Anterior","V3, V4","anterior"]];
+function mountLeadExplorer(el,startLead){let sel=startLead||"II";
+ const draw=()=>{el.innerHTML=`<div class="l12-chips">${LEADS.map(l=>`<button class="l12-chip ${l.n===sel?"on":""}" data-lead="${l.n}" style="--c:${WALL[l.w].c}">${l.n}</button>`).join("")}</div>
+  <div class="l12-grid"><div class="fig">${bodySVG(sel)}</div><div><div class="fig">${wheelSVG(sel)}</div><div class="fig">${transSVG(sel)}</div></div></div>
+  <div id="l12c">${leadCard(sel)}</div>
+  <div class="l12-groups">${GROUPS.map(([g,ls,w])=>`<span style="--c:${WALL[w].c}"><b>${g}</b> ${ls}</span>`).join("")}<span style="--c:#667085"><b>aVR</b> cavity / right shoulder</span></div>
+  <p class="mute l12-mn">🧠 Limb electrodes (Europe): <b>R</b>ed – <b>Y</b>ellow – <b>G</b>reen – <b>B</b>lack clockwise from the right arm: “<b>R</b>ide <b>Y</b>our <b>G</b>reen <b>B</b>ike”. Chest: red, yellow, green, brown, black, violet (V1→V6). Tap a lead, an electrode or a camera on the circles.</p>`;
+  el.querySelectorAll("[data-lead]").forEach(b=>b.onclick=()=>{sel=b.dataset.lead;draw()});
+  el.querySelectorAll(".l12-el").forEach(g=>g.onclick=()=>{const k=g.dataset.el,e=ELEC[k];const leads=LEADS.filter(l=>l.pos===k||(l.neg||"").includes(k)).map(l=>l.n);
+   el.querySelector("#l12c").innerHTML=`<div class="l12-card" style="border-color:${e.c}"><div class="l12-h"><b style="background:${e.c}">${k}</b><span>Electrode · ${e.cn} (USA: ${e.ca})</span></div><p><b>Where:</b> ${esc(e.loc||LEADS.find(l=>l.pos===k).loc)}</p><p><b>Used in:</b> ${leads.length?leads.join(", "):"no lead – it only grounds the patient and reduces interference"}</p></div>`})};
+ draw()}
+
+R.leads12=(box,st,api)=>{let mis=0,total=0;const wr=[];
+ const explore=()=>{box.innerHTML=`<p class="intro">${esc(st.intro)}</p><div id="lx"></div><button class="btn gold" id="go">I have explored – start the lab →</button>`;mountLeadExplorer($("#lx"));$("#go").onclick=wire};
+ /* phase 1: wire the patient */
+ const wire=()=>{const order=[...shuffle(["RA","LA","LL","RL"]),...["V1","V2","V4","V3","V5","V6"]];const placed=new Set();let k=0,miss=0;
+  const step=()=>{if(k>=order.length){toast("ok","Patient wired!");return setTimeout(quiz,1100)}
+   const id=order[k],e=ELEC[id],free=Object.fromEntries(Object.entries(SPOTS).filter(([s])=>!placed.has(s)));
+   box.innerHTML=`<p class="intro"><b>Part 1 · Wire the patient.</b> Tap where this electrode goes. (${k+1}/${order.length})</p>
+   <div class="l12-ask"><span class="l12-dot" style="background:${e.c}">${id}</span><b>Place ${id}</b>${id==="V3"?" <small>(V3 comes after V4 – halfway between V2 and V4)</small>":""}</div>
+   <div class="fig l12-wire">${bodySVG(null,placed,free)}</div><div id="wh"></div>`;
+   box.querySelectorAll(".l12-spot").forEach(c=>c.onclick=()=>{const sp=c.dataset.spot;total++;
+    if(sp===id){placed.add(id);toast("ok",(e.loc||LEADS.find(l=>l.pos===id).loc)+" · "+e.cn);k++;miss=0;setTimeout(step,500)}
+    else{mis++;miss++;toast("bad");const where=e.loc||LEADS.find(l=>l.pos===id).loc;wr.push(`<b>${id}</b>: ${esc(where)}`);
+     $("#wh").innerHTML=`<div class="why bad">${miss>=2?`It is here: <b>${esc(where)}</b>.`:id[0]==="V"?"Count the ribs from the angle of Louis (2nd rib). Which space and which line?":"Think: which limb, which side of the patient? (Patient’s left = your right.)"}</div>`;
+     if(miss>=2){const t=box.querySelector(`.l12-spot[data-spot="${id}"]`);if(t){t.setAttribute("stroke","#c9a227");t.setAttribute("stroke-width","3")}}}})};
+  step()};
+ /* phase 2: cameras, walls, arteries */
+ const quiz=()=>{const Q=[];const lim=LEADS.filter(l=>l.g!=="chest");
+  shuffle(LEADS.slice()).slice(0,5).forEach(l=>Q.push({k:"tap",l}));
+  GROUPS.forEach(g=>Q.push({k:"group",g}));
+  shuffle(lim.filter(l=>l.g==="limb")).slice(0,2).forEach(l=>Q.push({k:"pair",l}));
+  Q.push({k:"mi",leads:"II, III, aVF",w:"inferior"},{k:"mi",leads:"V1–V4",w:"anterior"},{k:"mi",leads:"I, aVL, V5, V6",w:"lateral"});
+  Q.push({k:"fact",q:"Which electrode is NOT part of any lead?",o:["Right leg (black)","Left leg (green)","V6","Right arm (red)"],c:0,x:"The right-leg electrode is the neutral (ground) electrode."},
+   {k:"fact",q:"In a normal ECG, which lead shows P, QRS and T all negative?",o:["aVR","aVF","II","V6"],c:0,x:"aVR looks from the right shoulder; depolarisation moves away from it."},
+   {k:"fact",q:"Where is V4?",o:["5th ICS, left midclavicular line","4th ICS, left sternal border","5th ICS, anterior axillary line","4th ICS, midclavicular line"],c:0,x:"V5 and V6 are on the same horizontal level as V4."});
+  const list=[...shuffle(Q.filter(q=>q.k!=="fact")),...Q.filter(q=>q.k==="fact")];let n=0;
+  const next=()=>{if(n>=list.length)return api.finish(mis,total,wr);const q=list[n];box.innerHTML=`<p class="intro"><b>Part 2 · Cameras, walls and arteries.</b> (${n+1}/${list.length})</p><div class="prog">${list.map((_,i)=>`<i class="${i<n?"d":""}"></i>`).join("")}</div><div id="qq"></div>`;
+   const el=$("#qq"),done=(ok,txt)=>{total++;if(!ok){mis++;wr.push(txt)}el.insertAdjacentHTML("beforeend",`<div id="nx2"><button class="btn" style="margin-top:10px">Next →</button></div>`);el.querySelector("#nx2 button").onclick=()=>{n++;next()}};
+   if(q.k==="tap"){const chest=q.l.g==="chest";el.innerHTML=`<h3>Tap the camera of <b>${q.l.n}</b> on the ${chest?"horizontal":"frontal"} plane</h3><div class="fig l12-q">${chest?transSVG(null):wheelSVG(null)}</div><div id="fb"></div>`;let tries=0;
+    el.querySelectorAll(".l12-tap").forEach(g=>g.onclick=()=>{if(el.querySelector("#nx2"))return;const ok=g.dataset.lead===q.l.n;
+     if(ok){toast("ok");el.querySelector(".fig").innerHTML=chest?transSVG(q.l.n):wheelSVG(q.l.n);el.querySelector("#fb").innerHTML=leadCard(q.l.n);done(tries===0,`${q.l.n}: ${chest?esc(q.l.loc):(q.l.ang>0?"+":"")+q.l.ang+"°"}`)}
+     else{tries++;toast("bad",`That is ${g.dataset.lead}.`)}})}
+   else if(q.k==="group"){const want=new Set(q.g[1].split(", ")),pick=new Set();el.innerHTML=`<h3>Select <b>all</b> leads that look at the <span style="color:${WALL[q.g[2]].c}">${q.g[0].toLowerCase()} ${q.g[2]==="septal"?"septum":"wall"}</span></h3><div class="l12-chips">${LEADS.map(l=>`<button class="l12-chip" data-p="${l.n}" style="--c:${WALL[q.g[2]].c}">${l.n}</button>`).join("")}</div><button class="btn gold" id="chk">Check</button><div id="fb"></div>`;
+    el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const v=b.dataset.p;pick.has(v)?pick.delete(v):pick.add(v);b.classList.toggle("on")});
+    el.querySelector("#chk").onclick=()=>{const ok=pick.size===want.size&&[...want].every(x=>pick.has(x));el.querySelector("#chk").remove();el.querySelectorAll("[data-p]").forEach(b=>{b.disabled=true;const v=b.dataset.p;if(want.has(v))b.classList.add("right");else if(pick.has(v))b.classList.add("wrong")});
+     ok?toast("ok"):toast("bad");el.querySelector("#fb").innerHTML=`<div class="why ${ok?"ok":"bad"}"><b>${q.g[0]}: ${q.g[1]}</b> · ${esc(WALL[q.g[2]].a)}</div>`;done(ok,`${q.g[0]} wall = <b>${q.g[1]}</b>`)}}
+   else{let opts,c,qt,x;
+    if(q.k==="pair"){qt=`Which lead has its <b>negative</b> electrode on ${q.l.neg} and its <b>positive</b> on ${q.l.pos}?`;opts=["I","II","III","aVF"];c=opts.indexOf(q.l.n);x=`${q.l.n}: ${q.l.neg} (−) → ${q.l.pos} (+), ${q.l.ang>0?"+":""}${q.l.ang}°.`}
+    else if(q.k==="mi"){qt=`ST elevation in <b>${q.leads}</b>. Which wall and which artery?`;const ws=["inferior","anterior","lateral","septal"];opts=ws.map(w=>WALL[w].n+" – "+WALL[w].a.split(" –")[0].split(" (in")[0]);c=ws.indexOf(q.w);x=`${WALL[q.w].n}: ${WALL[q.w].a}.`}
+    else{qt=esc(q.q);opts=q.o;c=q.c;x=q.x}
+    const ord=shuffle(opts.map((_,i)=>i));el.innerHTML=`<h3>${qt}</h3><div class="opts">${ord.map(i=>`<button class="opt" data-k="${i}">${esc(opts[i])}</button>`).join("")}</div><div id="fb"></div>`;let tries=0;
+    el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.disabled)return;const k=+b.dataset.k;if(k===c){b.classList.add("right");el.querySelectorAll(".opt").forEach(z=>z.disabled=true);toast("ok");el.querySelector("#fb").innerHTML=`<div class="why ok">${esc(x)}</div>`;done(tries===0,esc(x))}else{tries++;b.classList.add("wrong");b.disabled=true;toast("bad")}})}
+   if(n>0)box.scrollIntoView({block:"start"})};
+  next()};
+ explore()};
+
+/* =====================================================================
    CURVES ONLY – the important graphs of one lecture, embedded on the lecture page
    ===================================================================== */
 function curvesGallery(id){
@@ -825,7 +954,7 @@ function curvesGallery(id){
  if(id===8)html=fig("Ventricular action potential","Contractile cell: fast Na⁺ upstroke, Ca²⁺ plateau, rest at −90 mV.",apSVG("ventricular",5,lab("ventricular")))
   +fig("Pacemaker potential (SA node)","No stable rest: I<sub>f</sub> and T-type Ca²⁺ climb to threshold, L-type Ca²⁺ upstroke.",apSVG("pacemaker",4,lab("pacemaker")));
  if(id===9)html=fig("One normal ECG beat","P · PR · QRS · ST · T – what each part means.",FIG.ecgbuild(5),"","small")
-  +fig("Normal sinus rhythm (lead II)","Tap a P, a QRS or a T: the strip measures PR, RR, heart rate and QT for you.",ecgSVG({r:"nsr",len:4,lead:"II"}),"","ecg");
+  +fig("The 12 leads – where the electrodes go and what each one sees","Tap a lead, an electrode or a camera. Colours = the wall it looks at.",`<div id="hgcLeads"></div>`)+fig("Normal sinus rhythm (lead II)","Tap a P, a QRS or a T: the strip measures PR, RR, heart rate and QT for you.",ecgSVG({r:"nsr",len:4,lead:"II"}),"","ecg");
  if(id===10){const W=wiggersBase();html=fig("Wiggers diagram – one heartbeat","LV, aorta, LA pressure, LV volume and ECG on one time axis. Tap any moment.",W.svg.replace(/<line id="cur"[^>]*\/>/,"").replace(/<circle id="d\w+"[^>]*\/>/g,"").replace(/opacity="0.25"/g,'opacity="1"')+`<div class="legend"><span><i style="background:#2c6fd1"></i>LV pressure</span><span><i style="background:#d6303f"></i>Aorta</span><span><i style="background:#2a9d6f"></i>LA</span><span><i style="background:#7a5af8"></i>LV volume</span><span><i style="background:#111"></i>ECG</span></div>`)
   +fig("Pressure–volume loop","A → B filling · B → C isovolumetric contraction · C → D ejection · D → A isovolumetric relaxation.",FIG.pv(4),"","small");}
  if(id===11){const B=heart({});const CASES=[["Normal",{}],["↑ Preload",{vol:1.5}],["↑ Afterload",{after:1.5}],["↑ Contractility",{ino:1.5}],["↓ Contractility",{ino:-1.5}],["Tachycardia 200/min",{pace:200}]];
@@ -835,6 +964,7 @@ function curvesGallery(id){
    ROOT.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("ghost",+b.dataset.c!==k))};
   ROOT.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>show(+b.dataset.c));show(0);
  } else ROOT.innerHTML=`<div class="hgc">${html}</div>`;
+ const lx=document.getElementById("hgcLeads");if(lx){lx.closest(".fig").classList.add("l12-wrap");mountLeadExplorer(lx)}
  ROOT.insertAdjacentHTML("beforeend",`<p class="hgc-cap" style="margin-top:12px">Schematic curves drawn by the game. Want to build them yourself? <a href="${SITE}games/heart-games/#l${id}">Play the game ›</a></p>`)}
 if(CURVES)curvesGallery(CURVES);else route();
 })();

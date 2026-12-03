@@ -1476,3 +1476,18 @@ a.cw-la{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)
 .cvm-badge a{display:inline-flex;gap:6px;align-items:center;color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted)}
 .cvm-promo{border-color:var(--artery,#b3261e)}
 @media (max-width:560px){.cvm-rate{grid-template-columns:1fr}.cvm-rate .btn{flex-direction:row;justify-content:space-between}.cvm-rch{grid-template-columns:1fr 80px 40px}.cvm-rch .cvm-bar{width:80px}}
+
+/* 12-lead lab */
+.l12-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.l12-chip{font:inherit;font-weight:700;min-width:44px;border:2px solid var(--c);color:var(--c);background:var(--surface,#fff);border-radius:10px;padding:6px 8px;cursor:pointer}
+.l12-chip.on{background:var(--c);color:#fff}.l12-chip.right{background:#2a9d6f;border-color:#2a9d6f;color:#fff}.l12-chip.wrong{background:#d6303f;border-color:#d6303f;color:#fff}
+.l12-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;align-items:start}.l12-grid .fig{margin:0 0 8px}
+@media(max-width:640px){.l12-grid{grid-template-columns:1fr}}
+.l12-tap,.l12-el,.l12-spot{cursor:pointer}.l12-spot:hover{stroke:#c9a227;stroke-width:2.4}
+.l12-card{border:2px solid;border-left-width:6px;border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface,#fff);font-size:.92rem;line-height:1.5}
+.l12-card p{margin:4px 0}.l12-h{display:flex;gap:10px;align-items:center;margin-bottom:4px}.l12-h b{color:#fff;border-radius:8px;padding:2px 10px;font-size:1.1rem}.l12-h span{color:var(--muted,#667085);font-size:.85rem}
+.l12-groups{display:flex;flex-wrap:wrap;gap:6px;font-size:.84rem;margin:6px 0}.l12-groups span{border-left:4px solid var(--c);background:var(--surface,#fff);border-radius:6px;padding:3px 8px}
+.l12-mn{font-size:.85rem}
+.l12-ask{display:flex;gap:10px;align-items:center;font-size:1.1rem;margin:6px 0}.l12-dot{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;font-size:.85rem}
+.l12-wire svg,.l12-q svg{max-width:440px;margin:auto;display:block}
+.hgc .l12-wrap{background:transparent;border:0;padding:0;max-width:none}
