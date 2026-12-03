@@ -1380,3 +1380,16 @@ a.cw-la{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)
 @media(max-width:520px){.hg-promo .hg-pi{display:none}}
 .hg-promo b{color:var(--ink)}
 
+
+/* Heart Games – tap-to-explain curves */
+.hg svg[data-ex]{cursor:crosshair;-webkit-tap-highlight-color:transparent}
+.hg .fig:has(svg[data-ex])::after{content:"👆 Tap any part of the curve – it explains what happens there";display:block;font-size:.72rem;color:var(--mute,#667085);text-align:center;padding:4px 2px 0}
+.hg .fig.ecg:has(svg[data-ex])::after{text-align:left;position:sticky;left:0}
+.hg .exbox{position:relative;background:var(--surface,#fff);border:1px solid #c9a227;border-left-width:5px;border-radius:12px;padding:10px 34px 10px 12px;margin:6px 0 10px;font-size:.88rem;line-height:1.5;animation:exin .18s ease-out}
+.hg .exbox .ext{display:block;font-size:1rem;margin-bottom:4px}
+.hg .exbox .exx{position:absolute;top:4px;right:6px;border:0;background:none;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--mute,#667085);padding:4px}
+.hg .exbox .exv{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.hg .exbox .exv span{background:rgba(201,162,39,.12);border-radius:8px;padding:2px 8px;font-size:.78rem;color:var(--mute,#667085)}
+.hg .exbox .exv b{color:var(--head,#13284b);margin-right:4px;font-size:.9rem}
+.hg .exbox .exn{margin:2px 0 6px}
+@keyframes exin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}

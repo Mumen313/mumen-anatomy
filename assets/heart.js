@@ -80,14 +80,14 @@ function ecgValue(t,m){let v=m.base?m.base(t):0;for(const e of m.ev){if(Math.abs
  return v}
 function ecgGrid(W,H){let g="";for(let x=0;x<=W;x+=1)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${x%5?"#f7d4d4":"#eba3a3"}" stroke-width="${x%5?0.08:0.22}"/>`;for(let y=0;y<=H;y+=1)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${y%5?"#f7d4d4":"#eba3a3"}" stroke-width="${y%5?0.08:0.22}"/>`;return g}
 function ecgSVG(spec){const m=ecgEvents(spec),W=m.L*25,H=30,b=19;let pts="";for(let t=0;t<=m.L;t+=0.004)pts+=(t*25).toFixed(2)+","+(b-ecgValue(t,m)*10).toFixed(2)+" ";
- return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><rect width="${W}" height="${H}" fill="#fff7f7"/>${ecgGrid(W,H)}<polyline points="${pts}" fill="none" stroke="#111" stroke-width="0.32" stroke-linejoin="round"/><text x="1.5" y="3.6" font-size="2.4" fill="#a33">25 mm/s · 10 mm/mV${spec.lead?" · lead "+spec.lead:""}</text></svg>`}
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" data-ex="ecg" data-spec="${esc(JSON.stringify(spec))}"><rect width="${W}" height="${H}" fill="#fff7f7"/>${ecgGrid(W,H)}<polyline points="${pts}" fill="none" stroke="#111" stroke-width="0.32" stroke-linejoin="round"/><text x="1.5" y="3.6" font-size="2.4" fill="#a33">25 mm/s · 10 mm/mV${spec.lead?" · lead "+spec.lead:""}</text></svg>`}
 const countQRS=spec=>ecgEvents(spec).ev.filter(e=>e.k==="QRS"&&e.t>=0&&e.t<6).length;
 
 /* one beat built step by step */
 FIG.ecgbuild=i=>{const m={ev:[{k:"P",t:0.12},{k:"QRS",t:0.32},{k:"T",t:0.62,a:0.32,w:0.055}],base:null};
  const segs=[[0.04,0.2,"P"],[0.2,0.29,"PR seg"],[0.29,0.36,"QRS"],[0.36,0.53,"ST"],[0.53,0.74,"T"]];
  const W=20,H=26,b=17;const path=(a,z)=>{let p="";for(let t=a;t<=z+1e-9;t+=0.003)p+=(t*25).toFixed(2)+","+(b-ecgValue(t,m)*10).toFixed(2)+" ";return p};
- let s=`<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff7f7"/>${ecgGrid(W,H)}<polyline points="${path(0,0.8)}" fill="none" stroke="#c9cfdb" stroke-width="0.25" stroke-dasharray="0.6 0.4"/>`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" data-ex="ecgb" data-done="${i}"><rect width="${W}" height="${H}" fill="#fff7f7"/>${ecgGrid(W,H)}<polyline points="${path(0,0.8)}" fill="none" stroke="#c9cfdb" stroke-width="0.25" stroke-dasharray="0.6 0.4"/>`;
  const cols=["#2c6fd1","#7a5af8","#d6303f","#2a9d6f","#c9a227"];
  for(let k=0;k<i&&k<5;k++){const[a,z,n]=segs[k];s+=`<polyline points="${path(a,z)}" fill="none" stroke="${cols[k]}" stroke-width="0.45"/><text x="${((a+z)/2*25).toFixed(1)}" y="${k%2?24.6:22.4}" font-size="1.55" text-anchor="middle" fill="${cols[k]}" font-weight="700">${n}</text>`}
  return s+"</svg>"};
@@ -112,12 +112,12 @@ const AP={
   [[262,-40],[275,-22],[290,-2],[302,8]],
   [[302,8],[330,-4],[370,-34],[420,-60]]]}};
 function apSVG(kind,done,labels){const a=AP[kind],X=ms=>24+ms*a.xs,Y=mv=>14+(40-mv)*1.08;
- const pl=(pts,col,wd,dash)=>`<polyline points="${pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="4 3"':""}/>`;
+ const pl=(pts,col,wd,dash,sg)=>`<polyline${sg!=null?` data-seg="${sg}"`:""} points="${pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="4 3"':""}/>`;
  const cols=["#d6303f","#7a5af8","#2c6fd1","#2a9d6f","#c9a227"];
- let s=`<svg viewBox="0 0 330 175"><line x1="24" y1="${Y(0)}" x2="320" y2="${Y(0)}" stroke="#e3e7ef"/><text x="2" y="${Y(0)+3}" font-size="8" fill="#667085">0</text><text x="0" y="${Y(-90)+3}" font-size="8" fill="#667085">−90</text><line x1="24" y1="${Y(-90)}" x2="320" y2="${Y(-90)}" stroke="#f1f3f7"/><text x="2" y="${Y(-60)+3}" font-size="8" fill="#667085">−60</text><line x1="24" y1="${Y(-60)}" x2="320" y2="${Y(-60)}" stroke="#f1f3f7"/><text x="300" y="170" font-size="8" fill="#667085">ms</text><text x="26" y="10" font-size="8" fill="#667085">mV</text>`;
+ let s=`<svg viewBox="0 0 330 175" data-ex="ap" data-kind="${kind}" data-done="${done}"><line x1="24" y1="${Y(0)}" x2="320" y2="${Y(0)}" stroke="#e3e7ef"/><text x="2" y="${Y(0)+3}" font-size="8" fill="#667085">0</text><text x="0" y="${Y(-90)+3}" font-size="8" fill="#667085">−90</text><line x1="24" y1="${Y(-90)}" x2="320" y2="${Y(-90)}" stroke="#f1f3f7"/><text x="2" y="${Y(-60)+3}" font-size="8" fill="#667085">−60</text><line x1="24" y1="${Y(-60)}" x2="320" y2="${Y(-60)}" stroke="#f1f3f7"/><text x="300" y="170" font-size="8" fill="#667085">ms</text><text x="26" y="10" font-size="8" fill="#667085">mV</text>`;
  if(a.thr!=null)s+=`<line x1="24" y1="${Y(a.thr)}" x2="320" y2="${Y(a.thr)}" stroke="#c9a227" stroke-dasharray="3 3"/><text x="318" y="${Y(a.thr)-3}" font-size="8" text-anchor="end" fill="#b9770e">threshold</text>`;
- if(a.base.length)s+=pl(a.base,"#9aa3b5",2.5);
- a.segs.forEach(sg=>s+=pl(sg,"#d5dae4",2,true));if(a.tail.length)s+=pl(a.tail,"#d5dae4",2,true);
+ if(a.base.length)s+=pl(a.base,"#9aa3b5",2.5,false,"rest");
+ a.segs.forEach((sg,k)=>s+=pl(sg,"#d5dae4",2,true,k));if(a.tail.length)s+=pl(a.tail,"#d5dae4",2,true,"tail");
  for(let k=0;k<done;k++){const sg=a.segs[k];s+=pl(sg,cols[k],3.4);const m=sg[Math.floor(sg.length/2)];const lx=X(m[0]),ly=Y(m[1]);
   s+=`<text x="${clamp(lx+(kind==="ventricular"&&k===0?6:0),30,300)}" y="${clamp(ly+(k===4||(kind==="pacemaker"&&k<2)?-8:(k===2&&kind==="ventricular"?-8:14)),12,168)}" font-size="8.5" font-weight="700" fill="${cols[k]}" text-anchor="middle">${labels[k]}</text>`}
  return s+"</svg>"}
@@ -127,9 +127,9 @@ FIG.pv=i=>{const X=v=>30+v*1.55,Y=p=>150-p*1.05;
  const A=[50,5],B=[120,10],C=[120,80],D=[50,100];
  const seg=[`M${X(50)} ${Y(5)} C ${X(80)} ${Y(4)}, ${X(105)} ${Y(5)}, ${X(120)} ${Y(10)}`,`M${X(120)} ${Y(10)} L ${X(120)} ${Y(80)}`,`M${X(120)} ${Y(80)} C ${X(110)} ${Y(128)}, ${X(70)} ${Y(124)}, ${X(50)} ${Y(100)}`,`M${X(50)} ${Y(100)} L ${X(50)} ${Y(5)}`];
  const cols=["#2c6fd1","#d6303f","#c9a227","#2a9d6f"];
- let s=`<svg viewBox="0 0 280 175"><line x1="30" y1="150" x2="270" y2="150" stroke="#9aa3b5"/><line x1="30" y1="150" x2="30" y2="10" stroke="#9aa3b5"/><text x="262" y="164" font-size="9" fill="#667085" text-anchor="end">LV volume (mL)</text><text x="34" y="14" font-size="9" fill="#667085">LV pressure (mmHg)</text>`;
+ let s=`<svg viewBox="0 0 280 175" data-ex="pv4" data-done="${i}"><line x1="30" y1="150" x2="270" y2="150" stroke="#9aa3b5"/><line x1="30" y1="150" x2="30" y2="10" stroke="#9aa3b5"/><text x="262" y="164" font-size="9" fill="#667085" text-anchor="end">LV volume (mL)</text><text x="34" y="14" font-size="9" fill="#667085">LV pressure (mmHg)</text>`;
  for(const v of[50,120])s+=`<text x="${X(v)}" y="162" font-size="8" text-anchor="middle" fill="#667085">${v}</text>`;
- seg.forEach((d,k)=>s+=`<path d="${d}" fill="none" stroke="${k<i?cols[k]:"#d5dae4"}" stroke-width="${k<i?3.4:2}" ${k<i?"":'stroke-dasharray="4 3"'}/>`);
+ seg.forEach((d,k)=>s+=`<path data-seg="${k}" d="${d}" fill="none" stroke="${k<i?cols[k]:"#d5dae4"}" stroke-width="${k<i?3.4:2}" ${k<i?"":'stroke-dasharray="4 3"'}/>`);
  if(i>=4)s+=`<path d="${seg.join(" ").replace(/M/g,"L").replace(/^L/,"M")}" fill="rgba(201,162,39,.12)" stroke="none"/><text x="${X(85)}" y="${Y(55)}" font-size="9" text-anchor="middle" fill="#b9770e" font-weight="700">area = stroke work</text>`;
  [["A",A,-10,12],["B",B,8,6],["C",C,8,4],["D",D,-12,-2]].forEach(([n,p,dx,dy])=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="#13284b"/><text x="${X(p[0])+dx}" y="${Y(p[1])+dy}" font-size="10" font-weight="700" fill="#13284b">${n}</text>`);
  return s+"</svg>"};
@@ -539,7 +539,7 @@ function wiggersBase(){const X=t=>22+(t-T0)/CY*296,YP=p=>112-p*0.78,YV=v=>176-(v
  let lv="",ao="",la="",vol="",ecg="";for(let t=T0;t<=T0+CY+1e-9;t+=0.004){const x=X(t).toFixed(1);lv+=x+","+YP(pLV(t)).toFixed(1)+" ";ao+=x+","+YP(pAo(t)).toFixed(1)+" ";la+=x+","+YP(pLA(t)).toFixed(1)+" ";vol+=x+","+YV(vLV(t)).toFixed(1)+" ";
   const m={ev:[{k:"P",t:0.64},{k:"QRS",t:0.775},{k:"T",t:1.05,a:0.3,w:0.05}]};ecg+=x+","+(205-ecgValue(t,m)*9).toFixed(1)+" "}
  const ev=[[0.80,"S1"],[1.10,"S2"]];
- let s=`<svg viewBox="0 0 330 222" id="wsvg"><rect x="22" y="10" width="296" height="104" fill="#fbfcfe"/>
+ let s=`<svg viewBox="0 0 330 222" id="wsvg" data-ex="wig"><rect x="22" y="10" width="296" height="104" fill="#fbfcfe"/>
  <text x="2" y="${YP(120)+3}" font-size="7" fill="#667085">120</text><text x="6" y="${YP(80)+3}" font-size="7" fill="#667085">80</text><text x="6" y="${YP(0)+3}" font-size="7" fill="#667085">0</text>
  <line x1="22" y1="${YP(80)}" x2="318" y2="${YP(80)}" stroke="#eef1f6"/><line x1="22" y1="${YP(120)}" x2="318" y2="${YP(120)}" stroke="#eef1f6"/>
  <polyline points="${ao}" fill="none" stroke="#d6303f" stroke-width="1.8"/><polyline points="${lv}" fill="none" stroke="#2c6fd1" stroke-width="2"/><polyline points="${la}" fill="none" stroke="#2a9d6f" stroke-width="1.6"/>
@@ -549,7 +549,7 @@ function wiggersBase(){const X=t=>22+(t-T0)/CY*296,YP=p=>112-p*0.78,YV=v=>176-(v
  <line id="cur" x1="22" y1="8" x2="22" y2="221" stroke="#13284b" stroke-width="1.2"/><circle id="dLV" r="3" fill="#2c6fd1"/><circle id="dAo" r="3" fill="#d6303f"/><circle id="dLA" r="3" fill="#2a9d6f"/><circle id="dV" r="3" fill="#7a5af8"/></svg>`;
  return{svg:s,X,YP,YV}}
 function pvMini(){const X=v=>18+(v-30)*1.35,Y=p=>120-p*0.85;let d="";for(let t=0;t<=CY;t+=0.004)d+=X(vLV(t)).toFixed(1)+","+Y(pLV(t)).toFixed(1)+" ";
- return{svg:`<svg viewBox="0 0 160 130"><line x1="18" y1="120" x2="156" y2="120" stroke="#9aa3b5"/><line x1="18" y1="120" x2="18" y2="6" stroke="#9aa3b5"/><text x="154" y="128" font-size="7" text-anchor="end" fill="#667085">volume</text><text x="21" y="12" font-size="7" fill="#667085">LV pressure</text><polyline points="${d}" fill="rgba(201,162,39,.12)" stroke="#c9a227" stroke-width="1.6"/><circle id="pvd" r="4" fill="#13284b"/></svg>`,X,Y}}
+ return{svg:`<svg viewBox="0 0 160 130" data-ex="pvm"><line x1="18" y1="120" x2="156" y2="120" stroke="#9aa3b5"/><line x1="18" y1="120" x2="18" y2="6" stroke="#9aa3b5"/><text x="154" y="128" font-size="7" text-anchor="end" fill="#667085">volume</text><text x="21" y="12" font-size="7" fill="#667085">LV pressure</text><polyline points="${d}" fill="rgba(201,162,39,.12)" stroke="#c9a227" stroke-width="1.6"/><circle id="pvd" r="4" fill="#13284b"/></svg>`,X,Y}}
 
 R.valves=(box,st,api)=>{
  const W=wiggersBase(),P=pvMini();
@@ -617,10 +617,10 @@ function heart(p){p=Object.assign({},BASE,p);
  return{HR,EDV,ESV,SV,CO,EF,Pp,Po,Pes,EDP}}
 function loopPath(h){const X=v=>34+v*1.25,Y=p=>162-p*0.92;
  return `M${X(h.ESV)} ${Y(3)} C ${X(h.ESV+(h.EDV-h.ESV)*0.45)} ${Y(2)}, ${X(h.EDV-6)} ${Y(h.EDP*0.6)}, ${X(h.EDV)} ${Y(h.EDP)} L ${X(h.EDV)} ${Y(h.Po)} C ${X(h.EDV-(h.EDV-h.ESV)*0.15)} ${Y(h.Pp+12)}, ${X(h.ESV+(h.EDV-h.ESV)*0.3)} ${Y(h.Pp+8)}, ${X(h.ESV)} ${Y(h.Pes)} Z`}
-function loopSVG(h,base){return `<svg viewBox="0 0 300 180"><line x1="34" y1="162" x2="296" y2="162" stroke="#9aa3b5"/><line x1="34" y1="162" x2="34" y2="8" stroke="#9aa3b5"/>
+function loopSVG(h,base){const J=o=>esc(JSON.stringify(o&&{EDV:o.EDV,ESV:o.ESV,EDP:o.EDP,Po:o.Po,Pp:o.Pp,Pes:o.Pes,SV:o.SV,EF:o.EF,HR:o.HR,CO:o.CO}));return `<svg viewBox="0 0 300 180" data-ex="loop" data-h="${J(h)}" data-b="${J(base)}"><line x1="34" y1="162" x2="296" y2="162" stroke="#9aa3b5"/><line x1="34" y1="162" x2="34" y2="8" stroke="#9aa3b5"/>
  ${[50,100,150,200].map(v=>`<text x="${34+v*1.25}" y="174" font-size="8" text-anchor="middle" fill="#667085">${v}</text>`).join("")}${[50,100,150].map(p=>`<text x="30" y="${162-p*0.92+3}" font-size="8" text-anchor="end" fill="#667085">${p}</text>`).join("")}
  <text x="292" y="156" font-size="8" text-anchor="end" fill="#667085">volume mL</text><text x="38" y="14" font-size="8" fill="#667085">mmHg</text>
- ${base?`<path d="${loopPath(base)}" fill="none" stroke="#b7bfcd" stroke-width="2" stroke-dasharray="4 3"/>`:""}<path d="${loopPath(h)}" fill="rgba(201,162,39,.15)" stroke="#c9a227" stroke-width="2.6"/></svg>`}
+ ${base?`<path d="${loopPath(base)}" fill="none" stroke="#b7bfcd" stroke-width="2" stroke-dasharray="4 3"/>`:""}<path data-seg="loop" d="${loopPath(h)}" fill="rgba(201,162,39,.15)" stroke="#c9a227" stroke-width="2.6"/></svg>`}
 function statRow(h,b){const f=(v,d)=>v.toFixed(d);const cell=(lab,v,bv,d,u)=>`<div class="gauge"><b>${f(v,d)}</b><span>${lab}${u?" "+u:""}${b?`<br>${bv>v+1e-6?"▼":bv<v-1e-6?"▲":"="} was ${f(bv,d)}`:""}</span></div>`;
  return `<div class="gauges">${cell("HR",h.HR,b&&b.HR,0,"/min")}${cell("SV",h.SV,b&&b.SV,0,"mL")}${cell("CO",h.CO,b&&b.CO,1,"L/min")}${cell("EF",h.EF*100,b&&b.EF*100,0,"%")}</div><div class="gauges">${cell("EDV",h.EDV,b&&b.EDV,0,"mL")}${cell("ESV",h.ESV,b&&b.ESV,0,"mL")}${cell("LV peak",h.Pp,b&&b.Pp,0,"mmHg")}${cell("Filling",Math.min(100,h.EDV/120*100),b&&Math.min(100,b.EDV/120*100),0,"%")}</div>`}
 
@@ -658,7 +658,7 @@ R.cosim=(box,st,api)=>{
   const MIS=[["Exercise like an athlete: reach CO ≥ 18 L/min",h=>h.CO>=18],["Make the heart efficient: EF ≥ 70 %",h=>h.EF>=0.7],["Show the danger of tachycardia: pace ≥ 190/min AND CO below 5 L/min",(h,q)=>q.pace>=190&&h.CO<5],["Simulate shock after bleeding: CO < 3 L/min with only blood volume moved",(h,q)=>h.CO<3&&q.vol<0&&q.symp===0&&q.vagus===0&&q.after===0&&q.ino===0&&!q.pace],["Pure Frank–Starling: raise SV ≥ 90 mL with ONLY blood volume",(h,q)=>h.SV>=90&&q.vol>0&&q.symp===0&&q.ino===0&&q.after<=0&&!q.pace&&q.vagus===0]];
   const done=new Set();
   box.innerHTML=`<p class="intro">${esc(st.intro)}</p><div id="ms"></div><div class="fig" id="lp"></div><div id="sr"></div>${SL.map(([k,lab,mn,mx,stp])=>`<div class="slider"><label><span>${lab}</span><span id="v_${k}">0</span></label><input type="range" min="${mn}" max="${mx}" step="${stp}" value="0" data-k="${k}"></div>`).join("")}<button class="btn ghost" id="rs">Reset to normal</button><button class="btn gold" id="fn">Finish</button>`;
-  const draw=()=>{const h=heart(p);$("#lp").innerHTML=loopSVG(h,B);$("#sr").innerHTML=statRow(h,B);
+  const draw=()=>{const h=heart(p);$("#lp").innerHTML=loopSVG(h,B);const ox=$("#lp").nextElementSibling;if(ox&&ox.classList.contains("exbox"))ox.remove();$("#sr").innerHTML=statRow(h,B);
    MIS.forEach((m,i)=>{if(!done.has(i)&&m[1](h,p)){done.add(i);toast("ok","Mission complete: "+m[0])}});
    $("#ms").innerHTML=MIS.map((m,i)=>`<div class="mission ${done.has(i)?"done":""}">${done.has(i)?"✓":"○"} ${esc(m[0])}</div>`).join("")};
   box.querySelectorAll("input[type=range]").forEach(r=>r.oninput=()=>{p[r.dataset.k]=+r.value;$("#v_"+r.dataset.k).textContent=r.dataset.k==="pace"?(+r.value?r.value+"/min":"off"):(+r.value>0?"+":"")+(+r.value).toFixed(1);draw()});
@@ -667,6 +667,151 @@ R.cosim=(box,st,api)=>{
   draw();box.querySelector('[data-k="pace"]').nextElementSibling;$("#v_pace").textContent="off";
  }
 };
+
+/* =====================================================================
+   TAP-TO-EXPLAIN – every curve tells what happens at the point you tap
+   ===================================================================== */
+const NS="http://www.w3.org/2000/svg";
+function svgEl(tag,at){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);return e}
+function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function nearOn(els,x,y,n=90){let best=null;for(const el of els){let L=0;try{L=el.getTotalLength()}catch(e){continue}
+ for(let i=0;i<=n;i++){const q=el.getPointAtLength(L*i/n),d=Math.hypot(q.x-x,q.y-y);if(!best||d<best.d)best={el,x:q.x,y:q.y,d}}}return best}
+const r0=v=>Math.round(v);
+const vals=rows=>`<div class="exv">${rows.map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join("")}</div>`;
+const LOCK={t:"Not drawn yet 🙂",b:"Answer the question first – then tap this part again and it explains itself.",c:"#9aa3b5",lock:1};
+
+/* ---- action potentials ---- */
+const APX={
+ ventricular:{
+  rest:{t:"Phase 4 – resting potential (≈ −90 mV)",c:"#c9a227",b:"The cell is at rest. Inward-rectifier K⁺ channels (I<sub>K1</sub>) stay open, so the membrane sits close to the K⁺ equilibrium potential. The Na⁺/K⁺-ATPase keeps the gradients. Nothing happens until the neighbouring cell depolarises it through gap junctions.<br><b>ECG:</b> TP segment (electrical diastole).<br><b>Clinic:</b> hyperkalaemia makes this potential less negative → fast Na⁺ channels inactivate → slower conduction, arrhythmias."},
+  0:{t:"Phase 0 – rapid upstroke",c:"#d6303f",b:"Threshold (≈ −70 mV) is reached → fast voltage-gated Na⁺ channels open. The huge Na⁺ influx drives the membrane to about +25 mV in 1–2 ms. This fast upstroke is why the impulse spreads so quickly through the ventricle.<br><b>ECG:</b> the QRS complex.<br><b>Clinic:</b> class I antiarrhythmics (lidocaine, flecainide) block these Na⁺ channels → flatter upstroke, wider QRS."},
+  1:{t:"Phase 1 – early repolarisation (notch)",c:"#7a5af8",b:"The Na⁺ channels inactivate (h-gate closes) and a <b>transient outward K⁺ current</b> (I<sub>to</sub>) opens for a moment → the small notch from +25 to ≈ +5 mV."},
+  2:{t:"Phase 2 – plateau",c:"#2c6fd1",b:"<b>L-type Ca²⁺ channels</b> (DHP receptors) let Ca²⁺ in, and this inflow is balanced by K⁺ outflow (delayed rectifier) → the voltage stays near 0 mV for ≈ 200 ms.<br>The incoming Ca²⁺ triggers <b>Ca²⁺-induced Ca²⁺ release</b> from the SR (ryanodine receptors) → the cell contracts now.<br><b>Why it matters:</b> the long plateau = long absolute refractory period → the heart cannot be tetanised and has time to refill.<br><b>ECG:</b> ST segment (isoelectric because all cells are at the same voltage).<br><b>Clinic:</b> Ca²⁺-channel blockers (verapamil) shorten the plateau and reduce force."},
+  3:{t:"Phase 3 – repolarisation",c:"#2a9d6f",b:"The L-type Ca²⁺ channels close, delayed-rectifier K⁺ channels (I<sub>Kr</sub>, I<sub>Ks</sub>) and then I<sub>K1</sub> carry K⁺ out → back to −90 mV. In the second half the cell is <b>relatively refractory</b>: a strong stimulus can already fire a new AP (vulnerable period).<br><b>ECG:</b> the T wave.<br><b>Clinic:</b> drugs that block I<sub>Kr</sub> (hERG) prolong phase 3 → long QT → torsades de pointes."}},
+ pacemaker:{
+  0:{t:"Early prepotential – funny current I<sub>f</sub>",c:"#d6303f",b:"After repolarisation the cell reaches its most negative value (≈ −60 mV). This <b>hyperpolarisation opens HCN channels</b> → I<sub>f</sub>, a slow Na⁺ inflow ('funny' because it opens on hyperpolarisation). The membrane drifts slowly upward – there is no stable rest.<br><b>Rate control:</b> sympathetic β1 → cAMP ↑ → more I<sub>f</sub> → steeper slope → faster HR. Vagus (M2, ACh) → less cAMP + more K⁺ out → flatter slope and more negative start → slower HR.<br><b>Clinic:</b> ivabradine blocks I<sub>f</sub> → lowers HR."},
+  1:{t:"Late prepotential – T-type Ca²⁺",c:"#7a5af8",b:"From about −50 mV the <b>transient (T-type) Ca²⁺ channels</b> open and give the last push up to threshold (≈ −40 mV, dashed line). The steepness of the whole prepotential decides how often the SA node fires (≈ 70/min)."},
+  2:{t:"Upstroke – L-type Ca²⁺ (phase 0)",c:"#2c6fd1",b:"At threshold the <b>L-type Ca²⁺ channels</b> open. The fast Na⁺ channels are inactivated at these voltages, so the upstroke is carried by Ca²⁺ and is <b>slow</b> (peak ≈ +10 mV).<br>That slowness is useful in the AV node: it causes the AV delay.<br><b>Clinic:</b> Ca²⁺-channel blockers and β-blockers slow the SA and AV node."},
+  3:{t:"Repolarisation – K⁺ out (phase 3)",c:"#2a9d6f",b:"L-type Ca²⁺ channels inactivate and delayed-rectifier K⁺ channels carry K⁺ out → back to the maximum diastolic potential (≈ −60 mV). There is <b>no phase 1 and no plateau</b> in a pacemaker cell."}}};
+APX.pacemaker.tail=Object.assign({},APX.pacemaker[0],{t:"Next prepotential starts (I<sub>f</sub>)"});
+function exAP(svg,x,y){const kind=svg.dataset.kind,done=+svg.dataset.done,a=AP[kind];
+ const n=nearOn([...svg.querySelectorAll("[data-seg]")],x,y);if(!n||n.d>30)return null;
+ let key=n.el.dataset.seg;const idx=key==="rest"?4:key==="tail"?0:+key;if(idx>=done)return Object.assign({hl:n.el},LOCK);
+ const info=(key==="rest"||(kind==="ventricular"&&key==="4"))?APX.ventricular.rest:APX[kind][key];
+ const ms=(n.x-24)/a.xs,mv=40-(n.y-14)/1.08;
+ return{t:info.t,c:info.c,b:vals([["ms",r0(ms)],["mV",r0(mv)]])+info.b,hl:n.el,pt:[n.x,n.y]}}
+
+/* ---- ECG ---- */
+const RNOTE={nsr:"Sinus rhythm: every P is followed by a QRS, regular RR.",mob1:"Mobitz I (Wenckebach): PR gets longer beat by beat until one P is blocked.",mob2:"Mobitz II: PR constant, then suddenly a P without QRS – His–Purkinje block, risk of complete block.",chb:"3rd-degree block: P waves and QRS complexes beat independently (AV dissociation); slow wide escape rhythm.",af:"Atrial fibrillation: no P waves, fibrillatory baseline, irregularly irregular RR.",flutter:"Atrial flutter: sawtooth F waves ≈ 300/min, regular conduction to the ventricles.",pvc:"Sinus rhythm with one premature ventricular complex (PVC)."};
+function ecgExplain(m,spec,t){const ev=m.ev.filter(e=>e.k!=="ST").sort((a,b)=>a.t-b.t),Q=ev.filter(e=>e.k==="QRS"),r=spec.r;
+ const hw=e=>e.k==="P"?0.06:e.k==="QRS"?(e.wide?0.1:0.055):(e.w||0.05)*2+0.02;
+ let hit=null;for(const e of ev)if(Math.abs(t-e.t)<=hw(e)&&(!hit||Math.abs(t-e.t)<Math.abs(t-hit.t)))hit=e;
+ const note=RNOTE[r]?`<div class="exn">This strip: ${RNOTE[r]}</div>`:"";
+ if(r==="vf")return{t:"Ventricular fibrillation",c:"#d6303f",band:[0,m.L],b:"No P, no QRS, no T – only chaotic waves. Countless re-entry wavelets make the ventricle quiver instead of contracting → no cardiac output = cardiac arrest. <b>Defibrillate immediately.</b>"};
+ if(hit){const e=hit,band=[e.t-hw(e),e.t+hw(e)];
+  if(e.k==="P"){const q=Q.find(q=>q.t>e.t&&q.t-e.t<0.45&&!ev.some(p=>p.k==="P"&&p.t>e.t&&p.t<q.t));let b="<b>Atrial depolarisation.</b> The impulse leaves the SA node and spreads over both atria (right first, then left). Normal: < 0.12 s and < 2.5 mm high. The atria contract just after it (atrial kick).";
+   if(r==="chb")b+="<br><b>Here:</b> this P has no fixed link to any QRS – the atria and ventricles beat independently.";
+   else if(q){const pr=r0((q.t-e.t)*1000);b=vals([["ms PR interval",pr]])+b+`<br><b>Here:</b> PR ≈ ${pr} ms (normal 120–200) → ${pr>200?"<b>prolonged</b>: the AV node conducts too slowly.":"normal AV conduction."}`}
+   else b+="<br><b>Here:</b> this P is <b>not followed by a QRS</b> → the impulse was blocked in the AV node / His bundle (dropped beat).";
+   return{t:"P wave",c:"#2c6fd1",band,b:b+note}}
+  if(e.k==="QRS"){const i=Q.indexOf(e),pv=Q[i-1],nx=Q[i+1],rr=pv?e.t-pv.t:nx?nx.t-e.t:null;
+   let b=(rr?vals([["s RR",rr.toFixed(2)],["/min",r0(60/rr)]]):"")+"<b>Ventricular depolarisation</b> (phase 0 of the ventricular AP): His bundle → bundle branches → Purkinje fibres → septum, apex, free walls. Atrial repolarisation is hidden inside it. Normal < 0.10 s.";
+   if(e.big)b+="<br><b>Here:</b> premature, wide and bizarre, no P before it, T in the opposite direction, then a compensatory pause → <b>PVC</b> from an ectopic focus in the ventricle.";
+   else if(e.wide)b+="<br><b>Here:</b> wide QRS (≥ 0.12 s) → the impulse spreads slowly muscle-to-muscle, not through Purkinje fibres → ventricular (escape) origin or bundle-branch block.";
+   else b+=`<br><b>Here:</b> narrow → it came down the normal His–Purkinje path.${ev.some(p=>p.k==="P"&&e.t-p.t>0&&e.t-p.t<0.4)?"":" No P wave before it → the atria are not driving the ventricle."}`;
+   if(rr)b+=` Rate from this RR: 60 / ${rr.toFixed(2)} s ≈ ${r0(60/rr)}/min.`;
+   return{t:"QRS complex",c:"#d6303f",band,b:b+note}}
+  const q=Q.filter(q=>q.t<e.t).pop(),qt=q?(e.t-q.t)+0.1:null;
+  let b=(qt?vals([["s QT",qt.toFixed(2)]]):"")+"<b>Ventricular repolarisation</b> (phase 3 of the ventricular AP). Repolarisation runs from epicardium to endocardium, opposite to depolarisation – so the T wave points the same way as the QRS. QT (start QRS → end T) is the whole ventricular AP, QTc < 0.42 s.";
+  if((e.a||0.3)<0)b+="<br><b>Here:</b> the T is <b>inverted</b> → secondary to the abnormal depolarisation (after a PVC or wide QRS), or a sign of ischaemia.";
+  if(m.ev.some(s=>s.k==="ST"&&q&&s.t===q.t))b+="<br><b>Here:</b> the T merges into an elevated ST segment.";
+  return{t:"T wave",c:"#c9a227",band,b:b+note}}
+ const prev=ev.filter(e=>e.t+hw(e)<t).pop(),next=ev.find(e=>e.t-hw(e)>t);
+ const band=[prev?prev.t+hw(prev):0,next?next.t-hw(next):m.L];
+ if(prev&&prev.k==="P"&&next&&next.k==="QRS")return{t:"PR segment",c:"#7a5af8",band,b:"Flat, because the impulse is being <b>held in the AV node</b> (AV delay ≈ 0.1 s) and runs through His bundle – too few cells to show on the surface. The delay lets the atria empty into the ventricles before they contract. Atrial repolarisation also happens now (hidden later in the QRS)."+note};
+ if(prev&&prev.k==="QRS"&&next&&next.k==="T"){const st=m.ev.some(s=>s.k==="ST"&&s.t===prev.t);
+  return{t:st?"ST segment – ELEVATED":"ST segment",c:st?"#d6303f":"#2a9d6f",band,b:"All ventricular cells are in the <b>plateau (phase 2)</b> at the same voltage → no current flows between them → the line is flat (isoelectric, within 0.5 mm). Mechanically: ejection."+(st?"<br><b>Here:</b> the segment is lifted above baseline → injury current from damaged, partly depolarised myocardium = <b>STEMI</b> (transmural infarction). Read which leads show it to localise the wall.":"")+note}}
+ if(m.base&&r==="af")return{t:"Fibrillating baseline",c:"#d6303f",band,b:"Where a flat TP line and a P wave should be, there are only small irregular <b>f waves</b>: the atria fire chaotically at 350–600/min, nobody leads. The AV node lets through only some impulses at random → irregularly irregular RR. No atrial kick, risk of atrial thrombus → stroke."+note};
+ if(m.base&&r==="flutter")return{t:"Flutter waves (sawtooth)",c:"#d6303f",band,b:"A <b>macro re-entry circuit</b> around the tricuspid annulus drives the atria at ≈ 300/min → regular sawtooth F waves instead of a flat baseline. The AV node blocks most of them (here every 2nd), so the ventricles beat regularly at a fraction of the rate."+note};
+ return{t:"TP segment – electrical diastole",c:"#667085",band,b:"Ventricles fully repolarised and relaxed, the heart is filling. This flat line is the <b>true baseline</b> you compare ST elevation or depression with. It is the part that gets shorter when the heart rate rises."+note}}
+function exEcg(svg,x){const spec=JSON.parse(svg.dataset.spec),m=ecgEvents(spec),t=x/25;if(t<0||t>m.L)return null;
+ const q=svg.closest("#qb");if(q&&q.querySelector(".opt:not(:disabled),#ni:not(:disabled)"))return{t:"Answer first 🙂",c:"#9aa3b5",lock:1,b:"Read the strip yourself and answer the question. Afterwards tap any wave or line and the strip explains itself."};
+ const r=ecgExplain(m,spec,t);if(r.band)r.band=r.band.map(v=>clamp(v,0,m.L)*25);return r}
+const EBX=[["P wave",0.04,0.2,"#2c6fd1","<b>Atrial depolarisation</b> – the SA node fires and the wave spreads over both atria. < 0.12 s. The atria contract right after it."],["PR segment",0.2,0.29,"#7a5af8","<b>AV-node delay</b> (≈ 0.1 s): the impulse is held so the atria can empty into the ventricles. PR interval = start P → start QRS = 0.12–0.20 s."],["QRS complex",0.29,0.36,"#d6303f","<b>Ventricular depolarisation</b> via His bundle, bundle branches and Purkinje fibres. < 0.10 s. Atrial repolarisation hides inside it."],["ST segment",0.36,0.53,"#2a9d6f","<b>Plateau (phase 2)</b>: all ventricular cells are depolarised to the same voltage → flat. Mechanically the blood is being ejected."],["T wave",0.53,0.74,"#c9a227","<b>Ventricular repolarisation</b> (phase 3). Same direction as the QRS because repolarisation runs epicardium → endocardium. End of T ≈ S2."]];
+function exEcgB(svg,x){const t=x/25,done=+svg.dataset.done;const k=EBX.findIndex(s=>t>=s[1]&&t<s[2]);
+ if(k<0)return{t:"Baseline (TP)",c:"#667085",band:[t<0.04?0:0.74*25,t<0.04?1:20],b:"Electrical diastole: nothing is depolarising → flat line. The heart is relaxed and filling."};
+ const s=EBX[k];if(k>=done)return Object.assign({band:[s[1]*25,s[2]*25]},LOCK);return{t:s[0],c:s[3],band:[s[1]*25,s[2]*25],b:s[4]}}
+
+/* ---- cardiac cycle (Wiggers + PV loops) ---- */
+const PHX=[
+ {a:0,b:0.05,t:"Isovolumetric contraction",c:"#d6303f",x:"The QRS has just fired → the ventricle contracts. LV pressure rises above LA → <b>mitral valve closes = S1</b>. LV pressure is still below the aorta → aortic valve stays closed. <b>All valves closed</b>: pressure shoots up 10 → 80 mmHg while volume stays at EDV ≈ 120 mL. LA curve: small c wave (mitral leaflets bulge back)."},
+ {a:0.05,b:0.15,t:"Rapid ejection",c:"#d6303f",x:"LV pressure passes aortic pressure (≈ 80 mmHg) → <b>aortic valve opens</b>. About 70 % of the stroke volume leaves in this first third of systole; LV and aortic pressure climb together to ≈ 120 mmHg and the volume curve drops steeply."},
+ {a:0.15,b:0.30,t:"Reduced ejection",c:"#b9770e",x:"The ventricle starts to repolarise (T wave). Outflow slows, pressures fall; aortic pressure is now slightly above LV pressure but blood still moves forward by momentum. Volume reaches ESV ≈ 50 mL. Stroke volume = 120 − 50 ≈ 70 mL."},
+ {a:0.30,b:0.38,t:"Isovolumetric relaxation",c:"#2a9d6f",x:"LV pressure drops below the aorta → blood swings back and snaps the <b>aortic valve shut = S2</b>, seen as the dicrotic notch (incisura) on the aortic curve. LV pressure is still above LA → mitral stays closed. <b>All valves closed</b>: pressure falls 100 → ~10 mmHg at constant volume (ESV 50 mL). Meanwhile the LA fills from the pulmonary veins (rising v wave)."},
+ {a:0.38,b:0.55,t:"Rapid filling",c:"#2c6fd1",x:"LV pressure falls below LA → <b>mitral valve opens</b>. Blood stored in the atrium rushes in – about 70 % of ventricular filling happens now. LA pressure falls (y descent). A loud S3 here means a volume-overloaded ventricle (normal only in the young)."},
+ {a:0.55,b:0.68,t:"Diastasis (slow filling)",c:"#2c6fd1",x:"Pressures in LA and LV are almost equal, the volume rises only slightly as blood flows straight through from the pulmonary veins. The <b>longest phase at rest – and the first to disappear</b> when the heart rate rises."},
+ {a:0.68,b:0.80,t:"Atrial contraction (atrial kick)",c:"#7a5af8",x:"The P wave fired → the atria contract: <b>a wave</b> in the LA curve and the last 10–15 % of filling, topping the ventricle up to EDV ≈ 120 mL. Important at high heart rates and in stiff ventricles (S4 heard here). Lost in atrial fibrillation."}];
+const phOf=t=>{const c=cyc(t);return PHX.find(p=>c>=p.a&&c<p.b)||PHX[6]};
+function ecgAt(c){if(Math.abs(c-0.64)<0.05)return"P wave (atrial depolarisation)";if(c>0.735&&c<0.815||c<0.015)return"QRS (ventricular depolarisation)";if(Math.abs(c-0.25)<0.08)return"T wave (ventricular repolarisation)";if(c>0.69&&c<0.735)return"PR segment (AV delay)";if(c>=0.015&&c<0.17)return"ST segment (plateau)";return"TP segment (electrical diastole)"}
+function cycleText(t){const c=cyc(t),ph=phOf(t),mit=c>=0.38,ao=c>=0.05&&c<0.30;
+ const snd=c<0.03||c>0.77?"S1 (mitral + tricuspid close)":Math.abs(c-0.30)<0.03?"S2 (aortic + pulmonary close)":"";
+ return{ph,head:vals([["LV mmHg",r0(pLV(t))],["Aorta mmHg",r0(pAo(t))],["LA mmHg",r0(pLA(t))],["LV mL",r0(vLV(t))]])+`<div class="exn">Mitral <b>${mit?"open":"closed"}</b> · Aortic <b>${ao?"open":"closed"}</b> · ECG: ${ecgAt(c)}${snd?" · 🔊 "+snd:""}</div>`}}
+function curveNote(which,t){const c=cyc(t);
+ if(which==="Ao")return c>=0.30&&c<0.34?"<b>Aorta – dicrotic notch:</b> the short back-flow that closes the aortic valve.":ao(c)?"<b>Aorta:</b> receives the stroke volume → systolic pressure ≈ 120 mmHg.":"<b>Aorta:</b> valve closed, pressure falls slowly to ≈ 80 mmHg diastolic – the elastic wall recoils and keeps blood flowing (Windkessel).";
+ if(which==="LA")return Math.abs(c-0.72)<0.05?"<b>LA – a wave:</b> atrial contraction.":c<0.06?"<b>LA – c wave:</b> the closed mitral valve bulges back into the atrium.":c<0.38?"<b>LA – v wave rising:</b> the atrium fills from the pulmonary veins while the mitral valve is closed.":c<0.48?"<b>LA – y descent:</b> mitral opened, the atrium empties into the ventricle.":"<b>LA:</b> blood flows through it from the lungs into the ventricle.";
+ if(which==="V")return c>=0.05&&c<0.30?"<b>LV volume falling</b> – ejection.":c>=0.38?"<b>LV volume rising</b> – filling (EDV ≈ 120 mL at the end).":"<b>LV volume flat</b> – all valves closed (isovolumetric).";
+ if(which==="ECG")return"<b>ECG:</b> "+ecgAt(c)+". Electrical events always come just <i>before</i> the mechanical ones.";
+ return"<b>LV pressure</b> – the curve that decides every valve: LV > LA closes the mitral, LV > aorta opens the aortic, and the reverse."}
+const ao=c=>c>=0.05&&c<0.30;
+function exWig(svg,x,y){if(x<22||x>318)return null;const t=T0+(x-22)/296*CY,ph=phOf(t);const X=u=>22+(u-T0)/CY*296;
+ let a=ph.a<T0-1e-9?ph.a+CY:ph.a,b=ph.b<=T0+1e-9?ph.b+CY:ph.b;
+ let which="LV";if(y>188)which="ECG";else if(y>116)which="V";else{const YP=p=>112-p*0.78;const d=[["LV",pLV(t)],["Ao",pAo(t)],["LA",pLA(t)]].map(([k,v])=>[k,Math.abs(YP(v)-y)]).sort((p,q)=>p[1]-q[1]);which=d[0][1]<12?d[0][0]:""}
+ const T=cycleText(t);return{t:ph.t,c:ph.c,band:[X(a),X(b)],b:T.head+(which?`<div class="exn">${curveNote(which,t)}</div>`:"")+ph.x}}
+function exPvm(svg,x,y){const Xv=v=>18+(v-30)*1.35,Yp=p=>120-p*0.85;let best=null;for(let t=0;t<CY;t+=0.002){const d=Math.hypot(Xv(vLV(t))-x,Yp(pLV(t))-y);if(!best||d<best.d)best={t,d}}
+ if(best.d>18){const pl=svg.querySelector("polyline"),ip=svg.createSVGPoint();ip.x=x;ip.y=y;if(!(pl&&pl.isPointInFill&&pl.isPointInFill(ip)))return null;return{t:"Inside the loop = stroke work",c:"#b9770e",b:"The area enclosed by the loop is the external work of one beat (pressure × volume, ≈ 1 J). Width = stroke volume (120 − 50 = 70 mL)."}}
+ const ph=phOf(best.t);let pts="";for(let t=ph.a;t<=ph.b+1e-9;t+=0.004)pts+=Xv(vLV(t)).toFixed(1)+","+Yp(pLV(t)).toFixed(1)+" ";
+ return{t:ph.t,c:ph.c,poly:pts,pt:[Xv(vLV(best.t)),Yp(pLV(best.t))],b:cycleText(best.t).head+ph.x}}
+const PV4=[{t:"Filling (A → B)",c:"#2c6fd1",b:"Mitral valve open, aortic closed. The ventricle fills from 50 to 120 mL while the pressure hardly rises (relaxed, compliant wall). The shape of this bottom line is the <b>EDPVR</b> – a stiff ventricle makes it steeper."},{t:"Isovolumetric contraction (B → C)",c:"#d6303f",b:"Both valves closed. The ventricle contracts: pressure 10 → 80 mmHg, volume fixed at EDV 120 mL. Begins with S1. The <b>width of the loop</b> is set here by the EDV (preload)."},{t:"Ejection (C → D)",c:"#c9a227",b:"Aortic valve open. Volume 120 → 50 mL, pressure peaks ≈ 120 mmHg. Higher afterload pushes this top line up and ends ejection at a bigger ESV."},{t:"Isovolumetric relaxation (D → A)",c:"#2a9d6f",b:"Both valves closed (starts with S2). Pressure falls 100 → ~5 mmHg at ESV 50 mL. Point D lies on the <b>ESPVR</b> – its slope is the contractility."}];
+const PVC={A:"<b>A – mitral valve opens</b> (LV pressure < LA). End of isovolumetric relaxation, start of filling. Volume = ESV ≈ 50 mL.",B:"<b>B – mitral valve closes</b> (S1). End-diastolic point: EDV ≈ 120 mL, EDP ≈ 10 mmHg = preload.",C:"<b>C – aortic valve opens</b> when LV pressure reaches aortic diastolic pressure (≈ 80 mmHg) = afterload the ventricle must overcome.",D:"<b>D – aortic valve closes</b> (S2). End-systolic point: ESV ≈ 50 mL. It lies on the ESPVR line (contractility)."};
+function exPv4(svg,x,y){const X=v=>30+v*1.55,Y=p=>150-p*1.05,done=+svg.dataset.done;
+ const C=[["A",50,5,3,0],["B",120,10,0,1],["C",120,80,1,2],["D",50,100,2,3]];for(const[n,v,p,s1,s2]of C)if(Math.hypot(X(v)-x,Y(p)-y)<9){if(Math.min(s1,s2)>=done&&n!=="A")return Object.assign({pt:[X(v),Y(p)]},LOCK);return{t:"Point "+n,c:"#13284b",pt:[X(v),Y(p)],b:PVC[n]}}
+ const n=nearOn([...svg.querySelectorAll("[data-seg]")],x,y);if(!n)return null;
+ if(n.d>14){if(done>=4&&x>X(50)&&x<X(120)&&y<Y(5)&&y>Y(100))return{t:"Area = stroke work",c:"#b9770e",b:"Pressure × volume enclosed by the loop = the external work of one beat. Cardiac efficiency ≈ 20–25 %. Pressure work (high afterload) costs far more O₂ than volume work."};return null}
+ const k=+n.el.dataset.seg;if(k>=done)return Object.assign({hl:n.el},LOCK);return Object.assign({hl:n.el,pt:[n.x,n.y]},PV4[k])}
+function exLoop(svg,x,y){const h=JSON.parse(svg.dataset.h),B=svg.dataset.b&&svg.dataset.b!=="null"?JSON.parse(svg.dataset.b):null;const X=v=>34+v*1.25,Y=p=>162-p*0.92;
+ const path=svg.querySelector('[data-seg="loop"]'),cmp=(k,u,d=0)=>B&&Math.abs(h[k]-B[k])>0.5?` (normal ${B[k].toFixed(d)}${u})`:"";
+ const C=[[h.EDV,h.EDP,"End-diastole – mitral closes (S1)",`EDV = <b>${r0(h.EDV)} mL</b>${cmp("EDV"," mL")}, EDP ≈ ${r0(h.EDP)} mmHg. This is the <b>preload</b>: more venous return moves this corner to the right → Frank–Starling → bigger stroke volume.`],
+  [h.EDV,h.Po,"Aortic valve opens",`The ventricle has reached aortic diastolic pressure ≈ <b>${r0(h.Po)} mmHg</b>${cmp("Po"," mmHg")} = the <b>afterload</b> it must overcome before any blood leaves.`],
+  [h.ESV,h.Pes,"End-systole – aortic closes (S2)",`ESV = <b>${r0(h.ESV)} mL</b>${cmp("ESV"," mL")}. This corner sits on the ESPVR line: stronger contractility (β1, digoxin) moves it left → smaller ESV; higher afterload moves it right/up.`],
+  [h.ESV,3,"Mitral valve opens",`Filling starts from ESV = ${r0(h.ESV)} mL.`]];
+ for(const[v,p,t,b]of C)if(Math.hypot(X(v)-x,Y(p)-y)<10)return{t,c:"#13284b",pt:[X(v),Y(p)],b};
+ const sv=vals([["mL SV",r0(h.SV)],["% EF",r0(h.EF*100)],["/min HR",r0(h.HR)],["L/min CO",h.CO.toFixed(1)]]);
+ const n=nearOn([path],x,y,160);if(!n)return null;
+ if(n.d>12){const ip=svg.createSVGPoint();ip.x=x;ip.y=y;if(path.isPointInFill&&path.isPointInFill(ip))return{t:"Inside the loop = stroke work",c:"#b9770e",b:sv+`Width of the loop = stroke volume = ${r0(h.EDV)} − ${r0(h.ESV)} = <b>${r0(h.SV)} mL</b>${cmp("SV"," mL")}. Area = pressure × volume = the work of one beat. Compare with the dashed normal loop.`};return null}
+ const v=(n.x-34)/1.25,side=Math.abs(v-h.EDV)<3?"ivc":Math.abs(v-h.ESV)<3?"ivr":(162-n.y)/0.92<(h.EDP+h.Po)/2?"fill":"ej";
+ const S={fill:["Filling (diastole)","#2c6fd1",`Mitral open: volume ${r0(h.ESV)} → ${r0(h.EDV)} mL at low pressure. This bottom line follows the EDPVR (compliance). ${h.HR>150?"<b>At this heart rate diastole is too short</b> → the ventricle cannot fill completely.":""}`],
+  ivc:["Isovolumetric contraction","#d6303f",`All valves closed, volume fixed at EDV ${r0(h.EDV)} mL, pressure rises from ${r0(h.EDP)} to ${r0(h.Po)} mmHg.`],
+  ej:["Ejection","#c9a227",`Aortic open: ${r0(h.SV)} mL leave the ventricle, peak pressure ≈ ${r0(h.Pp)} mmHg${cmp("Pp"," mmHg")}. A higher top line = more afterload or stronger contraction.`],
+  ivr:["Isovolumetric relaxation","#2a9d6f",`All valves closed, volume fixed at ESV ${r0(h.ESV)} mL, pressure falls to near zero.`]}[side];
+ const L=path.getTotalLength();let pts="";for(let i=0;i<=200;i++){const q=path.getPointAtLength(L*i/200),vv=(q.x-34)/1.25,sd=Math.abs(vv-h.EDV)<3?"ivc":Math.abs(vv-h.ESV)<3?"ivr":(162-q.y)/0.92<(h.EDP+h.Po)/2?"fill":"ej";if(sd===side)pts+=q.x.toFixed(1)+","+q.y.toFixed(1)+" "}
+ return{t:S[0],c:S[1],b:sv+S[2],poly:pts,pt:[n.x,n.y]}}
+
+const EXF={ap:exAP,ecg:exEcg,ecgb:exEcgB,wig:exWig,pvm:exPvm,pv4:exPv4,loop:exLoop};
+function exShow(svg,r){svg.querySelectorAll(".exl").forEach(e=>e.remove());const fig=svg.closest(".fig")||svg.parentNode;let box=fig.nextElementSibling;
+ if(!r){if(box&&box.classList.contains("exbox"))box.remove();return}
+ const g=svgEl("g",{class:"exl","pointer-events":"none"}),vb=svg.viewBox.baseVal,col=r.c||"#c9a227";
+ if(r.band)g.append(svgEl("rect",{x:r.band[0],y:vb.y,width:Math.max(0.5,r.band[1]-r.band[0]),height:vb.height,fill:col,opacity:0.14}));
+ if(r.hl){const c=r.hl.cloneNode();c.removeAttribute("data-seg");c.setAttribute("stroke",col);c.setAttribute("stroke-width",(+r.hl.getAttribute("stroke-width")||2)+6);c.setAttribute("opacity",0.3);c.setAttribute("fill","none");c.removeAttribute("stroke-dasharray");g.append(c)}
+ if(r.poly)g.append(svgEl("polyline",{points:r.poly,fill:"none",stroke:col,"stroke-width":Math.max(2,vb.width/45),opacity:0.35,"stroke-linecap":"round","stroke-linejoin":"round"}));
+ if(r.pt)g.append(svgEl("circle",{cx:r.pt[0],cy:r.pt[1],r:Math.max(1,vb.width/80),fill:"#fff",stroke:col,"stroke-width":Math.max(0.4,vb.width/220)}));
+ svg.insertBefore(g,svg.firstElementChild?svg.firstElementChild.nextSibling:null);
+ if(!box||!box.classList.contains("exbox")){box=document.createElement("div");box.className="exbox";fig.after(box)}
+ box.style.borderColor=col;box.innerHTML=`<button class="exx" aria-label="close">×</button><b class="ext" style="color:${col}">${r.t}</b><div>${r.b}</div>`;
+ box.querySelector(".exx").onclick=()=>exShow(svg,null);
+ const bb=box.getBoundingClientRect();if(bb.bottom>innerHeight)box.scrollIntoView({block:"nearest",behavior:"smooth"})}
+ROOT.addEventListener("click",ev=>{const svg=ev.target.closest&&ev.target.closest("svg[data-ex]");if(!svg)return;const f=EXF[svg.dataset.ex];if(!f)return;
+ const p=svgPt(svg,ev);let r=null;try{r=f(svg,p.x,p.y)}catch(e){console.error(e)}if(r)exShow(svg,r)});
+
 
 route();
 })();
