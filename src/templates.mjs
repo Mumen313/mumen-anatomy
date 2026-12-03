@@ -250,7 +250,7 @@ function pdfBox(lec) {
   </section>`;
 }
 
-export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, feelKey }) {
+export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam = [], feelKey }) {
   const u = (p = '') => site.base + p;
   const topics = parts.filter((s) => s.kind === 'topic');
   const practice = parts.filter((s) => s.kind !== 'topic');
@@ -278,6 +278,7 @@ ${feelWidget(feelKey, lec.name, `physiology/${lec.slug}/`)}
   <article class="lecture-summary">
     ${pdfBox(lec)}
     ${heartGamePromo(lec.slug)}
+    ${cvExamBox(site, exam, lec)}
     <p class="sum-lede">This is the short version of the lecture. Each topic has the key points here; open <b>Read more</b> when you want the full explanation with figures, examples and exam questions.</p>
     ${own ? `<section class="sum-own">${own}</section>` : cards}
     ${wrap ? `<section class="sum-wrap"><h2>The whole story</h2>${wrap}</section>` : ''}
@@ -288,7 +289,7 @@ ${feelWidget(feelKey, lec.name, `physiology/${lec.slug}/`)}
 ${feelWidget(feelKey, lec.name, `physiology/${lec.slug}/`).replace('class="feel"', 'class="feel feel-end"')}`;
 }
 
-export function physSectionPage({ site, lec, crumbs, s, prev, next, base }) {
+export function physSectionPage({ site, lec, crumbs, s, prev, next, base, exam = [] }) {
   const u = (p = '') => site.base + p;
   const link = (x, dir) => (x ? `<a class="btn" href="${u(base + x.id + '/')}">${dir === 'prev' ? '← ' : ''}${esc(x.title)}${dir === 'next' ? ' →' : ''}</a>` : '');
   return `
@@ -296,6 +297,7 @@ export function physSectionPage({ site, lec, crumbs, s, prev, next, base }) {
 <div class="eyebrow">Read more · ${esc(lec.name)}</div>
 <h1>${esc(s.title)}</h1>
 <p><a href="${u(base)}">← Back to the summary</a></p>
+${cvExamBadge(site, exam)}
 <article class="deep-page"><section id="${s.id}">${s.html}</section></article>
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u(base)}">Summary</a> ${link(next, 'next')}</nav>`;
 }
@@ -318,6 +320,7 @@ export function physiologyIndexPage({ site, lectures }) {
 <div class="eyebrow">Physiology</div>
 <h1>Physiology, one mechanism at a time.</h1>
 <p class="lede">Every lecture starts with a short summary you can read in a few minutes. When you want more, each topic has its own page with the full cause-and-effect story, everyday comparisons, exam questions and flashcards.</p>
+${lectures.some((l) => /cardio/i.test(l.block || '')) ? cvCoachBanner(site) : ''}
 ${groups || '<p class="empty">The first lectures are being prepared.</p>'}`;
 }
 
@@ -385,6 +388,7 @@ const GAME_ICONS = {
   'clip-words': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="6" class="ln"/><path d="M16 28h20M16 36h14M40 36l4 4 8-10" class="ln"/><circle cx="48" cy="22" r="4" class="hl"/></svg>`,
   'nerve-master': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h10M10 26h10M10 38h10M20 14c8 0 8 12 16 12M20 38c8 0 8-12 16-12M20 26h16M36 26c8 0 8-10 18-10M36 26h18M36 26c8 0 8 12 18 12M36 26c6 0 6 22 18 22" class="ln"/><circle cx="36" cy="26" r="5" class="hl"/></svg>`,
   'arterial-tree': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32h12M20 32c8 0 8-16 16-16h6M20 32c8 0 8 16 16 16h6M42 16c6 0 6-8 12-8M42 16c6 0 6 6 12 6M42 48c6 0 6-6 12-6M42 48c6 0 6 8 12 8" class="ln"/><circle cx="12" cy="32" r="6" class="hl"/></svg>`,
+  'cv-midterm': `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" class="ln"/><circle cx="32" cy="32" r="13" class="ln"/><circle cx="32" cy="32" r="4" class="ln"/><path d="M32 32 52 12M46 12h6v6" class="ln"/></svg>`,
   'heart-games': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C14 40 8 31 8 22a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 9-6 18-24 32Z" class="ln"/><path d="M14 32h10l4-8 6 16 4-8h12" class="hl" fill="none"/></svg>`,
   'cranial-nerves': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16h48M8 32h48M8 48h48" class="ln"/><rect x="27" y="10" width="10" height="44" rx="5" class="hl"/><circle cx="14" cy="16" r="4"/><circle cx="14" cy="32" r="4"/><circle cx="14" cy="48" r="4"/></svg>`,
   'learn-the-plexus': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h14l10 10h12M6 26h14l10-2M6 38h14l10 6h12M6 50h14l10-6M42 24l14-8M42 24l14 6M42 44l14-4M42 44l14 10" class="ln"/><circle cx="30" cy="24" r="5" class="hl"/><circle cx="30" cy="44" r="4"/></svg>`,
@@ -415,6 +419,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
 <h1>Learn anatomy by playing.</h1>
 <p class="lede">Short rounds, instant feedback, best scores saved in your browser. Pick a game.</p>
 <div class="g-cards">
+  ${heart ? card('cv-midterm', 'Cardiovascular Midterm II – Exam Coach', 'All points of the official Midterm II syllabus: recall each one from memory, spaced reviews right before you forget, mixed exam questions with a “how sure are you?” check, a mock midterm with timer and a readiness meter. Every point links to its lecture section and heart game.', '72 syllabus points · 99 exam questions', 'New · for the midterm', ['cardiology']) : ''}
   ${heart ? card('heart-games', 'Heart Physiology Games', 'One game for every heart lecture (L8–L11): light up the conduction system, build the action potentials, read real-looking ECG strips, open and close the valves yourself on a live pressure curve, and run the pump in 10 patient cases. Every game ends with rebuilding the whole lecture from memory.', '4 lectures · 32 stages · spaced review', 'New · physiology', []) : ''}
   ${arteries ? card('arterial-tree', 'Arterial Tree', 'Draw the arteries of the whole body step by step – from the heart to the terminal branches, always in the same order. After every branch: what it supplies and why it matters. Watch, trace, recall, draw from memory – with spaced reviews.', `${arteries.chapters.length} trees · from the aorta to the toes`, 'New · draw from memory', ['arteries']) : ''}
   ${veins ? card('venous-tree', 'Venous Tree', 'Every vein of the body as a drainage tree that ends in the right atrium – heart, neck, brain sinuses, arm, azygos, IVC, portal system, pelvis and leg. Learn what each vein drains and why it matters, then draw it from memory.', `${veins.chapters.length} trees · back to the heart`, 'New · draw from memory', ['veins']) : ''}
@@ -908,4 +913,33 @@ export function explorePage({ site, stats }) {
   <p class="m3-credit">3D model: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a> by Lluís Vinent, based on BodyParts3D (© The Database Center for Life Science) – licensed CC BY-SA 4.0. Vessels, nerves, brain, organs and lymph nodes come from the same Z-Anatomy file (a male body – the female pelvic organs, rectum and caecum are not in it yet) (curves turned into 3D tubes by our own exporter). Latin names: Terminologia Anatomica (TA2) with corrections. Notes and clinical pearls: Mumen Uthman – for learning, always check with your textbook.</p>
 </div>
 <script type="module" src="__BASE__assets/explorer.js?v=${stats.ver || site.v || ''}"></script>`;
+}
+
+/* ---------- Cardiovascular Midterm II coach ---------- */
+const CVM = 'games/cv-midterm/';
+export function cvCoachBanner(site) {
+  return `<a class="hg-promo cvm-promo" href="${site.base}${CVM}"><span class="hg-pi" aria-hidden="true">🎯</span><span><b>Cardiovascular Midterm II – exam coach</b><span>Every point of the official syllabus: recall it, space it, drill it with exam questions – and see your readiness grow day by day.</span></span><span class="hg-pgo">Start ›</span></a>`;
+}
+export function cvExamBox(site, items, lec) {
+  if (!items || !items.length) return '';
+  const u = site.base + CVM;
+  return `<section class="cvm-lec" data-cvm-base="${site.base}"><div class="cvm-lec-h"><span aria-hidden="true">🎯</span><div><b>Midterm II – what the exam asks from this lecture</b><span>These are the official syllabus points this lecture answers. The dot shows how well you already know each one.</span></div><span class="cvm-lec-p"></span></div>
+<ul>${items.map((i) => `<li><span class="cvm-dot" data-id="${i.id}"></span><a href="${u}?item=${i.id}">${esc(i.t)}</a></li>`).join('')}</ul>
+<div class="cvm-lec-b"><a class="btn" href="${u}?lec=${lec.no}">🎯 Practise these ${items.length} points</a> <a class="btn ghost" href="${u}">Open the exam coach ›</a></div></section>
+<script src="${site.base}assets/cv-coach.js" defer></script>`;
+}
+export function cvExamBadge(site, items) {
+  if (!items || !items.length) return '';
+  const u = site.base + CVM;
+  return `<div class="cvm-badge" data-cvm-base="${site.base}"><span>📜 <b>Midterm II syllabus:</b></span>${items.map((i) => `<a href="${u}?item=${i.id}"><span class="cvm-dot" data-id="${i.id}"></span>${esc(i.t)}</a>`).join('')}</div>
+<script src="${site.base}assets/cv-coach.js" defer></script>`;
+}
+export function cvCoachPage({ site, data }) {
+  const n = data.chapters.reduce((a, c) => a + c.items.length, 0);
+  return `
+${gameShellTop('Cardiovascular Midterm II – Exam Coach', 'Physiology · cardiovascular system · midterm 2', `All ${n} points of the official Midterm II syllabus in the order of the syllabus, with ${data.mcq.length} exam-style questions. Recall each point from memory, let the coach bring it back just before you would forget it, and drill mixed questions like in the real exam. Every point links to the place in the lecture and the game where you learn it.`)}
+<div class="cvm" id="cvm" data-base="__BASE__"><p class="mute">Loading the syllabus…</p></div>
+<p class="px-credit">Syllabus: MU Varna, Physiology – Midsemester exam 2, Cardiovascular system. Answers: Mumen Anatomy, from the lectures and Guyton & Hall. Your progress stays on this device.</p>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/cv-coach.js" defer></script>`;
 }

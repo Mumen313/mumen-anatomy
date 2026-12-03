@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage } from './src/templates.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -218,6 +218,11 @@ ${qs}
       stats.warnings.push(`Physiology skipped – share the Physiology lecture tracker with the Notion connection (${e.message.slice(0, 120)})`);
     }
   }
+  // Cardiovascular Midterm II coach: syllabus points mapped to lecture sections
+  let cvm = null;
+  try { cvm = JSON.parse(await readFile(path.join(ROOT, 'games', 'cv-midterm', 'syllabus.json'), 'utf8')); } catch (e) { stats.warnings.push('cv midterm coach skipped: ' + e.message); }
+  const cvItems = cvm ? cvm.chapters.flatMap((c) => c.items) : [];
+  const cvFor = (p, exact) => cvItems.filter((i) => i.L.some((l) => l[0] === 'read' && (exact ? l[2] === p : l[2].startsWith(p)))).map((i) => ({ id: i.id, t: i.t }));
   const PRIVATE_SECTION = /practical|lab manual|the experiment for this lecture|colloquium|class sheet|close the session/i;
   const SPECIAL = { summary: /^\s*📄|^\s*(summary|kurzfassung)\b/iu, wrap: /wrap-up/i, exam: /exam questions/i, cards: /flashcards/i };
   for (const lec of phys) {
@@ -264,12 +269,16 @@ ${qs}
     const base = `physiology/${lec.slug}/`;
     const crumbs = [{ label: 'Physiology', href: 'physiology/' }, { label: lec.block, href: `physiology/#${slugify(lec.block)}` }];
     const chips = [lec.no != null && `Lecture ${lec.no}`, lec.block];
-    await write(`${base}index.html`, layout({ site, title: lec.name, active: 'physiology', description: `${lec.name} – short summary, physiology explained simply.`, body: physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, feelKey: `physiology/${lec.slug}` }) }));
+    await write(`${base}index.html`, layout({ site, title: lec.name, active: 'physiology', description: `${lec.name} – short summary, physiology explained simply.`, body: physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam: cvFor(base), feelKey: `physiology/${lec.slug}` }) }));
     for (let i = 0; i < parts.length; i++) {
       const s = parts[i];
-      await write(`${base}${s.id}/index.html`, layout({ site, title: `${s.title} – ${lec.name}`, active: 'physiology', description: `${s.title} – in depth (${lec.name}).`, body: physSectionPage({ site, lec, crumbs: [...crumbs, { label: lec.name, href: base }], s, prev: parts[i - 1], next: parts[i + 1], base }) }));
+      await write(`${base}${s.id}/index.html`, layout({ site, title: `${s.title} – ${lec.name}`, active: 'physiology', description: `${s.title} – in depth (${lec.name}).`, body: physSectionPage({ site, lec, crumbs: [...crumbs, { label: lec.name, href: base }], s, prev: parts[i - 1], next: parts[i + 1], base, exam: cvFor(`${base}${s.id}/`, true) }) }));
     }
     log(`  ✓ Physiology: ${lec.name}  (summary + ${parts.length} read-more pages${own ? ', own summary' : ''}${lec.pdfs.length ? `, ${lec.pdfs.length} PDF` : ''})`);
+  }
+  if (cvm) {
+    await write('games/cv-midterm/syllabus.json', JSON.stringify(cvm));
+    await write('games/cv-midterm/index.html', layout({ site, title: 'Cardiovascular Midterm II – Exam Coach', active: 'physiology', description: 'Every point of the Cardiovascular Midterm II syllabus: active recall, spaced repetition, mixed exam questions and a readiness meter – linked to the lectures and heart games.', body: cvCoachPage({ site, data: cvm }) }));
   }
   await write('physiology/index.html', layout({ site, title: 'Physiology', active: 'physiology', body: physiologyIndexPage({ site, lectures: phys }) }));
 
@@ -392,7 +401,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
+    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/cv-midterm/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)
