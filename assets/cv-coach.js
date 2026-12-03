@@ -92,7 +92,7 @@
     if (p.get('ch') && CH[p.get('ch')]) return study(sortDue(CH[p.get('ch')].items.map((i) => i.id)), CH[p.get('ch')].title);
     go(Object.keys(S.it).length ? 'today' : 'map');
   }
-  const lecPath = (l) => ({ 8: 'physiology/cardiac-muscle', 9: 'physiology/the-electrocardiogram', 10: 'physiology/cardiac-cycle', 11: 'physiology/cardiac-output' }[l] || 'x');
+  const lecPath = (l) => ({ 8: 'physiology/cardiac-muscle', 9: 'physiology/the-electrocardiogram', 10: 'physiology/cardiac-cycle', 11: 'physiology/cardiac-output', 12: 'physiology/microcirculation', 13: 'physiology/control-of-blood-flow', 14: 'physiology/regulation-of-arterial' }[l] || 'x');
   function sortDue(ids) { const o = { weak: 0, new: 1, ok: 2, solid: 3 }; return ids.slice().sort((a, b) => (due(b) - due(a)) || (o[status(a)] - o[status(b)])); }
   function top() {
     const r = readiness(), dl = daysLeft(), t = S.days[today()] || 0, st = streak(), pct = Math.round(r.all * 100);
