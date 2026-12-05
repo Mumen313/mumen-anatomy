@@ -964,7 +964,6 @@ export function histologyPage({ site, data }) {
 <div class="g-head"><div class="eyebrow">Histology · Splanchnology microscopy</div><h1>Histology atlas</h1>
 <p class="lede">${sl} original seminar slides of the internal organs – ${data.ch.length} chapters, ${sp} specimens. Tap a label on the slide to learn what the structure is and how you recognise it under the microscope; then hide the labels and test yourself.</p></div>
 <div class="hx" id="histo" data-base="__BASE__"><p class="mute">Loading the atlas…</p></div>
-<p class="px-credit">Slides: MU Varna, Department of Anatomy, Histology and Embryology – Splanchnology microscopy seminars, used with permission. Explanations: Mumen Anatomy. Your progress stays on this device.</p>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/histology.js" defer></script>`;
 }
