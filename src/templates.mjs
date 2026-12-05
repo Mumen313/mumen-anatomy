@@ -253,7 +253,10 @@ function pdfBox(lec) {
 export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam = [], feelKey }) {
   const u = (p = '') => site.base + p;
   const topics = parts.filter((s) => s.kind === 'topic');
-  const practice = parts.filter((s) => s.kind !== 'topic');
+  const labs = parts.filter((s) => s.kind === 'practical');
+  const practice = parts.filter((s) => s.kind === 'exam' || s.kind === 'cards');
+  const labBox = labs.length ? `<section class="sum-lab" id="practical"><div class="sum-lab-h"><span aria-hidden="true">🔬</span><div><h2>The practical (lab) for this lecture</h2><p>What you do in the lab, what you will see, <b>why</b> it happens – and clinical cases where you derive the answer yourself from the physiology.</p></div></div>
+    ${labs.map((s) => `<a class="sum-lab-card" href="${u(base + s.id + '/')}"><b>${esc(s.title)}</b>${s.lead ? `<span>${esc(s.lead)}</span>` : ''}<em>Experiments · what you see · why${s.cases ? ' · 🩺 clinical cases' : ''} · worksheet answers →</em></a>`).join('')}</section>` : '';
   const more = (s) => `<a class="read-more" href="${u(base + s.id + '/')}">Read more – deep in your knowledge →</a>`;
   const cards = topics
     .map(
@@ -274,7 +277,7 @@ export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, pa
 ${intro ? `<div class="topic-intro">${intro}</div>` : ''}
 ${feelWidget(feelKey, lec.name, `physiology/${lec.slug}/`)}
 <div class="topic">
-  <nav class="toc" aria-label="Read more"><span class="eyebrow">Deep in your knowledge</span><ol>${deep}</ol>${practice.map((s) => `<a class="toc-extra" href="${u(base + s.id + '/')}">${s.kind === 'exam' ? '📝' : '🃏'} ${esc(s.title)}</a>`).join('')}</nav>
+  <nav class="toc" aria-label="Read more"><span class="eyebrow">Deep in your knowledge</span><ol>${deep}</ol>${labs.map((s) => `<a class="toc-extra toc-lab" href="${u(base + s.id + '/')}">🔬 ${esc(s.title.replace(/\s*[—–-].*$/, ''))}</a>`).join('')}${practice.map((s) => `<a class="toc-extra" href="${u(base + s.id + '/')}">${s.kind === 'exam' ? '📝' : '🃏'} ${esc(s.title)}</a>`).join('')}</nav>
   <article class="lecture-summary">
     ${pdfBox(lec)}
     ${heartGamePromo(lec.slug)}
@@ -283,6 +286,7 @@ ${feelWidget(feelKey, lec.name, `physiology/${lec.slug}/`)}
     ${own ? `<section class="sum-own">${own}</section>` : cards}
     ${wrap ? `<section class="sum-wrap"><h2>The whole story</h2>${wrap}</section>` : ''}
     ${own ? `<section><h2>Read more – deep in your knowledge</h2><ol class="deep-list">${deep}</ol></section>` : ''}
+    ${labBox}
     ${practice.length ? `<section class="sum-practice"><h2>Test yourself</h2><div class="btns">${practice.map((s) => `<a class="btn" href="${u(base + s.id + '/')}">${s.kind === 'exam' ? '📝' : '🃏'} ${esc(s.title)}</a>`).join(' ')}</div></section>` : ''}
   </article>
 </div>
@@ -294,7 +298,7 @@ export function physSectionPage({ site, lec, crumbs, s, prev, next, base, exam =
   const link = (x, dir) => (x ? `<a class="btn" href="${u(base + x.id + '/')}">${dir === 'prev' ? '← ' : ''}${esc(x.title)}${dir === 'next' ? ' →' : ''}</a>` : '');
   return `
 <div class="crumbs">${crumbs.map((c) => `<a href="${u(c.href)}">${esc(c.label)}</a>`).join(' / ')} / ${esc(s.title)}</div>
-<div class="eyebrow">Read more · ${esc(lec.name)}</div>
+<div class="eyebrow">${s.kind === 'practical' ? '🔬 Practical · ' : 'Read more · '}${esc(lec.name)}</div>
 <h1>${esc(s.title)}</h1>
 <p><a href="${u(base)}">← Back to the summary</a></p>
 ${cvExamBadge(site, exam)}

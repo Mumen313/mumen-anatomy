@@ -223,7 +223,9 @@ ${qs}
   try { cvm = JSON.parse(await readFile(path.join(ROOT, 'games', 'cv-midterm', 'syllabus.json'), 'utf8')); } catch (e) { stats.warnings.push('cv midterm coach skipped: ' + e.message); }
   const cvItems = cvm ? cvm.chapters.flatMap((c) => c.items) : [];
   const cvFor = (p, exact) => cvItems.filter((i) => i.L.some((l) => l[0] === 'read' && (exact ? l[2] === p : l[2].startsWith(p)))).map((i) => ({ id: i.id, t: i.t }));
-  const PRIVATE_SECTION = /practical|lab manual|the experiment for this lecture|colloquium|class sheet|close the session/i;
+  // practicals are public now (own "🔬 Practical" pages); class sheets, checklists and placeholders stay private
+  const PRIVATE_SECTION = /colloquium|class sheet|close the session/i;
+  const PRACTICAL = /^\s*(🔬|🧪)|\bpractical\b|the experiment for this lecture/iu;
   const SPECIAL = { summary: /^\s*📄|^\s*(summary|kurzfassung)\b/iu, wrap: /wrap-up/i, exam: /exam questions/i, cards: /flashcards/i };
   for (const lec of phys) {
     const blocks = await loadBlocks(client, lec.id);
@@ -231,9 +233,22 @@ ${qs}
     const parts = []; // every public section with its full html
     let own = null, wrap = null;
     for (const s of all) {
-      if (/^\s*(🔬|🖨|✅)/u.test(s.raw) || PRIVATE_SECTION.test(s.raw)) continue;
+      if (/^\s*(🖨|✅)/u.test(s.raw) || PRIVATE_SECTION.test(s.raw)) continue;
       const html = await renderBlocks(s.blocks, { ...ctx, skipTextbookFigures: true });
       if (!html.trim()) continue;
+      if (PRACTICAL.test(s.raw)) {
+        if (/not in my files yet/i.test(html)) continue; // placeholder, lab pages not added yet
+        const title = s.title.replace(/^(the )?practical for this lecture\s*[—–-]\s*/i, '').replace(/^in the practical\s*[—–-]\s*P(\d+)\s*/i, 'Practical $1 — ').replace(/\s*\((lab manual|p\.)[^)]*\)\s*$/i, '').trim();
+        const num = (title.match(/practical\s*(\d+)/i) || [])[1];
+        const ids = parts.filter((p) => p.kind === 'practical').length;
+        let lead = '';
+        const co = s.blocks.find((b) => b.type === 'callout' && /💡/u.test(b.callout.icon?.emoji || '')) || s.blocks.find((b) => b.type === 'callout' && /🎯/u.test(b.callout.icon?.emoji || ''));
+        if (co) lead = plain(co.callout.rich_text).replace(/^\s*(the idea in one sentence|what the lab wants from you)\s*:\s*/i, '').trim().slice(0, 420);
+        let id = num ? `practical-${num}${/part ii/i.test(title) ? '-2' : ''}` : `practical${ids ? '-' + (ids + 1) : ''}`;
+        while (parts.some((p) => p.id === id)) id += '-b';
+        parts.push({ ...s, id, title, html, kind: 'practical', lead, keys: '', cases: (html.match(/Derive it/g) || []).length > 0 });
+        continue;
+      }
       if (SPECIAL.summary.test(s.raw)) { own = html; continue; }
       if (SPECIAL.wrap.test(s.raw)) { wrap = html; continue; }
       const kind = SPECIAL.exam.test(s.raw) ? 'exam' : SPECIAL.cards.test(s.raw) ? 'cards' : 'topic';
