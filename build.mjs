@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage } from './src/templates.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -295,6 +295,13 @@ ${qs}
     await write('games/cv-midterm/syllabus.json', JSON.stringify(cvm));
     await write('games/cv-midterm/index.html', layout({ site, title: 'Cardiovascular Midterm II – Exam Coach', active: 'physiology', description: 'Every point of the Cardiovascular Midterm II syllabus: active recall, spaced repetition, mixed exam questions and a readiness meter – linked to the lectures and heart games.', body: cvCoachPage({ site, data: cvm }) }));
   }
+  try {
+    const hx = JSON.parse(await readFile(path.join(ROOT, 'histology', 'data.json'), 'utf8'));
+    await cp(path.join(ROOT, 'histology', 'img'), path.join(outDir, 'histology', 'img'), { recursive: true });
+    await write('histology/data.json', JSON.stringify(hx));
+    await write('histology/index.html', layout({ site, title: 'Histology atlas – splanchnology microscopy', active: 'histology', description: 'Interactive histology atlas of the internal organs: tap the labels on the original MU Varna seminar slides, learn every structure and quiz yourself.', body: histologyPage({ site, data: hx }) }));
+    log(`  ✓ Histology atlas: ${hx.ch.length} chapters`);
+  } catch (e) { stats.warnings.push('histology skipped: ' + e.message); }
   await write('physiology/index.html', layout({ site, title: 'Physiology', active: 'physiology', body: physiologyIndexPage({ site, lectures: phys }) }));
 
   // ---- visitor progress page ----
@@ -416,7 +423,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/cv-midterm/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
+    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

@@ -61,6 +61,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['', 'Anatomy', 'home'],
     ['explore/', '3D Body', 'explore'],
     ['physiology/', 'Physiology', 'physiology'],
+    ['histology/', 'Histology', 'histology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
     ['about/', 'About me', 'about'],
@@ -424,6 +425,14 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
 <p class="lede">Short rounds, instant feedback, best scores saved in your browser. Pick a game.</p>
 <div class="g-cards">
   ${heart ? card('cv-midterm', 'Cardiovascular Midterm II – Exam Coach', 'All points of the official Midterm II syllabus: recall each one from memory, spaced reviews right before you forget, mixed exam questions with a “how sure are you?” check, a mock midterm with timer and a readiness meter. Every point links to its lecture section and heart game.', '72 syllabus points · 99 exam questions · lectures 8–14', 'New · for the midterm', ['cardiology']) : ''}
+  <a class="g-card" href="__BASE__histology/">
+    <span class="g-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8h10l-2 22h-6z M22 30h18 M31 34v8 M16 54h32 M22 54c0-8 6-12 14-12 8 0 10-8 6-14" class="ln"/></svg></span>
+    <span class="g-tag">New · histology</span>
+    <span class="g-title">Histology atlas – tap the slide</span>
+    <span class="g-text">The original splanchnology microscopy slides: tap every label to learn what it is and how you spot it, read a short story for each organ system, then hide the labels and quiz yourself.</span>
+    <span class="g-meta">215 slides · 52 specimens · 9 chapters</span>
+    <span class="g-play">Open ›</span>
+  </a>
   ${heart ? card('heart-games', 'Heart Physiology Games', 'One game for every heart lecture (L8–L11): light up the conduction system, build the action potentials, read real-looking ECG strips, open and close the valves yourself on a live pressure curve, and run the pump in 10 patient cases. Every game ends with rebuilding the whole lecture from memory.', '4 lectures · 32 stages · spaced review', 'New · physiology', []) : ''}
   ${arteries ? card('arterial-tree', 'Arterial Tree', 'Draw the arteries of the whole body step by step – from the heart to the terminal branches, always in the same order. After every branch: what it supplies and why it matters. Watch, trace, recall, draw from memory – with spaced reviews.', `${arteries.chapters.length} trees · from the aorta to the toes`, 'New · draw from memory', ['arteries']) : ''}
   ${veins ? card('venous-tree', 'Venous Tree', 'Every vein of the body as a drainage tree that ends in the right atrium – heart, neck, brain sinuses, arm, azygos, IVC, portal system, pelvis and leg. Learn what each vein drains and why it matters, then draw it from memory.', `${veins.chapters.length} trees · back to the heart`, 'New · draw from memory', ['veins']) : ''}
@@ -946,4 +955,16 @@ ${gameShellTop('Cardiovascular Midterm II – Exam Coach', 'Physiology · cardio
 <p class="px-credit">Syllabus: MU Varna, Physiology – Midsemester exam 2, Cardiovascular system. Answers: Mumen Anatomy, from the lectures and Guyton & Hall. Your progress stays on this device.</p>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cv-coach.js" defer></script>`;
+}
+
+export function histologyPage({ site, data }) {
+  const sp = data.ch.reduce((a, c) => a + c.sp.length, 0);
+  const sl = data.ch.reduce((a, c) => a + c.sp.reduce((b, s) => b + s.sl.length, 0), 0);
+  return `
+<div class="g-head"><div class="eyebrow">Histology · Splanchnology microscopy</div><h1>Histology atlas</h1>
+<p class="lede">${sl} original seminar slides of the internal organs – ${data.ch.length} chapters, ${sp} specimens. Tap a label on the slide to learn what the structure is and how you recognise it under the microscope; then hide the labels and test yourself.</p></div>
+<div class="hx" id="histo" data-base="__BASE__"><p class="mute">Loading the atlas…</p></div>
+<p class="px-credit">Slides: MU Varna, Department of Anatomy, Histology and Embryology – Splanchnology microscopy seminars, used with permission. Explanations: Mumen Anatomy. Your progress stays on this device.</p>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/histology.js" defer></script>`;
 }
