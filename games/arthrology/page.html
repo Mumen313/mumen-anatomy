@@ -132,6 +132,53 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--glow);outline-o
 </main>
 
 <style>
+.lab-wrap{max-width:1240px}
+.jl-joints{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.jl-joints .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jl-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
+.jl-stage{position:relative;height:min(72vh,640px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,light-dark(#ffffff,#1b3a45),light-dark(#dfe9e8,#0a1418));border:1.5px solid var(--line)}
+.jl-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.jl-hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.jl-views{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.jl-views button{border:1px solid var(--line);background:var(--film);border-radius:9px;padding:6px 10px;font-size:13px;min-height:34px}
+.jl-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:7px;white-space:nowrap}
+.jl-panel{background:var(--film);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.jl-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.jl-tabs button{border:0;background:transparent;padding:12px 4px;font-weight:600;font-size:14px;min-height:46px;color:var(--mute)}
+.jl-tabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--hot)}
+.jl-body{padding:16px 18px 20px;max-height:min(62vh,580px);overflow:auto}
+.jl-body h3{font-size:22px;margin-bottom:2px}
+.jl-la{color:var(--mute);font-style:italic;margin-bottom:12px}
+.jl-facts{margin:0}.jl-facts dt{font-weight:700;margin-top:10px;font-size:14px;color:var(--glow)}.jl-facts dd{margin:2px 0 0;font-size:15px}
+.jl-sub{font-size:13px;color:var(--mute);margin:16px 0 8px;font-weight:600}
+.jl-list{display:flex;flex-wrap:wrap;gap:6px}
+.jl-s{border:1px solid var(--line);background:var(--film2);border-radius:8px;padding:6px 9px;font-size:13px;min-height:34px}
+.jl-s.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.jl-clin{margin-top:14px;font-size:14.5px}.jl-clin ul{margin:4px 0 0;padding-left:18px}
+.jl-hook{margin-top:12px;background:var(--film2);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.jl-sel{border:2px solid var(--ok);border-radius:14px;padding:12px 14px;margin:6px 0 10px;font-size:14.5px}
+.jl-sel-la{font:700 18px Archivo}.jl-sel-en{color:var(--mute);margin-bottom:6px}.jl-sel ul{padding-left:18px;margin:6px 0}.jl-sel a{color:var(--glow);font-weight:600}
+.jl-note{color:var(--mute);font-size:14.5px}
+.jl-mv{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.jl-mvh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.jl-play{border:0;background:var(--ink);color:var(--bg);border-radius:10px;width:44px;height:38px;font-size:15px}
+.jl-mv input{width:100%;margin:10px 0 4px;accent-color:var(--hot)}
+.jl-deg{font-size:15px;font-variant-numeric:tabular-nums}.jl-rom{font-size:13px;color:var(--mute);margin-top:4px}
+.jl-q{font-weight:600;margin:8px 0 10px}
+.jl-body .opt{width:100%;margin-bottom:8px}
+.jl-qh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
+.jl-load{padding:60px 20px;text-align:center}.jl-lb{height:8px;max-width:420px;margin:14px auto 0;background:var(--film2);border-radius:9px;overflow:hidden}.jl-lb i{display:block;height:100%;width:0;background:var(--glow)}
+.jl-err{padding:30px;text-align:center;color:var(--mute)}
+.jl-credit{font-size:12.5px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.jl-main{grid-template-columns:1fr}.jl-stage{height:52vh}.jl-body{max-height:none}}
+</style>
+<main class="wrap lab-wrap hidden" id="lab">
+ <div class="qhead"><button class="btn ghost" id="labquit">← Menu</button><span class="pill">3D Joint Lab</span></div>
+ <div id="labroot" data-base="__BASE__"></div>
+ <p class="jl-credit">3D model: Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D – the same model as the 3D Body Explorer. Movements are shown around simplified axes.</p>
+</main>
+
+<style>
 .score{text-align:center;padding:10px 0 20px}
 .score .big{font:800 clamp(56px,12vw,96px)/1 Archivo}
 .score p{color:var(--mute);margin:8px 0 0}
@@ -185,10 +232,11 @@ function buildImageQs(){
 function start(){
   $('#lock').classList.add('hidden');$('#foot').classList.remove('hidden');
   ALL=[...DATA.colloq.map((q,i)=>({...q,id:'c'+i,src:'colloq'})),...DATA.extra.map((q,i)=>({...q,id:'x'+i,src:'extra'}))];
-  buildImageQs();menu();
+  buildImageQs();menu();if(/^#lab/.test(location.hash))openLab();
 }
 
 const MODES=[
+ {k:'lab',ic:'3D',h:'3D Joint Lab',p:'Turn real 3D joints, tap every ligament, move each joint around its axes, quiz yourself on the model and answer the exam questions of that joint.'},
  {k:'exam',ic:'EX',h:'Colloquium simulation',p:'30 mixed questions like the real test (incl. image IDs), 25-minute timer, result at the end.'},
  {k:'colloq',ic:'43',h:'Real past questions',p:'All 43 questions from the colloquium sheet, with the uni answer key and traps marked.'},
  {k:'image',ic:'ID',h:'Identify the structure',p:'Labelled slides from your seminar and Anki deck – name what the “?” covers.'},
@@ -207,10 +255,19 @@ function menu(){
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)begin(b.dataset.m)});
 $('#topics').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)begin('topic',b.dataset.t)});
 
-function show(id){['menu','play','done'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function show(id){['menu','play','done','lab'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 
 let S=null,timerId=null;
+let labMounted=false;
+function openLab(){
+  show('lab');
+  if(labMounted)return;labMounted=true;
+  const el=$('#labroot');
+  import('./jointlab.js').then(m=>m.mountJointLab(el,{base:el.dataset.base,data:DATA,esc})).catch(e=>{labMounted=false;el.innerHTML='<p class="jl-err">The 3D lab could not start ('+esc(e.message)+'). It runs on the Mumen Anatomy website.</p>'});
+}
+$('#labquit').addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}menu()});
 function begin(mode,topic){
+  if(mode==='lab')return openLab();
   let qs;
   if(mode==='exam')qs=shuffle(DATA.colloq.map((q,i)=>({...q,id:'c'+i,src:'colloq'}))).slice(0,18).concat(shuffle(ALL.filter(q=>q.src==='extra')).slice(0,6),shuffle(IMGQ).slice(0,6));
   else if(mode==='colloq')qs=ALL.filter(q=>q.src==='colloq');
@@ -246,7 +303,7 @@ function render(){
    <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="fb"></div>`;
 }
 $('#qcard').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!S.answered)answer(+b.dataset.j);const n=e.target.closest('#next');if(n)next()});
-document.addEventListener('keydown',e=>{if($('#play').classList.contains('hidden'))return;const k='abcd1234'.indexOf(e.key.toLowerCase());if(k>=0&&!S.answered){const j=k%4;if(j<S.qs[S.i].o.length)answer(j)}else if((e.key==='Enter'||e.key===' ')&&S.answered){e.preventDefault();next()}});
+document.addEventListener('keydown',e=>{if($('#play').classList.contains('hidden')||e.target.closest('input'))return;const k='abcd1234'.indexOf(e.key.toLowerCase());if(k>=0&&!S.answered){const j=k%4;if(j<S.qs[S.i].o.length)answer(j)}else if((e.key==='Enter'||e.key===' ')&&S.answered){e.preventDefault();next()}});
 
 function answer(j){
   const q=S.qs[S.i];S.answered=true;const ok=j===q.a;

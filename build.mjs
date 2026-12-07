@@ -413,6 +413,7 @@ ${qs}
     try {
       const page = await readFile(path.join(ROOT, 'games', 'arthrology', 'page.html'), 'utf8');
       await write('games/arthrology-colloquium/index.html', page.replaceAll('__BASE__', base));
+      await cp(path.join(ROOT, 'games', 'arthrology', 'jointlab.js'), path.join(outDir, 'games', 'arthrology-colloquium', 'jointlab.js'));
     } catch (e) { stats.warnings.push('arthrology colloquium skipped: ' + e.message); }
     if (cadaver.length) await write('games/cadaver-clip-test/index.html', layout({ site, title: 'Real cadaver clip test', active: 'games', description: 'Clip-test practice on real dissection-hall photos.', body: pinTestPage({ site, plates: cadaver, cadaver: true }) }));
   } catch (e) {
