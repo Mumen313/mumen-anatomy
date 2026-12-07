@@ -409,6 +409,11 @@ ${qs}
       await cp(pDir, path.join(outDir, 'games', 'practical-cadaver'), { recursive: true, filter: (f) => !f.endsWith('page.html') });
       await write('games/practical-cadaver/index.html', page.replaceAll('__BASE__', base));
     } catch (e) { stats.warnings.push('practical cadaver skipped: ' + e.message); }
+    // ---- private Arthrology Colloquium game (encrypted in the page, AES-GCM + PBKDF2) ----
+    try {
+      const page = await readFile(path.join(ROOT, 'games', 'arthrology', 'page.html'), 'utf8');
+      await write('games/arthrology-colloquium/index.html', page.replaceAll('__BASE__', base));
+    } catch (e) { stats.warnings.push('arthrology colloquium skipped: ' + e.message); }
     if (cadaver.length) await write('games/cadaver-clip-test/index.html', layout({ site, title: 'Real cadaver clip test', active: 'games', description: 'Clip-test practice on real dissection-hall photos.', body: pinTestPage({ site, plates: cadaver, cadaver: true }) }));
   } catch (e) {
     stats.warnings.push('games skipped: ' + e.message);

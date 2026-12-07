@@ -444,6 +444,14 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
   ${m3d.length ? card('muscle-3d', '3D muscles', 'Turn a real 3D model of the body, name the yellow muscle in Latin and learn its origin, insertion and nerve.', `${m3d.length} regions · ${m3d.reduce((n, r) => n + r.n, 0)} muscles`, 'New · interactive 3D', m3d.map((r) => 'm3d-' + r.slug)) : ''}
   ${card('name-it', 'Name it!', 'Read the clue and spell the term letter by letter. Keep your hearts, build a streak, collect stars.', `${decks.length} decks · ${terms} terms`, 'Spelling & recall', decks.map((d) => d.id))}
   ${cadaver.length ? card('cadaver-clip-test', 'Real cadaver clip test', 'Real dissection photos (Stanford Bassett Collection) – name the pinned structure in Latin.', `${cadaver.length} photos · ${cadaver.reduce((n, p) => n + p.pins.length, 0)} pins`, 'Real cadaver · most realistic', cadaver.map((p) => p.id)) : ''}
+  <a class="g-card" href="__BASE__games/arthrology-colloquium/" rel="nofollow">
+    <span class="g-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22 Q32 6 50 22" class="ln"/><circle cx="32" cy="28" r="9" class="hl"/><path d="M28 37 L25 56 H39 L36 37" class="ln"/></svg></span>
+    <span class="g-tag">🔒 Private · password · colloquium</span>
+    <span class="g-title">Arthrology Colloquium</span>
+    <span class="g-text">Joints &amp; ligaments: the 43 real past colloquium questions with the uni answer key, 50 exam-style questions, 90 “identify the structure” slides, a 30-question simulation with timer and a survival mode.</span>
+    <span class="g-meta">183 questions · mistakes review</span>
+    <span class="g-play">Unlock ›</span>
+  </a>
   <a class="g-card" href="__BASE__games/practical-cadaver/" rel="nofollow">
     <span class="g-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="28" width="32" height="24" rx="4" class="ln"/><path d="M22 28v-7a10 10 0 0 1 20 0v7" class="ln"/><circle cx="32" cy="40" r="3" class="hl"/></svg></span>
     <span class="g-tag">🔒 Private · password</span>
