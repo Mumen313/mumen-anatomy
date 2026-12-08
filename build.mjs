@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage } from './src/templates.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -380,6 +380,7 @@ ${qs}
       await write('games/cranial-nerves/index.html', layout({ site, title: 'Cranial Nerve Metro – routes, foramina and clinic of the 12 cranial nerves', active: 'games', description: 'Learn the 12 cranial nerves as metro lines: nuclei, route, foramina, muscles, tests and clinical cases – with spaced repetition.', body: cranialPage({ site, data: cranial }) }));
     } catch (e) { cranial = null; stats.warnings.push('cranial nerve metro skipped: ' + e.message); }
     await write('games/heart-games/index.html', layout({ site, title: 'Heart Physiology Games – conduction, ECG, cardiac cycle and cardiac output', active: 'games', description: 'Games for the heart physiology lectures: build the action potentials, read ECG strips, open the valves on a live pressure curve and predict cardiac output in patient cases – then rebuild each lecture from memory.', body: heartGamesPage({ site }) }));
+    await write('games/parasite-hunter/index.html', layout({ site, title: 'Parasite Hunter – Medical Parasitology game', active: 'games', description: 'Medical parasitology game: parasite cards, classification tree, life cycles, who-am-I, spot the difference, practical exam trainer and a 45-question colloquium simulation.', body: parasitologyPage({ site }) }));
     await write('prayer-times/index.html', layout({ site, title: 'Prayer times for your city', active: '', description: 'Islamic prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) for your city, with Qibla direction – calculated in your browser.', body: prayerPage() }));
     // ---- Clip Test Coach: every clippable structure from pins, cadaver photos, plexus schematics and spaces ----
     let clipcoach = null;
@@ -429,7 +430,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
+    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

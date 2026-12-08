@@ -388,6 +388,7 @@ export function notFoundPage({ site }) {
 
 
 const GAME_ICONS = {
+  'parasite-hunter': `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="26" r="16" class="ln"/><path d="M38 38l16 16" class="ln"/><path d="M16 30c4-8 8 4 12-4s6 2 8-2" class="hl" fill="none"/></svg>`,
   'clip-test-coach': `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" class="ln"/><path d="M32 34V18M32 34l10 8" class="ln"/><circle cx="32" cy="34" r="4" class="hl"/><path d="M26 6h12" class="ln"/></svg>`,
   'venous-tree': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M56 32H44M44 32c-8 0-8-16-16-16h-6M44 32c-8 0-8 16-16 16h-6M22 16c-6 0-6-8-12-8M22 16c-6 0-6 6-12 6M22 48c-6 0-6-6-12-6M22 48c-6 0-6 8-12 8" class="ln"/><circle cx="52" cy="32" r="6" class="hl"/></svg>`,
   'clip-words': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="6" class="ln"/><path d="M16 28h20M16 36h14M40 36l4 4 8-10" class="ln"/><circle cx="48" cy="22" r="4" class="hl"/></svg>`,
@@ -433,6 +434,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
     <span class="g-meta">215 slides · 52 specimens · 9 chapters</span>
     <span class="g-play">Open ›</span>
   </a>
+  ${card('parasite-hunter', 'Parasite Hunter – Medical Parasitology', 'All parasites of the MU Varna course: cards with hosts, infective forms and memory hooks, the classification tree, life cycles to put in order, “Who am I?”, the classic comparisons, a practical-exam trainer and a 45-question colloquium simulation (40+ = exemption).', '52 parasites · 20 life cycles · 390 questions · 41 practical specimens', 'New · parasitology', ['parasito-colloq', 'parasito-tree'])}
   ${heart ? card('heart-games', 'Heart Physiology Games', 'One game for every heart lecture (L8–L11): light up the conduction system, build the action potentials, read real-looking ECG strips, open and close the valves yourself on a live pressure curve, and run the pump in 10 patient cases. Every game ends with rebuilding the whole lecture from memory.', '4 lectures · 32 stages · spaced review', 'New · physiology', []) : ''}
   ${arteries ? card('arterial-tree', 'Arterial Tree', 'Draw the arteries of the whole body step by step – from the heart to the terminal branches, always in the same order. After every branch: what it supplies and why it matters. Watch, trace, recall, draw from memory – with spaced reviews.', `${arteries.chapters.length} trees · from the aorta to the toes`, 'New · draw from memory', ['arteries']) : ''}
   ${veins ? card('venous-tree', 'Venous Tree', 'Every vein of the body as a drainage tree that ends in the right atrium – heart, neck, brain sinuses, arm, azygos, IVC, portal system, pelvis and leg. Learn what each vein drains and why it matters, then draw it from memory.', `${veins.chapters.length} trees · back to the heart`, 'New · draw from memory', ['veins']) : ''}
@@ -963,6 +965,16 @@ ${gameShellTop('Cardiovascular Midterm II – Exam Coach', 'Physiology · cardio
 <p class="px-credit">Syllabus: MU Varna, Physiology – Midsemester exam 2, Cardiovascular system. Answers: Mumen Anatomy, from the lectures and Guyton & Hall. Your progress stays on this device.</p>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cv-coach.js" defer></script>`;
+}
+
+export function parasitologyPage({ site }) {
+  return `
+${gameShellTop('Parasite Hunter – Medical Parasitology', 'Games · biology · parasitology', 'Every parasite of the course, chapter by chapter: learn the cards, place each parasite in the classification, rebuild the life cycles, spot the differences, train the practical exam – and check if you are ready for the colloquium.')}
+<div class="pz" id="pz" data-base="__BASE__"><p class="mute">Loading the parasites…</p></div>
+<p class="px-credit">Texts and questions: Mumen Anatomy, written from my own parasitology revision notes (MU Varna, Department of Biology). Drawings are schematic. Your progress stays on this device.</p>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/parasitology-data.js" defer></script>
+<script src="__BASE__assets/parasitology.js" defer></script>`;
 }
 
 export function histologyPage({ site, data }) {
