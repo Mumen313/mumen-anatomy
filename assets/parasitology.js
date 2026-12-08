@@ -139,7 +139,7 @@
   const TABS = [
     ['home', '🏠', 'Start'], ['cards', '🃏', 'Parasite cards'], ['tree', '🌳', 'Classification'], ['cycles', '🔄', 'Life cycles'],
     ['who', '🕵️', 'Who am I?'], ['compare', '⚖️', 'Spot the difference'], ['practical', '🔬', 'Practical exam'], ['terms', '📖', 'Terms'],
-    ['colloq', '📝', 'Colloquium'], ['review', '🔁', 'Review'],
+    ['colloq', '📝', 'Colloquium'], ['review', '🔁', 'Review'], ['pack', '🔒', 'Real tests & photos'],
   ];
   function shell(active, html) {
     root.innerHTML = `<nav class="pz-tabs" aria-label="Game modes">${TABS.map(([id, e, t]) => `<a href="#${id}" class="${id === active ? 'on' : ''}"><span aria-hidden="true">${e}</span> ${t}${id === 'review' && dueList().length ? ` <b class="pz-badge">${dueList().length}</b>` : ''}</a>`).join('')}<button class="pz-snd" type="button" aria-label="Sound on/off">🔊</button></nav><div class="pz-body">${html}</div><div id="pzToast" class="pz-toast" role="status" aria-live="polite"></div>`;
@@ -219,10 +219,11 @@ ${chs.map((c) => `<h3 class="pz-h3">${icon(c.icon)} ${c.name} <small>${c.sub}</s
     shell(Q.tab, `<div class="pz-quiz">
 <div class="pz-qtop"><a class="pz-back" href="${Q.back}">‹ Stop</a><b>${esc(Q.title)}</b><span>${Q.i + 1} / ${Q.list.length}${Q.sim ? '' : ` · ✓ ${Q.ok}`}</span></div>
 <div class="pz-prog"><i style="width:${(Q.i / Q.list.length) * 100}%"></i></div>
-<div class="pz-q"><small>${esc(q.kind)}${q.p && P[q.p] && q.gen !== 'who' && q.kind === 'Exam question' ? '' : ''}</small><p>${q.q}</p></div>
+<div class="pz-q"><small>${esc(q.kind)}</small><p>${q.q}</p>${q.img ? `<figure class="pz-fig"><img data-pimg="${q.img}" alt="Picture for the question"></figure>` : ''}</div>
 <div class="pz-opts">${q._opts.map((o, k) => `<button type="button" data-k="${k}"><span>${'ABCDEF'[k]}</span>${esc(o)}</button>`).join('')}</div>
 <div class="pz-fb" hidden></div></div>`);
     root.querySelectorAll('.pz-opts button').forEach((b) => b.addEventListener('click', () => answer(+b.dataset.k)));
+    if (q.img) packImgs();
   }
   function answer(k) {
     const q = Q.list[Q.i]; const chosen = q._opts[k]; const ok = norm(chosen) === norm(q.a);
@@ -235,14 +236,17 @@ ${chs.map((c) => `<h3 class="pz-h3">${icon(c.icon)} ${c.name} <small>${c.sub}</s
     sfx(ok ? 'good' : 'bad'); toast(ok ? pick(GOOD) : pick(BAD), ok ? 'ok' : 'bad');
     const p = q.p && P[q.p];
     const fb = root.querySelector('.pz-fb'); fb.hidden = false;
-    fb.innerHTML = `<p class="${ok ? 'g' : 'r'}"><b>${ok ? '✓ Correct' : '✗ Answer: ' + esc(q.a)}</b></p>${q.x ? `<p>${esc(q.x)}</p>` : ''}${p ? `<p><a href="#cards/${p.id}">Open the card: <i>${esc(p.n)}</i> ›</a></p>` : ''}<button type="button" class="pz-btn pri pz-next">${Q.i + 1 < Q.list.length ? 'Next ›' : 'See result ›'}</button>`;
+    fb.innerHTML = `<p class="${ok ? 'g' : 'r'}"><b>${ok ? '✓ Correct' : '✗ Answer: ' + esc(q.a)}</b></p>${q.x ? `<p class="${q.real ? 'pz-trap' : ''}">${q.real ? '⚠️ ' : ''}${esc(q.x)}</p>` : ''}${p ? `<p><a href="#cards/${p.id}">Open the card: <i>${esc(p.n)}</i> ›</a></p>` : ''}<button type="button" class="pz-btn pri pz-next">${Q.i + 1 < Q.list.length ? 'Next ›' : 'See result ›'}</button>`;
     const nx = fb.querySelector('.pz-next'); nx.focus({ preventScroll: true });
     nx.addEventListener('click', () => { Q.i++; askQ(); });
   }
   function endQuiz() {
     const n = Q.list.length, r = Q.ok / n;
     let verdict = '';
-    if (Q.sim) {
+    if (Q.sim && Q.id === 'pack-sim') {
+      const prev = S.best.real; if (prev == null || Q.ok > prev) S.best.real = Q.ok; save();
+      verdict = Q.ok >= 40 ? `<p class="pz-pass">🎉 ${Q.ok}/45 real questions – exemption level. Alhamdulillah!</p>` : `<p class="pz-fail">${Q.ok}/45 – you need 40. ${40 - Q.ok} more.</p>`;
+    } else if (Q.sim) {
       const prev = S.best.colloq; if (prev == null || Q.ok > prev) S.best.colloq = Q.ok;
       S.best.colloqRuns = [...(S.best.colloqRuns || []), { d: DAY(), s: Q.ok }].slice(-10); save();
       if (G.saveBest) G.saveBest('parasito-colloq', { score: Q.ok, stars: Q.ok >= 40 ? 3 : Q.ok >= 34 ? 2 : Q.ok > 0 ? 1 : 0 });
@@ -252,9 +256,10 @@ ${chs.map((c) => `<h3 class="pz-h3">${icon(c.icon)} ${c.name} <small>${c.sub}</s
     const stars = r >= 0.9 ? 3 : r >= 0.6 ? 2 : r > 0 ? 1 : 0;
     shell(Q.tab, `<div class="pz-res"><div class="pz-stars">${[1, 2, 3].map((i) => `<span class="${i <= stars ? 'on' : ''}">★</span>`).join('')}</div>
 <h2>${Q.ok} / ${n}</h2>${verdict}
-${Q.wrong.length ? `<h3>Learn these (${Q.wrong.length})</h3><ul class="pz-wrong">${Q.wrong.map((w) => `<li><p>${w.q.q}</p><p><span class="r">✗ ${esc(w.chosen)}</span> <span class="g">✓ ${esc(w.q.a)}</span></p>${w.q.x ? `<small>${esc(w.q.x)}</small>` : ''}</li>`).join('')}</ul>` : '<p>No mistakes. MashaAllah!</p>'}
+${Q.wrong.length ? `<h3>Learn these (${Q.wrong.length})</h3><ul class="pz-wrong">${Q.wrong.map((w) => `<li>${w.q.img ? `<img class="pz-thumb" data-pimg="${w.q.img}" alt="">` : ''}<p>${w.q.q}</p><p><span class="r">✗ ${esc(w.chosen)}</span> <span class="g">✓ ${esc(w.q.a)}</span></p>${w.q.x ? `<small>${esc(w.q.x)}</small>` : ''}</li>`).join('')}</ul>` : '<p>No mistakes. MashaAllah!</p>'}
 <div class="pz-row"><button type="button" class="pz-btn pri pz-again">Play again</button><a class="pz-btn" href="${Q.back}">Back</a><a class="pz-btn" href="#review">Review due cards</a></div></div>`);
     const again = Q.after; root.querySelector('.pz-again').addEventListener('click', () => again());
+    if (Q.wrong.some((w) => w.q.img)) packImgs();
   }
   function balanced(pool, n) {
     // prefer: due/wrong first, then unseen, then the rest
@@ -525,10 +530,121 @@ ${sec('m', '1 · Microscope observation')}${sec('v', '2 · Visual observation (j
     root.querySelectorAll('.pz-flip').forEach((b) => b.addEventListener('click', () => b.classList.toggle('on')));
   }
 
+
+  // ---------- 🔒 REAL TESTS & PHOTOS (password, encrypted pack) ----------
+  const BASE = root.dataset.base || '/';
+  const PK = { key: null, data: null, url: {}, busy: {} };
+  const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  async function pkDecrypt(buf) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, PK.key, buf.slice(12)); }
+  async function pkUnlock(pw) {
+    const meta = await fetch(BASE + 'games/parasite-hunter/pack/pack.json').then((r) => r.json());
+    const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    PK.key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(meta.salt), iterations: meta.iter, hash: 'SHA-256' }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const buf = new Uint8Array(await fetch(BASE + 'games/parasite-hunter/pack/pack.bin').then((r) => r.arrayBuffer()));
+    PK.data = JSON.parse(new TextDecoder().decode(await pkDecrypt(buf)));
+    PK.qs = PK.data.q.map((e) => ({ id: 'r' + e.pg, real: 1, kind: `Real past question${e.n > 1 ? ` · asked ${e.n}×` : ''}`, q: esc(e.q), a: e.o[e.a], opts: e.o, x: e.x, img: e.img, ch: e.ch, n: e.n }));
+  }
+  async function pkImg(name) {
+    if (PK.url[name]) return PK.url[name];
+    if (!PK.busy[name]) PK.busy[name] = (async () => {
+      const buf = new Uint8Array(await fetch(BASE + 'games/parasite-hunter/pack/i/' + name + '.bin').then((r) => r.arrayBuffer()));
+      PK.url[name] = URL.createObjectURL(new Blob([await pkDecrypt(buf)], { type: 'image/webp' }));
+      return PK.url[name];
+    })();
+    return PK.busy[name];
+  }
+  function packImgs() { root.querySelectorAll('img[data-pimg]').forEach(async (im) => { if (!PK.key) return; try { im.src = await pkImg(im.dataset.pimg); } catch {} }); }
+  function lockScreen(arg, rest) {
+    shell('pack', `<div class="pz-lock"><div class="pz-lock-ic">🔒</div><h2 class="pz-h">Real tests &amp; practical photos</h2>
+<p class="pz-sub">The real past colloquium questions (with the answer key and the traps) and the department's practical photos with explanations. These are class materials, so this part is locked.</p>
+<form class="pz-pw"><input type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button class="pz-btn pri" type="submit">Unlock</button></form><p class="pz-err" role="alert"></p></div>`);
+    const f = root.querySelector('.pz-pw');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); const pw = f.querySelector('input').value; const err = root.querySelector('.pz-err'); err.textContent = 'Unlocking…';
+      try { await pkUnlock(pw); try { sessionStorage.setItem('pz_pw', pw); } catch {} sfx('great'); pack(arg, rest); }
+      catch { PK.key = null; err.textContent = window.crypto && crypto.subtle ? 'Wrong password – try again.' : 'This browser cannot decrypt (open the site over https).'; sfx('bad'); }
+    });
+    f.querySelector('input').focus();
+  }
+  async function pack(arg, rest) {
+    if (!PK.data) {
+      let pw = null; try { pw = sessionStorage.getItem('pz_pw'); } catch {}
+      if (pw) { try { await pkUnlock(pw); } catch { PK.key = null; } }
+      if (!PK.data) return lockScreen(arg, rest);
+    }
+    const Rq = PK.qs;
+    if (arg === 'past') {
+      const pool = rest && CH[rest] ? Rq.filter((q) => q.ch === rest) : rest === 'general' ? Rq.filter((q) => q.ch === 'general') : Rq;
+      const run = () => startQuiz(shuffle(balanced(pool, Math.min(15, pool.length))), { title: 'Real past questions' + (rest && CH[rest] ? ' – ' + CH[rest].name : ''), back: '#pack', tab: 'pack', id: 'parasito-real', after: run });
+      return run();
+    }
+    if (arg === 'often') { const pool = Rq.filter((q) => q.n > 1); const run = () => startQuiz(shuffle(balanced(pool, 15)), { title: 'Asked more than once', back: '#pack', tab: 'pack', after: run }); return run(); }
+    if (arg === 'traps') { const pool = Rq.filter((q) => q.x); const run = () => startQuiz(shuffle(pool).slice(0, 15), { title: 'Traps & corrected keys', back: '#pack', tab: 'pack', after: run }); return run(); }
+    if (arg === 'mist') { const pool = Rq.filter((q) => S.q[q.id] && S.q[q.id].last === 0); if (!pool.length) { toast('No mistakes yet', 'ok'); location.hash = 'pack'; return; } return startQuiz(shuffle(pool).slice(0, 20), { title: 'My mistakes (real questions)', back: '#pack', tab: 'pack', after: () => pack('mist') }); }
+    if (arg === 'sim') { const run = () => startQuiz(shuffle(Rq).slice(0, 45), { title: 'Real colloquium simulation', back: '#pack', sim: true, tab: 'pack', id: 'pack-sim', after: run }); return run(); }
+    if (arg === 'photos') return photoGallery();
+    if (arg === 'photoquiz') return photoQuiz();
+    const seen = Rq.filter((q) => S.q[q.id]).length, mis = Rq.filter((q) => S.q[q.id] && S.q[q.id].last === 0).length;
+    const often = Rq.filter((q) => q.n > 1).length, traps = Rq.filter((q) => q.x).length;
+    const chs = [...D.chapters, { id: 'general', name: 'General terms' }].map((c) => ({ c, n: Rq.filter((q) => q.ch === c.id).length })).filter((x) => x.n);
+    shell('pack', `<h2 class="pz-h">🔓 Real tests &amp; practical photos</h2>
+<div class="pz-hero">
+  <div class="pz-tile">${ring(mastery(Rq), pct(mastery(Rq)) + '%')}<div><b>${Rq.length} real past questions</b><small>${seen} seen · ${mis} still wrong · best simulation ${S.best.real ?? '–'}/45</small></div></div>
+  <div class="pz-tile"><div class="pz-big">45</div><div><b>Real colloquium simulation</b><small>Only real questions, no feedback until the end</small></div><a class="pz-btn sm pri" href="#pack/sim">Start</a></div>
+  <div class="pz-tile"><div class="pz-big">${PK.data.ph.length}</div><div><b>Practical photos</b><small>The department's slides with explanations</small></div><a class="pz-btn sm" href="#pack/photoquiz">Quiz</a></div>
+</div>
+<h3 class="pz-h3">Real past questions</h3>
+<p class="pz-sub">From the screenshots of earlier colloquium tests. Where the ticked answer in a screenshot was wrong (or nothing was ticked), the game uses the correct answer from the lectures and shows a ⚠️ note – learn the note, then you're safe either way.</p>
+<div class="pz-row"><a class="pz-btn pri" href="#pack/past">15 mixed questions</a><a class="pz-btn" href="#pack/often">Asked more than once (${often})</a><a class="pz-btn" href="#pack/traps">⚠️ Traps &amp; corrected keys (${traps})</a>${mis ? `<a class="pz-btn" href="#pack/mist">My mistakes (${mis})</a>` : ''}</div>
+<div class="pz-chips">${chs.map(({ c, n }) => `<a href="#pack/past/${c.id}">${esc(c.name)} · ${n}</a>`).join('')}</div>
+<h3 class="pz-h3">Practical photos</h3>
+<p class="pz-sub">Every photo of the practical part, as the department shows them. In the quiz the labels are covered – name the specimen, then the full slide with the explanation appears.</p>
+<div class="pz-row"><a class="pz-btn pri" href="#pack/photoquiz">🔬 Photo quiz</a><a class="pz-btn" href="#pack/photos">Look through all photos</a><button type="button" class="pz-btn pz-lockbtn">🔒 Lock again</button></div>
+<p class="pz-note">Sources: ${esc(PK.data.src.q)} · ${esc(PK.data.src.ph)}.</p>`);
+    root.querySelector('.pz-lockbtn').addEventListener('click', () => { try { sessionStorage.removeItem('pz_pw'); } catch {} PK.key = null; PK.data = null; location.hash = 'home'; });
+  }
+  function photoGallery() {
+    shell('pack', `<a class="pz-back" href="#pack">‹ Real tests &amp; photos</a><h2 class="pz-h">Practical photos</h2><p class="pz-sub">Tap a photo to enlarge it.</p>
+<div class="pz-gal">${PK.data.ph.map((x) => `<figure><button type="button" data-p="${x.p}"><img data-pimg="f${x.p}" alt="${esc(x.a)}" loading="lazy"></button><figcaption><b>${esc(x.a)}</b><span>${esc(x.x)}</span>${P[x.pid] ? ` <a href="#cards/${x.pid}">card ›</a>` : ''}</figcaption></figure>`).join('')}</div>`);
+    packImgs();
+    root.querySelectorAll('.pz-gal button').forEach((b) => b.addEventListener('click', () => { const x = PK.data.ph.find((y) => y.p === +b.dataset.p); if (window.MAZoom) window.MAZoom(b.querySelector('img').src, x.a); }));
+  }
+  function photoQuiz() {
+    const list = shuffle(PK.data.ph); let i = 0, ok = 0; const wrong = [];
+    const draw = () => {
+      const x = list[i];
+      if (!x) {
+        const r = ok / list.length; S.prac.photos = Math.max(S.prac.photos || 0, ok); save(); sfx(r >= 0.9 ? 'win' : 'great'); if (r >= 0.9 && G.confetti) G.confetti();
+        shell('pack', `<div class="pz-res"><h2>${ok} / ${list.length}</h2><p>photos named correctly</p>${wrong.length ? `<h3>Look at these again</h3><div class="pz-gal">${wrong.map((w) => `<figure><img data-pimg="f${w.p}" alt="${esc(w.a)}"><figcaption><b>${esc(w.a)}</b><span>${esc(w.x)}</span></figcaption></figure>`).join('')}</div>` : '<p>All correct – MashaAllah!</p>'}<div class="pz-row"><button type="button" class="pz-btn pri pz-again">Again</button><a class="pz-btn" href="#pack">Back</a></div></div>`);
+        root.querySelector('.pz-again').addEventListener('click', photoQuiz); packImgs(); return;
+      }
+      const grp = (p) => (P[p] ? GRP[P[p].ch] : '');
+      const others = PK.data.ph.filter((y) => y.a !== x.a);
+      const near = shuffle(others.filter((y) => grp(y.pid) === grp(x.pid))).slice(0, 3);
+      const opts = shuffle([x.a, ...near.map((y) => y.a), ...shuffle(others.filter((y) => !near.includes(y))).map((y) => y.a)].filter((v, k, a) => a.indexOf(v) === k).slice(0, 4));
+      if (!opts.includes(x.a)) opts[0] = x.a;
+      shell('pack', `<div class="pz-quiz"><div class="pz-qtop"><a class="pz-back" href="#pack">‹ Stop</a><b>Practical photo</b><span>${i + 1} / ${list.length} · ✓ ${ok}</span></div>
+<div class="pz-prog"><i style="width:${(i / list.length) * 100}%"></i></div>
+<figure class="pz-fig big"><img data-pimg="m${x.p}" alt="Specimen with covered labels"></figure>
+<div class="pz-opts">${shuffle(opts).map((o, k) => `<button type="button" data-o="${esc(o)}"><span>${'ABCDEF'[k]}</span>${esc(o)}</button>`).join('')}</div><div class="pz-fb" hidden></div></div>`);
+      packImgs();
+      root.querySelectorAll('.pz-opts button').forEach((b) => b.addEventListener('click', async () => {
+        const good = b.dataset.o === x.a; if (good) { ok++; sfx('good'); toast(pick(GOOD), 'ok'); } else { sfx('bad'); b.classList.add('bad'); wrong.push(x); }
+        mark('ph' + x.p, good);
+        root.querySelectorAll('.pz-opts button').forEach((y) => { y.disabled = true; if (y.dataset.o === x.a) y.classList.add('ok'); });
+        const im = root.querySelector('.pz-fig img'); try { im.src = await pkImg('f' + x.p); } catch {}
+        const fb = root.querySelector('.pz-fb'); fb.hidden = false;
+        fb.innerHTML = `<p class="${good ? 'g' : 'r'}"><b>${good ? '✓ ' : '✗ It is: '}${esc(x.a)}</b></p><p>${esc(x.x)}</p>${P[x.pid] ? `<p><a href="#cards/${x.pid}">Open the card: <i>${esc(P[x.pid].n)}</i> ›</a></p>` : ''}<button type="button" class="pz-btn pri pz-next">Next ›</button>`;
+        fb.querySelector('.pz-next').addEventListener('click', () => { i++; draw(); });
+      }));
+    };
+    draw();
+  }
+
   // ---------- router ----------
   function route() {
-    const [mode, arg] = (location.hash.slice(1) || 'home').split('/');
-    if (mode !== 'colloq' || arg !== 'go') Q = null;
+    const [mode, arg, rest] = (location.hash.slice(1) || 'home').split('/');
+    Q = null;
     switch (mode) {
       case 'cards': return cards(arg);
       case 'tree': return tree(arg);
@@ -540,6 +656,7 @@ ${sec('m', '1 · Microscope observation')}${sec('v', '2 · Visual observation (j
       case 'drill': return drill(arg);
       case 'colloq': return colloq(arg);
       case 'review': return arg === 'go' ? reviewGo() : review();
+      case 'pack': return pack(arg, rest);
       default: return home();
     }
   }
