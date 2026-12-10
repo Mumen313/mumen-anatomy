@@ -411,67 +411,80 @@ function gameShellTop(title, eyebrow, lede) {
 export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null, arteries = null, veins = null, nervemaster = null, clipwords = null, heart = false }) {
   const terms = decks.reduce((n, d) => n + d.items.length, 0);
   const pins = plates.reduce((n, p) => n + p.pins.length, 0);
-  const card = (id, title, text, meta, tag, ids) => `
-  <a class="g-card" href="__BASE__games/${id}/">
-    <span class="g-icon">${GAME_ICONS[id]}</span>
-    <span class="g-tag">${tag}</span>
-    <span class="g-title">${title}</span>
-    <span class="g-text">${text}</span>
-    <span class="g-meta">${meta}<span class="g-best" data-hub-ids="${esc(ids.join(','))}"></span></span>
-    <span class="g-play">Play ›</span>
-  </a>`;
+  const LOCK = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="28" width="32" height="24" rx="4" class="ln"/><path d="M22 28v-7a10 10 0 0 1 20 0v7" class="ln"/><circle cx="32" cy="40" r="3" class="hl"/></svg>`;
+  const HISTO = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8h10l-2 22h-6z M22 30h18 M31 34v8 M16 54h32 M22 54c0-8 6-12 14-12 8 0 10-8 6-14" class="ln"/></svg>`;
+  // one compact card: icon · title · one sentence · facts
+  const card = ({ id, href, icon, title, text, meta = '', ids = [], badge = '', lock = false }) => `
+    <a class="gh-card${lock ? ' gh-lock' : ''}" href="${href || `__BASE__games/${id}/`}"${lock ? ' rel="nofollow"' : ''}>
+      <span class="gh-icon">${icon || GAME_ICONS[id] || ''}</span>
+      <span class="gh-main">
+        <span class="gh-title">${title}${badge ? ` <em class="gh-badge">${badge}</em>` : ''}</span>
+        <span class="gh-text">${text}</span>
+        <span class="gh-meta">${meta}${ids.length ? `<span class="g-best" data-hub-ids="${esc(ids.join(','))}"></span>` : ''}</span>
+      </span>
+      <span class="gh-go" aria-hidden="true">${lock ? '🔒' : '›'}</span>
+    </a>`;
+  const section = (id, emoji, title, sub, cards) => {
+    const body = cards.filter(Boolean).join('');
+    return body ? `<section class="gh-sec" id="${id}"><h2><span aria-hidden="true">${emoji}</span> ${title}</h2><p class="gh-sub">${sub}</p><div class="gh-grid">${body}</div></section>` : '';
+  };
+
+  const clipTest = [
+    clipcoach && card({ id: 'clip-test-coach', title: 'Clip Test Coach', badge: 'Start here', text: 'One step-by-step path through every structure that can be clipped, with a real 60-second simulation and your readiness score.', meta: `${clipcoach.items.length} structures · ${clipcoach.regions.length} regions`, ids: ['cliptest-sim'] }),
+    clipwords && card({ id: 'clip-words', title: 'Clip Words', text: 'Write every Latin name of the clip test correctly – sorted by region, most likely clips first.', meta: `${clipwords.regions.filter((r) => !r.optional).reduce((a, r) => a + r.groups.reduce((b, g) => b + g.w.length, 0), 0)} Latin names`, ids: ['cliptest'] }),
+    card({ id: 'pin-test', title: 'Pin test', text: 'A pin points at a muscle on a plate – you name it, just like in the clip test.', meta: `${plates.length} plates · ${pins} pins`, ids: plates.map((p) => p.id) }),
+    cadaver.length && card({ id: 'cadaver-clip-test', title: 'Real cadaver clip test', text: 'Real dissection photos (Stanford Bassett Collection) – name the pinned structure in Latin.', meta: `${cadaver.length} photos · ${cadaver.reduce((n, p) => n + p.pins.length, 0)} pins`, ids: cadaver.map((p) => p.id) }),
+    m3d.length && card({ id: 'muscle-3d', title: '3D muscles', text: 'Turn a 3D body, name the yellow muscle in Latin and learn origin, insertion and nerve.', meta: `${m3d.length} regions · ${m3d.reduce((n, r) => n + r.n, 0)} muscles`, ids: m3d.map((r) => 'm3d-' + r.slug) }),
+    card({ id: 'name-it', title: 'Name it!', text: 'Read the clue and spell the term letter by letter. Keep your hearts, build a streak.', meta: `${decks.length} decks · ${terms} terms`, ids: decks.map((d) => d.id) }),
+  ];
+  const systems = [
+    arteries && card({ id: 'arterial-tree', title: 'Arterial Tree', text: 'Draw the arteries from the heart to the last branch, always in the same order – then from memory.', meta: `${arteries.chapters.length} trees`, ids: ['arteries'] }),
+    veins && card({ id: 'venous-tree', title: 'Venous Tree', text: 'Every vein as a drainage tree back to the right atrium – learn it, then draw it from memory.', meta: `${veins.chapters.length} trees`, ids: ['veins'] }),
+    plexus.length && card({ id: 'learn-the-plexus', title: 'Learn the Plexus', text: 'Tap a nerve in the big plexus schematics, find the hidden label, or build the plexus from scratch.', meta: `${plexus.length} plexuses · ${plexus.reduce((n, p) => n + p.structures.length, 0)} structures`, ids: plexus.flatMap((p) => [1, 2, 3, 0].map((l) => `plexus-${p.slug}-${l}`)) }),
+    cranial && card({ id: 'cranial-nerves', title: 'Cranial Nerve Metro', text: 'Each cranial nerve is a metro line from the brainstem through its foramen to its target.', meta: `12 nerves · ${cranial.cases.length} cases`, ids: ['cranial-clinic', 'cranial-quick'] }),
+    nervemaster && card({ id: 'nerve-master', title: 'Nerve Master', text: 'Roots, course, muscles, skin map and lesions of the key nerves – then diagnose patients.', meta: `${nervemaster.nerves.length} nerves · ${nervemaster.nerves.reduce((a, n) => a + n.cases.length, 0)} cases`, ids: ['nerves'] }),
+  ];
+  const physio = heart ? [
+    card({ id: 'cv-midterm', title: 'Cardiovascular Midterm II – Exam Coach', badge: 'Exam', text: 'Every syllabus point, spaced reviews, exam questions and a mock midterm with a readiness meter.', meta: '72 points · 99 questions · lectures 8–14', ids: ['cardiology'] }),
+    card({ id: 'heart-games', title: 'Heart Physiology Games', text: 'One game per heart lecture: conduction, action potentials, ECG, valves on a live pressure curve, cardiac output.', meta: '4 lectures · 32 stages' }),
+  ] : [];
+  const micro = [
+    card({ href: '__BASE__histology/', icon: HISTO, title: 'Histology atlas', text: 'Tap every label on the original seminar slides to learn it – then hide the labels and quiz yourself.', meta: '215 slides · 52 specimens' }),
+    card({ id: 'parasite-hunter', title: 'Parasite Hunter', badge: 'Colloquium', text: 'All parasites of the course: cards, classification, life cycles, the practical exam and a 45-question simulation.', meta: '52 parasites · 390 questions', ids: ['parasito-colloq', 'parasito-tree'] }),
+  ];
+  const locked = [
+    card({ href: '__BASE__games/arthrology-colloquium/', lock: true, icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22 Q32 6 50 22" class="ln"/><circle cx="32" cy="28" r="9" class="hl"/><path d="M28 37 L25 56 H39 L36 37" class="ln"/></svg>`, title: 'Arthrology Colloquium', text: 'Joints & ligaments: real past questions, a 3D Joint Lab and a timed simulation.', meta: '183 questions' }),
+    card({ href: '__BASE__games/practical-cadaver/', lock: true, icon: LOCK, title: 'Practical Cadaver', text: 'Our dissection videos, the must-know board list and a 60-second Latin clip test.', meta: 'Class only' }),
+    card({ href: '__BASE__games/cadaver-atlas/', lock: true, icon: LOCK, title: 'Cadaver Atlas', text: 'My own study area.', meta: 'Owner only' }),
+  ];
+
+  const goals = [
+    ['#clip', '⏱️', 'I have a clip test', clipcoach ? 'Start with <b>Clip Test Coach</b>, then practise spelling in <b>Clip Words</b>.' : 'Start with the <b>Pin test</b>.'],
+    ['#exams', '📝', 'I have a colloquium or midterm', 'Play the <b>simulation</b> in Parasite Hunter, the Midterm Coach or Arthrology – it shows how ready you are.'],
+    ['#systems', '🧠', 'I just want to understand', 'Draw the <b>arteries, veins and nerves</b> step by step until you can do it from memory.'],
+  ];
   return `
 <div class="eyebrow">Games</div>
-<h1>Learn anatomy by playing.</h1>
-<p class="lede">Short rounds, instant feedback, best scores saved in your browser. Pick a game.</p>
-<div class="g-cards">
-  ${heart ? card('cv-midterm', 'Cardiovascular Midterm II – Exam Coach', 'All points of the official Midterm II syllabus: recall each one from memory, spaced reviews right before you forget, mixed exam questions with a “how sure are you?” check, a mock midterm with timer and a readiness meter. Every point links to its lecture section and heart game.', '72 syllabus points · 99 exam questions · lectures 8–14', 'New · for the midterm', ['cardiology']) : ''}
-  <a class="g-card" href="__BASE__histology/">
-    <span class="g-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8h10l-2 22h-6z M22 30h18 M31 34v8 M16 54h32 M22 54c0-8 6-12 14-12 8 0 10-8 6-14" class="ln"/></svg></span>
-    <span class="g-tag">New · histology</span>
-    <span class="g-title">Histology atlas – tap the slide</span>
-    <span class="g-text">The original splanchnology microscopy slides: tap every label to learn what it is and how you spot it, read a short story for each organ system, then hide the labels and quiz yourself.</span>
-    <span class="g-meta">215 slides · 52 specimens · 9 chapters</span>
-    <span class="g-play">Open ›</span>
-  </a>
-  ${card('parasite-hunter', 'Parasite Hunter – Medical Parasitology', 'All parasites of the MU Varna course: cards with hosts, infective forms and memory hooks, the classification tree, life cycles to put in order, “Who am I?”, the classic comparisons, a practical-exam trainer and a 45-question colloquium simulation (40+ = exemption). 🔒 With password: the real past colloquium questions and the department\'s practical photos.', '52 parasites · 390 questions · 🔒 231 real questions · 49 photos', 'New · parasitology', ['parasito-colloq', 'parasito-tree'])}
-  ${heart ? card('heart-games', 'Heart Physiology Games', 'One game for every heart lecture (L8–L11): light up the conduction system, build the action potentials, read real-looking ECG strips, open and close the valves yourself on a live pressure curve, and run the pump in 10 patient cases. Every game ends with rebuilding the whole lecture from memory.', '4 lectures · 32 stages · spaced review', 'New · physiology', []) : ''}
-  ${arteries ? card('arterial-tree', 'Arterial Tree', 'Draw the arteries of the whole body step by step – from the heart to the terminal branches, always in the same order. After every branch: what it supplies and why it matters. Watch, trace, recall, draw from memory – with spaced reviews.', `${arteries.chapters.length} trees · from the aorta to the toes`, 'New · draw from memory', ['arteries']) : ''}
-  ${veins ? card('venous-tree', 'Venous Tree', 'Every vein of the body as a drainage tree that ends in the right atrium – heart, neck, brain sinuses, arm, azygos, IVC, portal system, pelvis and leg. Learn what each vein drains and why it matters, then draw it from memory.', `${veins.chapters.length} trees · back to the heart`, 'New · draw from memory', ['veins']) : ''}
-  ${clipwords ? card('clip-words', 'Clip Words', 'Write every Latin name of the clip test correctly – sorted by region (head, neck, back, thorax, abdomen, pelvis; no limbs), the board structures marked as most likely, letter-by-letter spelling check and a 60 s per clip simulation.', `${clipwords.regions.filter((r) => !r.optional).reduce((a, r) => a + r.groups.reduce((b, g) => b + g.w.length, 0), 0)} Latin names · ★★★ most likely first`, 'New · spelling', ['cliptest']) : ''}
-  ${nervemaster ? card('nerve-master', 'Nerve Master', 'Become the doctor who knows every nerve: roots, course, muscles, skin map and lesions for 27 key nerves – then diagnose patients in the Neuro Clinic. Stars, ranks and spaced reviews.', `${nervemaster.nerves.length} nerves · ${nervemaster.nerves.reduce((a, n) => a + n.cases.length, 0)} patient cases`, 'New · clinical', ['nerves']) : ''}
-  ${clipcoach ? card('clip-test-coach', 'Clip Test Coach', 'Are you ready for the practical test? One step-by-step path through every structure that can be clipped – atlas paintings, real cadaver photos, schematics and spaces – with Latin spelling, a real 60-second simulation and your readiness score.', `${clipcoach.items.length} structures · ${clipcoach.regions.length} regions`, 'New · readiness & 60 s simulation', ['cliptest-sim']) : ''}
-  ${cranial ? card('cranial-nerves', 'Cranial Nerve Metro', 'Every cranial nerve is a metro line – from the brainstem through its foramen to its target. Ride the lines, solve clinical cases and keep the facts with spaced repetition.', `12 nerves · ${cranial.interchanges.length} foramina & stations · ${cranial.cases.length} cases`, 'New · map, clinic & quiz', ['cranial-clinic', 'cranial-quick']) : ''}
-  ${plexus.length ? card('learn-the-plexus', 'Learn the Plexus', `Large interactive schematics of the ${plexus.map((p) => p.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}: tap a nerve to see its roots, pathway and muscles – then find the hidden label.`, `${plexus.length} plexus${plexus.length > 1 ? 'es' : ''} · ${plexus.reduce((n, p) => n + p.structures.length, 0)} structures`, 'New · schematic & quiz', plexus.flatMap((p) => [1, 2, 3, 0].map((l) => `plexus-${p.slug}-${l}`))) : ''}
-  ${m3d.length ? card('muscle-3d', '3D muscles', 'Turn a real 3D model of the body, name the yellow muscle in Latin and learn its origin, insertion and nerve.', `${m3d.length} regions · ${m3d.reduce((n, r) => n + r.n, 0)} muscles`, 'New · interactive 3D', m3d.map((r) => 'm3d-' + r.slug)) : ''}
-  ${card('name-it', 'Name it!', 'Read the clue and spell the term letter by letter. Keep your hearts, build a streak, collect stars.', `${decks.length} decks · ${terms} terms`, 'Spelling & recall', decks.map((d) => d.id))}
-  ${cadaver.length ? card('cadaver-clip-test', 'Real cadaver clip test', 'Real dissection photos (Stanford Bassett Collection) – name the pinned structure in Latin.', `${cadaver.length} photos · ${cadaver.reduce((n, p) => n + p.pins.length, 0)} pins`, 'Real cadaver · most realistic', cadaver.map((p) => p.id)) : ''}
-  <a class="g-card" href="__BASE__games/arthrology-colloquium/" rel="nofollow">
-    <span class="g-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22 Q32 6 50 22" class="ln"/><circle cx="32" cy="28" r="9" class="hl"/><path d="M28 37 L25 56 H39 L36 37" class="ln"/></svg></span>
-    <span class="g-tag">🔒 Private · password · colloquium</span>
-    <span class="g-title">Arthrology Colloquium</span>
-    <span class="g-text">Joints &amp; ligaments: the 43 real past colloquium questions with the uni answer key, 50 exam-style questions, 90 “identify the structure” slides, a 30-question simulation with timer and a survival mode.</span>
-    <span class="g-meta">183 questions · mistakes review</span>
-    <span class="g-play">Unlock ›</span>
-  </a>
-  <a class="g-card" href="__BASE__games/practical-cadaver/" rel="nofollow">
-    <span class="g-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="28" width="32" height="24" rx="4" class="ln"/><path d="M22 28v-7a10 10 0 0 1 20 0v7" class="ln"/><circle cx="32" cy="40" r="3" class="hl"/></svg></span>
-    <span class="g-tag">🔒 Private · password</span>
-    <span class="g-title">Practical Cadaver</span>
-    <span class="g-text">Our dissection videos, the must-know board list, clearly labelled pictures and a 60-second Latin clip test.</span>
-    <span class="g-meta">Class only</span>
-    <span class="g-play">Unlock ›</span>
-  </a>
-  <a class="g-card" href="__BASE__games/cadaver-atlas/" rel="nofollow">
-    <span class="g-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="28" width="32" height="24" rx="4" class="ln"/><path d="M22 28v-7a10 10 0 0 1 20 0v7" class="ln"/><circle cx="32" cy="40" r="3" class="hl"/></svg></span>
-    <span class="g-tag">🔒 Private · password</span>
-    <span class="g-title">Cadaver Atlas</span>
-    <span class="g-text">Locked area for my own study. Only I have the password.</span>
-    <span class="g-meta">Members only</span>
-    <span class="g-play">Unlock ›</span>
-  </a>
-  ${card('pin-test', 'Pin test', 'A pin points at a muscle – you name it, just like in the clip test. Or find the muscle yourself on the plate.', `${plates.length} plates · ${pins} pins`, 'Clip-test practice', plates.map((p) => p.id))}
+<h1>Learn by playing.</h1>
+<p class="lede">Free study games for anatomy, physiology, histology and parasitology. Your progress is saved on this device – no account needed.</p>
+
+<div class="gh-start">
+  <h2>New here? Pick your goal</h2>
+  <ol class="gh-goals">${goals.map(([h, e, t, d], i) => `<li><a href="${h}"><span class="gh-num">${i + 1}</span><span><b><span aria-hidden="true">${e}</span> ${t}</b><small>${d}</small></span></a></li>`).join('')}</ol>
+  <p class="gh-how"><b>How every game works:</b> learn first → quiz yourself → come back when the game says “due for review”. Latin names everywhere, like in the exam.</p>
 </div>
+
+<nav class="gh-jump" aria-label="Game sections">
+  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a>${heart ? '<a href="#physio">💓 Physiology</a>' : ''}<a href="#micro">🔬 Histology &amp; parasites</a><a href="#locked">🔒 Private</a>
+</nav>
+
+${section('clip', '⏱️', 'Anatomy · Clip test practice', 'Name structures in Latin – the way the practical exam asks.', clipTest)}
+${section('systems', '🫀', 'Anatomy · Vessels &amp; nerves', 'Build each system step by step until you can draw it from memory.', systems)}
+<div id="exams"></div>
+${section('physio', '💓', 'Physiology', 'The heart lectures as games, plus a coach for the midterm.', physio)}
+${section('micro', '🔬', 'Histology &amp; Parasitology', 'Slides, parasites and colloquium training.', micro)}
+${section('locked', '🔒', 'Private · password needed', 'Class material that I cannot share publicly. Without the password these stay locked.', locked)}
+
 <p class="empty game-note">More games are coming with every region.</p>
 <script src="__BASE__assets/games-hub.js" defer></script>`;
 }

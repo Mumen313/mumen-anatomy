@@ -1690,3 +1690,34 @@ a.cw-la{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)
 .pz-gal button{display:block;width:100%;padding:0;border:0;background:#111;cursor:zoom-in}
 .pz-gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#111}
 .pz-gal figcaption{padding:8px 10px;font-size:.88rem}.pz-gal figcaption b{display:block}.pz-gal figcaption span{color:var(--muted)}
+
+/* ---- Games hub (organised) ---- */
+.gh-start{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:22px 0 14px}
+.gh-start h2{font-size:1.15rem;margin:0 0 10px}
+.gh-goals{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.gh-goals a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);height:100%;box-sizing:border-box}
+.gh-goals a:hover{border-color:var(--nerve)}
+.gh-goals a>span>b{display:block;font-size:.98rem}.gh-goals small{display:block;color:var(--muted);font-size:.86rem;margin-top:3px;line-height:1.35}
+.gh-num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.gh-how{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+.gh-jump{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:3;background:var(--paper);padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.gh-jump a{font-size:.88rem;font-weight:600;text-decoration:none;color:var(--ink);padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);white-space:nowrap}
+.gh-jump a:hover{border-color:var(--nerve)}
+.gh-sec{margin:26px 0 8px;scroll-margin-top:56px}
+.gh-sec h2{font-size:1.35rem;margin:0}
+.gh-sub{color:var(--muted);margin:2px 0 12px;font-size:.93rem}
+.gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.gh-card{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.gh-card:hover{border-color:var(--nerve);box-shadow:0 6px 18px rgba(0,0,0,.07);color:var(--ink)}
+.gh-icon svg{width:44px;height:44px;fill:var(--line);stroke:none;display:block}
+.gh-icon .hl{fill:var(--nerve)} .gh-icon .dim{opacity:.5} .gh-icon .ln{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+.gh-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gh-title{font-weight:700;font-size:1.05rem;line-height:1.2}
+.gh-badge{font-style:normal;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--paper);background:var(--nerve-ink);padding:2px 7px;border-radius:99px;vertical-align:2px;margin-left:4px}
+.gh-text{color:var(--muted);font-size:.9rem;line-height:1.35}
+.gh-meta{font-size:.8rem;color:var(--muted);opacity:.85}
+.gh-go{flex:none;font-size:1.5rem;color:var(--muted)}
+.gh-card:hover .gh-go{color:var(--nerve-ink)}
+.gh-lock{background:transparent;border-style:dashed}.gh-lock .gh-go{font-size:1.05rem}
+#exams{position:relative;top:-56px}
+@media (max-width:640px){.gh-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.gh-grid{grid-template-columns:1fr}}
