@@ -903,7 +903,7 @@ function explorePromo(site, ex) {
       </form>
       <p class="bx-promo-meta">${ex.structures + ex.groups} structures · ${ex.withClin} with clinical notes · <a href="${u('explore/')}">Open the 3D body ›</a></p>
     </div>
-    <a class="bx-promo-art" href="${u('explore/')}" aria-label="Open the 3D Body Explorer">${BODY_SVG}</a>
+    <a class="bx-promo-art" href="${u('explore/')}" aria-label="Open the 3D Body Explorer"><img src="${u('assets/anatomy-model.webp')}" width="800" height="870" alt="Anatomical model overview: a figure surrounded by the brain, muscles, lungs, kidneys, intestines, heart and skeleton" loading="lazy" decoding="async"></a>
   </div>
 </section>`;
 }

@@ -1019,8 +1019,9 @@ header.site .prayer-top .wrap{min-height:0;justify-content:flex-end;padding-top:
 .bx-promo-meta a{font-weight:700}
 .bx-promo-art{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:transform .2s}
 .bx-promo-art:hover{transform:translateY(-3px)}
-.bx-promo-art svg{display:block;width:100%;height:auto;max-height:340px}
-@media (max-width:760px){.bx-promo-in{grid-template-columns:1fr}.bx-promo-art{max-width:240px}}
+.bx-promo-art svg,.bx-promo-art img{display:block;width:100%;height:auto}
+.bx-promo-art{background:#16171c}
+@media (max-width:760px){.bx-promo-in{grid-template-columns:1fr}.bx-promo-art{max-width:420px}}
 
 /* ---------- Arterial Tree ---------- */
 .ar{--ar:#d8332c;--ar-soft:rgba(216,51,44,.1)}
