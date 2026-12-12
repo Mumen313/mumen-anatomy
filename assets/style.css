@@ -443,7 +443,7 @@ kbd{font:inherit;font-size:.72rem;border:1px solid var(--line);border-radius:4px
 .deep-nav{justify-content:space-between;margin-top:40px}
 /* logo */
 .brand .logo{height:44px;width:44px;border-radius:50%;object-fit:cover}
-.hero-logo{border-radius:16px;overflow:hidden;background:#00040f;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.hero-logo{width:100%;max-width:420px;justify-self:end;border-radius:50%;overflow:hidden;background:#00091b;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .hero-logo img{display:block;width:100%;height:auto}
 /* 3D muscle game */
 .m3{margin-top:12px}
@@ -1722,3 +1722,4 @@ a.cw-la{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)
 .gh-lock{background:transparent;border-style:dashed}.gh-lock .gh-go{font-size:1.05rem}
 #exams{position:relative;top:-56px}
 @media (max-width:640px){.gh-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.gh-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.hero-logo{justify-self:center;max-width:320px}}

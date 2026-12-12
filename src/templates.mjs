@@ -68,7 +68,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['donate/', 'Donate ☕', 'donate'],
   ];
   const brandMark = true
-    ? `<img class="logo" src="${u('assets/logo-64.png')}" alt="" width="44" height="44">`
+    ? `<img class="logo" src="${u('assets/logo-64.png?v=2')}" alt="" width="44" height="44">`
     : `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9 L15 15 L22 9 M15 15 L15 24 M15 19 L10 23 M15 19 L20 23" fill="none" stroke="var(--nerve)" stroke-width="2.2" stroke-linecap="round"/></svg>`;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -87,8 +87,8 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${u('assets/style.css')}?v=${site.v || ''}">
-<link rel="icon" type="image/png" sizes="32x32" href="${u('assets/logo-32.png')}">
-<link rel="apple-touch-icon" href="${u('assets/logo-180.png')}">
+<link rel="icon" type="image/png" sizes="32x32" href="${u('assets/logo-32.png?v=2')}">
+<link rel="apple-touch-icon" href="${u('assets/logo-180.png?v=2')}">
 <meta property="og:image" content="https://mumen313.github.io${u('assets/logo.jpg')}">
 </head>
 <body>
@@ -130,7 +130,7 @@ export function homePage({ site, regions, topics, phys = [], explorer = null }) 
     </div>
   </div>
   <div class="hero-logo">
-    <img src="${u('assets/logo.jpg')}" alt="Mumen Uthman – Medicine logo" width="1200" height="800">
+    <img src="${u('assets/logo.jpg?v=2')}" alt="مؤمن Medicine – Mumen Uthman logo" width="1200" height="1200">
   </div>
 </div>
 
