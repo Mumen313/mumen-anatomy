@@ -125,13 +125,14 @@ async function loadRegion(slug) {
   hidden.length = 0; hideBar();
   R = { meta, group, meshes, structs, slug };
   sel.value = slug;
-  try { history.replaceState(null, '', `?region=${slug}`); } catch {}
+  if (!root.dataset.region) try { history.replaceState(null, '', `?region=${slug}`); } catch {}
   const box = new THREE.Box3().setFromObject(group);
   camera.position.set(0, 0, 3); controls.target.set(0, 0, 0);
   frame(box, new THREE.Vector3(...(meta.view || [0, 0.15, 1])));
   $('#m3dLoading').hidden = true;
   $('#m3dCount').textContent = `${structs.length} muscles`;
-  newRound();
+  if (mode === 'explore') { cur = null; card.hidden = true; $('#m3dPrompt').textContent = 'Turn the model and click any muscle to see its facts.'; paint(); }
+  else newRound();
 }
 
 // muscles between the camera and the asked muscle become see-through
@@ -184,7 +185,7 @@ function toast(kind, st, extra = '') {
 }
 
 // ---------- game state ----------
-let mode = 'type', queue = [], cur = null, score = 0, done = 0, tries = 0, hovered = null;
+let mode = root.dataset.mode || 'type', queue = [], cur = null, score = 0, done = 0, tries = 0, hovered = null;
 const card = $('#m3dCard');
 function paint() {
   if (!R) return;
@@ -300,4 +301,4 @@ $('#m3dBones').onchange = paint; $('#m3dIso').onchange = paint;
 sel.innerHTML = REGIONS.map((r) => `<option value="${r.slug}">${esc(r.title)}</option>`).join('');
 sel.onchange = () => loadRegion(sel.value);
 resize(); tick();
-loadRegion(new URLSearchParams(location.search).get('region') || REGIONS[0].slug).catch((e) => { $('#m3dLoading').textContent = 'Could not load the model: ' + e.message; });
+loadRegion(root.dataset.region || new URLSearchParams(location.search).get('region') || REGIONS[0].slug).catch((e) => { $('#m3dLoading').textContent = 'Could not load the model: ' + e.message; });

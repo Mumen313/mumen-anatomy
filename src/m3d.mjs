@@ -74,7 +74,7 @@ export async function buildMuscle3d(root, outDir, warn = () => {}) {
     }
     await writeFile(path.join(outDir, 'games', '3d', `${r.slug}.bin`), Buffer.concat(parts));
     await writeFile(path.join(outDir, 'games', '3d', `${r.slug}.json`), JSON.stringify({ slug: r.slug, title: r.title, view: r.view, gbox: cat.bbox, bbox: box, meshes, structures }));
-    out.push({ slug: r.slug, title: r.title, n: structures.length, bytes: off });
+    out.push({ slug: r.slug, title: r.title, n: structures.length, bytes: off, hidden: !!r.hidden, topic: r.topic || null });
   }
   return out;
 }

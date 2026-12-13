@@ -3176,6 +3176,427 @@
     ],
     "names": "^(Hip bone|Sacrum|Coccyx|Fifth lumbar vertebra|Fourth lumbar vertebra)"
    }
+  },
+  {
+   "slug": "face",
+   "title": "Muscles of facial expression",
+   "view": [
+    0.35,
+    0.1,
+    1
+   ],
+   "hidden": true,
+   "topic": "muscles-of-facial-expression",
+   "muscles": [
+    {
+     "la": "Musculus buccinator",
+     "en": "Buccinator",
+     "parts": [
+      "Bucinator"
+     ],
+     "also": [],
+     "info": {
+      "o": "Alveolar processes of maxilla and mandible (molar region) and raphe pterygomandibularis",
+      "i": "Angulus oris, blends into M. orbicularis oris",
+      "n": "N. facialis (VII) – rr. buccales",
+      "f": "Presses the cheek against the teeth (chewing, blowing)",
+      "a": "A. buccalis (A. maxillaris), A. facialis",
+      "v": "V. buccalis → Plexus pterygoideus; V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus orbicularis oculi",
+     "en": "Orbicularis oculi",
+     "parts": [
+      "Orbital part of orbicularis oculi",
+      "Palpebral part of orbicularis oculi"
+     ],
+     "also": [],
+     "info": {
+      "o": "Medial orbital margin and lig. palpebrale mediale",
+      "i": "Runs in rings around the orbit; lateral palpebral raphe",
+      "n": "N. facialis (VII) – rr. temporales and zygomatici",
+      "f": "Closes the eyelids (palpebral part: blinking, orbital part: squeezing). Paralysis → patient cannot close the eye (lagophthalmus)",
+      "a": "A. angularis (A. facialis), A. supraorbitalis, A. supratrochlearis and Aa. palpebrales (A. ophthalmica), A. temporalis superficialis, A. infraorbitalis",
+      "v": "V. angularis → V. facialis → V. jugularis interna; Vv. ophthalmicae → Sinus cavernosus"
+     }
+    },
+    {
+     "la": "Musculus orbicularis oris",
+     "en": "Orbicularis oris",
+     "parts": [
+      "Orbicularis oris muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Fibres from the modiolus and neighbouring mimic muscles",
+      "i": "Skin and mucosa of the lips",
+      "n": "N. facialis (VII) – rr. buccales and marginalis mandibulae",
+      "f": "Closes and purses the lips",
+      "a": "A. labialis superior et inferior (A. facialis), A. mentalis, A. infraorbitalis",
+      "v": "Vv. labiales superior et inferior → V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Venter frontalis musculi occipitofrontalis",
+     "en": "Frontal belly (frontalis)",
+     "parts": [
+      "Frontalis muscle"
+     ],
+     "also": [
+      "Musculus frontalis",
+      "Venter frontalis"
+     ],
+     "info": {
+      "o": "Galea aponeurotica",
+      "i": "Skin of the eyebrows and forehead",
+      "n": "N. facialis (VII) – rr. temporales",
+      "f": "Raises the eyebrows, wrinkles the forehead",
+      "a": "A. supraorbitalis + A. supratrochlearis (A. ophthalmica), R. frontalis of the A. temporalis superficialis",
+      "v": "V. supratrochlearis / supraorbitalis → V. angularis → V. facialis; V. temporalis superficialis"
+     }
+    },
+    {
+     "la": "Venter occipitalis musculi occipitofrontalis",
+     "en": "Occipital belly (occipitalis)",
+     "parts": [
+      "Occipitalis muscle"
+     ],
+     "also": [
+      "Musculus occipitalis",
+      "Venter occipitalis"
+     ],
+     "info": {
+      "o": "Linea nuchalis suprema and processus mastoideus",
+      "i": "Galea aponeurotica",
+      "n": "N. auricularis posterior (VII)",
+      "f": "Pulls the scalp backwards",
+      "a": "A. occipitalis, A. auricularis posterior (A. carotis externa)",
+      "v": "V. occipitalis, V. auricularis posterior → V. jugularis externa"
+     }
+    },
+    {
+     "la": "Musculus temporoparietalis",
+     "en": "Temporoparietalis",
+     "parts": [
+      "Temporoparietalis muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Fascia temporalis above the ear",
+      "i": "Galea aponeurotica",
+      "n": "N. facialis (VII) – rr. temporales",
+      "f": "Tenses the scalp, moves the ear slightly",
+      "a": "A. temporalis superficialis, A. auricularis posterior",
+      "v": "V. temporalis superficialis → V. retromandibularis"
+     }
+    },
+    {
+     "la": "Musculus corrugator supercilii",
+     "en": "Corrugator supercilii",
+     "parts": [
+      "Corrugator supercilii"
+     ],
+     "also": [],
+     "info": {
+      "o": "Medial end of the arcus superciliaris",
+      "i": "Skin of the middle of the eyebrow",
+      "n": "N. facialis (VII) – rr. temporales",
+      "f": "Pulls the eyebrows medially and down (frowning)",
+      "a": "A. supratrochlearis, A. supraorbitalis (A. ophthalmica)",
+      "v": "V. supratrochlearis → V. angularis → V. facialis"
+     }
+    },
+    {
+     "la": "Musculus procerus",
+     "en": "Procerus",
+     "parts": [
+      "Procerus muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Os nasale and upper lateral nasal cartilage",
+      "i": "Skin between the eyebrows",
+      "n": "N. facialis (VII)",
+      "f": "Pulls the skin between the eyebrows down – transverse wrinkles at the root of the nose",
+      "a": "A. angularis (A. facialis), A. dorsalis nasi (A. ophthalmica)",
+      "v": "V. angularis → V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus nasalis",
+     "en": "Nasalis",
+     "parts": [
+      "Nasalis muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Maxilla above the canine and lateral incisor",
+      "i": "Nasal cartilages and ala nasi",
+      "n": "N. facialis (VII) – rr. buccales",
+      "f": "Narrows (pars transversa) or widens (pars alaris) the nostrils",
+      "a": "A. labialis superior (alar and septal branches), A. lateralis nasi (A. facialis), A. dorsalis nasi",
+      "v": "V. facialis (Vv. nasales externae) → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus depressor septi nasi",
+     "en": "Depressor septi nasi",
+     "parts": [
+      "Depressor septi nasi"
+     ],
+     "also": [],
+     "info": {
+      "o": "Maxilla above the central incisor",
+      "i": "Nasal septum (mobile part)",
+      "n": "N. facialis (VII) – rr. buccales",
+      "f": "Pulls the tip of the nose and septum down",
+      "a": "A. labialis superior (A. facialis)",
+      "v": "V. labialis superior → V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus levator labii superioris",
+     "en": "Levator labii superioris",
+     "parts": [
+      "Levator labii superioris"
+     ],
+     "also": [],
+     "info": {
+      "o": "Infraorbital margin of the maxilla (above the foramen infraorbitale)",
+      "i": "Skin of the upper lip",
+      "n": "N. facialis (VII) – rr. zygomatici and buccales",
+      "f": "Elevates the upper lip",
+      "a": "A. facialis, A. infraorbitalis (A. maxillaris)",
+      "v": "V. facialis → V. jugularis interna; V. infraorbitalis → Plexus pterygoideus"
+     }
+    },
+    {
+     "la": "Musculus levator labii superioris alaeque nasi",
+     "en": "Levator labii superioris alaeque nasi",
+     "parts": [
+      "Levator nasolabialis"
+     ],
+     "also": [],
+     "info": {
+      "o": "Processus frontalis maxillae",
+      "i": "Ala nasi and upper lip",
+      "n": "N. facialis (VII) – rr. zygomatici",
+      "f": "Elevates the upper lip and widens the nostril",
+      "a": "A. angularis (A. facialis), A. infraorbitalis",
+      "v": "V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus levator anguli oris",
+     "en": "Levator anguli oris",
+     "parts": [
+      "Levator anguli oris"
+     ],
+     "also": [],
+     "info": {
+      "o": "Fossa canina of the maxilla (below the foramen infraorbitale)",
+      "i": "Angulus oris (modiolus)",
+      "n": "N. facialis (VII) – rr. zygomatici and buccales",
+      "f": "Raises the corner of the mouth",
+      "a": "A. facialis, A. infraorbitalis",
+      "v": "V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus zygomaticus major",
+     "en": "Zygomaticus major",
+     "parts": [
+      "Zygomaticus major muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Lateral surface of the os zygomaticum",
+      "i": "Angulus oris (modiolus)",
+      "n": "N. facialis (VII) – rr. zygomatici",
+      "f": "Pulls the corner of the mouth up and out – the smiling muscle",
+      "a": "A. facialis (A. labialis superior), A. transversa faciei",
+      "v": "V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus zygomaticus minor",
+     "en": "Zygomaticus minor",
+     "parts": [
+      "Zygomaticus minor muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Os zygomaticum, medial to zygomaticus major",
+      "i": "Skin of the upper lip",
+      "n": "N. facialis (VII) – rr. zygomatici",
+      "f": "Elevates the upper lip (deepens the nasolabial fold)",
+      "a": "A. facialis, A. infraorbitalis",
+      "v": "V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus risorius",
+     "en": "Risorius",
+     "parts": [
+      "Risorius muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Fascia parotidea and masseterica",
+      "i": "Angulus oris",
+      "n": "N. facialis (VII) – rr. buccales",
+      "f": "Pulls the corner of the mouth laterally",
+      "a": "A. facialis (A. labialis superior), A. transversa faciei",
+      "v": "V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus depressor anguli oris",
+     "en": "Depressor anguli oris",
+     "parts": [
+      "Depressor anguli oris"
+     ],
+     "also": [],
+     "info": {
+      "o": "Lower border of the mandible (linea obliqua)",
+      "i": "Angulus oris",
+      "n": "N. facialis (VII) – r. marginalis mandibulae",
+      "f": "Pulls the corner of the mouth down (sad face)",
+      "a": "A. labialis inferior (A. facialis), A. mentalis (A. alveolaris inferior)",
+      "v": "V. labialis inferior → V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus depressor labii inferioris",
+     "en": "Depressor labii inferioris",
+     "parts": [
+      "Depressor labii inferioris"
+     ],
+     "also": [],
+     "info": {
+      "o": "Mandible between symphysis and foramen mentale",
+      "i": "Skin of the lower lip",
+      "n": "N. facialis (VII) – r. marginalis mandibulae",
+      "f": "Pulls the lower lip down and laterally",
+      "a": "A. labialis inferior (A. facialis), A. mentalis",
+      "v": "V. labialis inferior → V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Musculus mentalis",
+     "en": "Mentalis",
+     "parts": [
+      "Mentalis muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Fossa incisiva of the mandible",
+      "i": "Skin of the chin",
+      "n": "N. facialis (VII) – r. marginalis mandibulae",
+      "f": "Raises and protrudes the lower lip, wrinkles the chin",
+      "a": "A. labialis inferior (A. facialis), A. mentalis (A. alveolaris inferior)",
+      "v": "V. labialis inferior / V. submentalis → V. facialis → V. jugularis interna"
+     }
+    },
+    {
+     "la": "Platysma",
+     "en": "Platysma",
+     "parts": [
+      "Platysma"
+     ],
+     "also": [
+      "Musculus platysma"
+     ],
+     "info": {
+      "o": "Skin and fascia of the upper chest (over pectoralis major and deltoid)",
+      "i": "Lower border of the mandible, skin of the lower face and angulus oris",
+      "n": "N. facialis (VII) – r. colli",
+      "f": "Tenses the skin of the neck, pulls the corner of the mouth down",
+      "a": "A. submentalis (A. facialis), A. suprascapularis, A. transversa colli, Rr. of the A. thyroidea superior",
+      "v": "V. jugularis externa and V. jugularis anterior"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "mastication",
+   "title": "Muscles of mastication",
+   "view": [
+    1,
+    0.1,
+    0.35
+   ],
+   "hidden": true,
+   "topic": "muscles-of-mastication",
+   "muscles": [
+    {
+     "la": "Musculus masseter",
+     "en": "Masseter",
+     "parts": [
+      "Superficial part of masseter",
+      "Deep part of masseter"
+     ],
+     "also": [],
+     "info": {
+      "o": "Arcus zygomaticus",
+      "i": "Tuberositas masseterica (lateral angle and ramus of the mandible)",
+      "n": "N. massetericus (V3)",
+      "f": "Elevates the mandible – closes the jaw",
+      "a": "A. masseterica (A. maxillaris), A. facialis, A. transversa faciei",
+      "v": "V. masseterica → Plexus pterygoideus → V. maxillaris → V. retromandibularis; V. facialis"
+     }
+    },
+    {
+     "la": "Musculus temporalis",
+     "en": "Temporalis",
+     "parts": [
+      "Temporalis muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Fossa temporalis and fascia temporalis",
+      "i": "Processus coronoideus mandibulae",
+      "n": "Nn. temporales profundi (V3)",
+      "f": "Elevates the mandible; posterior fibres retract it",
+      "a": "Aa. temporales profundae anterior et posterior (A. maxillaris), A. temporalis media (A. temporalis superficialis)",
+      "v": "Vv. temporales profundae → Plexus pterygoideus; V. temporalis media → V. retromandibularis"
+     }
+    },
+    {
+     "la": "Musculus pterygoideus lateralis",
+     "en": "Lateral pterygoid",
+     "parts": [
+      "Superior head of lateral pterygoid muscle",
+      "Inferior head of lateral pterygoid muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Upper head: crista infratemporalis of the greater wing of the sphenoid · lower head: lateral surface of the lamina lateralis processus pterygoidei",
+      "i": "Fovea pterygoidea of the condylar process and the articular disc of the TMJ",
+      "n": "N. pterygoideus lateralis (V3)",
+      "f": "Pulls the mandible forward, opens the mouth, grinding movement to the opposite side",
+      "a": "Rr. pterygoidei of the A. maxillaris (it runs on or through the muscle)",
+      "v": "Plexus pterygoideus → V. maxillaris → V. retromandibularis"
+     }
+    },
+    {
+     "la": "Musculus pterygoideus medialis",
+     "en": "Medial pterygoid",
+     "parts": [
+      "Medial pterygoid muscle"
+     ],
+     "also": [],
+     "info": {
+      "o": "Fossa pterygoidea (medial side of the lamina lateralis) and tuber maxillae",
+      "i": "Tuberositas pterygoidea (medial side of the mandibular angle)",
+      "n": "N. pterygoideus medialis (V3)",
+      "f": "Elevates and protrudes the mandible; forms a muscle sling with the masseter",
+      "a": "Rr. pterygoidei of the A. maxillaris, A. facialis (R. palatinus ascendens)",
+      "v": "Plexus pterygoideus → V. maxillaris → V. retromandibularis"
+     }
+    }
+   ]
   }
  ]
 }

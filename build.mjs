@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage } from './src/templates.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -169,6 +169,7 @@ ${qs}
     stats.pages++;
   };
 
+  const topic3d = Object.fromEntries(JSON.parse(await readFile(path.join(ROOT, 'games', 'muscles3d.json'), 'utf8')).regions.filter((r) => r.topic).map((r) => [r.topic, r]));
   for (const topic of topics) {
     const region = regions.find((r) => r.name === topic.region) || { name: topic.region || 'Other', slug: slugify(topic.region || 'other') };
     const blocks = await loadBlocks(client, topic.id);
@@ -195,7 +196,7 @@ ${qs}
     }
     const crumbs = [{ label: 'Anatomy', href: '' }, { label: region.name, href: `regions/${region.slug}/` }, { label: topic.section, href: `regions/${region.slug}/#${slugify(topic.section)}` }];
     const chips = [topic.priority && `${topic.priority} Exam priority`, `${region.name} · ${topic.section}`, topic.lastReviewed && `Reviewed ${formatDate(topic.lastReviewed)}`];
-    await write(`topics/${topic.slug}/index.html`, layout({ site, title: topic.name, description: topic.summary, body: topicPage({ site, topic, crumbs, chips, sections, feelKey: `anatomy/${topic.slug}` }) }));
+    await write(`topics/${topic.slug}/index.html`, layout({ site, title: topic.name, description: topic.summary, body: topicPage({ site, topic, crumbs, chips, sections, feelKey: `anatomy/${topic.slug}`, top: topic3d[topic.slug] ? topic3dBlock(topic3d[topic.slug]) : '' }) }));
     log(`  ✓ ${topic.name}  (${sections.length} sections)`);
   }
 
@@ -353,7 +354,7 @@ ${qs}
         log(`  ✓ 3D Body Explorer: ${explorer.structures} structures, ${explorer.withClin} with clinical notes, ${(explorer.bytes / 1e6).toFixed(1)} MB`);
       }
     } catch (e) { explorer = null; stats.warnings.push('3d body explorer skipped: ' + e.message); }
-    if (m3d.length) await write('games/muscle-3d/index.html', layout({ site, title: '3D muscles – name it in Latin', active: 'games', description: 'Turn a 3D model, name the muscle in Latin and learn origin, insertion and innervation.', body: muscle3dPage({ site, regions: m3d }) }));
+    if (m3d.length) await write('games/muscle-3d/index.html', layout({ site, title: '3D muscles – name it in Latin', active: 'games', description: 'Turn a 3D model, name the muscle in Latin and learn origin, insertion and innervation.', body: muscle3dPage({ site, regions: m3d.filter((r) => !r.hidden) }) }));
     for (const r of m3d) log(`  ✓ 3D ${r.title}: ${r.n} muscles, ${(r.bytes / 1e6).toFixed(1)} MB`);
     // ---- Learn the Plexus: one JSON per plexus in games/plexus/ ----
     let plexus = [];
@@ -402,7 +403,7 @@ ${qs}
       clipwords = JSON.parse(await readFile(path.join(ROOT, 'games', 'clipwords', 'words.json'), 'utf8'));
       await write('games/clip-words/index.html', layout({ site, title: 'Clip Words – write every Latin name of the clip test', active: 'games', description: 'Latin spelling trainer for the anatomy clip test: head, neck, back, thorax, abdomen and pelvis sorted by region, most likely clips first, 60-second simulation.', body: clipWordsPage({ site, data: clipwords }) }));
     } catch (e) { clipwords = null; stats.warnings.push('clip words skipped: ' + e.message); }
-    await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d, plexus, cranial, clipcoach, arteries, veins, nervemaster, clipwords, heart: true }) }));
+    await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d: m3d.filter((r) => !r.hidden), plexus, cranial, clipcoach, arteries, veins, nervemaster, clipwords, heart: true }) }));
     await write('games/name-it/index.html', layout({ site, title: 'Name it! – anatomy spelling game', active: 'games', description: 'Read the clue, type the anatomical term.', body: nameItPage({ site, decks }) }));
     await write('games/pin-test/index.html', layout({ site, title: 'Pin test – clip-test practice', active: 'games', description: 'Name the pinned muscle – practise for the anatomy clip test.', body: pinTestPage({ site, plates }) }));
     // ---- private Cadaver Atlas: encrypted files in games/atlas (AES-GCM, unlocked in the browser by password) ----

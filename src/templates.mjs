@@ -211,7 +211,7 @@ export function regionPage({ site, region, topics, sectionIntro = {} }) {
 ${groups}`;
 }
 
-export function topicPage({ site, topic, crumbs, chips, sections, intro = '', feelKey }) {
+export function topicPage({ site, topic, crumbs, chips, sections, intro = '', feelKey, top = '' }) {
   const u = (p = '') => site.base + p;
   const toc = sections.map((s, i) => `<li><a href="#${s.id}">${i + 1} · ${esc(s.title)}</a></li>`).join('');
   const body = sections
@@ -231,6 +231,7 @@ export function topicPage({ site, topic, crumbs, chips, sections, intro = '', fe
 <div class="chips">
   ${chips.filter(Boolean).map((c, i) => `<span class="chip${i === 0 && /★/.test(c) ? ' prio' : ''}">${esc(c)}</span>`).join('\n  ')}
 </div>
+${top}
 ${intro ? `<div class="topic-intro">${intro}</div>` : ''}
 ${feelWidget(feelKey, topic.name, href)}
 <div class="topic">
@@ -630,10 +631,9 @@ ${cadaver
 <script src="__BASE__assets/pin-test.js" defer></script>`;
 }
 
-export function muscle3dPage({ site, regions }) {
+function m3dWidget({ regions, embed = false, region = '' }) {
   return `
-${gameShellTop('3D muscles', 'Games · interactive 3D', 'Rotate the model with your mouse or finger, zoom in, and name the yellow muscle in Latin. After each answer you see its origin, insertion and nerve.')}
-<div class="m3" id="m3d" data-base="__BASE__">
+<div class="m3${embed ? ' m3-embed' : ''}" id="m3d" data-base="__BASE__"${embed ? ` data-mode="explore" data-region="${esc(region)}"` : ''}>
   <div class="m3-bar">
     <label class="m3-region">Region <select id="m3dRegion"></select></label>
     <div class="m3-modes" role="group" aria-label="Mode">
@@ -667,11 +667,26 @@ ${gameShellTop('3D muscles', 'Games · interactive 3D', 'Rotate the model with y
     <p class="m3-msg" id="m3dMsg" aria-live="polite"></p>
     <button class="btn primary" type="button" id="m3dNext" hidden>Next ›</button>
   </div>
+  ${embed ? '<p class="m3-embed-tip">🔍 Click a muscle to see its origin, insertion and nerve · ✋ Hide muscles to look underneath · <a href="__BASE__games/muscle-3d/?region=head">Train these muscles in the 3D game →</a></p>' : ''}
   <p class="m3-credit">3D models: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a>, derived from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" rel="noopener">BodyParts3D</a> © DBCLS – CC BY-SA 4.0. Muscle facts: Mumen Anatomy. Tap ✋ Hide muscles, then click a muscle to peel it away and see what lies underneath. Drag to turn · scroll or pinch to zoom · right-drag or two fingers to move.</p>
 </div>
 <script type="application/json" id="m3dRegions">${JSON.stringify(regions.map((r) => ({ slug: r.slug, title: r.title }))).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script type="module" src="__BASE__assets/muscle-3d.js"></script>`;
+}
+
+/** 3D model of just this topic's muscles, shown at the top of a topic page. */
+export function topic3dBlock(region) {
+  return `<section class="topic-3d" aria-label="3D model">
+  <h2 class="topic-3d-title">🧍 ${esc(region.title)} in 3D</h2>
+  ${m3dWidget({ regions: [region], embed: true, region: region.slug })}
+</section>`;
+}
+
+export function muscle3dPage({ site, regions }) {
+  return `
+${gameShellTop('3D muscles', 'Games · interactive 3D', 'Rotate the model with your mouse or finger, zoom in, and name the yellow muscle in Latin. After each answer you see its origin, insertion and nerve.')}
+${m3dWidget({ regions })}`;
 }
 
 export function plexusPage({ site, plexuses, planned = [] }) {
