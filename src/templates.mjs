@@ -76,6 +76,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(pageTitle)}</title>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
 <meta name="description" content="${esc(description || site.tagline)}">
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}<meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description || site.tagline)}">
@@ -174,7 +175,7 @@ ${explorer ? explorePromo(site, explorer) : ''}
 </section>`;
 }
 
-export function regionPage({ site, region, topics, sectionIntro = {} }) {
+export function regionPage({ site, region, topics, sectionIntro = {}, sec3d = {} }) {
   const u = (p = '') => site.base + p;
   const order = [...(region.sections || []), ...[...new Set(topics.map((t) => t.section))].filter((x) => !(region.sections || []).includes(x))];
   const nav = order
@@ -194,6 +195,7 @@ export function regionPage({ site, region, topics, sectionIntro = {} }) {
       return `<section class="region-section" id="${slugify(sec)}">
   <div class="section-head"><h2>${esc(sec)}</h2><span class="eyebrow">${list.length} topic${list.length === 1 ? '' : 's'}</span></div>
   ${sectionIntro[sec] ? `<p class="sec-intro">${esc(sectionIntro[sec])}</p>` : ''}
+  ${sec3d[sec] ? `<details class="sec-3d"><summary>🧍 See ${esc(sec.toLowerCase())} of the ${esc(region.name.toLowerCase())} in 3D</summary><div class="topic-3d-frame"><iframe src="__BASE__explore/?topic=${sec3d[sec]}&embed=1" loading="lazy" title="3D model: ${esc(sec)}"></iframe></div><p class="m3-embed-tip"><a href="__BASE__explore/?topic=${sec3d[sec]}" target="_blank" rel="noopener">Open full screen ↗</a></p></details>` : ''}
   <div class="topic-list">${rows}</div>
 </section>`;
     })
@@ -680,6 +682,16 @@ export function topic3dBlock(region) {
   return `<section class="topic-3d" aria-label="3D model">
   <h2 class="topic-3d-title">🧍 ${esc(region.title)} in 3D</h2>
   ${m3dWidget({ regions: [region], embed: true, region: region.slug })}
+</section>`;
+}
+
+/** Chapter view of the 3D Body Explorer (bones, nerves, vessels …) at the top of a topic page. */
+export function topicExplorerBlock(slug, t) {
+  const src = `__BASE__explore/?topic=${encodeURIComponent(slug)}`;
+  return `<section class="topic-3d" aria-label="3D model">
+  <h2 class="topic-3d-title">🧍 ${esc(t.title)} in 3D</h2>
+  <div class="topic-3d-frame"><iframe src="${src}&embed=1" loading="lazy" title="3D model: ${esc(t.title)}" allow="fullscreen"></iframe></div>
+  <p class="m3-embed-tip">🔍 Click any structure to see its name and facts · drag to turn, scroll to zoom · <a href="${src}" target="_blank" rel="noopener">Open full screen ↗</a></p>
 </section>`;
 }
 

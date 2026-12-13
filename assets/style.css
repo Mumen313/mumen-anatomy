@@ -1735,3 +1735,17 @@ a.cw-la{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)
 .m3-embed .m3-bar,.m3-embed .m3-play,.m3-embed .m3-toggles label:nth-child(2){display:none}
 .m3-embed .m3-stage{height:min(58vh,520px)}
 .m3-embed-tip{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+.topic-3d-frame{height:min(62vh,560px);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#10151b}
+.topic-3d-frame iframe{width:100%;height:100%;border:0;display:block}
+/* explorer inside a topic page */
+.bx-embed .bx-head,.bx-embed .bx-help,.bx-embed .m3-credit{display:none}
+.bx-embed{margin:0}
+.bx-embed .bx-stage{height:100vh;border-radius:0;border:0}
+.bx-embed .bx-panel{display:none}
+html.embed header.site,html.embed footer,html.embed .skip-link{display:none!important}
+html.embed main.wrap{max-width:none;padding:0;margin:0}
+html.embed body{background:#10151b}
+.bx-embed .bx-search{display:none}
+.sec-3d{margin:6px 0 14px}
+.sec-3d summary{cursor:pointer;display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.92rem;background:var(--surface)}
+.sec-3d[open] summary{margin-bottom:10px}

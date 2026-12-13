@@ -1,0 +1,244 @@
+{
+ "scalp": {
+  "title": "Scalp",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ],
+  "en": [
+   "Epicranial aponeurosis",
+   "Frontalis muscle",
+   "Occipitalis muscle",
+   "Temporoparietalis muscle",
+   "Superficial layer of temporal fascia",
+   "Frontal bone",
+   "Parietal bone",
+   "Occipital bone",
+   "Temporal bone",
+   "Superficial temporal artery",
+   "Frontal branch of superficial temporal artery",
+   "Supratrochlear artery",
+   "Supra-orbital artery",
+   "Occipital artery",
+   "Superficial temporal veins",
+   "Occipital vein",
+   "Posterior auricular vein",
+   "Superior sagittal sinus"
+  ]
+ },
+ "anterior-cranial-fossa": {
+  "title": "Anterior cranial fossa",
+  "view": [
+   0.25,
+   1,
+   0.35
+  ],
+  "en": [
+   "Frontal bone",
+   "Ethmoid bone",
+   "Sphenoid bone",
+   "Sinus of frontal bone",
+   "Olfactory nerve (I)",
+   "Anterior ethmoidal artery",
+   "Posterior ethmoidal artery",
+   "Superior sagittal sinus",
+   "Falx cerebri",
+   "Optic nerve (II)"
+  ]
+ },
+ "middle-cranial-fossa": {
+  "title": "Middle cranial fossa",
+  "view": [
+   0.35,
+   1,
+   0.25
+  ],
+  "en": [
+   "Sphenoid bone",
+   "Temporal bone",
+   "Optic nerve (II)",
+   "Optic chiasm",
+   "Oculomotor nerve (III)",
+   "Trochlear nerve (IV)",
+   "Trigeminal nerve (V)",
+   "Sensory root of trigeminal nerve",
+   "Motor root of trigeminal nerve",
+   "Ophthalmic nerve",
+   "Maxillary nerve",
+   "Abducens nerve (VI)",
+   "Internal carotid artery",
+   "Middle meningeal artery",
+   "Accessory branch of middle meningeal artery",
+   "Cavernous sinus",
+   "Superior petrosal sinus",
+   "Inferior petrosal sinus",
+   "Anterior intercavernous sinus",
+   "Posterior intercavernous sinus"
+  ]
+ },
+ "head-areas": {
+  "title": "Head \u2013 areas & regions",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ],
+  "ref": "scalp",
+  "en": [
+   "Epicranial aponeurosis",
+   "Frontalis muscle",
+   "Occipitalis muscle",
+   "Temporoparietalis muscle",
+   "Superficial layer of temporal fascia",
+   "Frontal bone",
+   "Parietal bone",
+   "Occipital bone",
+   "Temporal bone",
+   "Superficial temporal artery",
+   "Frontal branch of superficial temporal artery",
+   "Supratrochlear artery",
+   "Supra-orbital artery",
+   "Occipital artery",
+   "Superficial temporal veins",
+   "Occipital vein",
+   "Posterior auricular vein",
+   "Superior sagittal sinus"
+  ]
+ },
+ "head-osteology": {
+  "title": "Skull",
+  "view": [
+   0.6,
+   0.2,
+   1
+  ],
+  "region": "Head",
+  "layers": [
+   "bones"
+  ],
+  "en": []
+ },
+ "head-muscles": {
+  "title": "Muscles of the head",
+  "view": [
+   0.6,
+   0.15,
+   1
+  ],
+  "region": "Head",
+  "layers": [
+   "muscles"
+  ],
+  "bones": true,
+  "en": []
+ },
+ "head-nerves": {
+  "title": "Nerves of the head",
+  "view": [
+   0.6,
+   0.15,
+   1
+  ],
+  "region": "Head",
+  "layers": [
+   "nerves"
+  ],
+  "bones": true
+ },
+ "head-vessels": {
+  "title": "Vessels of the head",
+  "view": [
+   0.6,
+   0.15,
+   1
+  ],
+  "region": "Head",
+  "layers": [
+   "arteries",
+   "veins"
+  ],
+  "bones": true
+ },
+ "head-joints": {
+  "title": "Temporomandibular joint",
+  "view": [
+   1,
+   0.1,
+   0.3
+  ],
+  "en": [
+   "Mandible",
+   "Temporal bone",
+   "Articular capsule of temporomandibular joint",
+   "Articular disc of temporomandibular joint",
+   "Lateral temporomandibular ligament",
+   "Sphenomandibular ligament",
+   "Stylomandibular ligament",
+   "Pterygospinous ligament"
+  ]
+ },
+ "head-cranial-nerves": {
+  "title": "Cranial nerves",
+  "view": [
+   0.3,
+   -0.6,
+   1
+  ],
+  "en": [
+   "Abducens nerve (VI)",
+   "Accessory nerve (XI)",
+   "Facial nerve (VII)",
+   "Glossopharyngeal nerve (IX)",
+   "Hypoglossal nerve (XII)",
+   "Oculomotor nerve (III)",
+   "Olfactory nerve (I)",
+   "Optic nerve (II)",
+   "Trigeminal nerve (V)",
+   "Trochlear nerve (IV)",
+   "Vagus nerve (X)",
+   "Vestibulocochlear nerve (VIII)",
+   "Medulla oblongata",
+   "Midbrain",
+   "Pons",
+   "Optic chiasm",
+   "Ophthalmic nerve",
+   "Maxillary nerve",
+   "Sensory root of trigeminal nerve",
+   "Motor root of trigeminal nerve"
+  ]
+ },
+ "head-organs": {
+  "title": "Eye, ear and glands of the head",
+  "view": [
+   0.6,
+   0.15,
+   1
+  ],
+  "en": [
+   "Anterior chamber of eyeball",
+   "Anterior segment of eyeball",
+   "Auditory tube",
+   "Cochlea",
+   "Cochlear nerve",
+   "Cornea",
+   "Incus",
+   "Iris",
+   "Lacrimal artery",
+   "Lacrimal bone",
+   "Lacrimal canaliculus",
+   "Lacrimal gland",
+   "Lacrimal sac",
+   "Lens",
+   "Malleus",
+   "Nasolacrimal duct",
+   "Palatine tonsil",
+   "Retina",
+   "Sclera",
+   "Stapes",
+   "Tympanic membrane",
+   "Vestibule",
+   "Vitreous body"
+  ]
+ }
+}

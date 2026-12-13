@@ -494,6 +494,32 @@ $('#bxRandom').addEventListener('click', () => {
   camera.position.set(0, 0.05, 4.2); controls.target.set(0, 0, 0);
   frame(new THREE.Box3(new THREE.Vector3(-0.34, -0.86, -0.14), new THREE.Vector3(0.34, 0.86, 0.14)), new THREE.Vector3(0, 0.05, 1), 1.0);
   const p = new URLSearchParams(location.search);
+  if (p.get('embed')) root.classList.add('bx-embed');
+  // chapter mode (?topic=slug): show only the structures of one chapter, load only the layers it needs
+  const topicKey = p.get('topic');
+  if (topicKey) {
+    const T = (await (await fetch(`${BASE}explore/data/topics.json?v=${VER}`, { cache: 'no-cache' })).json().catch(() => ({})))[topicKey];
+    if (T) {
+      const names = new Set((T.en || []).map((x) => x.toLowerCase()));
+      const ids = new Set();
+      STRUCTS.forEach((st, i) => {
+        const en = (st.en || '').toLowerCase();
+        if (names.has(en)) ids.add(i);
+        if (T.region && (st.region || '').startsWith(T.region) && (T.layers || []).includes(st.layer)) ids.add(i);
+        if (T.bones && T.region && (st.region || '').startsWith(T.region) && st.layer === 'bones') ids.add(i);
+      });
+      for (const g of GROUPS) if (g.en && names.has(g.en.toLowerCase()) && g.kids) for (const k of g.kids) ids.add(k);
+      const list = [...ids];
+      for (const k of Object.keys(LAYERS)) LAYERS[k].on = list.some((i) => STRUCTS[i].layer === k);
+      for (const k of Object.keys(LAYERS)) { const cb = document.getElementById('bxL-' + k); if (cb) cb.checked = LAYERS[k].on; }
+      await Promise.all(Object.keys(LAYERS).filter((k) => LAYERS[k].on).map(loadLayer));
+      await isolate(list, T.title);
+      const box = boxOf(list, false);
+      if (!box.isEmpty()) frame(box, new THREE.Vector3(...(T.view || [0.4, 0.2, 1])), 1.25);
+      setLoading(null);
+      return;
+    }
+  }
   await loadLayer('bones');
   const want = p.get('s'), text = p.get('q');
   let target = null;

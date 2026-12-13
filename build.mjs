@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage } from './src/templates.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -169,7 +169,8 @@ ${qs}
     stats.pages++;
   };
 
-  const topic3d = Object.fromEntries(JSON.parse(await readFile(path.join(ROOT, 'games', 'muscles3d.json'), 'utf8')).regions.filter((r) => r.topic).map((r) => [r.topic, r]));
+  const topicX3d = JSON.parse(await readFile(path.join(ROOT, 'games', 'explorer', 'topics.json'), 'utf8').catch(() => '{}'));
+    const topic3d = Object.fromEntries(JSON.parse(await readFile(path.join(ROOT, 'games', 'muscles3d.json'), 'utf8')).regions.filter((r) => r.topic).map((r) => [r.topic, r]));
   for (const topic of topics) {
     const region = regions.find((r) => r.name === topic.region) || { name: topic.region || 'Other', slug: slugify(topic.region || 'other') };
     const blocks = await loadBlocks(client, topic.id);
@@ -196,13 +197,13 @@ ${qs}
     }
     const crumbs = [{ label: 'Anatomy', href: '' }, { label: region.name, href: `regions/${region.slug}/` }, { label: topic.section, href: `regions/${region.slug}/#${slugify(topic.section)}` }];
     const chips = [topic.priority && `${topic.priority} Exam priority`, `${region.name} · ${topic.section}`, topic.lastReviewed && `Reviewed ${formatDate(topic.lastReviewed)}`];
-    await write(`topics/${topic.slug}/index.html`, layout({ site, title: topic.name, description: topic.summary, body: topicPage({ site, topic, crumbs, chips, sections, feelKey: `anatomy/${topic.slug}`, top: topic3d[topic.slug] ? topic3dBlock(topic3d[topic.slug]) : '' }) }));
+    await write(`topics/${topic.slug}/index.html`, layout({ site, title: topic.name, description: topic.summary, body: topicPage({ site, topic, crumbs, chips, sections, feelKey: `anatomy/${topic.slug}`, top: topic3d[topic.slug] ? topic3dBlock(topic3d[topic.slug]) : topicX3d[topic.slug] ? topicExplorerBlock(topic.slug, topicX3d[topic.slug]) : '' }) }));
     log(`  ✓ ${topic.name}  (${sections.length} sections)`);
   }
 
   for (const region of regions) {
     const list = topics.filter((t) => t.region === region.name);
-    await write(`regions/${region.slug}/index.html`, layout({ site, title: region.name, description: region.intro, body: regionPage({ site, region, topics: list, sectionIntro: config.sectionIntro || {} }) }));
+    await write(`regions/${region.slug}/index.html`, layout({ site, title: region.name, description: region.intro, body: regionPage({ site, region, topics: list, sectionIntro: config.sectionIntro || {}, sec3d: Object.fromEntries(Object.entries({ 'Areas & regions': 'areas', Osteology: 'osteology', Muscles: 'muscles', Nerves: 'nerves', Vessels: 'vessels', Organs: 'organs', Joints: 'joints', 'Cranial nerves': 'cranial-nerves' }).map(([sec, k]) => [sec, `${slugify(region.name)}-${k}`]).filter(([, key]) => topicX3d[key])) }) }));
   }
 
   // ---- physiology (separate Notion database: the lecture tracker) ----
@@ -350,6 +351,7 @@ ${qs}
     try {
       explorer = await buildExplorer(ROOT, outDir, (w) => stats.warnings.push(w));
       if (explorer) {
+        await copyFile(path.join(ROOT, 'games', 'explorer', 'topics.json'), path.join(outDir, 'explore', 'data', 'topics.json')).catch(() => {});
         await write('explore/index.html', layout({ site, title: '3D Body Explorer – search any structure in Latin', active: 'explore', description: 'Explore the whole human body in 3D: skeleton, muscles, joints and ligaments. Search a structure by its Latin name and learn the main facts and clinical pearls.', body: explorePage({ site, stats: explorer }) }));
         log(`  ✓ 3D Body Explorer: ${explorer.structures} structures, ${explorer.withClin} with clinical notes, ${(explorer.bytes / 1e6).toFixed(1)} MB`);
       }
