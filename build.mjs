@@ -38,7 +38,12 @@ export async function build({ client, outDir = path.join(ROOT, 'dist'), base = p
       await access(cached);
     } catch {
       try {
-        const res = await fetch(url, { headers: { 'User-Agent': 'MumenAnatomySiteBuilder/1.0 (educational website)' } });
+        let res;
+        for (let attempt = 0; attempt < 4; attempt++) { // Wikimedia answers 429 when many images are fetched at once
+          res = await fetch(url, { headers: { 'User-Agent': 'MumenAnatomySiteBuilder/1.0 (https://mumen313.github.io/mumen-anatomy/; educational website)' } });
+          if (res.status !== 429 && res.status !== 503) break;
+          await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         await writeFile(cached, Buffer.from(await res.arrayBuffer()));
       } catch (e) {
