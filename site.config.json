@@ -20,8 +20,8 @@
     {
       "name": "Head",
       "intro": "Skull, face, cranial nerves and the structures of the head.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sobo_1909_260.png/250px-Sobo_1909_260.png",
-      "imageCredit": "Sobotta, Atlas of Human Anatomy (1909) · Public domain",
+      "image": "assets/regions/head.webp",
+      "imageCredit": "",
       "sections": [
         "Areas & regions",
         "Osteology",
@@ -32,13 +32,13 @@
         "Joints",
         "Cranial nerves"
       ],
-      "imageLarge": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sobo_1909_260.png/500px-Sobo_1909_260.png"
+      "imageLarge": "assets/regions/head.webp"
     },
     {
       "name": "Neck",
       "intro": "Triangles, fascia, vessels and nerves of the neck.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Sobo_1909_267.png/250px-Sobo_1909_267.png",
-      "imageCredit": "Sobotta, Atlas of Human Anatomy (1909) · Public domain",
+      "image": "assets/regions/neck.webp",
+      "imageCredit": "",
       "sections": [
         "Areas & regions",
         "Osteology",
@@ -48,13 +48,13 @@
         "Organs",
         "Lymphatics"
       ],
-      "imageLarge": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Sobo_1909_267.png/500px-Sobo_1909_267.png"
+      "imageLarge": "assets/regions/neck.webp"
     },
     {
       "name": "Thorax",
       "intro": "Chest wall, heart, lungs and the mediastinum.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Gray965.png",
-      "imageCredit": "Gray's Anatomy (1918) · Public domain",
+      "image": "assets/regions/thorax.webp",
+      "imageCredit": "",
       "sections": [
         "Areas & regions",
         "Osteology",
@@ -64,13 +64,13 @@
         "Organs",
         "Lymphatics"
       ],
-      "imageLarge": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Gray965.png"
+      "imageLarge": "assets/regions/thorax.webp"
     },
     {
       "name": "Abdomen",
       "intro": "Abdominal wall, peritoneum and the abdominal organs.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Sobo_1906_408.png/250px-Sobo_1906_408.png",
-      "imageCredit": "Sobotta, Atlas of Human Anatomy (1906) · Public domain",
+      "image": "assets/regions/abdomen.webp",
+      "imageCredit": "",
       "sections": [
         "Areas & regions",
         "Muscles",
@@ -79,13 +79,13 @@
         "Organs",
         "Lymphatics"
       ],
-      "imageLarge": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Sobo_1906_408.png/500px-Sobo_1906_408.png"
+      "imageLarge": "assets/regions/abdomen.webp"
     },
     {
       "name": "Pelvis & Perineum",
       "intro": "Pelvic walls, pelvic organs and the perineum.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Sobo_1909_206.png/250px-Sobo_1909_206.png",
-      "imageCredit": "Sobotta, Atlas of Human Anatomy (1909) · Public domain",
+      "image": "assets/regions/pelvis-perineum.webp",
+      "imageCredit": "",
       "sections": [
         "Areas & regions",
         "Osteology",
@@ -94,13 +94,13 @@
         "Vessels",
         "Organs"
       ],
-      "imageLarge": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Sobo_1909_206.png/500px-Sobo_1909_206.png"
+      "imageLarge": "assets/regions/pelvis-perineum.webp"
     },
     {
       "name": "Back",
       "intro": "Vertebral column, back muscles and the spinal cord.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Sobo_1909_238.png/250px-Sobo_1909_238.png",
-      "imageCredit": "Sobotta, Atlas of Human Anatomy (1909) · Public domain",
+      "image": "assets/regions/back.webp",
+      "imageCredit": "",
       "sections": [
         "Areas & regions",
         "Osteology",
@@ -109,13 +109,13 @@
         "Vessels",
         "Joints"
       ],
-      "imageLarge": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Sobo_1909_238.png/500px-Sobo_1909_238.png"
+      "imageLarge": "assets/regions/back.webp"
     },
     {
       "name": "Upper Limb",
       "intro": "Nerves, vessels, muscles and joints from the shoulder to the hand.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Sobo_1909_270.png/250px-Sobo_1909_270.png",
-      "imageCredit": "Sobotta, Atlas of Human Anatomy (1909) · Public domain",
+      "image": "assets/regions/upper-limb.webp",
+      "imageCredit": "",
       "sections": [
         "Areas & regions",
         "Osteology",
@@ -124,13 +124,13 @@
         "Vessels",
         "Joints"
       ],
-      "imageLarge": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Sobo_1909_270.png/500px-Sobo_1909_270.png"
+      "imageLarge": "assets/regions/upper-limb.webp"
     },
     {
       "name": "Lower Limb",
       "intro": "Nerves, vessels, muscles and joints from the hip to the foot.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Sobo_1909_318.png/250px-Sobo_1909_318.png",
-      "imageCredit": "Sobotta, Atlas of Human Anatomy (1909) · Public domain",
+      "image": "assets/regions/lower-limb.webp",
+      "imageCredit": "",
       "sections": [
         "Areas & regions",
         "Osteology",
@@ -139,7 +139,7 @@
         "Vessels",
         "Joints"
       ],
-      "imageLarge": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Sobo_1909_318.png/500px-Sobo_1909_318.png"
+      "imageLarge": "assets/regions/lower-limb.webp"
     }
   ],
   "sectionIntro": {

@@ -130,8 +130,9 @@ ${qs}
       const p = blocks.find((b) => b.type === 'paragraph' && plain(b.paragraph.rich_text).trim() && !plain(b.paragraph.rich_text).trim().startsWith('/'));
       if (p) intro = plain(p.paragraph.rich_text).trim();
     }
-    const image = r.image ? await saveMedia(r.image, { notionFile: false }) : '';
-    const imageLarge = r.imageLarge ? await saveMedia(r.imageLarge, { notionFile: false }) : image;
+    const media = (x) => (!x ? '' : x.startsWith('assets/') ? `__BASE__${x}` : saveMedia(x, { notionFile: false }));
+    const image = await media(r.image);
+    const imageLarge = r.imageLarge ? await media(r.imageLarge) : image;
     regions.push({ ...r, slug: slugify(r.name), intro, image, imageLarge });
   }
 
