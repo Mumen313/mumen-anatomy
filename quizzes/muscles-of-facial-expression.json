@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Which nerve supplies all muscles of facial expression?",
+    "options": [
+      "Trigeminal nerve (CN V)",
+      "Facial nerve (CN VII)",
+      "Hypoglossal nerve (CN XII)",
+      "Glossopharyngeal nerve (CN IX)"
+    ],
+    "answer": 1,
+    "why": "All muscles of facial expression come from the 2nd pharyngeal arch, whose nerve is the facial nerve. The trigeminal nerve gives the sensation of the face and supplies the chewing muscles."
+  },
+  {
+    "q": "From which pharyngeal arch do the muscles of facial expression develop?",
+    "options": [
+      "1st arch",
+      "2nd arch",
+      "3rd arch",
+      "4th arch"
+    ],
+    "answer": 1,
+    "why": "2nd arch → facial nerve. The 1st arch gives the muscles of mastication (V3)."
+  },
+  {
+    "q": "Which muscle closes the eyelids?",
+    "options": [
+      "Levator palpebrae superioris",
+      "Corrugator supercilii",
+      "Orbicularis oculi",
+      "Procerus"
+    ],
+    "answer": 2,
+    "why": "Orbicularis oculi is the sphincter of the eye: its palpebral part blinks, its orbital part squeezes. Levator palpebrae superioris opens the eye and is supplied by CN III, not CN VII."
+  },
+  {
+    "q": "A patient has food collecting between the cheek and the teeth after a facial nerve injury. Which muscle is weak?",
+    "options": [
+      "Masseter",
+      "Buccinator",
+      "Orbicularis oris",
+      "Zygomaticus major"
+    ],
+    "answer": 1,
+    "why": "Buccinator presses the cheek against the teeth and keeps food on the molars. It is a muscle of facial expression, so it is supplied by the buccal branch of CN VII."
+  },
+  {
+    "q": "Which muscle pulls the corner of the mouth upwards and outwards when you smile?",
+    "options": [
+      "Risorius",
+      "Depressor anguli oris",
+      "Zygomaticus major",
+      "Mentalis"
+    ],
+    "answer": 2,
+    "why": "Zygomaticus major runs from the zygomatic bone to the corner of the mouth. Risorius pulls sideways, depressor anguli oris pulls down, mentalis wrinkles the chin."
+  },
+  {
+    "q": "Which list gives the five terminal branches of the facial nerve in the correct order from top to bottom?",
+    "options": [
+      "Temporal, zygomatic, buccal, marginal mandibular, cervical",
+      "Zygomatic, temporal, buccal, cervical, marginal mandibular",
+      "Temporal, buccal, zygomatic, marginal mandibular, cervical",
+      "Ophthalmic, maxillary, mandibular, buccal, cervical"
+    ],
+    "answer": 0,
+    "why": "\"To Zanzibar By Motor Car\": Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical. Option D mixes in the branches of the trigeminal nerve."
+  },
+  {
+    "q": "A patient cannot wrinkle the forehead or close the eye on the right, and the right corner of the mouth hangs down. Where is the lesion most likely?",
+    "options": [
+      "Left motor cortex (stroke)",
+      "Right facial nerve (lower motor neuron, e.g. Bell’s palsy)",
+      "Right trigeminal nerve",
+      "Left facial nerve"
+    ],
+    "answer": 1,
+    "why": "When the forehead is weak too, the nerve itself is damaged on the same side (lower motor neuron). In a stroke the forehead is spared because it gets fibres from both hemispheres."
+  },
+  {
+    "q": "Where does the facial nerve split into its five terminal branches?",
+    "options": [
+      "In the cavernous sinus",
+      "Inside the parotid gland",
+      "In the pterygopalatine fossa",
+      "In the submandibular triangle"
+    ],
+    "answer": 1,
+    "why": "After leaving the stylomastoid foramen the facial nerve enters the parotid gland and divides there – which is why parotid tumours and surgery can cause facial weakness."
+  }
+]

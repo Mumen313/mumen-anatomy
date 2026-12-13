@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Which nerve supplies all four muscles of mastication?",
+    "options": [
+      "Facial nerve (CN VII)",
+      "Maxillary nerve (V2)",
+      "Mandibular nerve (V3)",
+      "Hypoglossal nerve (CN XII)"
+    ],
+    "answer": 2,
+    "why": "All muscles of mastication develop from the 1st pharyngeal arch, so they are supplied by the mandibular nerve (V3) – the only branch of the trigeminal nerve with motor fibres."
+  },
+  {
+    "q": "Which muscle of mastication helps to OPEN the mouth?",
+    "options": [
+      "Masseter",
+      "Temporalis",
+      "Medial pterygoid",
+      "Lateral pterygoid"
+    ],
+    "answer": 3,
+    "why": "The lateral pterygoid pulls the condyle forward and starts opening the jaw. Masseter, temporalis and medial pterygoid all close it."
+  },
+  {
+    "q": "Where does the temporalis insert?",
+    "options": [
+      "Angle of the mandible, lateral surface",
+      "Coronoid process of the mandible",
+      "Neck of the mandible",
+      "Mental protuberance"
+    ],
+    "answer": 1,
+    "why": "Temporalis converges from the temporal fossa, passes under the zygomatic arch and inserts on the coronoid process. The masseter inserts on the lateral angle, the lateral pterygoid on the neck."
+  },
+  {
+    "q": "Which fibres retract (pull back) the protruded mandible?",
+    "options": [
+      "Posterior fibres of temporalis",
+      "Superficial part of masseter",
+      "Upper head of lateral pterygoid",
+      "Medial pterygoid"
+    ],
+    "answer": 0,
+    "why": "The posterior fibres of temporalis run almost horizontally backwards to the coronoid process, so they pull the mandible back."
+  },
+  {
+    "q": "Which muscle inserts into the articular disc of the temporomandibular joint?",
+    "options": [
+      "Masseter",
+      "Lateral pterygoid",
+      "Medial pterygoid",
+      "Temporalis"
+    ],
+    "answer": 1,
+    "why": "The lateral pterygoid inserts on the neck of the mandible (pterygoid fovea) and on the disc and capsule of the TMJ, so it moves condyle and disc forward together."
+  },
+  {
+    "q": "A patient with a lesion of the left mandibular nerve opens the mouth. Which way does the jaw deviate?",
+    "options": [
+      "To the left (the injured side)",
+      "To the right (the healthy side)",
+      "It does not deviate",
+      "It cannot open at all"
+    ],
+    "answer": 0,
+    "why": "The healthy right lateral pterygoid pushes the right condyle forward while the left one does not move, so the chin swings towards the injured left side."
+  },
+  {
+    "q": "Masseter and which other muscle form a muscular sling around the angle of the mandible?",
+    "options": [
+      "Temporalis",
+      "Lateral pterygoid",
+      "Medial pterygoid",
+      "Buccinator"
+    ],
+    "answer": 2,
+    "why": "Masseter on the outside and medial pterygoid on the inside both insert at the angle of the mandible and lift it together."
+  },
+  {
+    "q": "Which muscle is NOT a muscle of mastication, even though it helps with chewing?",
+    "options": [
+      "Masseter",
+      "Buccinator",
+      "Temporalis",
+      "Medial pterygoid"
+    ],
+    "answer": 1,
+    "why": "Buccinator keeps food on the molars but it is a muscle of facial expression from the 2nd arch, supplied by CN VII."
+  }
+]
