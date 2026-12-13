@@ -129,6 +129,7 @@ async function loadRegion(slug) {
   const box = new THREE.Box3().setFromObject(group);
   camera.position.set(0, 0, 3); controls.target.set(0, 0, 0);
   frame(box, new THREE.Vector3(...(meta.view || [0, 0.15, 1])));
+  if (root.dataset.region && fly) fly.p1.lerp(fly.c1, 0.4); // chapter models: start closer
   $('#m3dLoading').hidden = true;
   $('#m3dCount').textContent = `${structs.length} muscles`;
   if (mode === 'explore') { cur = null; card.hidden = true; $('#m3dPrompt').textContent = 'Turn the model and click any muscle to see its facts.'; paint(); }
