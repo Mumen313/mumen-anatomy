@@ -187,3 +187,45 @@
   });
   render();
 })();
+
+// ---- "Mark as read": chapters turn green in the table of contents (saved only in this browser) ----
+(function () {
+  const STORE = 'mumen-anatomy-read';
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } };
+  const save = (d) => { try { localStorage.setItem(STORE, JSON.stringify(d)); return true; } catch { return false; } };
+  if (!document.querySelector('[data-read], .read-progress')) return;
+  let data = load();
+
+  function paint() {
+    document.querySelectorAll('[data-read]').forEach((el) => {
+      const on = !!data[el.dataset.read];
+      if (el.classList.contains('mark-read')) {
+        el.setAttribute('aria-pressed', String(on));
+        if (el.dataset.go) el.hidden = on;
+        else el.textContent = on ? '✓ Read · undo' : '✓ Mark as read';
+      } else el.classList.toggle('is-read', on);
+    });
+    document.querySelectorAll('.read-progress').forEach((p) => {
+      const keys = p.dataset.keys.split('|').filter(Boolean);
+      const n = keys.filter((k) => data[k]).length;
+      p.querySelector('.rp-bar i').style.width = (keys.length ? (100 * n) / keys.length : 0) + '%';
+      p.querySelector('.rp-txt').textContent = n === keys.length && n ? `All ${n} read ✓` : `${n} of ${keys.length} read`;
+      p.classList.toggle('done', n === keys.length && n > 0);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button.mark-read');
+    if (!b) return;
+    const key = b.dataset.read;
+    if (b.dataset.go) data[key] = new Date().toISOString().slice(0, 10);
+    else if (data[key]) delete data[key];
+    else data[key] = new Date().toISOString().slice(0, 10);
+    if (!save(data)) { b.textContent = 'Your browser does not allow saving here.'; return; }
+    paint();
+    if (b.dataset.go && b.dataset.next) location.href = b.dataset.next;
+  });
+  // another tab marked something → update this one too
+  window.addEventListener('storage', (e) => { if (e.key === STORE) { data = load(); paint(); } });
+  window.addEventListener('pageshow', () => { data = load(); paint(); });
+  paint();
+})();

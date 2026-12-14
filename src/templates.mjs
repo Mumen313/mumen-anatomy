@@ -213,20 +213,30 @@ export function regionPage({ site, region, topics, sectionIntro = {}, sec3d = {}
 ${groups}`;
 }
 
+// ---- "Mark as read" (saved in the visitor's browser by assets/site.js) ----
+function readBtn(key, next = '') {
+  return `<div class="read-mark"><button type="button" class="mark-read" data-read="${esc(key)}"${next ? ` data-next="${esc(next)}"` : ''} aria-pressed="false">✓ Mark as read</button>${next ? `<button type="button" class="mark-read mark-next" data-read="${esc(key)}" data-next="${esc(next)}" data-go="1">Mark as read &amp; next →</button>` : ''}</div>`;
+}
+function readProgress(keys) {
+  return keys.length ? `<div class="read-progress" data-keys="${esc(keys.join('|'))}"><span class="rp-bar"><i></i></span><span class="rp-txt">0 of ${keys.length} read</span></div>` : '';
+}
+
 export function topicPage({ site, topic, crumbs, chips, sections, intro = '', feelKey, top = '' }) {
   const u = (p = '') => site.base + p;
-  const toc = sections.map((s, i) => `<li><a href="#${s.id}">${i + 1} · ${esc(s.title)}</a></li>`).join('');
+  const href = feelKey.startsWith('physiology/') ? `physiology/${topic.slug}/` : `topics/${topic.slug}/`;
+  const rk = (s) => `${href}#${s.id}`;
+  const toc = sections.map((s, i) => `<li><a href="#${s.id}" data-read="${esc(rk(s))}">${i + 1} · ${esc(s.title)}</a></li>`).join('');
   const body = sections
     .map(
       (s, i) => `
-      <section id="${s.id}">
+      <section id="${s.id}" data-read="${esc(rk(s))}">
         <span class="num">${String(i + 1).padStart(2, '0')}</span>
         <h2>${esc(s.title)}</h2>
         ${s.html}
+        ${readBtn(rk(s))}
       </section>`
     )
     .join('');
-  const href = feelKey.startsWith('physiology/') ? `physiology/${topic.slug}/` : `topics/${topic.slug}/`;
   return `
 <div class="crumbs">${crumbs.map((c) => `<a href="${u(c.href)}">${esc(c.label)}</a>`).join(' / ')} / ${esc(topic.name)}</div>
 <h1>${esc(topic.name)}</h1>
@@ -237,7 +247,7 @@ ${top}
 ${intro ? `<div class="topic-intro">${intro}</div>` : ''}
 ${feelWidget(feelKey, topic.name, href)}
 <div class="topic">
-  <nav class="toc" aria-label="On this page"><span class="eyebrow">On this page</span><ol>${toc}</ol></nav>
+  <nav class="toc" aria-label="On this page"><span class="eyebrow">On this page</span>${readProgress(sections.map(rk))}<ol>${toc}</ol></nav>
   <article>${body}
   </article>
 </div>
@@ -261,10 +271,11 @@ export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, pa
   const practice = parts.filter((s) => s.kind === 'exam' || s.kind === 'cards');
   const labBox = labs.length ? `<section class="sum-lab" id="practical"><div class="sum-lab-h"><span aria-hidden="true">🔬</span><div><h2>The practical (lab) for this lecture</h2><p>What you do in the lab, what you will see, <b>why</b> it happens – and clinical cases where you derive the answer yourself from the physiology.</p></div></div>
     ${labs.map((s) => `<a class="sum-lab-card" href="${u(base + s.id + '/')}"><b>${esc(s.title)}</b>${s.lead ? `<span>${esc(s.lead)}</span>` : ''}<em>Experiments · what you see · why${s.cases ? ' · 🩺 clinical cases' : ''} · worksheet answers →</em></a>`).join('')}</section>` : '';
-  const more = (s) => `<a class="read-more" href="${u(base + s.id + '/')}">Read more – deep in your knowledge →</a>`;
+  const rk = (s) => `physiology/${lec.slug}/${s.id}`;
+  const more = (s) => `<a class="read-more" href="${u(base + s.id + '/')}">Read more – deep in your knowledge →</a><span class="read-tick" aria-hidden="true">✓ Read</span>`;
   const cards = topics
     .map(
-      (s, i) => `<section class="sum-card" id="${s.id}">
+      (s, i) => `<section class="sum-card" id="${s.id}" data-read="${esc(rk(s))}">
     <span class="num">${String(i + 1).padStart(2, '0')}</span>
     <h3>${esc(s.title)}</h3>
     ${s.lead ? `<p>${esc(s.lead)}</p>` : ''}
@@ -273,7 +284,7 @@ export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, pa
   </section>`
     )
     .join('\n');
-  const deep = topics.map((s, i) => `<li><a href="${u(base + s.id + '/')}">${i + 1} · ${esc(s.title)}</a></li>`).join('');
+  const deep = topics.map((s, i) => `<li><a href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">${i + 1} · ${esc(s.title)}</a></li>`).join('');
   return `
 <div class="crumbs">${crumbs.map((c) => `<a href="${u(c.href)}">${esc(c.label)}</a>`).join(' / ')} / ${esc(lec.name)}</div>
 <h1>${esc(lec.name)}</h1>
@@ -281,7 +292,7 @@ export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, pa
 ${intro ? `<div class="topic-intro">${intro}</div>` : ''}
 ${feelWidget(feelKey, lec.name, `physiology/${lec.slug}/`)}
 <div class="topic">
-  <nav class="toc" aria-label="Read more"><span class="eyebrow">Deep in your knowledge</span><ol>${deep}</ol>${labs.map((s) => `<a class="toc-extra toc-lab" href="${u(base + s.id + '/')}">🔬 ${esc(s.title.replace(/\s*[—–-].*$/, ''))}</a>`).join('')}${practice.map((s) => `<a class="toc-extra" href="${u(base + s.id + '/')}">${s.kind === 'exam' ? '📝' : '🃏'} ${esc(s.title)}</a>`).join('')}</nav>
+  <nav class="toc" aria-label="Read more"><span class="eyebrow">Deep in your knowledge</span>${readProgress([...topics, ...labs, ...practice].map(rk))}<ol>${deep}</ol>${labs.map((s) => `<a class="toc-extra toc-lab" href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">🔬 ${esc(s.title.replace(/\s*[—–-].*$/, ''))}</a>`).join('')}${practice.map((s) => `<a class="toc-extra" href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">${s.kind === 'exam' ? '📝' : '🃏'} ${esc(s.title)}</a>`).join('')}</nav>
   <article class="lecture-summary">
     ${pdfBox(lec)}
     ${heartGamePromo(lec.slug)}
@@ -307,6 +318,7 @@ export function physSectionPage({ site, lec, crumbs, s, prev, next, base, exam =
 <p><a href="${u(base)}">← Back to the summary</a></p>
 ${cvExamBadge(site, exam)}
 <article class="deep-page"><section id="${s.id}">${s.html}</section></article>
+${readBtn(`physiology/${lec.slug}/${s.id}`, next ? u(base + next.id + '/') : u(base))}
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u(base)}">Summary</a> ${link(next, 'next')}</nav>`;
 }
 

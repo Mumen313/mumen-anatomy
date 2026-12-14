@@ -1749,3 +1749,23 @@ html.embed body{background:#10151b}
 .sec-3d{margin:6px 0 14px}
 .sec-3d summary{cursor:pointer;display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.92rem;background:var(--surface)}
 .sec-3d[open] summary{margin-bottom:10px}
+
+/* ---- Mark as read ---- */
+.read-mark{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.mark-read{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid #2a9d6f;background:#fff;color:#2a9d6f;cursor:pointer}
+.mark-read:hover{background:#eaf5ee}
+.mark-read[aria-pressed="true"]{background:#2a9d6f;color:#fff}
+.mark-next{background:#2a9d6f;color:#fff}
+.mark-next:hover{background:#238a60}
+.toc a.is-read{color:#1f7a55;border-left-color:#2a9d6f;background:#eaf5ee;font-weight:600}
+.toc a.is-read::after{content:" ✓"}
+.toc a.is-read.here{border-left-color:#1f7a55}
+.read-progress{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.rp-bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;min-width:60px}
+.rp-bar i{display:block;height:100%;width:0;background:#2a9d6f;transition:width .3s}
+.read-progress.done .rp-txt{color:#1f7a55;font-weight:700}
+section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-size:.75rem;font-weight:700;color:#fff;background:#2a9d6f;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.sum-card.is-read{border-color:#2a9d6f;background:#f4fbf7}
+.read-tick{display:none;margin-left:10px;font-size:.8rem;font-weight:700;color:#1f7a55}
+.sum-card.is-read .read-tick{display:inline}
+@media print{.read-mark{display:none}}
