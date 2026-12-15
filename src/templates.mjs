@@ -61,6 +61,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['', 'Anatomy', 'home'],
     ['explore/', '3D Body', 'explore'],
     ['physiology/', 'Physiology', 'physiology'],
+    ['biochemistry/', 'Biochemistry', 'biochemistry'],
     ['histology/', 'Histology', 'histology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
@@ -115,7 +116,7 @@ ${body.replace(/__BASE__/g, site.base)}
 </html>`;
 }
 
-export function homePage({ site, regions, topics, phys = [], explorer = null }) {
+export function homePage({ site, regions, topics, phys = [], bioc = [], explorer = null }) {
   const u = (p = '') => site.base + p;
   const latest = [...topics].sort((a, b) => (b.lastReviewed || '').localeCompare(a.lastReviewed || '')).slice(0, 4);
   const live = topics.length;
@@ -156,6 +157,16 @@ ${explorer ? explorePromo(site, explorer) : ''}
       : '<p class="empty">Coming soon.</p>'
   }</div>
   ${phys.length ? `<div class="btns"><a class="btn" href="${u('physiology/')}">All physiology lectures</a></div>` : ''}
+</section>
+
+<section class="block" aria-labelledby="h-bioc">
+  <div class="section-head"><h2 id="h-bioc">Biochemistry</h2><span class="eyebrow">${(bioc || []).length} lecture${(bioc || []).length === 1 ? '' : 's'} live · cycles game</span></div>
+  <div class="topic-list">${
+    (bioc || []).length
+      ? bioc.slice(0, 6).map((l) => `<a class="topic-row" href="${u(`biochemistry/${l.slug}/`)}"><span><span class="t">${esc(l.name)}</span><span class="s">${esc(l.block)}</span></span><span class="m">Lecture ${l.no ?? ''}</span></a>`).join('')
+      : '<p class="empty">Coming soon.</p>'
+  }</div>
+  <div class="btns">${(bioc || []).length ? `<a class="btn" href="${u('biochemistry/')}">All biochemistry lectures</a> ` : ''}<a class="btn primary" href="${u('games/biochem-cycles/')}">🔄 Biochemistry Cycles game</a></div>
 </section>
 
 <section class="block" aria-labelledby="h-plan">
@@ -264,14 +275,15 @@ function pdfBox(lec) {
   </section>`;
 }
 
-export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam = [], feelKey }) {
+export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam = [], feelKey, subj = { key: 'physiology', label: 'Physiology' } }) {
   const u = (p = '') => site.base + p;
+  const K = subj.key;
   const topics = parts.filter((s) => s.kind === 'topic');
   const labs = parts.filter((s) => s.kind === 'practical');
   const practice = parts.filter((s) => s.kind === 'exam' || s.kind === 'cards');
   const labBox = labs.length ? `<section class="sum-lab" id="practical"><div class="sum-lab-h"><span aria-hidden="true">🔬</span><div><h2>The practical (lab) for this lecture</h2><p>What you do in the lab, what you will see, <b>why</b> it happens – and clinical cases where you derive the answer yourself from the physiology.</p></div></div>
     ${labs.map((s) => `<a class="sum-lab-card" href="${u(base + s.id + '/')}"><b>${esc(s.title)}</b>${s.lead ? `<span>${esc(s.lead)}</span>` : ''}<em>Experiments · what you see · why${s.cases ? ' · 🩺 clinical cases' : ''} · worksheet answers →</em></a>`).join('')}</section>` : '';
-  const rk = (s) => `physiology/${lec.slug}/${s.id}`;
+  const rk = (s) => `${K}/${lec.slug}/${s.id}`;
   const more = (s) => `<a class="read-more" href="${u(base + s.id + '/')}">Read more – deep in your knowledge →</a><span class="read-tick" aria-hidden="true">✓ Read</span>`;
   const cards = topics
     .map(
@@ -290,25 +302,25 @@ export function physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, pa
 <h1>${esc(lec.name)}</h1>
 <div class="chips">${chips.filter(Boolean).map((c) => `<span class="chip">${esc(c)}</span>`).join(' ')}<span class="chip prio">Summary · 5–10 min read</span></div>
 ${intro ? `<div class="topic-intro">${intro}</div>` : ''}
-${feelWidget(feelKey, lec.name, `physiology/${lec.slug}/`)}
+${feelWidget(feelKey, lec.name, `${K}/${lec.slug}/`)}
 <div class="topic">
-  <nav class="toc" aria-label="Read more"><span class="eyebrow">Deep in your knowledge</span>${readProgress([...topics, ...labs, ...practice].map(rk))}<ol>${deep}</ol>${labs.map((s) => `<a class="toc-extra toc-lab" href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">🔬 ${esc(s.title.replace(/\s*[—–-].*$/, ''))}</a>`).join('')}${practice.map((s) => `<a class="toc-extra" href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">${s.kind === 'exam' ? '📝' : '🃏'} ${esc(s.title)}</a>`).join('')}</nav>
+  <nav class="toc" aria-label="Read more"><span class="eyebrow">Deep in your knowledge</span>${readProgress([...topics, ...labs, ...practice].map(rk))}<ol>${deep}</ol>${labs.map((s) => `<a class="toc-extra toc-lab" href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">🔬 ${esc(s.title.replace(/\s*[—–-].*$/, ''))}</a>`).join('')}${practice.map((s) => `<a class="toc-extra" href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">${s.icon || (s.kind === 'exam' ? '📝' : '🃏')} ${esc(s.title)}</a>`).join('')}</nav>
   <article class="lecture-summary">
     ${pdfBox(lec)}
-    ${heartGamePromo(lec.slug)}
+    ${K === 'physiology' ? heartGamePromo(lec.slug) : biochemGamePromo(site, lec)}
     ${cvExamBox(site, exam, lec)}
     <p class="sum-lede">This is the short version of the lecture. Each topic has the key points here; open <b>Read more</b> when you want the full explanation with figures, examples and exam questions.</p>
     ${own ? `<section class="sum-own">${own}</section>` : cards}
     ${wrap ? `<section class="sum-wrap"><h2>The whole story</h2>${wrap}</section>` : ''}
     ${own ? `<section><h2>Read more – deep in your knowledge</h2><ol class="deep-list">${deep}</ol></section>` : ''}
     ${labBox}
-    ${practice.length ? `<section class="sum-practice"><h2>Test yourself</h2><div class="btns">${practice.map((s) => `<a class="btn" href="${u(base + s.id + '/')}">${s.kind === 'exam' ? '📝' : '🃏'} ${esc(s.title)}</a>`).join(' ')}</div></section>` : ''}
+    ${practice.length ? `<section class="sum-practice"><h2>Test yourself</h2><div class="btns">${practice.map((s) => `<a class="btn" href="${u(base + s.id + '/')}">${s.icon || (s.kind === 'exam' ? '📝' : '🃏')} ${esc(s.title)}</a>`).join(' ')}</div></section>` : ''}
   </article>
 </div>
-${feelWidget(feelKey, lec.name, `physiology/${lec.slug}/`).replace('class="feel"', 'class="feel feel-end"')}`;
+${feelWidget(feelKey, lec.name, `${K}/${lec.slug}/`).replace('class="feel"', 'class="feel feel-end"')}`;
 }
 
-export function physSectionPage({ site, lec, crumbs, s, prev, next, base, exam = [] }) {
+export function physSectionPage({ site, lec, crumbs, s, prev, next, base, exam = [], subj = { key: 'physiology' } }) {
   const u = (p = '') => site.base + p;
   const link = (x, dir) => (x ? `<a class="btn" href="${u(base + x.id + '/')}">${dir === 'prev' ? '← ' : ''}${esc(x.title)}${dir === 'next' ? ' →' : ''}</a>` : '');
   return `
@@ -318,7 +330,7 @@ export function physSectionPage({ site, lec, crumbs, s, prev, next, base, exam =
 <p><a href="${u(base)}">← Back to the summary</a></p>
 ${cvExamBadge(site, exam)}
 <article class="deep-page"><section id="${s.id}">${s.html}</section></article>
-${readBtn(`physiology/${lec.slug}/${s.id}`, next ? u(base + next.id + '/') : u(base))}
+${readBtn(`${subj.key}/${lec.slug}/${s.id}`, next ? u(base + next.id + '/') : u(base))}
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u(base)}">Summary</a> ${link(next, 'next')}</nav>`;
 }
 
@@ -463,6 +475,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
     card({ id: 'cv-midterm', title: 'Cardiovascular Midterm II – Exam Coach', badge: 'Exam', text: 'Every syllabus point, spaced reviews, exam questions and a mock midterm with a readiness meter.', meta: '72 points · 99 questions · lectures 8–14', ids: ['cardiology'] }),
     card({ id: 'heart-games', title: 'Heart Physiology Games', text: 'One game per heart lecture: conduction, action potentials, ECG, valves on a live pressure curve, cardiac output.', meta: '4 lectures · 32 stages' }),
   ] : [];
+  physio.push(card({ id: 'biochem-cycles', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" class="ln"/><path d="M44 14 L50 19 L43 22" class="ln"/><circle cx="32" cy="14" r="4" class="hl"/><circle cx="50" cy="32" r="4" class="hl"/><circle cx="32" cy="50" r="4" class="hl"/><circle cx="14" cy="32" r="4" class="hl"/></svg>`, badge: 'New', title: 'Biochemistry Cycles', text: 'Every pathway of the course as a cycle you can explore, put in order, label and rebuild from memory – enzymes, cofactors, ATP and regulation.', meta: `${BIOCHEM_PATHWAYS} pathways · spaced reviews`, ids: ['biochem-cycles'] }));
   const micro = [
     card({ href: '__BASE__histology/', icon: HISTO, title: 'Histology atlas', text: 'Tap every label on the original seminar slides to learn it – then hide the labels and quiz yourself.', meta: '215 slides · 52 specimens' }),
     card({ id: 'parasite-hunter', title: 'Parasite Hunter', badge: 'Colloquium', text: 'All parasites of the course: cards, classification, life cycles, the practical exam and a 45-question simulation.', meta: '52 parasites · 390 questions', ids: ['parasito-colloq', 'parasito-tree'] }),
@@ -481,7 +494,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
   return `
 <div class="eyebrow">Games</div>
 <h1>Learn by playing.</h1>
-<p class="lede">Free study games for anatomy, physiology, histology and parasitology. Your progress is saved on this device – no account needed.</p>
+<p class="lede">Free study games for anatomy, physiology, biochemistry, histology and parasitology. Your progress is saved on this device – no account needed.</p>
 
 <div class="gh-start">
   <h2>New here? Pick your goal</h2>
@@ -490,13 +503,13 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
 </div>
 
 <nav class="gh-jump" aria-label="Game sections">
-  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a>${heart ? '<a href="#physio">💓 Physiology</a>' : ''}<a href="#micro">🔬 Histology &amp; parasites</a><a href="#locked">🔒 Private</a>
+  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a><a href="#physio">💓 Physiology &amp; biochemistry</a><a href="#micro">🔬 Histology &amp; parasites</a><a href="#locked">🔒 Private</a>
 </nav>
 
 ${section('clip', '⏱️', 'Anatomy · Clip test practice', 'Name structures in Latin – the way the practical exam asks.', clipTest)}
 ${section('systems', '🫀', 'Anatomy · Vessels &amp; nerves', 'Build each system step by step until you can draw it from memory.', systems)}
 <div id="exams"></div>
-${section('physio', '💓', 'Physiology', 'The heart lectures as games, plus a coach for the midterm.', physio)}
+${section('physio', '💓', 'Physiology & biochemistry', 'The heart lectures as games, a coach for the midterm, and every biochemistry cycle to learn by heart.', physio)}
 ${section('micro', '🔬', 'Histology &amp; Parasitology', 'Slides, parasites and colloquium training.', micro)}
 ${section('locked', '🔒', 'Private · password needed', 'Class material that I cannot share publicly. Without the password these stay locked.', locked)}
 
@@ -1038,4 +1051,47 @@ export function histologyPage({ site, data }) {
 <div class="hx" id="histo" data-base="__BASE__"><p class="mute">Loading the atlas…</p></div>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/histology.js" defer></script>`;
+}
+
+
+// ---------------- Biochemistry ----------------
+export const BIOCHEM_PATHWAYS = 18;
+
+export function biochemGamePromo(site, lec) {
+  const map = { bioenergetics: 'etc', integration: 'cori', carbohydrates: 'glycolysis', lipids: 'beta-oxidation' };
+  const special = /glycolysis/i.test(lec.name) ? 'glycolysis' : /tca|krebs|pyruvate/i.test(lec.name) ? 'tca' : /pentose/i.test(lec.name) ? 'ppp' : /gluconeo/i.test(lec.name) ? 'gluconeogenesis' : /glycogen/i.test(lec.name) ? 'glycogenesis' : /radical|oxidative stress/i.test(lec.name) ? 'ros' : /shuttle|atp synthase/i.test(lec.name) ? 'malate-aspartate' : /ketone|lipogenesis/i.test(lec.name) ? 'ketogenesis' : /lipolysis|β-oxidation|beta-oxidation/i.test(lec.name) ? 'beta-oxidation' : /fructose|galactose/i.test(lec.name) ? 'fructose' : '';
+  const id = special || map[(lec.block || '').toLowerCase()] || '';
+  return `<a class="hg-promo" href="__BASE__games/biochem-cycles/${id ? '?p=' + id : ''}"><span class="hg-pi" aria-hidden="true">🔄</span><span><b>🎮 Biochemistry Cycles game</b><span>Every pathway of the course as a game: put the steps in order, name the enzymes, count the ATP – then rebuild the cycle from memory.</span></span><span class="hg-pgo">Play ›</span></a>`;
+}
+
+export function biochemIndexPage({ site, lectures }) {
+  const u = (p = '') => site.base + p;
+  const blocks = [...new Set(lectures.map((l) => l.block))];
+  const groups = blocks
+    .map(
+      (b) => `<section class="block" id="${slugify(b)}">
+  <div class="section-head"><h2>${esc(b)}</h2><span class="eyebrow">${lectures.filter((l) => l.block === b).length} lecture(s)</span></div>
+  <div class="topic-list">${lectures
+    .filter((l) => l.block === b)
+    .map((l) => `<a class="topic-row" href="${u(`biochemistry/${l.slug}/`)}" data-key="biochemistry/${l.slug}"><span><span class="t">${esc(l.name)}</span><span class="s">Lecture ${l.no ?? ''}${l.midterm ? ' · ' + esc(l.midterm) : ''}${l.pdfs?.length ? ' · 📄 2-page PDF' : ''}</span></span><span class="m feel-badge"></span></a>`)
+    .join('\n')}</div>
+</section>`
+    )
+    .join('\n');
+  return `
+<div class="eyebrow">Biochemistry</div>
+<h1>Biochemistry, one story that builds on itself.</h1>
+<p class="lede">Proteins → enzymes → energy → the metabolic map → carbohydrates → lipids. Every lecture starts with a short summary of what you must know, a 2-page PDF class sheet for printing or GoodNotes, then the full explanation, exam questions and flashcards.</p>
+<a class="hg-promo" href="${u('games/biochem-cycles/')}"><span class="hg-pi" aria-hidden="true">🔄</span><span><b>Biochemistry Cycles – learn every pathway by heart</b><span>Glycolysis, PDH, Krebs cycle, respiratory chain, shuttles, gluconeogenesis, glycogen, pentose phosphate pathway, fructose &amp; galactose, β-oxidation, ketone bodies, fatty acid synthesis, urea cycle and the Cori cycle – explore, order, label, count ATP and rebuild from memory.</span></span><span class="hg-pgo">Play ›</span></a>
+<div class="bc-how"><b>How to study one lecture:</b> 1 read the summary (5–10 min) → 2 open <b>Read more</b> for the parts you could not explain → 3 answer the exam questions out loud → 4 flashcards → 5 play the matching cycle in the game → 6 review with the PDF after 1 day, 1 week and 3 weeks.</div>
+${groups || '<p class="empty">The first lectures are being prepared.</p>'}`;
+}
+
+export function biochemCyclesPage({ site }) {
+  return `
+${gameShellTop('Biochemistry Cycles', 'Games · biochemistry · metabolism', 'Every pathway you need for the biochemistry exam, as a game. Pick a pathway, explore it step by step, then put the steps in order, name the missing enzyme or molecule, count the ATP and finally rebuild the whole cycle from memory. Your progress and review dates stay on this device.')}
+<div class="bcg" id="bcg" data-base="${site.base}"><p class="mute">Loading the pathways…</p></div>
+<p class="px-credit">Pathways, enzymes and numbers follow the MU Varna biochemistry lectures; where textbooks differ (e.g. ATP per NADH = 3 in the lectures, 2.5 in newer books) the game uses the lecture value and says so.</p>
+<script src="__BASE__assets/biochem-data.js" defer></script>
+<script src="__BASE__assets/biochem-cycles.js" defer></script>`;
 }

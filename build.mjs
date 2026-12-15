@@ -9,7 +9,8 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, biochemIndexPage, biochemCyclesPage } from './src/templates.mjs';
+import { makeClassSheet } from './src/sheet.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -206,12 +207,37 @@ ${qs}
     await write(`regions/${region.slug}/index.html`, layout({ site, title: region.name, description: region.intro, body: regionPage({ site, region, topics: list, sectionIntro: config.sectionIntro || {}, sec3d: Object.fromEntries(Object.entries({ 'Areas & regions': 'areas', Osteology: 'osteology', Muscles: 'muscles', Nerves: 'nerves', Vessels: 'vessels', Organs: 'organs', Joints: 'joints', 'Cranial nerves': 'cranial-nerves' }).map(([sec, k]) => [sec, `${slugify(region.name)}-${k}`]).filter(([, key]) => topicX3d[key])) }) }));
   }
 
-  // ---- physiology (separate Notion database: the lecture tracker) ----
-  const phys = [];
-  const P_CFG = config.physiology;
-  if (P_CFG?.databaseId) {
+  // ---- lecture subjects (each one is a Notion lecture tracker): physiology and biochemistry ----
+  // Physiology: Cardiovascular Midterm II coach: syllabus points mapped to lecture sections
+  let cvm = null;
+  try { cvm = JSON.parse(await readFile(path.join(ROOT, 'games', 'cv-midterm', 'syllabus.json'), 'utf8')); } catch (e) { stats.warnings.push('cv midterm coach skipped: ' + e.message); }
+  const cvItems = cvm ? cvm.chapters.flatMap((c) => c.items) : [];
+  const cvFor = (p, exact) => cvItems.filter((i) => i.L.some((l) => l[0] === 'read' && (exact ? l[2] === p : l[2].startsWith(p)))).map((i) => ({ id: i.id, t: i.t }));
+  const SUBJECTS = {
+    physiology: { key: 'physiology', label: 'Physiology', databaseId: config.physiology?.databaseId, pdfProp: 'Summary PDF', pdfName: () => true, exam: cvFor, ctx: { skipTextbookFigures: true } },
+    biochemistry: {
+      key: 'biochemistry', label: 'Biochemistry', databaseId: config.biochemistry?.databaseId, pdfProp: 'Class PDF',
+      pdfName: (n) => /class.?sheet|summary/i.test(n), // never the professor's slides that also sit in this property
+      exam: () => [],
+      ctx: {
+        publicIcons: ['📘'], // "Beyond the slides" = own words from Lippincott – public in biochemistry
+        hideIcons: ['☕', '✅', '📒', '⏳'],
+        skipImage: (file) => /^image(\s*\(\d+\))?\.(png|jpe?g|gif|webp|heic)$/i.test(file), // pasted slide screenshots stay private, own diagrams (named .svg) are shown
+        skipParagraph: (t, rt) => (/^seminar\s+\d+\s*·/i.test(t) && rt.every((r) => r.annotations?.italic)) // captions of the slide screenshots
+          || /chatgpt\.com|chat\.openai|claude\.ai\/(chat|share)/i.test(t + ' ' + rt.map((r) => r.href || r.text?.link?.url || '').join(' ')), // links to private AI chats
+      },
+    },
+  };
+  // practicals are public now (own "🔬 Practical" pages); class sheets, checklists and placeholders stay private
+  const PRIVATE_SECTION = /colloquium|class sheet|close the session/i;
+  const PRACTICAL = /^\s*(🔬|🧪)|\bpractical\b|the experiment for this lecture/iu;
+  const SPECIAL = { summary: /^\s*📄|^\s*(summary|kurzfassung)\b/iu, wrap: /wrap-up/i, exam: /exam questions|lippincott questions/i, cards: /flashcards/i };
+  const calloutTexts = (c) => [plain(c.callout.rich_text), ...(c.children || []).filter((b) => b.type === 'paragraph').map((b) => plain(b.paragraph.rich_text))].map((t) => t.trim()).filter(Boolean);
+  async function buildSubject(S) {
+    const list = [];
+    if (!S.databaseId) return list;
     try {
-      const prow = await client.queryDatabase(P_CFG.databaseId, {
+      const prow = await client.queryDatabase(S.databaseId, {
         filter: { property: 'Website', select: { equals: 'Published' } },
         sorts: [{ property: 'No.', direction: 'ascending' }],
       });
@@ -220,85 +246,104 @@ ${qs}
         const full = prop.text(P.Lecture);
         const no = prop.number(P['No.']);
         const name = full.replace(/^\s*L\d+\s*[·:.\-–]\s*/, '').trim() || full;
-        phys.push({ id: p.id, name, no, block: prop.select(P['Topic block']) || 'Other', slug: slugify(name), files: prop.files(P['Summary PDF']) });
+        list.push({ id: p.id, name, no, block: prop.select(P['Topic block']) || 'Other', slug: slugify(name), files: prop.files(P[S.pdfProp]).filter((f) => S.pdfName(f.name)), midterm: prop.select(P.Midterm), book: prop.text(P['Lippincott chapter']) });
       }
     } catch (e) {
-      stats.warnings.push(`Physiology skipped – share the Physiology lecture tracker with the Notion connection (${e.message.slice(0, 120)})`);
+      stats.warnings.push(`${S.label} skipped – share the ${S.label} lecture tracker with the Notion connection "Mumen Anatomy Website" (${e.message.slice(0, 120)})`);
     }
-  }
-  // Cardiovascular Midterm II coach: syllabus points mapped to lecture sections
-  let cvm = null;
-  try { cvm = JSON.parse(await readFile(path.join(ROOT, 'games', 'cv-midterm', 'syllabus.json'), 'utf8')); } catch (e) { stats.warnings.push('cv midterm coach skipped: ' + e.message); }
-  const cvItems = cvm ? cvm.chapters.flatMap((c) => c.items) : [];
-  const cvFor = (p, exact) => cvItems.filter((i) => i.L.some((l) => l[0] === 'read' && (exact ? l[2] === p : l[2].startsWith(p)))).map((i) => ({ id: i.id, t: i.t }));
-  // practicals are public now (own "🔬 Practical" pages); class sheets, checklists and placeholders stay private
-  const PRIVATE_SECTION = /colloquium|class sheet|close the session/i;
-  const PRACTICAL = /^\s*(🔬|🧪)|\bpractical\b|the experiment for this lecture/iu;
-  const SPECIAL = { summary: /^\s*📄|^\s*(summary|kurzfassung)\b/iu, wrap: /wrap-up/i, exam: /exam questions/i, cards: /flashcards/i };
-  for (const lec of phys) {
-    const blocks = await loadBlocks(client, lec.id);
-    const all = splitSections(blocks);
-    const parts = []; // every public section with its full html
-    let own = null, wrap = null;
-    for (const s of all) {
-      if (/^\s*(🖨|✅)/u.test(s.raw) || PRIVATE_SECTION.test(s.raw)) continue;
-      const html = await renderBlocks(s.blocks, { ...ctx, skipTextbookFigures: true });
-      if (!html.trim()) continue;
-      if (PRACTICAL.test(s.raw)) {
-        if (/not in my files yet/i.test(html)) continue; // placeholder, lab pages not added yet
-        const title = s.title.replace(/^(the )?practical for this lecture\s*[—–-]\s*/i, '').replace(/^in the practical\s*[—–-]\s*P(\d+)\s*/i, 'Practical $1 — ').replace(/\s*\((lab manual|p\.)[^)]*\)\s*$/i, '').trim();
-        const num = (title.match(/practical\s*(\d+)/i) || [])[1];
-        const ids = parts.filter((p) => p.kind === 'practical').length;
-        let lead = '';
-        const co = s.blocks.find((b) => b.type === 'callout' && /💡/u.test(b.callout.icon?.emoji || '')) || s.blocks.find((b) => b.type === 'callout' && /🎯/u.test(b.callout.icon?.emoji || ''));
-        if (co) lead = plain(co.callout.rich_text).replace(/^\s*(the idea in one sentence|what the lab wants from you)\s*:\s*/i, '').trim().slice(0, 420);
-        let id = num ? `practical-${num}${/part ii/i.test(title) ? '-2' : ''}` : `practical${ids ? '-' + (ids + 1) : ''}`;
-        while (parts.some((p) => p.id === id)) id += '-b';
-        parts.push({ ...s, id, title, html, kind: 'practical', lead, keys: '', cases: (html.match(/Derive it/g) || []).length > 0 });
-        continue;
+    for (const lec of list) {
+      const blocks = await loadBlocks(client, lec.id);
+      const all = splitSections(blocks);
+      const parts = []; // every public section with its full html
+      let own = null, wrap = null, answer = '';
+      const lctx = { ...ctx, ...S.ctx, figures: [] };
+      for (const s of all) {
+        if (/^\s*(🖨|✅)/u.test(s.raw) || PRIVATE_SECTION.test(s.raw)) continue;
+        lctx.figures = [];
+        const html = await renderBlocks(s.blocks, lctx);
+        if (!html.trim() || !s.title) continue;
+        if (PRACTICAL.test(s.raw)) {
+          if (/not in my files yet/i.test(html)) continue; // placeholder, lab pages not added yet
+          const title = s.title.replace(/^(the )?practical for this lecture\s*[—–-]\s*/i, '').replace(/^in the practical\s*[—–-]\s*P(\d+)\s*/i, 'Practical $1 — ').replace(/\s*\((lab manual|p\.)[^)]*\)\s*$/i, '').trim();
+          const num = (title.match(/practical\s*(\d+)/i) || [])[1];
+          const ids = parts.filter((p) => p.kind === 'practical').length;
+          let lead = '';
+          const co = s.blocks.find((b) => b.type === 'callout' && /💡/u.test(b.callout.icon?.emoji || '')) || s.blocks.find((b) => b.type === 'callout' && /🎯/u.test(b.callout.icon?.emoji || ''));
+          if (co) lead = plain(co.callout.rich_text).replace(/^\s*(the idea in one sentence|what the lab wants from you)\s*:\s*/i, '').trim().slice(0, 420);
+          let id = num ? `practical-${num}${/part ii/i.test(title) ? '-2' : ''}` : `practical${ids ? '-' + (ids + 1) : ''}`;
+          while (parts.some((p) => p.id === id)) id += '-b';
+          parts.push({ ...s, id, title, html, kind: 'practical', lead, keys: '', cases: (html.match(/Derive it/g) || []).length > 0 });
+          continue;
+        }
+        if (SPECIAL.summary.test(s.raw)) { own = html; continue; }
+        if (SPECIAL.wrap.test(s.raw)) {
+          wrap = html;
+          const ans = s.blocks.find((b) => b.type === 'callout' && /🔑/u.test(b.callout.icon?.emoji || ''));
+          if (ans) answer = calloutTexts(ans).join(' ').replace(/^\s*answer to the big question\s*:\s*/i, '').trim();
+          continue;
+        }
+        const kind = SPECIAL.exam.test(s.raw) ? 'exam' : SPECIAL.cards.test(s.raw) ? 'cards' : 'topic';
+        let lead = '', keys = '', keyList = [], asks = [];
+        if (kind === 'topic') {
+          const para = s.blocks.find((b) => b.type === 'paragraph' && plain(b.paragraph.rich_text).trim().length > 40 && !/^\s*(fox\b|fig)/i.test(plain(b.paragraph.rich_text)) && !b.paragraph.rich_text.every((r) => r.annotations?.italic) && !(lctx.skipParagraph && lctx.skipParagraph(plain(b.paragraph.rich_text).trim(), b.paragraph.rich_text)));
+          if (para) { const t = plain(para.paragraph.rich_text).trim(); const m = t.match(/^.{40,}?[.!?](?=\s|$)/s); lead = (m ? m[0] : t).slice(0, 400); }
+          const tk = s.blocks.find((b) => b.type === 'callout' && /📌/u.test(b.callout.icon?.emoji || ''));
+          if (tk) {
+            keys = await renderBlocks(tk.children?.length ? tk.children : [tk], ctx);
+            keyList = (tk.children || []).filter((b) => /list_item/.test(b.type)).map((b) => b[b.type].rich_text);
+          }
+          const ask = s.blocks.find((b) => b.type === 'callout' && /❗/u.test(b.callout.icon?.emoji || ''));
+          if (ask) asks = (ask.children || []).filter((b) => /list_item/.test(b.type)).map((b) => plain(b[b.type].rich_text).trim());
+        }
+        parts.push({ ...s, html, kind, lead, keys, keyList, asks, figures: lctx.figures, icon: (s.raw.match(/^\s*(\p{Extended_Pictographic})/u) || [])[1] || '' });
       }
-      if (SPECIAL.summary.test(s.raw)) { own = html; continue; }
-      if (SPECIAL.wrap.test(s.raw)) { wrap = html; continue; }
-      const kind = SPECIAL.exam.test(s.raw) ? 'exam' : SPECIAL.cards.test(s.raw) ? 'cards' : 'topic';
-      let lead = '', keys = '';
-      if (kind === 'topic') {
-        const para = s.blocks.find((b) => b.type === 'paragraph' && plain(b.paragraph.rich_text).trim().length > 40 && !/^\s*(fox\b|fig)/i.test(plain(b.paragraph.rich_text)) && !b.paragraph.rich_text.every((r) => r.annotations?.italic));
-        if (para) { const t = plain(para.paragraph.rich_text).trim(); const m = t.match(/^.{40,}?[.!?](?=\s|$)/s); lead = (m ? m[0] : t).slice(0, 400); }
-        const tk = s.blocks.find((b) => b.type === 'callout' && /📌/u.test(b.callout.icon?.emoji || ''));
-        if (tk) keys = await renderBlocks(tk.children?.length ? tk.children : [tk], ctx);
+      lec.sub = parts.map((x) => x.id);
+      lec.answer = answer;
+      // his own 1–2 page summary sheet(s) from the PDF property → copied into the site
+      lec.pdfs = [];
+      const no2 = String(lec.no ?? '').padStart(2, '0');
+      for (const f of lec.files || []) {
+        const href = await saveMedia(f.url, { notionFile: f.notionFile });
+        if (!href || !/\.pdf$/i.test(href)) continue;
+        lec.pdfs.push({ href, download: `Mumen-Uthman_${S.key === 'physiology' ? '' : S.label + '_'}L${no2}_${lec.slug}${lec.pdfs.length ? '-' + (lec.pdfs.length + 1) : ''}.pdf`, name: f.name });
       }
-      parts.push({ ...s, html, kind, lead, keys });
+      // fallback: a PDF stored in the repository as pdfs/<subject>/<slug>.pdf
+      const pdfDir = path.join(outDir, 'pdfs', S.key);
+      if (!lec.pdfs.length) {
+        const src = path.join(ROOT, 'pdfs', S.key, `${lec.slug}.pdf`);
+        try {
+          await access(src);
+          await mkdir(pdfDir, { recursive: true });
+          await copyFile(src, path.join(pdfDir, `${lec.slug}.pdf`));
+          lec.pdfs.push({ href: `${siteBase}pdfs/${S.key}/${lec.slug}.pdf`, download: `Mumen-Uthman_${S.key === 'physiology' ? '' : S.label + '_'}L${no2}_${lec.slug}.pdf`, name: `${lec.slug}.pdf` });
+        } catch {}
+      }
+      // biochemistry: when there is no sheet yet, the 2-page class sheet is made automatically from the lecture (own diagrams + takeaways)
+      if (!lec.pdfs.length && S.key === 'biochemistry') {
+        try {
+          const qOrigin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
+          const pageUrl = `${qOrigin}${siteBase}${S.key}/${lec.slug}/`;
+          const intro0 = (all.intro || []).find((b) => b.type === 'callout' && /❓/u.test(b.callout.icon?.emoji || ''));
+          const big = intro0 ? calloutTexts(intro0).map((t) => t.replace(/^\s*the big question of this lecture\s*:\s*/i, '').trim()).filter((t) => t && !/^by the end of this page/i.test(t)).join(' ') : '';
+          const ok = await makeClassSheet({ outFile: path.join(pdfDir, `${lec.slug}.pdf`), lec, subject: S.label, big, parts: parts.filter((p) => p.kind === 'topic'), pageUrl, mediaDir: outDir, base: siteBase, warn: (w) => stats.warnings.push(w) });
+          if (ok) lec.pdfs.push({ href: `${siteBase}pdfs/${S.key}/${lec.slug}.pdf`, download: `Mumen-Uthman_${S.key === 'physiology' ? '' : S.label + '_'}L${no2}_${lec.slug}.pdf`, name: `${lec.slug}.pdf`, auto: true, pages: ok.pages });
+        } catch (e) { stats.warnings.push(`class sheet ${lec.slug}: ${e.message}`); }
+      }
+      const intro = await renderBlocks((all.intro || []).filter((b) => b.type === 'callout' && /^(❓|🌍)/u.test(b.callout.icon?.emoji || '')), ctx);
+      const base = `${S.key}/${lec.slug}/`;
+      const crumbs = [{ label: S.label, href: `${S.key}/` }, { label: lec.block, href: `${S.key}/#${slugify(lec.block)}` }];
+      const chips = [lec.no != null && `Lecture ${lec.no}`, lec.block, lec.midterm, lec.book && `Lippincott ${lec.book}`];
+      await write(`${base}index.html`, layout({ site, title: lec.name, active: S.key, description: `${lec.name} – short summary, ${S.label.toLowerCase()} explained simply.`, body: physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam: S.exam(base), feelKey: `${S.key}/${lec.slug}`, subj: S }) }));
+      for (let i = 0; i < parts.length; i++) {
+        const s = parts[i];
+        await write(`${base}${s.id}/index.html`, layout({ site, title: `${s.title} – ${lec.name}`, active: S.key, description: `${s.title} – in depth (${lec.name}).`, body: physSectionPage({ site, lec, crumbs: [...crumbs, { label: lec.name, href: base }], s, prev: parts[i - 1], next: parts[i + 1], base, exam: S.exam(`${base}${s.id}/`, true), subj: S }) }));
+      }
+      log(`  ✓ ${S.label}: ${lec.name}  (summary + ${parts.length} read-more pages${own ? ', own summary' : ''}${lec.pdfs.length ? `, ${lec.pdfs.length} PDF${lec.pdfs[0].auto ? ` (auto, ${lec.pdfs[0].pages} p.)` : ''}` : ''})`);
     }
-    lec.sub = parts.map((x) => x.id);
-    // his own 1–2 page summary sheet(s) from the "Summary PDF" property → copied into the site
-    lec.pdfs = [];
-    for (const f of lec.files || []) {
-      const href = await saveMedia(f.url, { notionFile: f.notionFile });
-      if (!href || !/\.pdf$/i.test(href)) continue;
-      const nice = `Mumen-Uthman_L${String(lec.no ?? '').padStart(2, '0')}_${lec.slug}${lec.pdfs.length ? '-' + (lec.pdfs.length + 1) : ''}.pdf`;
-      lec.pdfs.push({ href, download: nice, name: f.name });
-    }
-    // fallback: a PDF stored in the repository as pdfs/physiology/<slug>.pdf
-    if (!lec.pdfs.length) {
-      const src = path.join(ROOT, 'pdfs', 'physiology', `${lec.slug}.pdf`);
-      try {
-        await access(src);
-        await mkdir(path.join(outDir, 'pdfs', 'physiology'), { recursive: true });
-        await copyFile(src, path.join(outDir, 'pdfs', 'physiology', `${lec.slug}.pdf`));
-        lec.pdfs.push({ href: `${siteBase}pdfs/physiology/${lec.slug}.pdf`, download: `Mumen-Uthman_L${String(lec.no ?? '').padStart(2, '0')}_${lec.slug}.pdf`, name: `${lec.slug}.pdf` });
-      } catch {}
-    }
-    const intro = await renderBlocks((all.intro || []).filter((b) => b.type === 'callout' && /^(❓|🌍)/u.test(b.callout.icon?.emoji || '')), ctx);
-    const base = `physiology/${lec.slug}/`;
-    const crumbs = [{ label: 'Physiology', href: 'physiology/' }, { label: lec.block, href: `physiology/#${slugify(lec.block)}` }];
-    const chips = [lec.no != null && `Lecture ${lec.no}`, lec.block];
-    await write(`${base}index.html`, layout({ site, title: lec.name, active: 'physiology', description: `${lec.name} – short summary, physiology explained simply.`, body: physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam: cvFor(base), feelKey: `physiology/${lec.slug}` }) }));
-    for (let i = 0; i < parts.length; i++) {
-      const s = parts[i];
-      await write(`${base}${s.id}/index.html`, layout({ site, title: `${s.title} – ${lec.name}`, active: 'physiology', description: `${s.title} – in depth (${lec.name}).`, body: physSectionPage({ site, lec, crumbs: [...crumbs, { label: lec.name, href: base }], s, prev: parts[i - 1], next: parts[i + 1], base, exam: cvFor(`${base}${s.id}/`, true) }) }));
-    }
-    log(`  ✓ Physiology: ${lec.name}  (summary + ${parts.length} read-more pages${own ? ', own summary' : ''}${lec.pdfs.length ? `, ${lec.pdfs.length} PDF` : ''})`);
+    return list;
   }
+  const phys = await buildSubject(SUBJECTS.physiology);
+  const bioc = await buildSubject(SUBJECTS.biochemistry);
   if (cvm) {
     await write('games/cv-midterm/syllabus.json', JSON.stringify(cvm));
     await write('games/cv-midterm/index.html', layout({ site, title: 'Cardiovascular Midterm II – Exam Coach', active: 'physiology', description: 'Every point of the Cardiovascular Midterm II syllabus: active recall, spaced repetition, mixed exam questions and a readiness meter – linked to the lectures and heart games.', body: cvCoachPage({ site, data: cvm }) }));
@@ -311,11 +356,13 @@ ${qs}
     log(`  ✓ Histology atlas: ${hx.ch.length} chapters`);
   } catch (e) { stats.warnings.push('histology skipped: ' + e.message); }
   await write('physiology/index.html', layout({ site, title: 'Physiology', active: 'physiology', body: physiologyIndexPage({ site, lectures: phys }) }));
+  await write('biochemistry/index.html', layout({ site, title: 'Biochemistry', active: 'biochemistry', description: 'Biochemistry lecture by lecture: short summaries, 2-page PDF class sheets, exam questions, flashcards and the Biochemistry Cycles game.', body: biochemIndexPage({ site, lectures: bioc }) }));
 
   // ---- visitor progress page ----
   const allTopics = [
     ...topics.map((t) => ({ key: `anatomy/${t.slug}`, name: t.name, group: `Anatomy · ${t.region}`, href: `topics/${t.slug}/` })),
     ...phys.map((l) => ({ key: `physiology/${l.slug}`, name: l.name, group: `Physiology · ${l.block}`, href: `physiology/${l.slug}/` })),
+    ...bioc.map((l) => ({ key: `biochemistry/${l.slug}`, name: l.name, group: `Biochemistry · ${l.block}`, href: `biochemistry/${l.slug}/` })),
   ];
   await write('progress/index.html', layout({ site, title: 'My progress', active: 'progress', body: progressPage({ site, allTopics }) }));
 
@@ -389,6 +436,7 @@ ${qs}
       await write('games/cranial-nerves/index.html', layout({ site, title: 'Cranial Nerve Metro – routes, foramina and clinic of the 12 cranial nerves', active: 'games', description: 'Learn the 12 cranial nerves as metro lines: nuclei, route, foramina, muscles, tests and clinical cases – with spaced repetition.', body: cranialPage({ site, data: cranial }) }));
     } catch (e) { cranial = null; stats.warnings.push('cranial nerve metro skipped: ' + e.message); }
     await write('games/heart-games/index.html', layout({ site, title: 'Heart Physiology Games – conduction, ECG, cardiac cycle and cardiac output', active: 'games', description: 'Games for the heart physiology lectures: build the action potentials, read ECG strips, open the valves on a live pressure curve and predict cardiac output in patient cases – then rebuild each lecture from memory.', body: heartGamesPage({ site }) }));
+    await write('games/biochem-cycles/index.html', layout({ site, title: 'Biochemistry Cycles – learn every metabolic pathway by heart', active: 'games', description: 'Glycolysis, Krebs cycle, respiratory chain, gluconeogenesis, glycogen, pentose phosphate pathway, β-oxidation, ketone bodies, fatty acid synthesis and the urea cycle as a game: order the steps, name the enzymes, count the ATP and rebuild each cycle from memory.', body: biochemCyclesPage({ site }) }));
     try { // locked pack (real past questions + practical photos), AES-GCM encrypted, unlocked in the browser
       await cp(path.join(ROOT, 'games', 'parasitology'), path.join(outDir, 'games', 'parasite-hunter', 'pack'), { recursive: true });
     } catch (e) { stats.warnings.push('parasitology pack skipped: ' + e.message); }
@@ -435,14 +483,14 @@ ${qs}
   await write('about/index.html', layout({ site, title: 'About me', fullTitle: 'Mumen Uthman – medical student, creator of Mumen Anatomy', description: 'Mumen Uthman is a medical student and the creator of Mumen Anatomy: anatomy and physiology explained simply, with 3D models and clip-test games.', active: 'about', body: aboutPage({ site, html: aboutHtml }) }));
   await write('donate/index.html', layout({ site, title: 'Donate', active: 'donate', description: 'Support Mumen Anatomy with a coffee, help women and children in Sbeineh camp, or support my studies.', body: donatePage({ site }) }));
   await write('membership/index.html', layout({ site, title: 'Donate', active: 'donate', body: membershipPage({ site }) }));
-  await write('index.html', layout({ site, active: 'home', description: `${site.tagline} Made by Mumen Uthman, medical student – free anatomy and physiology summaries, a 3D body explorer and clip-test games.`, body: homePage({ site, regions, topics, phys, explorer }) }));
+  await write('index.html', layout({ site, active: 'home', description: `${site.tagline} Made by Mumen Uthman, medical student – free anatomy and physiology summaries, a 3D body explorer and clip-test games.`, body: homePage({ site, regions, topics, phys, bioc, explorer }) }));
   await write('404.html', layout({ site, title: 'Not found', body: notFoundPage({ site }) }));
   await writeFile(path.join(outDir, '.nojekyll'), '');
 
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)])];
+    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)
@@ -453,7 +501,7 @@ ${qs}
 
   log(`Done: ${stats.pages} pages, ${topics.length} topics, ${stats.images} images, ${stats.videos} videos.`);
   for (const w of stats.warnings) log((process.env.GITHUB_ACTIONS ? '::warning::' : '  ! ') + w);
-  return { stats, topics, regions, site, phys };
+  return { stats, topics, regions, site, phys, bioc };
 }
 
 // Run from the command line

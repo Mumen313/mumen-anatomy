@@ -5,6 +5,9 @@
   "physiology": {
     "databaseId": "a1a8055ab8ac4b8796b1e19c7149f179"
   },
+  "biochemistry": {
+    "databaseId": "5efa5a46d1124fea963b2f85468be78a"
+  },
   "pages": {
     "topics": "Topics",
     "about": "About Me",

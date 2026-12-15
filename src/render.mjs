@@ -86,6 +86,7 @@ async function renderBlock(b, ctx) {
       const t = plain(v.rich_text).trim();
       if (!t || t.startsWith('/')) return ''; // empty lines and leftover "/image" hints
       if (ctx.skipTextbookFigures && /^(fox|guyton)\b.*fig/i.test(t)) return ''; // captions of textbook figures stay private
+      if (ctx.skipParagraph && ctx.skipParagraph(t, v.rich_text)) return '';
       return `<p>${richText(v.rich_text)}</p>`;
     }
     case 'heading_1':
@@ -104,9 +105,10 @@ async function renderBlock(b, ctx) {
     case 'quote':
       return `<blockquote>${richText(v.rich_text)}${await kids()}</blockquote>`;
     case 'callout':
-      if (isPrivateCallout(b)) return '';
       const icon = norm(v.icon?.emoji || '');
-      const kind = { '📌': 'takeaway', '❗': 'ask', '🗣': 'teller', '❓': 'question', '🔑': 'answer', '🎯': 'goal', '🌍': 'words' }[icon] || '';
+      if (isPrivateCallout(b) && !(ctx.publicIcons || []).includes(icon)) return '';
+      if ((ctx.hideIcons || []).includes(icon)) return '';
+      const kind = { '📌': 'takeaway', '❗': 'ask', '🗣': 'teller', '❓': 'question', '🔑': 'answer', '🎯': 'goal', '🌍': 'words', '📘': 'book', '⚠': 'warn' }[icon] || '';
       return `<div class="note${kind ? ' note-' + kind : ''}">${richText(v.rich_text)}${await kids()}</div>`;
     case 'code':
       return `<pre><code>${esc(plain(v.rich_text))}</code></pre>`;
@@ -141,9 +143,11 @@ async function renderBlock(b, ctx) {
       const src = fileUrl(v);
       if (!src) return '';
       if (ctx.skipTextbookFigures && /fox|guyton/i.test(decodeURIComponent(src.split('?')[0]) + ' ' + plain(v.caption))) return ''; // redrawn textbook figures stay private
+      if (ctx.skipImage && ctx.skipImage(decodeURIComponent(src.split('?')[0]).split('/').pop(), plain(v.caption))) return '';
       const local = await ctx.saveMedia(src, { notionFile: v.type === 'file', kind: 'image' });
       const cap = richText(v.caption);
       ctx.stats.images++;
+      if (ctx.figures) ctx.figures.push({ src: local, caption: plain(v.caption) });
       return `<figure><img src="${esc(local)}" alt="${esc(plain(v.caption) || 'Anatomy image')}" loading="lazy">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
     }
     case 'video': {

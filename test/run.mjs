@@ -127,7 +127,7 @@ const fake = {
   children: async (id) => (id === '413d43edb34f81189afaf9d67fa30215' ? tree.root : tree[id] || reg.get(id) || []),
   queryDatabase: async (id, body) => {
     if (body.filter.select.equals !== 'Published') throw new Error('filter wrong');
-    if (body.filter.property === 'Website') return physPages;
+    if (body.filter.property === 'Website') return String(id).startsWith('5efa') ? (globalThis.__biocPages || []) : physPages;
     return pages;
   },
 };
