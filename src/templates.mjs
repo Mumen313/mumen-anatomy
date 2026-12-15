@@ -19,6 +19,8 @@ function feelWidget(key, name, href) {
 }
 
 // Who stands behind the site – tells Google that "Mumen Uthman" and this website belong together.
+const COMMUNITY = 'https://chat.whatsapp.com/H0SbSjHP0yfFBNV2yWgwD7';
+
 const OWNER = {
   name: 'Mumen Uthman',
   alternateName: ['Mumen Othman', 'مؤمن عثمان'],
@@ -108,7 +110,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 ${body.replace(/__BASE__/g, site.base)}
 </main>
 <footer>
-  <div class="wrap"><span>${esc(site.footer)} · Made by <a href="${u('about/')}" rel="author">${OWNER.name}</a></span><span>Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a></span></div>
+  <div class="wrap"><span>${esc(site.footer)} · Made by <a href="${u('about/')}" rel="author">${OWNER.name}</a></span><span><a href="${COMMUNITY}" target="_blank" rel="noopener">💬 WhatsApp community</a> · Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a></span></div>
 </footer>
 <script src="${u('assets/site.js')}?v=${site.v || ''}" defer></script>
 <script src="${u('assets/prayer.js')}?v=${site.v || ''}" defer></script>
@@ -167,6 +169,15 @@ ${explorer ? explorePromo(site, explorer) : ''}
       : '<p class="empty">Coming soon.</p>'
   }</div>
   <div class="btns">${(bioc || []).length ? `<a class="btn" href="${u('biochemistry/')}">All biochemistry lectures</a> ` : ''}<a class="btn primary" href="${u('games/biochem-cycles/')}">🔄 Biochemistry Cycles game</a></div>
+</section>
+
+<section class="community" aria-labelledby="h-community">
+  <div class="community-ico" aria-hidden="true">💬</div>
+  <div class="community-text">
+    <h2 id="h-community">Join the WhatsApp community</h2>
+    <p>For medical students who follow Mumen Anatomy: ask general questions, get new lessons first, or just be part of the community. Everyone is welcome.</p>
+  </div>
+  <a class="btn primary community-btn" href="${COMMUNITY}" target="_blank" rel="noopener">Join on WhatsApp</a>
 </section>
 
 <section class="block" aria-labelledby="h-plan">
@@ -372,7 +383,7 @@ export function aboutPage({ site, html }) {
   return `
 <div class="eyebrow">About me</div>
 <h1>Mumen Uthman</h1>
-<p class="lede">Medical student and creator of Mumen Anatomy. Instagram: <a href="https://www.instagram.com/mumen_uthman/" rel="me noopener" target="_blank">@mumen_uthman</a></p>
+<p class="lede">Medical student and creator of Mumen Anatomy. Instagram: <a href="https://www.instagram.com/mumen_uthman/" rel="me noopener" target="_blank">@mumen_uthman</a> · <a href="${COMMUNITY}" target="_blank" rel="noopener">WhatsApp community for medical students</a></p>
 <div class="prose">${html || '<p class="empty">This page is being written.</p>'}</div>`;
 }
 

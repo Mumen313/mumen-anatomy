@@ -1859,3 +1859,13 @@ section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-
 .bc-fb.ok{background:#dcfce7;color:#14532d}.bc-fb.bad{background:#fde2e1;color:#7f1d1d}
 .bc-end{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
 .bc-end h3{font-family:var(--body);font-weight:700}
+
+/* WhatsApp community */
+.community{display:flex;align-items:center;gap:20px;margin:40px 0;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-left:5px solid #25d366;border-radius:14px}
+.community-ico{font-size:2rem;width:56px;height:56px;border-radius:50%;background:#e7f8ee;display:grid;place-items:center;flex:none}
+.community-text{flex:1}
+.community-text h2{font-size:1.6rem}
+.community-text p{margin:6px 0 0;color:var(--muted)}
+.community-btn{flex:none}
+@media (prefers-color-scheme: dark){.community-ico{background:#123326}}
+@media (max-width:640px){.community{flex-direction:column;align-items:flex-start;text-align:left}}
