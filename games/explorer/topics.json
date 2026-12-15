@@ -363,6 +363,13 @@
    "First rib",
    "Right common carotid artery",
    "Left common carotid artery"
+  ],
+  "noFrame": [
+   "Sympathetic trunk",
+   "Ganglia of sympathetic trunk",
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "First rib"
   ]
  },
  "parasympathetic-innervation-of-the-head": {

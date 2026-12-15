@@ -205,6 +205,7 @@ function paint() {
       o.visible = !hide;
       let m = MAT[st.kind] || MAT.muscle;
       if (iso && !member) m = st.layer === 'bones' ? MAT.ghostBone : MAT.ghost;
+      else if (iso && iso.seeThroughBones && st.layer === 'bones' && !isSel) m = MAT.ghostBone; // nerves and vessels inside the skull stay visible
       else if (isSel) m = MAT.sel;
       else if (si === hovered) m = MAT.hover;
       else if (focus) m = st.layer === 'bones' ? MAT.ghostBone : MAT.ghost;
@@ -514,7 +515,9 @@ $('#bxRandom').addEventListener('click', () => {
       for (const k of Object.keys(LAYERS)) { const cb = document.getElementById('bxL-' + k); if (cb) cb.checked = LAYERS[k].on; }
       await Promise.all(Object.keys(LAYERS).filter((k) => LAYERS[k].on).map(loadLayer));
       await isolate(list, T.title);
-      const box = boxOf(list, false);
+      if (list.some((i) => ['nerves', 'arteries', 'veins'].includes(STRUCTS[i].layer))) { iso.seeThroughBones = true; paint(); }
+      const skip = new Set((T.noFrame || []).map((x) => x.toLowerCase()));
+      const box = boxOf(list.filter((i) => !skip.has((STRUCTS[i].en || '').toLowerCase())), false);
       if (!box.isEmpty()) frame(box, new THREE.Vector3(...(T.view || [0.4, 0.2, 1])), 1.25);
       setLoading(null);
       return;
