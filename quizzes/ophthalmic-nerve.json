@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Through which opening does the ophthalmic nerve (V1) enter the orbit?",
+    "options": [
+      "Foramen rotundum",
+      "Superior orbital fissure",
+      "Optic canal",
+      "Inferior orbital fissure"
+    ],
+    "answer": 1,
+    "why": "V1 splits just before the superior orbital fissure and its three branches pass through it. V2 leaves through the foramen rotundum, V3 through the foramen ovale."
+  },
+  {
+    "q": "Which branch of V1 passes through the common tendinous ring?",
+    "options": [
+      "Lacrimal nerve",
+      "Frontal nerve",
+      "Nasociliary nerve",
+      "Supraorbital nerve"
+    ],
+    "answer": 2,
+    "why": "The nasociliary nerve runs inside the ring; lacrimal and frontal pass above it."
+  },
+  {
+    "q": "Which nerve carries sensation from the cornea?",
+    "options": [
+      "Frontal nerve via the supratrochlear nerve",
+      "Nasociliary nerve via the long ciliary nerves",
+      "Lacrimal nerve",
+      "Maxillary nerve"
+    ],
+    "answer": 1,
+    "why": "The long ciliary nerves are branches of the nasociliary nerve – that is why it is the afferent limb of the corneal reflex."
+  },
+  {
+    "q": "The corneal reflex tests which pair of nerves?",
+    "options": [
+      "V1 afferent, VII efferent",
+      "V2 afferent, III efferent",
+      "II afferent, III efferent",
+      "V1 afferent, III efferent"
+    ],
+    "answer": 0,
+    "why": "Touch on the cornea goes in through the nasociliary nerve (V1); orbicularis oculi closes the eye through the facial nerve (VII)."
+  },
+  {
+    "q": "A patient with shingles has blisters on the tip of the nose. Why is this important?",
+    "options": [
+      "It shows V2 is involved",
+      "It shows the nasociliary nerve is involved, so the eye may be affected",
+      "It means the facial nerve is damaged",
+      "It has no special meaning"
+    ],
+    "answer": 1,
+    "why": "Hutchinson sign: the tip of the nose is supplied by the external nasal branch of the anterior ethmoidal nerve (nasociliary), which also supplies the eyeball."
+  },
+  {
+    "q": "Which nerve leaves the orbit through the supraorbital notch?",
+    "options": [
+      "Infratrochlear nerve",
+      "Supraorbital nerve, a branch of the frontal nerve",
+      "Lacrimal nerve",
+      "Infraorbital nerve"
+    ],
+    "answer": 1,
+    "why": "The frontal nerve divides into supraorbital and supratrochlear nerves for the forehead and scalp."
+  },
+  {
+    "q": "In which wall of the cavernous sinus does V1 run?",
+    "options": [
+      "Medial wall",
+      "Lateral wall",
+      "Floor",
+      "Inside the sinus next to the internal carotid artery"
+    ],
+    "answer": 1,
+    "why": "III, IV, V1 and V2 lie in the lateral wall; the abducens nerve (VI) runs through the sinus itself next to the internal carotid artery."
+  }
+]

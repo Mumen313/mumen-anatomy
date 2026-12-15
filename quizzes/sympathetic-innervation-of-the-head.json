@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Where are the cell bodies of the postganglionic sympathetic neurons for the head?",
+    "options": [
+      "Ciliary ganglion",
+      "Stellate ganglion",
+      "Superior cervical ganglion",
+      "Pterygopalatine ganglion"
+    ],
+    "answer": 2,
+    "why": "All preganglionic fibres climb to the superior cervical ganglion (C2–C3 level) and switch there."
+  },
+  {
+    "q": "From which spinal segments do the preganglionic fibres for the head come?",
+    "options": [
+      "C1–C4",
+      "T1–T2 (ciliospinal centre C8–T2)",
+      "T5–T9",
+      "L1–L2"
+    ],
+    "answer": 1,
+    "why": "The lateral horn only exists from T1 to L2; the head is supplied from the top of it, T1–T2."
+  },
+  {
+    "q": "How do postganglionic sympathetic fibres reach the eye?",
+    "options": [
+      "With the optic nerve",
+      "Along the internal carotid artery (internal carotid plexus)",
+      "Inside the oculomotor nerve from the brainstem",
+      "Through the facial nerve"
+    ],
+    "answer": 1,
+    "why": "They form a plexus around the internal carotid artery and reach the eye with the ophthalmic artery and the long ciliary nerves."
+  },
+  {
+    "q": "Which three signs make up Horner syndrome?",
+    "options": [
+      "Mydriasis, ptosis, sweating",
+      "Miosis, ptosis, anhidrosis",
+      "Miosis, exophthalmos, tears",
+      "Mydriasis, double vision, anhidrosis"
+    ],
+    "answer": 1,
+    "why": "\"PAM\": Ptosis (superior tarsal muscle), Anhidrosis (sweat glands), Miosis (dilator pupillae is lost)."
+  },
+  {
+    "q": "Why is the ptosis in Horner syndrome only slight?",
+    "options": [
+      "Only the smooth superior tarsal muscle is paralysed; levator palpebrae (III) still works",
+      "The facial nerve compensates",
+      "Both eyelids are affected equally",
+      "Because the pupil is small"
+    ],
+    "answer": 0,
+    "why": "The big lifter of the eyelid, levator palpebrae superioris, is supplied by CN III, so the lid only drops a few millimetres."
+  },
+  {
+    "q": "A smoker has Horner syndrome, shoulder pain and weak small hand muscles. What is the likely cause?",
+    "options": [
+      "Carotid dissection",
+      "Pancoast tumour at the lung apex",
+      "Facial nerve palsy",
+      "Pituitary tumour"
+    ],
+    "answer": 1,
+    "why": "A tumour at the apex of the lung presses on the stellate ganglion / sympathetic trunk and the T1 root of the brachial plexus."
+  },
+  {
+    "q": "What does the deep petrosal nerve carry?",
+    "options": [
+      "Parasympathetic fibres from VII",
+      "Sympathetic fibres from the internal carotid plexus",
+      "Taste fibres",
+      "Motor fibres to the stapedius"
+    ],
+    "answer": 1,
+    "why": "The deep petrosal nerve leaves the internal carotid plexus and joins the greater petrosal nerve to form the nerve of the pterygoid canal."
+  }
+]

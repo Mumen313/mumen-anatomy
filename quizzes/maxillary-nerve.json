@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Through which foramen does the maxillary nerve leave the skull?",
+    "options": [
+      "Foramen ovale",
+      "Foramen spinosum",
+      "Foramen rotundum",
+      "Superior orbital fissure"
+    ],
+    "answer": 2,
+    "why": "\"Standing Room Only\": V1 superior orbital fissure, V2 rotundum, V3 ovale."
+  },
+  {
+    "q": "Into which space does V2 enter after leaving the skull?",
+    "options": [
+      "Infratemporal fossa",
+      "Pterygopalatine fossa",
+      "Middle cranial fossa",
+      "Orbit directly"
+    ],
+    "answer": 1,
+    "why": "V2 enters the pterygopalatine fossa, gives most of its branches there and continues through the inferior orbital fissure."
+  },
+  {
+    "q": "What is the terminal branch of V2 on the face called?",
+    "options": [
+      "Mental nerve",
+      "Infraorbital nerve",
+      "Zygomaticofacial nerve",
+      "Supraorbital nerve"
+    ],
+    "answer": 1,
+    "why": "After the infraorbital canal, V2 appears through the infraorbital foramen as the infraorbital nerve (lower eyelid, side of nose, upper lip)."
+  },
+  {
+    "q": "Which nerve supplies the upper molar teeth?",
+    "options": [
+      "Inferior alveolar nerve",
+      "Posterior superior alveolar nerve",
+      "Nasopalatine nerve",
+      "Buccal nerve"
+    ],
+    "answer": 1,
+    "why": "The posterior superior alveolar nerve leaves V2 in the pterygopalatine fossa and supplies the upper molars and the maxillary sinus."
+  },
+  {
+    "q": "Why can maxillary sinusitis feel like toothache?",
+    "options": [
+      "The sinus is supplied by V3",
+      "The superior alveolar nerves run in the wall of the maxillary sinus",
+      "The sinus drains into the mouth",
+      "Because of referred pain from the heart"
+    ],
+    "answer": 1,
+    "why": "Inflammation of the sinus irritates the superior alveolar nerves on their way to the upper teeth."
+  },
+  {
+    "q": "The pterygopalatine ganglion belongs to which nerve functionally?",
+    "options": [
+      "Maxillary nerve (V2)",
+      "Facial nerve (VII)",
+      "Glossopharyngeal nerve (IX)",
+      "Oculomotor nerve (III)"
+    ],
+    "answer": 1,
+    "why": "Its preganglionic fibres come from VII through the greater petrosal nerve; V2 only carries the fibres onwards."
+  },
+  {
+    "q": "After a blow to the eye a patient has a numb cheek and upper lip. What is most likely?",
+    "options": [
+      "Fracture of the orbital floor injuring the infraorbital nerve",
+      "Injury of the facial nerve",
+      "Fracture of the mandible",
+      "Damage to the optic nerve"
+    ],
+    "answer": 0,
+    "why": "The infraorbital nerve runs in the floor of the orbit, which breaks in a blow-out fracture."
+  }
+]

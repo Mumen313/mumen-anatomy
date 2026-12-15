@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Which cranial nerves carry parasympathetic fibres to ganglia in the head?",
+    "options": [
+      "III, V, VII",
+      "III, VII, IX",
+      "V, VII, X",
+      "VII, IX, XII"
+    ],
+    "answer": 1,
+    "why": "Oculomotor (ciliary ganglion), facial (pterygopalatine, submandibular) and glossopharyngeal (otic). The vagus has no ganglia in the head."
+  },
+  {
+    "q": "Which ganglion supplies the parotid gland?",
+    "options": [
+      "Submandibular ganglion",
+      "Pterygopalatine ganglion",
+      "Otic ganglion",
+      "Ciliary ganglion"
+    ],
+    "answer": 2,
+    "why": "IX → tympanic nerve → lesser petrosal nerve → otic ganglion → auriculotemporal nerve → parotid."
+  },
+  {
+    "q": "Which nerve carries the preganglionic fibres to the pterygopalatine ganglion?",
+    "options": [
+      "Lesser petrosal nerve",
+      "Greater petrosal nerve (via the nerve of the pterygoid canal)",
+      "Chorda tympani",
+      "Deep petrosal nerve alone"
+    ],
+    "answer": 1,
+    "why": "The greater petrosal nerve (VII) joins the deep petrosal (sympathetic) to form the nerve of the pterygoid canal, which reaches the ganglion."
+  },
+  {
+    "q": "Which glands are supplied by the submandibular ganglion?",
+    "options": [
+      "Parotid only",
+      "Submandibular and sublingual",
+      "Lacrimal and nasal",
+      "Palatine glands only"
+    ],
+    "answer": 1,
+    "why": "Chorda tympani (VII) → lingual nerve → submandibular ganglion → submandibular and sublingual glands."
+  },
+  {
+    "q": "Which muscles are supplied by the ciliary ganglion?",
+    "options": [
+      "Dilator pupillae and superior tarsal",
+      "Sphincter pupillae and ciliary muscle",
+      "Levator palpebrae and orbicularis oculi",
+      "Superior oblique and lateral rectus"
+    ],
+    "answer": 1,
+    "why": "Postganglionic fibres from the ciliary ganglion travel in the short ciliary nerves to constrict the pupil and allow accommodation."
+  },
+  {
+    "q": "A patient has a dilated, non-reacting pupil on one side and a severe headache. What should you think of first?",
+    "options": [
+      "Horner syndrome",
+      "Compression of CN III, e.g. by a posterior communicating artery aneurysm",
+      "Facial nerve palsy",
+      "Optic neuritis"
+    ],
+    "answer": 1,
+    "why": "The parasympathetic fibres lie on the surface of CN III and are squeezed first, so the pupil dilates early."
+  },
+  {
+    "q": "Which nucleus sends the fibres for the lacrimal gland?",
+    "options": [
+      "Edinger–Westphal nucleus",
+      "Inferior salivatory nucleus",
+      "Superior salivatory (lacrimal) nucleus of VII",
+      "Dorsal nucleus of the vagus"
+    ],
+    "answer": 2,
+    "why": "Superior salivatory nucleus → greater petrosal nerve → pterygopalatine ganglion → zygomatic nerve → lacrimal nerve → lacrimal gland."
+  }
+]

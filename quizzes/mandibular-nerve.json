@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Through which foramen does V3 leave the skull?",
+    "options": [
+      "Foramen rotundum",
+      "Foramen ovale",
+      "Foramen spinosum",
+      "Stylomastoid foramen"
+    ],
+    "answer": 1,
+    "why": "V3 drops through the foramen ovale into the infratemporal fossa. Its meningeal branch goes back up through the foramen spinosum."
+  },
+  {
+    "q": "Which branch of the anterior division of V3 is sensory?",
+    "options": [
+      "Masseteric nerve",
+      "Buccal nerve",
+      "Deep temporal nerve",
+      "Nerve to lateral pterygoid"
+    ],
+    "answer": 1,
+    "why": "The buccal nerve supplies the skin and mucosa of the cheek. It does not move buccinator – that is the facial nerve."
+  },
+  {
+    "q": "Which nerve carries general sensation (touch, pain) from the front two-thirds of the tongue?",
+    "options": [
+      "Chorda tympani",
+      "Hypoglossal nerve",
+      "Lingual nerve",
+      "Glossopharyngeal nerve"
+    ],
+    "answer": 2,
+    "why": "The lingual nerve (V3) carries general sensation; taste from the same area comes from the chorda tympani (VII) riding with it."
+  },
+  {
+    "q": "The nerve to mylohyoid supplies mylohyoid and which other muscle?",
+    "options": [
+      "Posterior belly of digastric",
+      "Anterior belly of digastric",
+      "Geniohyoid",
+      "Stylohyoid"
+    ],
+    "answer": 1,
+    "why": "Both are first-arch muscles supplied by V3. The posterior belly of digastric and stylohyoid are second-arch (VII); geniohyoid is C1."
+  },
+  {
+    "q": "Which nerve carries the parasympathetic fibres from the otic ganglion to the parotid gland?",
+    "options": [
+      "Lingual nerve",
+      "Auriculotemporal nerve",
+      "Great auricular nerve",
+      "Facial nerve"
+    ],
+    "answer": 1,
+    "why": "The auriculotemporal nerve (V3) is the \"taxi\" for the IX fibres coming from the otic ganglion."
+  },
+  {
+    "q": "After a wisdom tooth extraction the patient has a numb tongue and lost taste on one side. Which nerve was hurt?",
+    "options": [
+      "Inferior alveolar nerve",
+      "Lingual nerve",
+      "Hypoglossal nerve",
+      "Buccal nerve"
+    ],
+    "answer": 1,
+    "why": "The lingual nerve lies just under the mucosa next to the lower third molar and carries both touch and (via the chorda tympani) taste."
+  },
+  {
+    "q": "Which muscle is NOT supplied by V3?",
+    "options": [
+      "Tensor tympani",
+      "Tensor veli palatini",
+      "Buccinator",
+      "Medial pterygoid"
+    ],
+    "answer": 2,
+    "why": "Buccinator is a muscle of facial expression (VII). The two tensors and all chewing muscles are V3."
+  },
+  {
+    "q": "Which nerve ends as the mental nerve?",
+    "options": [
+      "Lingual nerve",
+      "Inferior alveolar nerve",
+      "Buccal nerve",
+      "Auriculotemporal nerve"
+    ],
+    "answer": 1,
+    "why": "The inferior alveolar nerve runs in the mandibular canal and leaves through the mental foramen as the mental nerve (chin, lower lip)."
+  }
+]

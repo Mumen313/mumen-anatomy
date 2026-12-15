@@ -240,5 +240,158 @@
    "Vestibule",
    "Vitreous body"
   ]
+ },
+ "ophthalmic-nerve": {
+  "title": "Ophthalmic nerve (V1)",
+  "view": [
+   0.55,
+   0.25,
+   1
+  ],
+  "en": [
+   "Ophthalmic nerve",
+   "Trigeminal nerve (V)",
+   "Sensory root of trigeminal nerve",
+   "Frontal bone",
+   "Sphenoid bone",
+   "Ethmoid bone",
+   "Nasal bone",
+   "Lacrimal bone",
+   "Ophthalmic artery",
+   "Supratrochlear artery",
+   "Supra-orbital artery",
+   "Anterior ethmoidal artery",
+   "Posterior ethmoidal artery",
+   "Cavernous sinus",
+   "Lacrimal gland",
+   "Cornea",
+   "Sclera",
+   "Iris"
+  ]
+ },
+ "maxillary-nerve": {
+  "title": "Maxillary nerve (V2)",
+  "view": [
+   0.9,
+   0.15,
+   0.8
+  ],
+  "en": [
+   "Maxillary nerve",
+   "Meningeal branch of maxillary nerve",
+   "Trigeminal nerve (V)",
+   "Sensory root of trigeminal nerve",
+   "Maxilla",
+   "Sphenoid bone",
+   "Palatine bone",
+   "Zygomatic bone",
+   "Infra-orbital artery",
+   "Maxillary artery",
+   "Posterior superior alveolar artery",
+   "Descending palatine artery",
+   "Greater palatine artery",
+   "Artery of pterygoid canal",
+   "Cavernous sinus",
+   "Upper canine",
+   "Upper first molar tooth",
+   "Upper lateral incisor",
+   "Upper second molar tooth",
+   "Upper second premolar",
+   "Upper first premolar",
+   "Upper medial incisor"
+  ]
+ },
+ "mandibular-nerve": {
+  "title": "Mandibular nerve (V3)",
+  "view": [
+   1,
+   0.1,
+   0.45
+  ],
+  "en": [
+   "Trigeminal nerve (V)",
+   "Motor root of trigeminal nerve",
+   "Sensory root of trigeminal nerve",
+   "Anterior division of mandibular nerve",
+   "Posterior division of mandibular nerve",
+   "Buccal nerve",
+   "Lingual nerve",
+   "Inferior alveolar nerve",
+   "Mental nerve",
+   "Nerve to mylohyoid muscle",
+   "Chorda tympani",
+   "Mandible",
+   "Temporal bone",
+   "Sphenoid bone",
+   "Middle meningeal artery",
+   "Inferior alveolar artery",
+   "Submandibular gland",
+   "Sublingual gland",
+   "Lower first premolar",
+   "Lower canine",
+   "Lower second premolar",
+   "Lower lateral incisor",
+   "Lower medial incisor",
+   "Lower second molar tooth",
+   "Lower first molar tooth"
+  ]
+ },
+ "sympathetic-innervation-of-the-head": {
+  "title": "Sympathetic innervation of the head",
+  "view": [
+   0.8,
+   0.1,
+   1
+  ],
+  "en": [
+   "Sympathetic trunk",
+   "Ganglia of sympathetic trunk",
+   "Internal carotid artery",
+   "External carotid artery",
+   "Occipital bone",
+   "Temporal bone",
+   "Sphenoid bone",
+   "Mandible",
+   "Iris",
+   "Cornea",
+   "Sclera",
+   "Lacrimal gland",
+   "Parotid gland",
+   "Submandibular gland",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "First rib",
+   "Right common carotid artery",
+   "Left common carotid artery"
+  ]
+ },
+ "parasympathetic-innervation-of-the-head": {
+  "title": "Parasympathetic innervation of the head",
+  "view": [
+   0.8,
+   0.1,
+   1
+  ],
+  "en": [
+   "Oculomotor nerve (III)",
+   "Facial nerve (VII)",
+   "Chorda tympani",
+   "Glossopharyngeal nerve (IX)",
+   "Lingual nerve",
+   "Maxillary nerve",
+   "Ophthalmic nerve",
+   "Trigeminal nerve (V)",
+   "Lacrimal gland",
+   "Parotid gland",
+   "Submandibular gland",
+   "Sublingual gland",
+   "Iris",
+   "Midbrain",
+   "Pons",
+   "Medulla oblongata",
+   "Temporal bone",
+   "Sphenoid bone",
+   "Mandible"
+  ]
  }
 }
