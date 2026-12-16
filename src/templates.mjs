@@ -140,6 +140,11 @@ export function homePage({ site, regions, topics, phys = [], bioc = [], explorer
   </div>
 </div>
 
+<section class="block promo-video" aria-labelledby="h-tour">
+  <div class="section-head"><h2 id="h-tour">Mumen Anatomy in 48 seconds</h2><span class="eyebrow">Quick tour for new visitors</span></div>
+  <figure class="video"><video controls preload="none" playsinline poster="${u('assets/promo/mumen-anatomy-tour.jpg')}" src="${u('assets/promo/mumen-anatomy-tour.mp4')}" aria-label="Short video tour of Mumen Anatomy: 3D body explorer, games, physiology, biochemistry, private lessons and prayer times"></video></figure>
+</section>
+
 ${explorer ? explorePromo(site, explorer) : ''}
 <section class="block" aria-labelledby="h-regions">
   <div class="section-head"><h2 id="h-regions">Anatomy regions</h2><span class="eyebrow">${regions.length} regions · ${live} topic${live === 1 ? '' : 's'} live</span></div>
