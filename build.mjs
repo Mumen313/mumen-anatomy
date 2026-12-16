@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, biochemIndexPage, biochemCyclesPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, biochemIndexPage, biochemCyclesPage, lessonsPage } from './src/templates.mjs';
 import { makeClassSheet } from './src/sheet.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
@@ -482,6 +482,7 @@ ${qs}
   }
   await write('about/index.html', layout({ site, title: 'About me', fullTitle: 'Mumen Uthman – medical student, creator of Mumen Anatomy', description: 'Mumen Uthman is a medical student and the creator of Mumen Anatomy: anatomy and physiology explained simply, with 3D models and clip-test games.', active: 'about', body: aboutPage({ site, html: aboutHtml }) }));
   await write('donate/index.html', layout({ site, title: 'Donate', active: 'donate', description: 'Support Mumen Anatomy with a coffee, help women and children in Sbeineh camp, or support my studies.', body: donatePage({ site }) }));
+  await write('lessons/index.html', layout({ site, title: 'Book a private lesson', active: 'lessons', description: 'Book a private anatomy or physiology lesson with Mumen Uthman: €30 per hour, or a small group lesson (up to 5 students) for €10 per seat. Pick a free time and pay by PayPal or Revolut.', body: lessonsPage({ site, endpoint: process.env.BOOKING_ENDPOINT || (config.booking && config.booking.endpoint) || '' }) }));
   await write('membership/index.html', layout({ site, title: 'Donate', active: 'donate', body: membershipPage({ site }) }));
   await write('index.html', layout({ site, active: 'home', description: `${site.tagline} Made by Mumen Uthman, medical student – free anatomy and physiology summaries, a 3D body explorer and clip-test games.`, body: homePage({ site, regions, topics, phys, bioc, explorer }) }));
   await write('404.html', layout({ site, title: 'Not found', body: notFoundPage({ site }) }));
@@ -490,7 +491,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
+    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

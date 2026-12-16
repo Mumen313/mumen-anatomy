@@ -67,6 +67,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['histology/', 'Histology', 'histology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
+    ['lessons/', 'Book a lesson', 'lessons'],
     ['about/', 'About me', 'about'],
     ['donate/', 'Donate ☕', 'donate'],
   ];
@@ -170,6 +171,8 @@ ${explorer ? explorePromo(site, explorer) : ''}
   }</div>
   <div class="btns">${(bioc || []).length ? `<a class="btn" href="${u('biochemistry/')}">All biochemistry lectures</a> ` : ''}<a class="btn primary" href="${u('games/biochem-cycles/')}">🔄 Biochemistry Cycles game</a></div>
 </section>
+
+${lessonsPromo(site)}
 
 <section class="community" aria-labelledby="h-community">
   <div class="community-ico" aria-hidden="true">💬</div>
@@ -1105,4 +1108,52 @@ ${gameShellTop('Biochemistry Cycles', 'Games · biochemistry · metabolism', 'Ev
 <p class="px-credit">Pathways, enzymes and numbers follow the MU Varna biochemistry lectures; where textbooks differ (e.g. ATP per NADH = 3 in the lectures, 2.5 in newer books) the game uses the lecture value and says so.</p>
 <script src="__BASE__assets/biochem-data.js" defer></script>
 <script src="__BASE__assets/biochem-cycles.js" defer></script>`;
+}
+
+// ---- Private lessons: free slots come live from Notion through the booking helper (booking/Code.gs) ----
+export function lessonsPage({ site, endpoint = '' }) {
+  return `
+<div class="eyebrow">Private lessons</div>
+<h1>Learn anatomy and physiology with me – alone or in a small group.</h1>
+<p class="lede">Choose a free time below, book it, and pay by PayPal or Revolut. Your place is reserved straight away; you get a confirmation email as soon as I see the payment.</p>
+<div class="lx-prices">
+  <div class="lx-price"><span class="lx-ico" aria-hidden="true">👤</span><b>Private lesson</b><span class="lx-eur">€30</span><span>per hour · only you and me</span></div>
+  <div class="lx-price group"><span class="lx-ico" aria-hidden="true">👥</span><b>Group lesson</b><span class="lx-eur">€10</span><span>per seat · €50 per hour for the whole group, up to 5 students</span></div>
+</div>
+<section class="lx" id="lx" data-endpoint="${esc(endpoint)}" data-whatsapp="${COMMUNITY}">
+  <div class="lx-head">
+    <h2>Free times</h2>
+    <div class="lx-filter" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="Private" aria-pressed="false">👤 Private</button>
+      <button type="button" data-f="Group" aria-pressed="false">👥 Group</button>
+    </div>
+  </div>
+  <p class="lx-tz" id="lxTz"></p>
+  <div id="lxSlots" class="lx-days" aria-live="polite"><p class="empty">Loading free times…</p></div>
+  <form id="lxForm" class="lx-form" hidden novalidate>
+    <h2>Your booking</h2>
+    <p class="lx-chosen" id="lxChosen"></p>
+    <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Email <small>(for the payment details and the confirmation)</small><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+    <label>WhatsApp <small>(optional)</small><input name="whatsapp" type="tel" autocomplete="tel" maxlength="30"></label>
+    <label>What do you want to learn? <small>(optional – topic, exam, questions)</small><textarea name="topic" rows="3" maxlength="500"></textarea></label>
+    <label class="lx-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <fieldset class="lx-pay"><legend>I will pay with</legend>
+      <label><input type="radio" name="pay" value="PayPal" checked> PayPal</label>
+      <label><input type="radio" name="pay" value="Revolut"> Revolut</label>
+    </fieldset>
+    <label class="lx-ok"><input type="checkbox" name="agree" required> I will pay within 24 hours. If I don't, the place can be given to someone else.</label>
+    <p class="lx-err" id="lxErr" role="alert"></p>
+    <div class="btns"><button class="btn primary" type="submit" id="lxSend">Book and go to payment</button><button class="btn" type="button" id="lxBack">Choose another time</button></div>
+    <p class="lx-small">Your name and email are only used for this lesson and are not shown on the website.</p>
+  </form>
+  <div id="lxDone" class="lx-done" hidden></div>
+</section>
+<p class="empty game-note">Questions before booking? Email <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a> or ask in the <a href="${COMMUNITY}" target="_blank" rel="noopener">WhatsApp community</a>.</p>
+<script src="${site.base}assets/booking.js?v=${site.v || ''}" defer></script>`;
+}
+
+export function lessonsPromo(site) {
+  return `<section class="lx-promo" aria-labelledby="h-lx"><div class="community-ico" aria-hidden="true">📅</div><div class="community-text"><h2 id="h-lx">Private lessons with me</h2><p>One hour, just you (€30) – or learn together in a small group (€10 per seat). Pick a free time and book online.</p></div><a class="btn primary community-btn" href="${site.base}lessons/">Book a lesson</a></section>`;
 }
