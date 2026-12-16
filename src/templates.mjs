@@ -19,6 +19,7 @@ function feelWidget(key, name, href) {
 }
 
 // Who stands behind the site – tells Google that "Mumen Uthman" and this website belong together.
+const LESSON_GROUP = 'https://chat.whatsapp.com/H0m6wRgkIpc6Shq7w3oaTC?mode=gi_t';
 const COMMUNITY = 'https://chat.whatsapp.com/H0SbSjHP0yfFBNV2yWgwD7';
 
 const OWNER = {
@@ -1120,7 +1121,7 @@ export function lessonsPage({ site, endpoint = '' }) {
   <div class="lx-price"><span class="lx-ico" aria-hidden="true">👤</span><b>Private lesson</b><span class="lx-eur">€30</span><span>per hour · only you and me</span></div>
   <div class="lx-price group"><span class="lx-ico" aria-hidden="true">👥</span><b>Group lesson</b><span class="lx-eur">€10</span><span>per seat · €50 per hour for the whole group, up to 5 students</span></div>
 </div>
-<section class="lx" id="lx" data-endpoint="${esc(endpoint)}" data-whatsapp="${COMMUNITY}">
+<section class="lx" id="lx" data-endpoint="${esc(endpoint)}" data-group="${LESSON_GROUP}">
   <div class="lx-head">
     <h2>Free times</h2>
     <div class="lx-filter" role="group" aria-label="Show">
@@ -1149,6 +1150,14 @@ export function lessonsPage({ site, endpoint = '' }) {
     <p class="lx-small">Your name and email are only used for this lesson and are not shown on the website.</p>
   </form>
   <div id="lxDone" class="lx-done" hidden></div>
+</section>
+<section class="community lx-group" aria-labelledby="h-lxg">
+  <div class="community-ico" aria-hidden="true">💬</div>
+  <div class="community-text">
+    <h2 id="h-lxg">WhatsApp group for the lessons</h2>
+    <p>Join the group to hear first when I open new times and group lessons, and to ask questions before you book.</p>
+  </div>
+  <a class="btn primary community-btn" href="${LESSON_GROUP}" target="_blank" rel="noopener">Join the WhatsApp group</a>
 </section>
 <p class="empty game-note">Questions before booking? Email <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a> or ask in the <a href="${COMMUNITY}" target="_blank" rel="noopener">WhatsApp community</a>.</p>
 <script src="${site.base}assets/booking.js?v=${site.v || ''}" defer></script>`;

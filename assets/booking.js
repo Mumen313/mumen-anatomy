@@ -115,6 +115,7 @@
         <p class="lx-ref">${esc(d.ref)}</p>
         <div class="btns">${d.pay === 'Revolut' ? rv + pp : pp + rv}</div>
         <p class="lx-small">Revolut: enter €${amt} yourself (or in the Revolut app send to <b>Mumen Uthman</b>). PayPal: <b>@mumenU</b>.</p>
+        ${box.dataset.group ? `<p><b>Join the WhatsApp group</b> for news about the lessons: <a href="${esc(box.dataset.group)}" target="_blank" rel="noopener">open the group</a></p>` : ''}
         <p><b>2. Wait for my confirmation email.</b> I sent the payment details to <b>${esc(email)}</b>. As soon as I see your payment, you get a confirmation with the details for the lesson.</p>
       </div>`;
     done.scrollIntoView({ behavior: 'smooth', block: 'start' });

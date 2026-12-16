@@ -22,6 +22,7 @@ const GROUP_SEATS = 5;
 const MIN_HOURS_AHEAD = 3;                       // slots closer than this are not bookable
 const DAYS_AHEAD = 60;
 const S = { free: '🟢 Available', booked: '🔴 Booked', off: '⚪ Not available' };
+const WHATSAPP_GROUP = 'https://chat.whatsapp.com/H0m6wRgkIpc6Shq7w3oaTC?mode=gi_t';
 const PAYPAL = 'https://paypal.me/mumenU/';
 const REVOLUT = 'https://revolut.me/mumen313';
 
@@ -177,7 +178,8 @@ function sync() {
         mail_(email, 'Confirmed: your lesson on ' + fmt_(start),
           'Hi ' + txt_(p.Student) + ',\n\nI received your payment – thank you! Your ' + (sel_(p.Type) === 'Group' ? 'group lesson' : 'private lesson') + ' is confirmed.\n\n' +
           'When: ' + fmt_(start) + ' (Varna time, 1 hour)\nReference: ' + txt_(p.Reference) + '\n\n' +
-          'I will send you the place or the online link before the lesson. See you soon!\n\nMumen Uthman\nMumen Anatomy · ' + SITE);
+          'I will send you the place or the online link before the lesson. See you soon!\n\n' +
+          'Join the WhatsApp group for the lessons: ' + WHATSAPP_GROUP + '\n\nMumen Uthman\nMumen Anatomy · ' + SITE);
       }
       notion_('patch', '/pages/' + b.id, { properties: { Status: { select: { name: 'Confirmed' } } } });
     }
