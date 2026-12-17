@@ -1962,3 +1962,10 @@ section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-
 .cy .cy-ob{position:absolute;min-height:0;padding:0;border-radius:4px;background:var(--acc);color:#fff;font-size:11px;border:1px solid #fff;display:grid;place-items:center}
 .cy .cy-ob.open{background:transparent;color:transparent;border:2px solid var(--ok)}
 .cy-zoom{position:fixed;inset:0;background:#000e;display:none;place-items:center;z-index:50;padding:10px}.cy-zoom img{max-width:100%;max-height:100%}
+.cy-occ img{max-height:none}
+.cy-olist{display:grid;gap:6px;margin-bottom:8px}
+.cy .cy-oq{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font-weight:500}
+.cy-oq .n{flex:none;width:34px;height:30px;border-radius:8px;background:var(--eo);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.cy-oq span:nth-child(2){flex:1}
+.cy-score{flex:none;font-size:.85rem;color:var(--muted);min-width:46px;text-align:right}.cy-score.ok{color:var(--ok);font-weight:700}.cy-score.low{color:var(--bad);font-weight:700}
+.cy-hint .ghost{min-height:36px;padding:6px 12px}

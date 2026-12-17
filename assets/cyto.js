@@ -49,7 +49,7 @@
   function lockCard(box, then) {
     box.innerHTML = `<div class="cy-card cy-lock"><p class="cy-q">🔒 Real past-exam pictures</p><p>The ${'picture'} questions (screenshots of real exam questions and micrographs from the course) are only for our class – enter the password.</p>
     <form id="cyPw"><input type="password" id="cyPwIn" autocomplete="current-password" placeholder="Password" aria-label="Password"><button>Unlock</button></form><p class="cy-hint" id="cyPwMsg"></p></div>`;
-    $('#cyPw').onsubmit = async (e) => { e.preventDefault(); $('#cyPwMsg').textContent = 'Unlocking…'; try { await unlock($('#cyPwIn').value); then(); } catch { PK.key = null; $('#cyPwMsg').textContent = 'Wrong password.'; } };
+    $('#cyPw').onsubmit = async (e) => { e.preventDefault(); $('#cyPwMsg').textContent = 'Unlocking…'; try { await unlock($('#cyPwIn').value); started.mcq = started.micro = 0; then(); } catch { PK.key = null; $('#cyPwMsg').textContent = 'Wrong password.'; } };
   }
   async function tryAuto() { let pw = null; try { pw = sessionStorage.getItem('cy_pw'); } catch {} if (pw && !PK.data) { try { await unlock(pw); } catch { PK.key = null; } } }
 
@@ -112,7 +112,7 @@
       $('#rev').onclick = async () => { $('#mans').hidden = false; if (it.a) $('#mimg').src = await imgURL(it.a); $('#selfr').innerHTML = `<button class="ghost" data-r="1">I knew it</button><button class="ghost" data-r="0">I didn't</button>`; };
       $('#selfr').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tally(b.dataset.r === '1', 'm' + it.t); MI.i++; microDraw(); };
     } else {
-      box.innerHTML = n + `<div class="cy-pic cy-occ" id="occ"><img data-n="${esc(it.img)}" alt="Labelled slide">${it.s.map((r, k) => `<button class="cy-ob" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%" aria-label="Hidden label ${k + 1}">${k + 1}</button>`).join('')}</div><div class="cy-row"><button class="ghost" id="all">Reveal all</button><button class="ghost" id="reset">Hide all</button><button id="mnext">Next slide →</button></div>`;
+      box.innerHTML = n + `<div class="cy-pic cy-occ" id="occ"><img data-n="${esc(it.img)}" alt="Labelled slide">${it.s.map((r, k) => `<button class="cy-ob" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%" aria-label="Hidden label ${k + 1}">?</button>`).join('')}</div><div class="cy-row"><button class="ghost" id="all">Reveal all</button><button class="ghost" id="reset">Hide all</button><button id="mnext">Next slide →</button></div>`;
       $('#occ').onclick = (e) => { const b = e.target.closest('.cy-ob'); if (b) b.classList.toggle('open'); };
       $('#all').onclick = () => root.querySelectorAll('.cy-ob').forEach((b) => b.classList.add('open'));
       $('#reset').onclick = () => root.querySelectorAll('.cy-ob').forEach((b) => b.classList.remove('open'));
@@ -153,28 +153,51 @@
     $('#chk').onclick = check; $('#skip').onclick = check;
   }
 
-  /* ---------- 4. Oral ---------- */
-  const O = { mode: 'ticket', ticket: [], timer: null };
-  const SECS = ['Cytology', 'General histology', 'Embryology'];
+  /* ---------- 4. Oral (official questionary: 114 questions, 40 tickets) ---------- */
+  const TICKETS = window.TICKETS || [];
+  const QN = {}; ORAL.forEach((o) => { QN[o[0]] = o; });
+  const secOf = (n) => (n <= 45 ? 'Cytology' : n <= 92 ? 'General histology' : 'General embryology');
+  const O = { mode: 'ticket', list: [], tno: 0, timer: null };
+  const oralBest = () => store.get('oral', {});
+  function oProgress() {
+    const b = oralBest(), done = Object.keys(b).length, good = Object.values(b).filter((v) => v >= 70).length;
+    return `<div class="cy-card"><div class="cy-meta"><span><b>${done}</b> of ${ORAL.length} questions practised · <b>${good}</b> answered well (≥70 %)</span><span>Exam: 1 ticket = 6 questions</span></div><div class="cy-prog"><i style="width:${done / ORAL.length * 100}%"></i></div></div>`;
+  }
   function oStart() {
-    chips($('#oMode'), [['ticket', 'Draw an exam ticket'], ['topics', `All ${ORAL.length} syllabus topics`]], O.mode, (v) => { O.mode = v; oStart(); }); clearInterval(O.timer);
-    const box = $('#oBox');
-    if (O.mode === 'ticket') { O.ticket = SECS.map((s) => { const l = ORAL.filter((t) => t.s === s); return l[Math.random() * l.length | 0]; }); return oTicket(); }
-    box.innerHTML = SECS.map((s) => `<h3>${s}</h3><div class="cy-bar">${ORAL.map((t, k) => (t.s === s ? `<button class="cy-chip" data-k="${k}">${esc(t.t)}</button>` : '')).join('')}</div>`).join('');
-    box.onclick = (e) => { const b = e.target.closest('.cy-chip'); if (b) { O.ticket = [ORAL[+b.dataset.k]]; oTicket(); } };
+    chips($('#oMode'), [['ticket', 'Draw an exam ticket'], ['pick', 'Choose ticket 1–40'], ['all', `All ${ORAL.length} questions`], ['weak', 'My weak questions']], O.mode, (v) => { O.mode = v; oStart(); });
+    clearInterval(O.timer);
+    const box = $('#oBox'); box.onclick = null; box.onchange = null;
+    if (O.mode === 'ticket') { O.tno = 1 + (Math.random() * TICKETS.length | 0); O.list = TICKETS[O.tno - 1].map((n) => QN[n]); return oTicket(); }
+    if (O.mode === 'pick') {
+      box.innerHTML = oProgress() + `<div class="cy-card"><p class="cy-q">Choose your ticket</p><div class="cy-bar">${TICKETS.map((_, i) => `<button class="cy-chip" data-t="${i + 1}">№ ${i + 1}</button>`).join('')}</div></div>`;
+      box.onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) { O.tno = +b.dataset.t; O.list = TICKETS[O.tno - 1].map((n) => QN[n]); oTicket(); } };
+      return;
+    }
+    const b = oralBest();
+    const items = O.mode === 'weak' ? ORAL.filter((o) => (b[o[0]] ?? -1) < 70) : ORAL;
+    if (!items.length) { box.innerHTML = oProgress() + `<div class="cy-card"><p class="cy-q">No weak questions – every question you practised was ≥70 %.</p></div>`; return; }
+    box.innerHTML = oProgress() + (O.mode === 'weak' ? `<p class="cy-hint">Questions not practised yet or below 70 %. Tap one to practise it, or <button class="ghost" id="o6">practise 6 random weak questions</button></p>` : '') +
+      ['Cytology', 'General histology', 'General embryology'].map((s) => { const l = items.filter((o) => secOf(o[0]) === s); return l.length ? `<h3>${s}</h3><div class="cy-olist">${l.map((o) => { const v = b[o[0]]; return `<button class="cy-oq" data-n="${o[0]}"><span class="n">${o[0]}</span><span>${esc(o[1])}</span><span class="cy-score ${v == null ? '' : v >= 70 ? 'ok' : 'low'}">${v == null ? '–' : v + ' %'}</span></button>`; }).join('')}</div>` : ''; }).join('');
+    box.onclick = (e) => {
+      if (e.target.id === 'o6') { O.tno = 0; O.list = shuf(items).slice(0, 6); return oTicket(); }
+      const q = e.target.closest('.cy-oq'); if (q) { O.tno = 0; O.list = [QN[+q.dataset.n]]; oTicket(); }
+    };
   }
   function oTicket() {
     const box = $('#oBox'); box.onclick = null;
-    box.innerHTML = `<div class="cy-card cy-ticket"><div class="cy-meta"><span>Your ticket</span><span id="clock" class="cy-clock">00:00</span></div>${O.ticket.map((t, n) => `<p class="cy-q">${n + 1}. ${esc(t.t)} <small>· ${t.s}</small></p>`).join('')}<div class="cy-row"><button id="go">Start speaking (timer)</button><button class="ghost" id="redraw">New ticket</button></div><p class="cy-small">Answer each question out loud for about 3 minutes, as in front of the examiner. Then open the checklist and tick only what you really said.</p></div>` +
-      O.ticket.map((t, n) => `<div class="cy-card"><p class="cy-q">${n + 1}. ${esc(t.t)}</p><details><summary>Examiner follow-up questions</summary><ol>${t.q.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details><details class="ck"><summary>Checklist – what a full answer contains</summary>${t.k.map((x, j) => `<label class="cy-ck"><input type="checkbox" id="ck${n}_${j}"><span>${esc(x)}</span></label>`).join('')}<p class="cy-hint" id="sc${n}"></p></details></div>`).join('') + `<div class="cy-row"><button id="grade">Finish &amp; grade</button></div><div id="og"></div>`;
-    $('#redraw').onclick = () => { O.mode = 'ticket'; oStart(); };
-    $('#go').onclick = () => { clearInterval(O.timer); const t0 = Date.now(); O.timer = setInterval(() => { const s = (Date.now() - t0) / 1000 | 0, c = $('#clock'); if (c) c.textContent = String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500); };
-    box.onchange = () => O.ticket.forEach((t, n) => { const c = t.k.filter((_, j) => $('#ck' + n + '_' + j).checked).length; $('#sc' + n).textContent = `${c} of ${t.k.length} points covered`; });
+    const title = O.tno ? `Ticket № ${O.tno}` : O.list.length > 1 ? 'Practice set' : 'Practice question';
+    box.innerHTML = `<div class="cy-card cy-ticket"><div class="cy-meta"><span>${title} · ${O.list.length} question${O.list.length > 1 ? 's' : ''}</span><span id="clock" class="cy-clock">00:00</span></div>${O.list.map((o, i) => `<p class="cy-q">${i + 1}. ${esc(o[1])} <small>· Q${o[0]} · ${secOf(o[0])}</small></p>`).join('')}<div class="cy-row"><button id="go">Start the timer</button><button class="ghost" id="redraw">${O.tno ? 'New ticket' : 'Back to the list'}</button></div><p class="cy-small">Prepare, then answer each question out loud (about 3 minutes each) as in front of the examiner. After that, open the checklist and tick only what you really said.</p></div>` +
+      O.list.map((o, i) => `<div class="cy-card"><p class="cy-q">${i + 1}. ${esc(o[1])}</p><details><summary>Examiner follow-up questions</summary><ol>${o[2].map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details><details class="ck"><summary>Checklist – what a full answer contains</summary>${o[3].map((x, j) => `<label class="cy-ck"><input type="checkbox" id="ck${i}_${j}"><span>${esc(x)}</span></label>`).join('')}<p class="cy-hint" id="sc${i}"></p></details></div>`).join('') + `<div class="cy-row"><button id="grade">Finish &amp; grade</button></div><div id="og"></div>`;
+    $('#redraw').onclick = () => { if (!O.tno) O.mode = O.mode === 'ticket' || O.mode === 'pick' ? 'all' : O.mode; oStart(); };
+    $('#go').onclick = () => { clearInterval(O.timer); const t0 = Date.now(); O.timer = setInterval(() => { const s = (Date.now() - t0) / 1000 | 0, c = $('#clock'); if (c) c.textContent = String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); else clearInterval(O.timer); }, 500); };
+    box.onchange = () => O.list.forEach((o, i) => { const c = o[3].filter((_, j) => $('#ck' + i + '_' + j).checked).length; $('#sc' + i).textContent = `${c} of ${o[3].length} points covered`; });
     $('#grade').onclick = () => {
-      clearInterval(O.timer); let tot = 0, got = 0;
-      O.ticket.forEach((t, n) => { tot += t.k.length; got += t.k.filter((_, j) => $('#ck' + n + '_' + j).checked).length; });
+      clearInterval(O.timer); let tot = 0, got = 0; const best = oralBest();
+      O.list.forEach((o, i) => { const c = o[3].filter((_, j) => $('#ck' + i + '_' + j).checked).length; tot += o[3].length; got += c; const pct = Math.round(c / o[3].length * 100); best[o[0]] = Math.max(best[o[0]] ?? 0, pct); });
+      store.set('oral', best);
       const p = got / tot, g = p >= 0.85 ? 'Excellent (6)' : p >= 0.7 ? 'Very good (5)' : p >= 0.55 ? 'Good (4)' : p >= 0.4 ? 'Satisfactory (3)' : 'Poor (2) – review these topics';
-      $('#og').innerHTML = `<div class="cy-card cy-c"><div class="cy-big">${got} / ${tot}</div><p class="cy-q">Estimated mark: ${g}</p><p class="cy-hint">Open the checklists to see what you missed, then draw a new ticket.</p></div>`;
+      if (O.tno) G.saveBest('cyto-oral', { score: Math.round(p * 100), stars: p >= 0.85 ? 3 : p >= 0.7 ? 2 : p >= 0.55 ? 1 : 0 });
+      $('#og').innerHTML = `<div class="cy-card cy-c"><div class="cy-big">${Math.round(p * 100)} %</div><p class="cy-q">${got} of ${tot} points · estimated mark: ${g}</p><p class="cy-hint">The open checklists show what you missed. Your result is saved per question (see “All ${ORAL.length} questions”).</p></div>`;
       root.querySelectorAll('details.ck').forEach((d) => { d.open = true; });
     };
   }
@@ -189,7 +212,8 @@
   }
   addEventListener('hashchange', route);
   document.addEventListener('keydown', (e) => {
-    if (e.target.matches('textarea,input')) return;
+    if (e.target.matches('textarea,input,select')) return;
+    if (e.key === 'Enter' && e.target.closest('button,a,summary')) return;
     const v = root.querySelector('section:not([hidden])'); if (!v) return;
     const n = +e.key; if (n >= 1 && n <= 5) { const b = v.querySelectorAll('#opts .cy-opt')[n - 1]; b && b.click(); }
     if (e.key === 'Enter') { const b = v.querySelector('#next'); b && b.click(); }
