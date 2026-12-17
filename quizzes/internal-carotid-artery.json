@@ -1,0 +1,90 @@
+[
+  {
+    "q": "Which part of the internal carotid artery gives no branches?",
+    "options": [
+      "Cervical part",
+      "Petrous part",
+      "Cavernous part",
+      "Cerebral part"
+    ],
+    "answer": 0,
+    "why": "The internal carotid gives no branches in the neck – the classic way to tell it from the external carotid."
+  },
+  {
+    "q": "Through which opening does the internal carotid artery enter the skull?",
+    "options": [
+      "Foramen magnum",
+      "Carotid canal",
+      "Jugular foramen",
+      "Foramen spinosum"
+    ],
+    "answer": 1,
+    "why": "It enters the carotid canal in the petrous part of the temporal bone."
+  },
+  {
+    "q": "Which nerve runs inside the cavernous sinus next to the internal carotid artery?",
+    "options": [
+      "Oculomotor nerve",
+      "Trochlear nerve",
+      "Abducens nerve",
+      "Ophthalmic nerve"
+    ],
+    "answer": 2,
+    "why": "Only CN VI runs through the sinus itself; III, IV, V1 and V2 lie in its lateral wall."
+  },
+  {
+    "q": "Through which opening does the ophthalmic artery enter the orbit?",
+    "options": [
+      "Superior orbital fissure",
+      "Optic canal",
+      "Inferior orbital fissure",
+      "Supraorbital foramen"
+    ],
+    "answer": 1,
+    "why": "It runs with the optic nerve through the optic canal, below the nerve."
+  },
+  {
+    "q": "An old man suddenly loses vision in one eye without pain; the retina is pale with a cherry-red spot. Which artery is blocked?",
+    "options": [
+      "Middle cerebral artery",
+      "Central retinal artery",
+      "Posterior cerebral artery",
+      "Supratrochlear artery"
+    ],
+    "answer": 1,
+    "why": "The central retinal artery is an end artery from the ophthalmic artery. Without collaterals the retina dies quickly."
+  },
+  {
+    "q": "Which arteries form the basilar artery?",
+    "options": [
+      "The two internal carotid arteries",
+      "The two vertebral arteries",
+      "The two posterior cerebral arteries",
+      "The anterior and posterior spinal arteries"
+    ],
+    "answer": 1,
+    "why": "The two vertebral arteries join at the lower border of the pons."
+  },
+  {
+    "q": "Which vessel connects the internal carotid with the posterior cerebral artery?",
+    "options": [
+      "Anterior communicating artery",
+      "Posterior communicating artery",
+      "Superior cerebellar artery",
+      "Anterior choroidal artery"
+    ],
+    "answer": 1,
+    "why": "The posterior communicating artery closes the circle of Willis on each side."
+  },
+  {
+    "q": "A patient has a sudden terrible headache, then a drooping eyelid and a large pupil on one side. Where is the aneurysm most likely?",
+    "options": [
+      "Anterior communicating artery",
+      "Posterior communicating artery",
+      "Basilar tip",
+      "Middle cerebral artery"
+    ],
+    "answer": 1,
+    "why": "An aneurysm of the posterior communicating artery presses on the oculomotor nerve; its outer parasympathetic fibres are hit first, so the pupil dilates."
+  }
+]

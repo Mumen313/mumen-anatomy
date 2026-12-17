@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Which veins join to form the retromandibular vein?",
+    "options": [
+      "Facial and angular",
+      "Superficial temporal and maxillary",
+      "Posterior auricular and occipital",
+      "Supraorbital and supratrochlear"
+    ],
+    "answer": 1,
+    "why": "They join inside the parotid gland behind the neck of the mandible."
+  },
+  {
+    "q": "Which veins form the external jugular vein?",
+    "options": [
+      "Anterior division of retromandibular + facial",
+      "Posterior division of retromandibular + posterior auricular",
+      "Facial + lingual",
+      "Internal jugular + subclavian"
+    ],
+    "answer": 1,
+    "why": "The anterior division joins the facial vein (→ internal jugular); the posterior division joins the posterior auricular vein to form the external jugular."
+  },
+  {
+    "q": "Why can an infected pimple on the upper lip spread into the skull?",
+    "options": [
+      "The facial artery goes into the brain",
+      "Facial veins have no valves and connect with the ophthalmic veins and the pterygoid plexus to the cavernous sinus",
+      "Lymph from the lip drains into the brain",
+      "The facial nerve carries bacteria"
+    ],
+    "answer": 1,
+    "why": "This is the danger triangle of the face. Blood can flow backwards through the valveless veins into the cavernous sinus."
+  },
+  {
+    "q": "Which structure runs INSIDE the cavernous sinus (not in its wall)?",
+    "options": [
+      "Oculomotor nerve",
+      "Maxillary nerve",
+      "Abducens nerve",
+      "Trochlear nerve"
+    ],
+    "answer": 2,
+    "why": "The internal carotid artery and the abducens nerve run through the sinus; III, IV, V1, V2 lie in its lateral wall. That is why VI is often the first nerve affected in cavernous sinus thrombosis."
+  },
+  {
+    "q": "The inferior sagittal sinus and the great cerebral vein join to form…",
+    "options": [
+      "Transverse sinus",
+      "Straight sinus",
+      "Sigmoid sinus",
+      "Occipital sinus"
+    ],
+    "answer": 1,
+    "why": "The straight sinus runs along the junction of falx cerebri and tentorium to the confluence of sinuses."
+  },
+  {
+    "q": "Through which opening does the sigmoid sinus leave the skull?",
+    "options": [
+      "Foramen magnum",
+      "Jugular foramen",
+      "Foramen ovale",
+      "Carotid canal"
+    ],
+    "answer": 1,
+    "why": "The sigmoid sinus becomes the internal jugular vein at the jugular foramen."
+  },
+  {
+    "q": "An elderly man becomes slowly confused over days after a minor fall. CT shows a crescent-shaped bleed. Which vessels are torn?",
+    "options": [
+      "Middle meningeal artery",
+      "Bridging veins to the superior sagittal sinus",
+      "Internal carotid artery",
+      "Facial vein"
+    ],
+    "answer": 1,
+    "why": "A subdural haematoma comes from torn bridging veins; the brain shrinks with age, which stretches them."
+  }
+]

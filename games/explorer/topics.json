@@ -158,7 +158,14 @@
    "arteries",
    "veins"
   ],
-  "bones": true
+  "bones": true,
+  "noFrame": [
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "Internal jugular vein",
+   "External jugular vein",
+   "Vertebral artery"
+  ]
  },
  "head-joints": {
   "title": "Temporomandibular joint",
@@ -399,6 +406,149 @@
    "Temporal bone",
    "Sphenoid bone",
    "Mandible"
+  ]
+ },
+ "external-carotid-artery": {
+  "title": "External carotid artery and its branches",
+  "view": [
+   1,
+   0.15,
+   0.55
+  ],
+  "noFrame": [
+   "Right common carotid artery",
+   "Left common carotid artery"
+  ],
+  "en": [
+   "External carotid artery",
+   "Right common carotid artery",
+   "Ascending pharyngeal artery",
+   "Facial artery",
+   "Submental artery",
+   "Superior labial artery",
+   "Inferior labial artery",
+   "Angular artery",
+   "Occipital artery",
+   "Superficial temporal artery",
+   "Frontal branch of superficial temporal artery",
+   "Transverse facial artery",
+   "Maxillary artery",
+   "Middle meningeal artery",
+   "Accessory branch of middle meningeal artery",
+   "Inferior alveolar artery",
+   "Mental branch of inferior alveolar artery",
+   "Mylohyoid branch of inferior alveolar artery",
+   "Anterior deep temporal artery",
+   "Posterior deep temporal artery",
+   "Buccal artery",
+   "Posterior superior alveolar artery",
+   "Infra-orbital artery",
+   "Descending palatine artery",
+   "Greater palatine artery",
+   "Artery of pterygoid canal",
+   "Posterior lateral nasal branches of sphenopalatine artery",
+   "Posterior septal branches of sphenopalatine artery",
+   "Frontal bone",
+   "Parietal bone",
+   "Occipital bone",
+   "Temporal bone",
+   "Sphenoid bone",
+   "Maxilla",
+   "Mandible",
+   "Zygomatic bone",
+   "Nasal bone"
+  ]
+ },
+ "internal-carotid-artery": {
+  "title": "Internal carotid artery, ophthalmic artery and circle of Willis",
+  "view": [
+   0.5,
+   -0.55,
+   1
+  ],
+  "noFrame": [
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "Vertebral artery"
+  ],
+  "en": [
+   "Internal carotid artery",
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "Ophthalmic artery",
+   "Central retinal artery",
+   "Lacrimal artery",
+   "Supra-orbital artery",
+   "Supratrochlear artery",
+   "Anterior ethmoidal artery",
+   "Posterior ethmoidal artery",
+   "Long posterior ciliary arteries",
+   "Short posterior ciliary arteries",
+   "Anterior cerebral artery",
+   "Anterior communicating artery",
+   "Middle cerebral artery (M1-segment)",
+   "Posterior communicating artery",
+   "Posterior cerebral artery",
+   "Basilar artery",
+   "Vertebral artery",
+   "Superior cerebellar artery",
+   "Anterior inferior cerebellar artery",
+   "Posterior inferior cerebellar artery",
+   "Anterior spinal artery",
+   "Temporal bone",
+   "Sphenoid bone",
+   "Occipital bone"
+  ]
+ },
+ "veins-of-the-head": {
+  "title": "Veins of the head and dural venous sinuses",
+  "view": [
+   1,
+   0.25,
+   0.6
+  ],
+  "noFrame": [
+   "Internal jugular vein",
+   "External jugular vein",
+   "Anterior jugular vein"
+  ],
+  "en": [
+   "Facial vein",
+   "Angular vein",
+   "Superior labial vein",
+   "Inferior labial veins",
+   "Superior ophthalmic vein",
+   "Inferior ophthalmic vein",
+   "Superficial temporal veins",
+   "Maxillary veins",
+   "Retromandibular vein",
+   "Anterior division of retromandibular vein",
+   "Posterior division of retromandibular vein",
+   "Posterior auricular vein",
+   "Occipital vein",
+   "External jugular vein",
+   "Internal jugular vein",
+   "Superior sagittal sinus",
+   "Inferior sagittal sinus",
+   "Straight sinus",
+   "Transverse sinus",
+   "Sigmoid sinus",
+   "Occipital sinus",
+   "Cavernous sinus",
+   "Superior petrosal sinus",
+   "Inferior petrosal sinus",
+   "Anterior intercavernous sinus",
+   "Posterior intercavernous sinus",
+   "Basilar venous plexus",
+   "Frontal bone",
+   "Parietal bone",
+   "Occipital bone",
+   "Temporal bone",
+   "Sphenoid bone",
+   "Maxilla",
+   "Mandible",
+   "Zygomatic bone",
+   "Nasal bone"
   ]
  }
 }

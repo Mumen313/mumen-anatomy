@@ -1,0 +1,90 @@
+[
+  {
+    "q": "At which level does the common carotid artery usually divide?",
+    "options": [
+      "Angle of the mandible (C2)",
+      "Upper border of the thyroid cartilage (C4)",
+      "Cricoid cartilage (C6)",
+      "Sternoclavicular joint"
+    ],
+    "answer": 1,
+    "why": "The bifurcation lies at the upper border of the thyroid cartilage, about C4, where the carotid sinus is."
+  },
+  {
+    "q": "How can you tell the external from the internal carotid artery in the neck?",
+    "options": [
+      "The external is always more lateral",
+      "Only the external carotid gives branches in the neck",
+      "The internal is always bigger",
+      "The external has no pulse"
+    ],
+    "answer": 1,
+    "why": "The internal carotid gives no branches in the neck; the external gives eight."
+  },
+  {
+    "q": "Where do you feel the pulse of the facial artery?",
+    "options": [
+      "In front of the tragus",
+      "At the lower border of the mandible at the front edge of masseter",
+      "At the medial corner of the eye",
+      "Behind the angle of the mandible"
+    ],
+    "answer": 1,
+    "why": "The facial artery crosses the mandible at the anterior border of masseter. In front of the tragus you feel the superficial temporal artery."
+  },
+  {
+    "q": "What are the two terminal branches of the external carotid artery?",
+    "options": [
+      "Facial and lingual",
+      "Maxillary and superficial temporal",
+      "Occipital and posterior auricular",
+      "Middle meningeal and inferior alveolar"
+    ],
+    "answer": 1,
+    "why": "The external carotid ends in the parotid gland behind the neck of the mandible by dividing into maxillary and superficial temporal arteries."
+  },
+  {
+    "q": "Through which foramen does the middle meningeal artery enter the skull?",
+    "options": [
+      "Foramen ovale",
+      "Foramen rotundum",
+      "Foramen spinosum",
+      "Foramen lacerum"
+    ],
+    "answer": 2,
+    "why": "It comes from the first (mandibular) part of the maxillary artery and goes up through the foramen spinosum."
+  },
+  {
+    "q": "A boy is hit on the side of the head, is fine for an hour and then loses consciousness. Which vessel is most likely torn?",
+    "options": [
+      "Superior sagittal sinus",
+      "Middle meningeal artery",
+      "Internal carotid artery",
+      "Bridging veins"
+    ],
+    "answer": 1,
+    "why": "Classic epidural haematoma: the bone at the pterion is thin and the middle meningeal artery runs under it. The lucid interval is typical."
+  },
+  {
+    "q": "The three parts of the maxillary artery are named by their relation to which muscle?",
+    "options": [
+      "Masseter",
+      "Temporalis",
+      "Lateral pterygoid",
+      "Buccinator"
+    ],
+    "answer": 2,
+    "why": "Mandibular part before, pterygoid part on, pterygopalatine part after the lateral pterygoid."
+  },
+  {
+    "q": "Which artery is the main supply of the nasal cavity?",
+    "options": [
+      "Sphenopalatine artery",
+      "Facial artery",
+      "Ascending pharyngeal artery",
+      "Occipital artery"
+    ],
+    "answer": 0,
+    "why": "The sphenopalatine artery from the third part of the maxillary artery enters the nose through the sphenopalatine foramen."
+  }
+]
