@@ -29,7 +29,7 @@ If you change the code later: **Deploy → Manage deployments → ✏️ → Ver
 - **Open a time:** add a row in *Lesson slots*: Start (date **with time**), Type (Private/Group), Status **🟢 Available**. Note (optional) shows on the website, e.g. the topic of a group lesson.
 - **Close a time:** set Status ⚪ Not available.
 - **A student books:** you get an email; a row appears in *Bookings* (Pending payment); the slot becomes 🔴 Booked (a group slot stays green until 5 seats are taken).
-- **Money arrived** (check the reference `MA-XXXX` in the PayPal/Revolut note): tick **Paid** → within 10 minutes the student gets the confirmation email and Status becomes *Confirmed*.
+- **Money arrived** (check the reference `MA-XXXX` in the PayPal/Revolut note): tick **Paid** (leave Status as it is) → within 10 minutes the student gets the confirmation email, Status becomes *Confirmed* and *Confirmation sent* gets a tick. To send it again, untick *Confirmation sent*.
 - **Cancel:** set Status *Cancelled* → the seat becomes free again within 10 minutes.
 - Times cannot be booked less than 3 hours before they start, and are shown up to 60 days ahead.
 

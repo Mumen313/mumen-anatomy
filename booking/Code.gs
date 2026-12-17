@@ -6,7 +6,8 @@
  *  - POST {slotId, name, email, whatsapp, topic, pay} → creates a row in Notion "Bookings" (Pending payment),
  *    marks the slot (private = 🔴 Booked, group = one seat more, 🔴 when 5 seats are taken),
  *    emails the student the payment instructions and emails Mumen.
- *  - every 10 minutes (trigger on `sync`): bookings with ✅ Paid → confirmation email + Status "Confirmed";
+ *  - every 10 minutes (trigger on `sync`): bookings with ✅ Paid and no confirmation yet → confirmation email,
+ *    Status "Confirmed" and ✅ Confirmation sent (untick it to send the email again);
  *    cancelled bookings free their seat again.
  *
  * Setup: see booking/SETUP.md. Script properties needed: NOTION_TOKEN (and optionally OWNER_EMAIL).
@@ -168,12 +169,20 @@ function sync() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return;
   try {
-    // 1) Paid → confirm
-    const paid = query_(BOOKINGS_DB, { filter: { and: [{ property: 'Paid', checkbox: { equals: true } }, { property: 'Status', select: { equals: 'Pending payment' } }] } });
+    // 1) Paid → confirmation email (whatever the Status says), once per booking
+    const paid = query_(BOOKINGS_DB, { filter: { and: [
+      { property: 'Paid', checkbox: { equals: true } },
+      { property: 'Confirmation sent', checkbox: { equals: false } },
+      { property: 'Status', select: { does_not_equal: 'Cancelled' } },
+    ] } });
     for (const b of paid) {
       const p = b.properties;
       const email = p.Email && p.Email.email;
-      const start = p['Lesson start'] && p['Lesson start'].date && p['Lesson start'].date.start;
+      let start = p['Lesson start'] && p['Lesson start'].date && p['Lesson start'].date.start;
+      const rel = (p.Slot && p.Slot.relation) || [];
+      if (rel.length) {                                  // use the slot's current time (Mumen may have moved it)
+        try { const s = slotInfo_(notion_('get', '/pages/' + rel[0].id)); if (s.start) start = s.start; } catch (x) {}
+      }
       if (email) {
         mail_(email, 'Confirmed: your lesson on ' + fmt_(start),
           'Hi ' + txt_(p.Student) + ',\n\nI received your payment – thank you! Your ' + (sel_(p.Type) === 'Group' ? 'group lesson' : 'private lesson') + ' is confirmed.\n\n' +
@@ -181,7 +190,11 @@ function sync() {
           'I will send you the place or the online link before the lesson. See you soon!\n\n' +
           'Join the WhatsApp group for the lessons: ' + WHATSAPP_GROUP + '\n\nMumen Uthman\nMumen Anatomy · ' + SITE);
       }
-      notion_('patch', '/pages/' + b.id, { properties: { Status: { select: { name: 'Confirmed' } } } });
+      notion_('patch', '/pages/' + b.id, { properties: {
+        Status: { select: { name: 'Confirmed' } },
+        'Confirmation sent': { checkbox: true },
+        'Lesson start': start ? { date: { start: start } } : undefined,
+      } });
     }
     // 2) recount seats of future slots that have bookings (cancelled bookings free their seat)
     const since = new Date(Date.now() - 864e5).toISOString();
