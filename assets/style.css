@@ -1969,3 +1969,53 @@ section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-
 .cy-oq span:nth-child(2){flex:1}
 .cy-score{flex:none;font-size:.85rem;color:var(--muted);min-width:46px;text-align:right}.cy-score.ok{color:var(--ok);font-weight:700}.cy-score.low{color:var(--bad);font-weight:700}
 .cy-hint .ghost{min-height:36px;padding:6px 12px}
+/* Cyto Exam Arena – game look */
+.cy-hero{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:22px;border-radius:24px;color:#fff;
+  background:radial-gradient(circle at 88% 18%,#ffffff22 0 34px,transparent 35px),radial-gradient(circle at 78% 82%,#ffffff14 0 60px,transparent 61px),radial-gradient(circle at 96% 60%,#ff9cc022 0 22px,transparent 23px),linear-gradient(135deg,#2b1145 0%,#4a1f73 45%,#b2275f 100%);box-shadow:0 18px 40px -22px #4a1f73}
+.cy-ring{position:relative;width:132px;height:132px;flex:none}
+.cy-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cy-ring circle{fill:none;stroke-width:11}.cy-ring .bg{stroke:#ffffff26}
+.cy-ring .fg{stroke:url(#none);stroke:#ffd166;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.cy-ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.cy-ring b{font-size:2rem;line-height:1}.cy-ring span{font-size:.75rem;color:#f1dcff}
+.cy-lvbox{flex:1 1 260px}
+.cy-lv{font-weight:700;font-size:1.15rem}
+.cy-xpbar{height:12px;border-radius:9px;background:#ffffff26;overflow:hidden;margin:8px 0 4px}
+.cy-xpbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd166,#ff8fab);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.cy-xptxt{font-size:.85rem;color:#f1dcff}
+.cy-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cy-pill{background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.cy-pill.done{background:#2ecc8f;border-color:#2ecc8f}
+.cy-nudge{margin:10px 0 0;font-size:.95rem;color:#fff}
+.cy .cy-nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:14px 0 16px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow-x:auto;box-shadow:0 8px 20px -16px #000}
+.cy .cy-nav a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--muted);font-weight:700;padding:10px 14px;border-radius:13px;min-height:44px;transition:background .2s,color .2s}
+.cy .cy-nav a span{font-size:1.15rem}
+.cy .cy-nav a.on{background:linear-gradient(135deg,var(--hem2),var(--acc));color:#fff}
+.cy-card{box-shadow:0 10px 26px -22px #3b1d5e}
+.cy .cy-opt{transition:transform .12s,border-color .15s,box-shadow .15s}
+.cy .cy-opt:hover{transform:translateY(-1px);border-color:var(--hem2);box-shadow:0 6px 16px -12px var(--hem2)}
+.cy .cy-chip{transition:transform .12s}.cy .cy-chip:hover{transform:translateY(-1px)}
+.cy button:not(.ghost):not(.cy-chip):not(.cy-opt):not(.cy-oq):not(.cy-ob){background:linear-gradient(135deg,var(--hem2),var(--acc));box-shadow:0 8px 18px -12px var(--acc)}
+.cy-expl.good{background:color-mix(in srgb,var(--ok) 16%,var(--surface));border-left:4px solid var(--ok)}
+.cy-expl.bad{border-left:4px solid var(--bad)}
+.cy-prog{height:10px}.cy-prog i{background:linear-gradient(90deg,var(--hem2),var(--acc))}
+.cy-combo{color:var(--acc);animation:cy-beat 1s ease-in-out infinite}
+.cy-dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:10px 0}
+.cy-dots i{width:12px;height:12px;border-radius:50%}.cy-dots i.ok{background:var(--ok)}.cy-dots i.no{background:var(--bad)}
+.cy-stars{font-size:2.6rem;letter-spacing:6px}
+.cy-stars span{color:var(--line);display:inline-block}
+.cy-stars span.on{color:#f5b301;animation:cy-star .5s both}
+.cy-end .cy-big{font-size:3.2rem}
+.cy-pop{animation:cy-popk .35s}.cy-shake{animation:cy-shakek .4s}
+.cy-float{position:absolute;z-index:60;pointer-events:none;font-weight:800;color:#f5b301;text-shadow:0 1px 0 #0004;transform:translateX(-50%);animation:cy-up 1.1s ease-out forwards}
+.cy-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#2b1145;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 12px 30px -12px #000;animation:cy-toastk 2.6s both;max-width:92vw;text-align:center}
+.cy-oq{transition:transform .12s}.cy .cy-oq:hover{transform:translateX(3px);border-color:var(--hem2)}
+@keyframes cy-popk{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes cy-shakek{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes cy-up{0%{opacity:0;margin-top:0}15%{opacity:1}100%{opacity:0;margin-top:-60px}}
+@keyframes cy-star{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes cy-beat{50%{opacity:.6}}
+@keyframes cy-toastk{0%{opacity:0;transform:translate(-50%,20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){.cy *{animation:none!important;transition:none!important}}
+.cy-topic{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--muted)}
+.cy-topic select{font:inherit;font-size:16px;min-height:42px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600}
