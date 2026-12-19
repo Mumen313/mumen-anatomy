@@ -495,7 +495,7 @@ export function membershipPage({ site, endpoint = '' }) {
     <li><b>Choose a pass</b> and write your email – you get a reference like <code>MA-7K2Q</code>.</li>
     <li><b>Pay</b> by PayPal or Revolut and write the reference in the payment note.</li>
     <li><b>I activate your pass</b> as soon as I see the payment – usually the same day – and you get an email.</li>
-    <li><b>Log in</b> with your email: you get a 6-digit code, no password to remember. Your device stays logged in until the pass ends.</li>
+    <li><b>Log in</b> with your email: you get a 6-digit code, no password to remember. Your pass works on <b>2 devices at the same time</b> (for example phone and laptop); each stays logged in until the pass ends.</li>
   </ol>
   <p>Already have a pass? <a href="${u('account/')}">Log in here</a>. Questions? <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Email me</a> or ask in the <a href="${COMMUNITY}" target="_blank" rel="noopener">WhatsApp community</a>.</p>
 </section>`;

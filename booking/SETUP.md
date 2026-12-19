@@ -69,4 +69,5 @@ It sits inside the booking page, so the connection `Mumen Anatomy Booking` alrea
 - Games pass: every game without limits. Full pass: games + all read-more pages, practicals, anatomy sections, PDF sheets, questions, flashcards.
 - Locked text and PDFs are encrypted on the website; only Full-pass members get the key after logging in.
   The game limit is a lock in the browser – fine for students, but a tech-savvy person could get around it.
+- **2 devices per email:** logging in on a 3rd device logs out the oldest (checked about every hour). Change MAX_DEVICES in Code.gs.
 - Gmail lets the script send about 100 emails a day (login codes, welcome, reminders). A login stays on the device until the pass ends.

@@ -261,6 +261,7 @@ const PLANS = {
   full: { name: 'Full – 1 year', price: 30, months: 12, label: 'Full pass', what: 'everything on Mumen Anatomy – all games, read-more pages, PDF summary sheets, exam questions and flashcards' },
 };
 const REMIND_DAYS = 7;
+const MAX_DEVICES = 2;                                   // logins per email at the same time; a new login logs out the oldest device
 
 const today_ = () => Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
 function addDays_(ymd, n) { const p = ymd.split('-').map(Number); return Utilities.formatDate(new Date(Date.UTC(p[0], p[1] - 1, p[2] + n, 12)), 'UTC', 'yyyy-MM-dd'); }
@@ -313,14 +314,31 @@ function secret_() {
 }
 const b64u_ = (bytesOrStr) => Utilities.base64EncodeWebSafe(bytesOrStr).replace(/=+$/, '');
 function sign_(s) { return b64u_(Utilities.computeHmacSha256Signature(s, secret_())); }
-function makeToken_(email) { const body = b64u_(email) + '.' + Date.now(); return body + '.' + sign_(body); }
+// token = email . device id . time . signature  (the device id is checked against the email's device list)
+function makeToken_(email, dev) { const body = b64u_(email) + '.' + dev + '.' + Date.now(); return body + '.' + sign_(body); }
 function readToken_(token) {
   const parts = String(token || '').split('.');
-  if (parts.length !== 3 || sign_(parts[0] + '.' + parts[1]) !== parts[2]) return '';
-  try { return Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0] + '==='.slice((parts[0].length + 3) % 4))).getDataAsString(); } catch (x) { return ''; }
+  if (parts.length !== 4 || sign_(parts[0] + '.' + parts[1] + '.' + parts[2]) !== parts[3]) return null;
+  try { return { email: Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0] + '==='.slice((parts[0].length + 3) % 4))).getDataAsString(), dev: parts[1] }; } catch (x) { return null; }
 }
+// devices per email in the script properties: [{ id, at, ua }] newest last
+function devices_(email) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('dev:' + email) || '[]'); } catch (x) { return []; } }
+function saveDevices_(email, list) {
+  const props = PropertiesService.getScriptProperties();
+  if (list.length) props.setProperty('dev:' + email, JSON.stringify(list)); else props.deleteProperty('dev:' + email);
+}
+function addDevice_(email, ua) {
+  const lock = LockService.getScriptLock(); lock.tryLock(10000);
+  try {
+    const id = Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+    const list = devices_(email).concat([{ id: id, at: Date.now(), ua: String(ua || '').slice(0, 40) }]);
+    saveDevices_(email, list.slice(-MAX_DEVICES));       // keep only the newest ones
+    return id;
+  } finally { lock.releaseLock(); }
+}
+function removeDevice_(email, dev) { saveDevices_(email, devices_(email).filter((d) => d.id !== dev)); }
 function session_(email, st, token) {
-  return { ok: true, email: email, name: st.name, games: st.games, full: st.full, today: today_(), token: token || makeToken_(email), key: st.full ? contentKey_() : null };
+  return { ok: true, email: email, name: st.name, games: st.games, full: st.full, today: today_(), token: token, key: st.full ? contentKey_() : null, maxDevices: MAX_DEVICES };
 }
 
 function memberAction_(d) {
@@ -378,14 +396,25 @@ function memberAction_(d) {
     cache.remove('code:' + email);
     const st = status_(email);
     if (!st.games) return { ok: false, error: 'Your pass is not active (any more).', nopass: true };
-    return session_(email, st);
+    const before = devices_(email).length;
+    const dev = addDevice_(email, d.device);
+    const res = session_(email, st, makeToken_(email, dev));
+    if (before >= MAX_DEVICES) res.kickedOther = true;      // the oldest device was logged out
+    return res;
   }
   if (d.action === 'me') {
-    const who = readToken_(d.token);
-    if (!who) return { ok: false, error: 'Please log in again.', logout: true };
-    const st = status_(who);
-    if (!st.games) return { ok: true, email: who, name: st.name, games: null, full: null, today: today_(), token: d.token, key: null, pending: st.pending };
-    return session_(who, st, d.token);
+    const t = readToken_(d.token);
+    if (!t) return { ok: false, error: 'Please log in again.', logout: true };
+    if (!devices_(t.email).some((x) => x.id === t.dev)) return { ok: false, logout: true, kicked: true,
+      error: 'You were logged out on this device because your email was used to log in on ' + MAX_DEVICES + ' other devices. A pass works on ' + MAX_DEVICES + ' devices at the same time.' };
+    const st = status_(t.email);
+    if (!st.games) return { ok: true, email: t.email, name: st.name, games: null, full: null, today: today_(), token: d.token, key: null, pending: st.pending };
+    return session_(t.email, st, d.token);
+  }
+  if (d.action === 'logout') {
+    const t = readToken_(d.token);
+    if (t) removeDevice_(t.email, t.dev);
+    return { ok: true };
   }
   return { ok: false, error: 'Unknown action' };
 }

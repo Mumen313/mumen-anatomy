@@ -2126,3 +2126,6 @@ body.ma-walled{overflow:hidden}
 .legal ul{padding-left:20px}
 .legal hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 .legal-en{color:var(--muted)}
+
+.ma-note{background:var(--nerve-soft);border-radius:10px;padding:10px 14px;font-weight:600}
+.ma-kicked{background:color-mix(in srgb,var(--artery) 14%,var(--surface))}

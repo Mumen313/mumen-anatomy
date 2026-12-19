@@ -7,7 +7,7 @@
 (function () {
   const me = document.currentScript;
   const BASE = (me && me.dataset.base) || '/';
-  const STORE = 'ma-member', TRIES = 'ma-tries', FREE = Math.max(0, Number((me && me.dataset.free) || 0)), TRY_GAP = 30 * 60e3, CHECK_EVERY = 12 * 3600e3;
+  const STORE = 'ma-member', TRIES = 'ma-tries', FREE = Math.max(0, Number((me && me.dataset.free) || 0)), TRY_GAP = 30 * 60e3, CHECK_EVERY = 3600e3, KICKED = 'ma-kicked';
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -33,7 +33,9 @@
     if (!S.full) S.key = null;
     ls.set(STORE, S);
   }
-  function logout() { ls.del(STORE); S = null; }
+  function logout() { ls.del(STORE); S = null; keyP = null; }
+  function serverLogout() { if (S && S.token && API) call({ action: 'logout', token: S.token }).catch(() => {}); logout(); }
+  const deviceName = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Browser'; };
   if (S && S.full && !has('full')) { S.key = null; ls.set(STORE, S); }   // pass ended → forget the key
 
   // the endpoint is needed on every page for the daily check → remember it once we have seen it
@@ -44,7 +46,7 @@
     if (!force && Date.now() - (S.checked || 0) < CHECK_EVERY) return;
     try {
       const d = await call({ action: 'me', token: S.token });
-      if (d.logout) { logout(); return; }
+      if (d.logout) { if (d.kicked) ls.set(KICKED, d.error); logout(); return; }
       if (d.ok) saveSession(d);
     } catch (e) { /* offline: keep what we have */ }
   }
@@ -215,13 +217,14 @@
         <ul class="ma-passes">${row('⭐', 'Full pass', S.full, 'full')}${fullOnly ? '<li class="on"><span>🎮</span><b>All games</b> included in your Full pass</li>' : row('🎮', 'Games pass', S.games, 'games')}</ul>
         ${S.pending ? '<p class="ma-small">You also have a pass waiting for payment – it starts as soon as I see the money.</p>' : ''}
         ${has('games') || has('full') ? `<div class="btns"><a class="btn primary" href="${BASE}games/">Go to the games</a>${has('full') ? ` <a class="btn" href="${BASE}physiology/">Physiology</a> <a class="btn" href="${BASE}biochemistry/">Biochemistry</a>` : ''}</div>` : `<div class="btns"><a class="btn primary" href="${BASE}membership/">Get a new pass</a></div>`}
+        <p class="ma-small">Your pass works on <b>2 devices</b> at the same time (for example your phone and your laptop). Logging in on a third device logs out the oldest one – use “Log out on this device” on a device you don't use any more.</p>
         <p class="ma-small">Renew before your pass ends and the new one starts the day after – you lose no days. I send you a reminder 7 days before.</p>
         <div class="btns"><button type="button" class="btn" id="maRefresh">Check again</button> <button type="button" class="btn" id="maOut">Log out on this device</button></div>`;
-      document.getElementById('maOut').onclick = () => { logout(); paintHeader(); title.textContent = 'Log in'; show('login'); };
+      document.getElementById('maOut').onclick = () => { serverLogout(); paintHeader(); title.textContent = 'Log in'; show('login'); };
       document.getElementById('maRefresh').onclick = async () => { await refresh(true); paintHeader(); if (S) renderMe(); else show('login'); };
       show('me');
     }
-    if (S) renderMe(); else show('login');
+    if (S) renderMe(); else { show('login'); const k = ls.get(KICKED); if (k) document.getElementById('maLoginErr').textContent = k; }
     login.addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = document.getElementById('maLoginErr'), b = login.querySelector('button');
@@ -242,13 +245,25 @@
       const err = document.getElementById('maCodeErr'), b = codeF.querySelector('button[type=submit]');
       err.textContent = ''; b.disabled = true; b.textContent = 'Checking…';
       try {
-        const d = await call({ action: 'verify', email, code: codeF.code.value });
+        const d = await call({ action: 'verify', email, code: codeF.code.value, device: deviceName() });
         if (!d.ok) { err.textContent = d.error; if (d.expired) setTimeout(() => show('login'), 1800); return; }
-        saveSession(d); keyP = null; paintHeader(); renderMe();
+        saveSession(d); keyP = null; ls.del(KICKED); document.querySelectorAll('.ma-kicked').forEach((b) => b.remove()); paintHeader(); renderMe();
+        if (d.kickedOther) meBox.insertAdjacentHTML('afterbegin', `<p class="ma-note">Your pass works on ${d.maxDevices || 2} devices at the same time, so your oldest device was logged out.</p>`);
       } catch (x) { err.textContent = x.message || 'No connection – please try again.'; }
       finally { b.disabled = false; b.textContent = 'Log in'; }
     });
     document.getElementById('maCodeBack').onclick = () => show('login');
+  }
+
+  // ---------- "you were logged out on this device" (2-device limit) ----------
+  function kickedNotice() {
+    const msg = ls.get(KICKED);
+    if (!msg || S) return;
+    const bar = document.createElement('div');
+    bar.className = 'ma-trybar ma-kicked';
+    bar.innerHTML = `<span>🔒 ${esc(msg)}</span><a href="${BASE}account/">Log in again ›</a>`;
+    const main = document.getElementById('main');
+    if (main) main.prepend(bar);
   }
 
   // ---------- start ----------
@@ -259,6 +274,7 @@
     try { gate(); } catch (e) {}
     try { joinPage(); accountPage(); } catch (e) { console.error(e); }
     unlockPdfs();
-    refresh(false).then(() => { paintHeader(); return unlockBlocks(); }).catch(() => {});
+    kickedNotice();
+    refresh(false).then(() => { paintHeader(); if (!S) { kickedNotice(); try { gate(); } catch (e) {} } return unlockBlocks(); }).catch(() => {});
   })();
 })();
