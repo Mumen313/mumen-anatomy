@@ -64,7 +64,8 @@ It sits inside the booking page, so the connection `Mumen Anatomy Booking` alrea
 
 ## What is free, what is locked
 - Free: summary page of every lecture and topic, the first "Read more" page of each lecture, the first 3 exam questions / flashcards,
-  the first 2 sections of each anatomy topic, and 3 free tries of every game (3D Body, Histology atlas included).
+  and the first 2 sections of each anatomy topic. Games (3D Body and Histology atlas included) are only for pass holders
+  (free tries per game: site.config.json → members.freeTries, now 0).
 - Games pass: every game without limits. Full pass: games + all read-more pages, practicals, anatomy sections, PDF sheets, questions, flashcards.
 - Locked text and PDFs are encrypted on the website; only Full-pass members get the key after logging in.
   The game limit is a lock in the browser – fine for students, but a tech-savvy person could get around it.

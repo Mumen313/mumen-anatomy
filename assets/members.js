@@ -1,13 +1,13 @@
 // Mumen Anatomy – membership in the browser.
 //  · keeps the login (signed token from the Google helper) in localStorage "ma-member"
 //  · Full pass: decrypts the members-only parts (.ma-locked) and the PDF sheets with the content key
-//  · games: 3 free tries per game, then the Games pass (or Full pass) is needed
+//  · games: only with the Games pass or Full pass (free tries per game = data-free, from site.config.json members.freeTries)
 //  · membership/ (join form) and account/ (login with a 6-digit code)
 // site.js waits for window.MA_READY, so quizzes etc. inside unlocked parts work.
 (function () {
   const me = document.currentScript;
   const BASE = (me && me.dataset.base) || '/';
-  const STORE = 'ma-member', TRIES = 'ma-tries', FREE = 3, TRY_GAP = 30 * 60e3, CHECK_EVERY = 12 * 3600e3;
+  const STORE = 'ma-member', TRIES = 'ma-tries', FREE = Math.max(0, Number((me && me.dataset.free) || 0)), TRY_GAP = 30 * 60e3, CHECK_EVERY = 12 * 3600e3;
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -122,7 +122,7 @@
     }
   }
 
-  // ---------- games: 3 free tries each ----------
+  // ---------- games: members only (optional free tries) ----------
   function gameKey() {
     if (document.documentElement.classList.contains('embed')) return '';      // 3D models inside topic pages
     const rel = location.pathname.slice(location.pathname.indexOf(BASE) + BASE.length).replace(/index\.html$/, '');
@@ -137,7 +137,7 @@
     if (Date.now() - t.last > TRY_GAP) { t.n++; }
     t.last = Date.now(); all[k] = t; ls.set(TRIES, all);
     const actions = `<a class="btn primary" href="${BASE}membership/">Get the Games pass – €10 / 3 months</a><a class="btn" href="${BASE}account/">I have a pass – log in</a>`;
-    if (t.n <= FREE) {
+    if (FREE && t.n <= FREE) {
       const bar = document.createElement('div');
       bar.className = 'ma-trybar';
       bar.innerHTML = `<span>🎮 Free try <b>${t.n} of ${FREE}</b> for this game.</span><a href="${BASE}membership/">Unlimited with the Games pass (€10 for 3 months) ›</a>`;
@@ -149,9 +149,12 @@
     wall.className = 'ma-wall';
     wall.setAttribute('role', 'dialog');
     wall.setAttribute('aria-modal', 'true');
-    wall.innerHTML = `<div class="ma-wall-card"><div class="ma-lock-ico" aria-hidden="true">🎮</div><h2>Your free tries are used up</h2>
+    wall.innerHTML = FREE ? `<div class="ma-wall-card"><div class="ma-lock-ico" aria-hidden="true">🎮</div><h2>Your free tries are used up</h2>
       <p>You have played this game ${FREE} times for free – I hope it helped! To keep playing <b>every game</b> without limits, get the <b>Games pass</b> (€10 for 3 months) or the <b>Full pass</b> (€30 for a whole year, everything on the site).</p>
-      <div class="btns">${actions}</div><p class="ma-small"><a href="${BASE}games/">‹ Back to all games</a></p></div>`;
+      <div class="btns">${actions}</div><p class="ma-small"><a href="${BASE}games/">‹ Back to all games</a></p></div>`
+      : `<div class="ma-wall-card"><div class="ma-lock-ico" aria-hidden="true">🎮</div><h2>This game is for members</h2>
+      <p>All games of Mumen Anatomy are part of the <b>Games pass</b> (€10 for 3 months, every game) and the <b>Full pass</b> (€30 for a whole year, everything on the site). The summaries of every lecture and topic stay free.</p>
+      <div class="btns">${actions}</div><p class="ma-small"><a href="${BASE}games/">‹ See all games</a> · <a href="${BASE}">Free summaries</a></p></div>`;
     document.body.appendChild(wall);
     document.body.classList.add('ma-walled');
   }
