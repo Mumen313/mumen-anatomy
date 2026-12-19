@@ -1,8 +1,36 @@
 // Cyto Exam Arena – cytology / general histology / general embryology exam trainer.
-// Public: text MCQs, definitions (written), oral tickets (assets/cyto-data.js).
-// Locked: real past-exam pictures + micrograph cards (games/cyto/pack, AES-GCM, PBKDF2-SHA256).
+// Whole game is password-locked (since 19 Dec 2026): questions/definitions/oral in games/cyto/pack/data.bin,
+// pictures in pack.bin + i/*.bin – AES-GCM, key from PBKDF2-SHA256 (salt + iterations in pack.json).
 (() => {
   const root = document.getElementById('cy'); if (!root) return;
+  const BASE = root.dataset.base || '/';
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function open(pw) {
+    const meta = await fetch(BASE + 'games/cyto-exam/pack/pack.json').then((r) => r.json());
+    const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(meta.salt), iterations: meta.iter, hash: 'SHA-256' }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const buf = new Uint8Array(await fetch(BASE + 'games/cyto-exam/pack/data.bin').then((r) => r.arrayBuffer()));
+    const D = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12))));
+    Object.assign(window, D);
+    try { sessionStorage.setItem('cy_pw', pw); } catch {}
+  }
+  const saved = () => { try { return sessionStorage.getItem('cy_pw') || localStorage.getItem('ma-cyto-pw'); } catch { return null; } };
+  function gate() {
+    root.innerHTML = `<div class="cy-gate"><div class="cy-gate-ic">🔒</div><h2>Cyto Exam Arena is private</h2><p>Enter the password to open the test, the exam pictures, the written definitions and the oral tickets.</p>
+      <form id="cyGate"><input type="password" id="cyGatePw" autocomplete="current-password" placeholder="Password" aria-label="Password"><button>Unlock</button></form>
+      <label class="cy-gate-rem"><input type="checkbox" id="cyGateRem"> Remember on this device</label><p class="cy-gate-msg" id="cyGateMsg"></p>
+      <a class="cy-gate-back" href="${BASE}games/">‹ All games</a></div>`;
+    root.querySelector('#cyGate').onsubmit = async (e) => {
+      e.preventDefault(); const pw = root.querySelector('#cyGatePw').value, msg = root.querySelector('#cyGateMsg'); msg.textContent = 'Unlocking…';
+      try { await open(pw); try { if (root.querySelector('#cyGateRem').checked) localStorage.setItem('ma-cyto-pw', pw); } catch {} cyBoot(); }
+      catch { msg.textContent = 'Wrong password.'; }
+    };
+    root.querySelector('#cyGatePw').focus();
+  }
+  const pw0 = saved();
+  if (pw0) open(pw0).then(cyBoot, () => { try { localStorage.removeItem('ma-cyto-pw'); sessionStorage.removeItem('cy_pw'); } catch {} gate(); }); else gate();
+
+function cyBoot() {
   const BASE = root.dataset.base || '/';
   const G = window.MAGame || { sfx: new Proxy({}, { get: () => () => {} }), saveBest() {}, confetti() {} };
   const $ = (s) => root.querySelector(s);
@@ -278,4 +306,5 @@
   });
   drawStats();
   tryAuto().then(route);
+}
 })();
