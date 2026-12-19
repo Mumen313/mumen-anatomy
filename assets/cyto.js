@@ -310,7 +310,7 @@ function cyBoot() {
       clearInterval(tm); const toks = sig($('#et').value);
       const auto = o[3].map((pt) => { const ws = [...new Set(sig(pt).filter((w) => w.length >= 4 || /\d/.test(w)))]; const hit = ws.filter((w) => wordIn(w, toks)).length; return ws.length ? hit >= Math.min(2, ws.length) && hit / ws.length >= 0.34 : false; });
       $('#edone').hidden = true; $('#et').readOnly = true;
-      $('#efb').innerHTML = `<p class="cy-label">Model answer – the points a full answer contains</p><p class="cy-hint">✓ = found in your text automatically. Tick or untick if you wrote it in other words.</p>${o[3].map((pt, j) => `<label class="cy-ck cy-pt${auto[j] ? ' got' : ''}"><input type="checkbox" id="ep${j}"${auto[j] ? ' checked' : ''}><span>${esc(pt)}</span></label>`).join('')}<div class="cy-row"><button id="esave">Save my score</button></div><div id="eres"></div>`;
+      $('#efb').innerHTML = `${SUM[o[0]] ? `<div class="cy-model"><p class="cy-label">📘 Must-know summary</p><p>${esc(SUM[o[0]])}</p></div>` : ''}<p class="cy-label">Model answer – the points a full answer contains</p><p class="cy-hint">✓ = found in your text automatically. Tick or untick if you wrote it in other words.</p>${o[3].map((pt, j) => `<label class="cy-ck cy-pt${auto[j] ? ' got' : ''}"><input type="checkbox" id="ep${j}"${auto[j] ? ' checked' : ''}><span>${esc(pt)}</span></label>`).join('')}<div class="cy-row"><button id="esave">Save my score</button></div><div id="eres"></div>`;
       $('#efb').onchange = (e) => { const l = e.target.closest('.cy-pt'); if (l) l.classList.toggle('got', e.target.checked); };
       $('#esave').onclick = () => {
         const got = o[3].filter((_, j) => $('#ep' + j).checked).length, pct = Math.round(got / o[3].length * 100), best = store.get('essay', {});
@@ -363,17 +363,25 @@ function cyBoot() {
   const TICKETS = window.TICKETS || [];
   const QN = {}; ORAL.forEach((o) => { QN[o[0]] = o; });
   const secOf = (n) => (n <= 45 ? 'Cytology' : n <= 92 ? 'General histology' : 'General embryology');
-  const O = { mode: 'ticket', list: [], tno: 0, timer: null };
+  const O = { mode: 'exam', list: [], tno: 0, timer: null, q: '' };
+  const SUM = window.SUMMARY || {};
   const oralBest = () => store.get('oral', {});
   function oProgress() {
     const b = oralBest(), done = Object.keys(b).length, good = Object.values(b).filter((v) => v >= 70).length;
     return `<div class="cy-card"><div class="cy-meta"><span><b>${done}</b> of ${ORAL.length} questions practised · <b>${good}</b> answered well (≥70 %)</span><span>Exam: 1 ticket = 6 questions</span></div><div class="cy-prog"><i style="width:${done / ORAL.length * 100}%"></i></div></div>`;
   }
   function oStart() {
-    chips($('#oMode'), [['ticket', 'Draw an exam ticket'], ['pick', 'Choose ticket 1–40'], ['all', `All ${ORAL.length} questions`], ['weak', 'My weak questions']], O.mode, (v) => { O.mode = v; oStart(); });
+    chips($('#oMode'), [['exam', '🎲 Exam draw · 2–3 topics'], ['guide', `📘 Study guide · ${Object.keys(store.get('guide', {})).length}/${ORAL.length}`], ['all', `All ${ORAL.length} questions`], ['weak', 'My weak questions'], ['pick', 'Official tickets 1–40']], O.mode, (v) => { O.mode = v; oStart(); });
     clearInterval(O.timer);
     const box = $('#oBox'); box.onclick = null; box.onchange = null;
-    if (O.mode === 'ticket') { O.tno = 1 + (Math.random() * TICKETS.length | 0); O.list = TICKETS[O.tno - 1].map((n) => QN[n]); return oTicket(); }
+    if (O.mode === 'exam' || O.mode === 'ticket') {
+      const pickOne = (l) => l[Math.random() * l.length | 0], cy = ORAL.filter((o) => o[0] <= 45), hi = ORAL.filter((o) => o[0] > 45 && o[0] <= 92), em = ORAL.filter((o) => o[0] > 92);
+      O.tno = 0; O.exam = true;
+      O.list = Math.random() < 0.5 ? [pickOne(Math.random() < 0.5 ? cy : hi), pickOne(em)] : [pickOne(cy), pickOne(hi), pickOne(em)];
+      return oTicket();
+    }
+    O.exam = false;
+    if (O.mode === 'guide') return oGuide();
     if (O.mode === 'pick') {
       box.innerHTML = oProgress() + `<div class="cy-card"><p class="cy-q">Choose your ticket</p><div class="cy-bar">${TICKETS.map((_, i) => `<button class="cy-chip" data-t="${i + 1}">№ ${i + 1}</button>`).join('')}</div></div>`;
       box.onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) { O.tno = +b.dataset.t; O.list = TICKETS[O.tno - 1].map((n) => QN[n]); oTicket(); } };
@@ -391,10 +399,10 @@ function cyBoot() {
   }
   function oTicket() {
     const box = $('#oBox'); box.onclick = null;
-    const title = O.tno ? `Ticket № ${O.tno}` : O.list.length > 1 ? 'Practice set' : 'Practice question';
-    box.innerHTML = `<div class="cy-card cy-ticket"><div class="cy-meta"><span>${title} · ${O.list.length} question${O.list.length > 1 ? 's' : ''}</span><span id="clock" class="cy-clock">00:00</span></div>${O.list.map((o, i) => `<p class="cy-q">${i + 1}. ${esc(o[1])} <small>· Q${o[0]} · ${secOf(o[0])}</small></p>`).join('')}<div class="cy-row"><button id="go">Start the timer</button><button class="ghost" id="redraw">${O.tno ? 'New ticket' : 'Back to the list'}</button></div><p class="cy-small">Prepare, then answer each question out loud (about 3 minutes each) as in front of the examiner. After that, open the checklist and tick only what you really said.</p></div>` +
-      O.list.map((o, i) => `<div class="cy-card"><p class="cy-q">${i + 1}. ${esc(o[1])}</p><details><summary>Examiner follow-up questions</summary><ol>${o[2].map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details><details class="ck"><summary>Checklist – what a full answer contains</summary>${o[3].map((x, j) => `<label class="cy-ck"><input type="checkbox" id="ck${i}_${j}"><span>${esc(x)}</span></label>`).join('')}<p class="cy-hint" id="sc${i}"></p></details></div>`).join('') + `<div class="cy-row"><button id="grade">Finish &amp; grade</button></div><div id="og"></div>`;
-    $('#redraw').onclick = () => { if (!O.tno) O.mode = O.mode === 'ticket' || O.mode === 'pick' ? 'all' : O.mode; oStart(); };
+    const title = O.tno ? `Official ticket № ${O.tno}` : O.exam ? `🎲 Your exam draw · ${O.list.length} topics (like the real oral)` : O.list.length > 1 ? 'Practice set' : 'Practice question';
+    box.innerHTML = `<div class="cy-card cy-ticket"><div class="cy-meta"><span>${title} · ${O.list.length} question${O.list.length > 1 ? 's' : ''}</span><span id="clock" class="cy-clock">00:00</span></div>${O.list.map((o, i) => `<p class="cy-q">${i + 1}. ${esc(o[1])} <small>· Q${o[0]} · ${secOf(o[0])}</small></p>`).join('')}<div class="cy-row"><button id="go">Start the timer</button><button class="ghost" id="redraw">${O.tno || O.exam ? '🎲 New draw' : 'Back to the list'}</button></div><p class="cy-small">Prepare, then answer each question out loud (about 3 minutes each) as in front of the examiner. After that, open the checklist and tick only what you really said.</p></div>` +
+      O.list.map((o, i) => `<div class="cy-card"><p class="cy-q">${i + 1}. ${esc(o[1])}</p><details><summary>Examiner follow-up questions</summary><ol>${o[2].map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details>${SUM[o[0]] ? `<details class="cy-sum"><summary>📘 Must-know summary (read it if you are stuck)</summary><p>${esc(SUM[o[0]])}</p></details>` : ''}<details class="ck"><summary>Checklist – what a full answer contains</summary>${o[3].map((x, j) => `<label class="cy-ck"><input type="checkbox" id="ck${i}_${j}"><span>${esc(x)}</span></label>`).join('')}<p class="cy-hint" id="sc${i}"></p></details></div>`).join('') + `<div class="cy-row"><button id="grade">Finish &amp; grade</button></div><div id="og"></div>`;
+    $('#redraw').onclick = () => { if (O.tno) O.mode = 'pick'; oStart(); };
     $('#go').onclick = () => { clearInterval(O.timer); const t0 = Date.now(); O.timer = setInterval(() => { const s = (Date.now() - t0) / 1000 | 0, c = $('#clock'); if (c) c.textContent = String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); else clearInterval(O.timer); }, 500); };
     box.onchange = () => O.list.forEach((o, i) => { const c = o[3].filter((_, j) => $('#ck' + i + '_' + j).checked).length; $('#sc' + i).textContent = `${c} of ${o[3].length} points covered`; });
     $('#grade').onclick = () => {
@@ -404,7 +412,25 @@ function cyBoot() {
       const p = got / tot, g = p >= 0.85 ? 'Excellent (6)' : p >= 0.7 ? 'Very good (5)' : p >= 0.55 ? 'Good (4)' : p >= 0.4 ? 'Satisfactory (3)' : 'Poor (2) – review these topics';
       if (O.tno) G.saveBest('cyto-oral', { score: Math.round(p * 100), stars: p >= 0.85 ? 3 : p >= 0.7 ? 2 : p >= 0.55 ? 1 : 0 });
       $('#og').innerHTML = `<div class="cy-card cy-c"><div class="cy-big">${Math.round(p * 100)} %</div><p class="cy-q">${got} of ${tot} points · estimated mark: ${g}</p><p class="cy-hint">The open checklists show what you missed. Your result is saved per question (see “All ${ORAL.length} questions”).</p></div>`;
-      root.querySelectorAll('details.ck').forEach((d) => { d.open = true; });
+      root.querySelectorAll('details.ck, details.cy-sum').forEach((d) => { d.open = true; });
+    };
+  }
+
+  function oGuide() {
+    const box = $('#oBox'), G2 = store.get('guide', {}), b = oralBest();
+    const secs = ['Cytology', 'General histology', 'General embryology'];
+    box.innerHTML = `<div class="cy-card cy-guidehead"><p class="cy-q">📘 Study guide – what every student must know before the final exam</p><p class="cy-hint">One short summary for each of the ${ORAL.length} syllabus questions. Read it, tick “I know this”, then practise it out loud.</p><div class="cy-prog"><i style="width:${Object.keys(G2).length / ORAL.length * 100}%"></i></div><input id="gq" class="cy-search" type="search" placeholder="🔎 Search a topic, e.g. desmosome, placenta, osteon" aria-label="Search topics" value="${esc(O.q)}"></div>` +
+      secs.map((s) => `<h3>${s}</h3>${ORAL.filter((o) => secOf(o[0]) === s).map((o) => `<details class="cy-gitem${G2[o[0]] ? ' read' : ''}" data-n="${o[0]}" data-s="${esc(nrm(o[1] + ' ' + (SUM[o[0]] || '')))}"><summary><span class="n">${o[0]}</span><span class="t">${esc(o[1])}</span><span class="cy-score ${G2[o[0]] ? 'ok' : ''}">${G2[o[0]] ? '✓ known' : b[o[0]] != null ? b[o[0]] + ' %' : ''}</span></summary>
+        <p class="cy-sumtext">${esc(SUM[o[0]] || '')}</p><details class="cy-kp"><summary>Key points for a full answer (${o[3].length})</summary><ul>${o[3].map((k) => `<li>${esc(k)}</li>`).join('')}</ul></details>
+        <div class="cy-row"><button class="${G2[o[0]] ? 'ghost' : ''}" data-act="know">${G2[o[0]] ? '✓ Known – undo' : '✓ I know this'}</button><button class="ghost" data-act="oral">🎤 Practise out loud</button><button class="ghost" data-act="write">📝 Practise in writing</button></div></details>`).join('')}`).join('');
+    const filter = () => { const q = nrm($('#gq').value); O.q = $('#gq').value; root.querySelectorAll('.cy-gitem').forEach((d) => { d.hidden = !!q && !q.split(' ').every((w) => d.dataset.s.includes(w)); }); root.querySelectorAll('#oBox h3').forEach((h) => { let n = h.nextElementSibling, any = false; while (n && n.tagName !== 'H3') { if (!n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; }); };
+    $('#gq').oninput = filter; filter();
+    box.onclick = (e) => {
+      const btn = e.target.closest('button[data-act]'); if (!btn) return;
+      const n = +btn.closest('.cy-gitem').dataset.n, act = btn.dataset.act;
+      if (act === 'know') { const g = store.get('guide', {}); if (g[n]) delete g[n]; else { g[n] = 1; addXP(5, btn); } store.set('guide', g); const open = n; oGuide(); const d = root.querySelector(`.cy-gitem[data-n="${open}"]`); if (d) { d.open = true; } chips($('#oMode'), [['exam', '🎲 Exam draw · 2–3 topics'], ['guide', `📘 Study guide · ${Object.keys(store.get('guide', {})).length}/${ORAL.length}`], ['all', `All ${ORAL.length} questions`], ['weak', 'My weak questions'], ['pick', 'Official tickets 1–40']], O.mode, (v) => { O.mode = v; oStart(); }); }
+      if (act === 'oral') { O.tno = 0; O.exam = false; O.list = [QN[n]]; oTicket(); scrollTo({ top: root.offsetTop, behavior: 'smooth' }); }
+      if (act === 'write') { location.hash = '#written'; W.mode = 'essay'; setTimeout(() => { chips($('#wMode'), WMODES(), W.mode, (v) => { W.mode = v; W.cat = 'All'; wStart(); }); essay(QN[n]); }, 50); }
     };
   }
 

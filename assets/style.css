@@ -2058,3 +2058,16 @@ section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-
 .cy-tabs2 button{flex:1}
 .cy-pin text{font-size:13px}
 @media (max-width:700px){.cy-scheme{position:sticky;top:62px;z-index:4}.cy-scheme svg{max-height:34vh;box-shadow:0 10px 20px -14px #000}}
+/* Cyto oral study guide */
+.cy-search{width:100%;margin-top:10px;font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.cy-gitem{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 14px}
+.cy-gitem[open]{border-color:var(--hem2);box-shadow:0 10px 24px -20px var(--hem2)}
+.cy-gitem.read{border-left:5px solid var(--ok)}
+.cy-gitem>summary{display:flex;gap:12px;align-items:center;list-style:none;padding:10px 0}
+.cy-gitem>summary::-webkit-details-marker{display:none}
+.cy-gitem>summary .n{flex:none;width:34px;height:30px;border-radius:8px;background:var(--eo);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.cy-gitem>summary .t{flex:1;font-weight:600}
+.cy-sumtext{font-size:1.02rem;line-height:1.7;margin:4px 0 10px}
+.cy-kp ul{margin:6px 0 4px;padding-left:20px;color:var(--muted)}.cy-kp li{margin:3px 0}
+.cy-gitem .cy-row{padding-bottom:14px}
+.cy-sum p{line-height:1.7;margin:6px 0 4px}
