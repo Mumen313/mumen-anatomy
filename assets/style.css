@@ -2129,3 +2129,19 @@ body.ma-walled{overflow:hidden}
 
 .ma-note{background:var(--nerve-soft);border-radius:10px;padding:10px 14px;font-weight:600}
 .ma-kicked{background:color-mix(in srgb,var(--artery) 14%,var(--surface))}
+/* ---- Cytology reading section ---- */
+.cyr-fig{margin:18px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.cyr-fig svg{width:100%;height:auto;display:block}
+.cyr-fig figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;text-align:center}
+.cyr-sch svg{max-width:520px;margin:0 auto}
+.cyr-legend{columns:2;column-gap:24px;margin:10px 0 0;padding-left:24px;font-size:.92rem}
+.cyr-legend li{break-inside:avoid;margin:2px 0}
+@media (max-width:520px){.cyr-legend{columns:1}.cyr-fig{padding:8px;margin:14px -6px}}
+.cyr-lead{font-size:1.08rem;line-height:1.65}
+.cyr-book{font-size:.92rem;color:var(--muted)}
+.cyr-keys li{margin:6px 0;line-height:1.55}
+.cyr-ask{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--paper)}
+.cyr-ask summary{cursor:pointer;font-weight:600}
+.cyr-ask p{margin:8px 0 2px;line-height:1.6}
+html[data-theme=dark] .cyr-fig,.dark .cyr-fig{background:#fff}
+@media (prefers-color-scheme:dark){.cyr-fig{background:#fff;color:#2d2238}.cyr-fig figcaption,.cyr-legend{color:#2d2238}}

@@ -65,6 +65,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['explore/', '3D Body', 'explore'],
     ['physiology/', 'Physiology', 'physiology'],
     ['biochemistry/', 'Biochemistry', 'biochemistry'],
+    ['cytology/', 'Cytology', 'cytology'],
     ['histology/', 'Histology', 'histology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
@@ -253,9 +254,9 @@ function readProgress(keys) {
   return keys.length ? `<div class="read-progress" data-keys="${esc(keys.join('|'))}"><span class="rp-bar"><i></i></span><span class="rp-txt">0 of ${keys.length} read</span></div>` : '';
 }
 
-export function topicPage({ site, topic, crumbs, chips, sections, intro = '', feelKey, top = '' }) {
+export function topicPage({ site, topic, crumbs, chips, sections, intro = '', feelKey, top = '', hrefOverride = '' }) {
   const u = (p = '') => site.base + p;
-  const href = feelKey.startsWith('physiology/') ? `physiology/${topic.slug}/` : `topics/${topic.slug}/`;
+  const href = hrefOverride || (feelKey.startsWith('physiology/') ? `physiology/${topic.slug}/` : `topics/${topic.slug}/`);
   const rk = (s) => `${href}#${s.id}`;
   const toc = sections.map((s, i) => `<li><a href="#${s.id}" data-read="${esc(rk(s))}">${i + 1} · ${esc(s.title)}</a></li>`).join('');
   const body = sections
@@ -1344,4 +1345,48 @@ export function privacyPage({ site, legal = {} }) {
 <p>There is no automated decision-making or profiling.</p>
 <p class="ma-small">Last updated: December 2026</p>
 </div>`;
+}
+
+// ---- Cytology reading section: short chapters in Junqueira's order, own text and own schemes ----
+function cyFigure(kind, id, cap, FIGS, SCH) {
+  if (kind === 'fig') return FIGS[id] ? `<figure class="cyr-fig">${FIGS[id]}<figcaption>${esc(cap)}</figcaption></figure>` : '';
+  const s = SCH[id]; if (!s) return '';
+  const pins = s.p.map(([x, y], i) => `<g><circle cx="${x}" cy="${y}" r="9" fill="#2d2238" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 4}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text></g>`).join('');
+  return `<figure class="cyr-fig cyr-sch"><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(s.t)}">${s.svg}${pins}</svg><ol class="cyr-legend">${s.p.map((p) => `<li>${esc(p[2])}</li>`).join('')}</ol><figcaption>${esc(cap)}</figcaption></figure>`;
+}
+export function cytologyChapterHtml(html, FIGS, SCH) {
+  return html.replace(/\{\{(fig|sch):([\w-]+)\|([^}]*)\}\}/g, (_, k, id, cap) => cyFigure(k, id, cap, FIGS, SCH));
+}
+export function cytologyIndexPage({ site, chapters }) {
+  const u = (p = '') => site.base + p;
+  const parts = [...new Set(chapters.map((c) => c.part))];
+  const keys = chapters.map((c) => `cytology/${c.slug}/#must-know`);
+  return `
+<div class="eyebrow">Cytology &amp; general histology</div>
+<h1>Cytology, one short chapter at a time.</h1>
+<p class="lede">The cell and the basic tissues in the order of <i>Junqueira’s Basic Histology</i>, covering every cytology and general-histology question of the MU Varna syllabus (questions 1–92). Each chapter takes about 5–10 minutes: easy sentences, a scheme that shows the idea, the must-know points and two questions to answer out loud.</p>
+<div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at its scheme → 2 say the must-know points out loud → 3 answer the two exam questions before opening them → 4 mark each part as read (the chapter turns green here when you mark its last part, “Must know”) and rate how well you know it → 5 train the topic in the <a href="${u('games/cyto-exam/')}">Cyto Exam Arena</a> 🔒. The reference book is Junqueira (13th ed.); page numbers are given on every chapter so you can look at the real micrographs there.</div>
+${readProgress(keys)}
+${parts.map((p) => `<section class="block" id="${slugify(p)}">
+  <div class="section-head"><h2>${esc(p)}</h2><span class="eyebrow">${chapters.filter((c) => c.part === p).length} chapter(s)</span></div>
+  <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row" href="${u(`cytology/${c.slug}/`)}" data-key="cytology/${c.slug}" data-read="${esc(`cytology/${c.slug}/#must-know`)}"><span><span class="t">${c.no} · ${esc(c.title)}</span><span class="s">Syllabus Q${c.syl.join(', ')} · ${esc(c.book.split(' · ')[0])}</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
+</section>`).join('\n')}`;
+}
+export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH }) {
+  const u = (p = '') => site.base + p;
+  const href = `cytology/${ch.slug}/`;
+  const sections = ch.sections.map(([title, html]) => ({ id: slugify(title), title, html: cytologyChapterHtml(html, FIGS, SCH) }));
+  sections.push({ id: 'must-know', title: 'Must know before the exam', html: `<ul class="cyr-keys">${ch.keys.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
+<h3>Say it out loud</h3>${ch.ask.map(([q, a]) => `<details class="cyr-ask"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}` });
+  const body = topicPage({
+    site, topic: { name: ch.title, slug: ch.slug }, hrefOverride: href, feelKey: `cytology/${ch.slug}`,
+    crumbs: [{ href: 'cytology/', label: 'Cytology' }, { href: `cytology/#${slugify(ch.part)}`, label: ch.part }],
+    chips: [`Chapter ${ch.no} of 25`, `Syllabus Q${ch.syl.join(', ')}`, `📖 ${ch.book.split(' · ')[0]}`],
+    intro: `<p class="cyr-lead">${esc(ch.lead)}</p><p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Junqueira /, 'Junqueira’s Basic Histology, 13th ed., '))}</p>`,
+    sections,
+  });
+  const link = (c, dir) => c ? `<a class="btn" href="${u(`cytology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';
+  return `${body}
+<nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u('cytology/')}">All chapters</a> ${link(next, 'next')}</nav>
+<p class="px-credit">Text and schemes written for Mumen Anatomy, following the order of Junqueira’s Basic Histology (13th ed.) and the MU Varna syllabus. Look up the real micrographs in the book on the pages given at the top.</p>`;
 }
