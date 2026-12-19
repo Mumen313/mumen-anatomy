@@ -2026,3 +2026,35 @@ section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-
 .cy .cy-gate button{min-height:46px;padding:10px 20px;border:0;border-radius:12px;background:#ffd166!important;color:#2b1145;font-weight:800;cursor:pointer;box-shadow:none!important}
 .cy-gate-rem{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-size:.9rem;color:#f1dcff}
 .cy-gate-msg{min-height:1.2em;font-weight:700}.cy-gate-back{color:#fff;font-size:.9rem}
+/* Cyto written part */
+.cy-wcard textarea{margin-top:6px}
+.cy-label{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--hem2);margin:12px 0 4px}
+.cy-term{font-size:1.6rem;font-weight:800;line-height:1.2;margin:0 0 8px;color:var(--ink)}
+.cy-small-term{font-size:1.2rem}
+.cy-model{margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--hem2) 10%,var(--surface));border-left:4px solid var(--hem2)}.cy-model p{margin:0}
+.cy-rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.cy .cy-rate button{background:var(--paper)!important;color:var(--ink);border:2px solid var(--line);box-shadow:none!important;font-weight:700}
+.cy .cy-rate button.sug{border-color:var(--hem2);box-shadow:0 0 0 3px color-mix(in srgb,var(--hem2) 25%,transparent)!important}
+.cy-eclock{font-weight:800;font-size:1.1rem;color:var(--hem2)}.cy-eclock.late{color:var(--bad)}
+.cy-plan{margin:4px 0 8px;color:var(--muted)}
+.cy-pt.got span{color:var(--ok);font-weight:600}
+.cy-sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.cy .cy-scard{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);padding:10px;box-shadow:none!important;font-weight:600}
+.cy .cy-scard:hover{border-color:var(--hem2);transform:translateY(-2px)}
+.cy-scard svg{width:100%;height:auto;background:#fff;border-radius:10px}
+.cy-scard small{text-align:left;min-width:0}
+.cy-scheme svg{width:100%;height:auto;max-height:60vh;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.cy-pin circle{fill:#1d1226;stroke:#fff;stroke-width:2;cursor:pointer}.cy-pin text{fill:#fff;font:700 11px system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.cy-pin.on circle{fill:#e8336e;r:13}.cy-pin.good circle{fill:#1f9d6a}.cy-pin.bad circle{fill:#d9363e}
+.cy-slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+.cy-sl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cy-sl .n{flex:none;width:28px;height:28px;border-radius:50%;background:#1d1226;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.cy-sl input{flex:1 1 140px;font:inherit;font-size:16px;min-height:42px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.cy-sl input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper))}.cy-sl input.no{border-color:var(--bad)}
+.cy-sl em{flex:1 0 100%;padding-left:36px;font-style:normal;font-size:.85rem;color:var(--bad);font-weight:600}
+.cy-sl input.ok ~ em{color:var(--ok)}
+.cy-drawbox{text-align:center;padding:22px;border:2px dashed var(--line);border-radius:16px;margin:10px 0}
+.cy .cy-mini{min-height:34px;padding:4px 12px;font-size:.85rem}
+.cy-tabs2 button{flex:1}
+.cy-pin text{font-size:13px}
+@media (max-width:700px){.cy-scheme{position:sticky;top:62px;z-index:4}.cy-scheme svg{max-height:34vh;box-shadow:0 10px 20px -14px #000}}

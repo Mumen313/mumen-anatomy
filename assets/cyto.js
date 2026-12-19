@@ -207,36 +207,156 @@ function cyBoot() {
     fillImgs(box);
   }
 
-  /* ---------- 3. Written ---------- */
-  const W = { mode: 'write', cat: 'All', deck: [], i: 0, score: 0 };
-  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+µ×]/g, ' ');
+  /* ---------- 3. Written (definitions · short answers · essay questions · schemes) ---------- */
+  const SHORT = window.SHORT || [], SCHEMES = window.SCHEMES || [];
+  const STOP = new Set('the a an of and or in on at to for with by from into is are be as its it this that which their than then also plus its'.split(' '));
+  const nrm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/α/g, 'alpha').replace(/β/g, 'beta').replace(/γ/g, 'gamma').replace(/[µμ]/g, 'u').replace(/\+/g, ' plus ').replace(/[^a-z0-9]+/g, ' ').trim();
+  function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; }
+  const NEG = { without: 'no', not: 'no', non: 'no', none: 'no', lacks: 'no', lack: 'no', absent: 'no' };
+  const sig = (s) => nrm(s).split(' ').map((w) => NEG[w] || w).filter((w) => w && !STOP.has(w));
+  function wordIn(w, toks) {
+    if (/^\d/.test(w) || w.length < 3) return toks.includes(w);
+    const k = w.slice(0, Math.min(w.length, 5));
+    return toks.some((t) => t === w || (w.length >= 4 && t.startsWith(k)) || (w.length >= 5 && t.length >= 4 && lev(t.slice(0, w.length + 1), w) <= (w.length >= 8 ? 2 : 1)));
+  }
+  const groupIn = (g, toks) => g.split('|').some((alt) => { const ws = sig(alt); return ws.length > 0 && (ws.every((w) => wordIn(w, toks)) || (ws.length > 1 && wordIn(ws.join(''), toks)) || (ws.length === 1 && toks.some((a, k) => k + 1 < toks.length && (a + toks[k + 1]) === ws[0]))); });
+  // spaced repetition (Leitner): box 0–5, due day number
+  const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+  const GAPS = [0, 1, 3, 7, 14, 30];
+  const SR = store.get('wsr', {});
+  function rate(id, r) { const c = SR[id] || { b: 0 }; c.b = r === 2 ? Math.min(5, c.b + 1) : r === 1 ? Math.max(1, c.b) : 0; c.d = dayNo() + (r === 0 ? 0 : GAPS[c.b]); SR[id] = c; store.set('wsr', SR); }
+  const mastered = (pre, n) => { let k = 0; for (let i = 0; i < n; i++) if ((SR[pre + i]?.b || 0) >= 2) k++; return k; };
+  function buildRound(pre, items, size) {
+    const t = dayNo(), due = [], fresh = [];
+    items.forEach((x) => { const c = SR[pre + x.i]; if (!c) fresh.push(x); else if (c.d <= t) due.push(x); });
+    due.sort((a, b) => SR[pre + a.i].b - SR[pre + b.i].b);
+    let r = [...due, ...shuf(fresh)];
+    if (r.length < size) r = r.concat(shuf(items.filter((x) => !r.includes(x))));
+    return r.slice(0, size);
+  }
+  const W = { mode: 'def', cat: 'All', deck: [], i: 0, score: 0, xp0: 0, sch: null, ess: null };
+  const WMODES = () => [['def', `📖 Definitions · ${mastered('d', DEFS.length)}/${DEFS.length}`], ['short', `✏️ Short answers · ${mastered('s', SHORT.length)}/${SHORT.length}`], ['essay', `📝 Written questions · ${Object.keys(store.get('essay', {})).length}/${ORAL.length}`], ['scheme', `🖍️ Schemes · ${Object.keys(store.get('schemes', {})).length}/${SCHEMES.length}`]];
   function wStart() {
-    chips($('#wMode'), [['write', 'Write the definition'], ['pick', 'Which term is defined?'], ['again', 'Repeat weak terms']], W.mode, (v) => { W.mode = v; wStart(); });
-    const cats = ['All', ...new Set(DEFS.map((d) => d[3]))]; topicSel($('#wCat'), cats, W.cat, (v) => { W.cat = v; wStart(); });
-    const weak = store.get('weak', []);
-    W.deck = shuf(DEFS.map((d, i) => ({ i, d })).filter((x) => (W.mode === 'again' ? weak.includes(x.i) : true) && (W.cat === 'All' || x.d[3] === W.cat))); W.i = 0; W.score = 0; wDraw();
+    chips($('#wMode'), WMODES(), W.mode, (v) => { W.mode = v; W.cat = 'All'; wStart(); });
+    const box = $('#wBox'); box.onclick = null; $('#wCat').innerHTML = ''; $('#wCat').hidden = true;
+    if (W.mode === 'essay') return essayList();
+    if (W.mode === 'scheme') return schemeList();
+    const src = W.mode === 'def' ? DEFS.map((d, i) => ({ i, cat: d[3] })) : SHORT.map((d, i) => ({ i, cat: d[3] }));
+    $('#wCat').hidden = false;
+    topicSel($('#wCat'), ['All', ...new Set(src.map((x) => x.cat))], W.cat, (v) => { W.cat = v; wStart(); });
+    W.deck = buildRound(W.mode === 'def' ? 'd' : 's', src.filter((x) => W.cat === 'All' || x.cat === W.cat), 10);
+    W.i = 0; W.score = 0; W.xp0 = X.xp; W.res = []; wDraw();
+  }
+  function wHead(label) { return `<div class="cy-prog"><i style="width:${W.i / W.deck.length * 100}%"></i></div><div class="cy-meta"><span>${label} ${W.i + 1} of ${W.deck.length}</span><span>${(SR[(W.mode === 'def' ? 'd' : 's') + W.deck[W.i].i]?.b ?? 0) ? '🔁 review' : '✨ new'} · Score ${W.score}</span></div>`; }
+  function wEnd() {
+    const n = W.deck.length, pct = Math.round(W.score / n * 100), stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0; if (pct >= 70) G.confetti();
+    $('#wBox').innerHTML = `<div class="cy-card cy-c cy-end"><div class="cy-stars">${[0, 1, 2].map((k) => `<span class="${k < stars ? 'on' : ''}" style="animation-delay:${k * 0.18}s">★</span>`).join('')}</div><div class="cy-big">${W.score} / ${n}</div><p class="cy-q">${pct >= 70 ? 'Very good – these will come back later to stay in memory.' : 'The ones you missed come back first next round.'}</p><p class="cy-hint">+${X.xp - W.xp0} XP</p><div class="cy-dots">${W.res.map((r) => `<i class="${r ? 'ok' : 'no'}"></i>`).join('')}</div><div class="cy-row"><button id="wag">Next round →</button></div></div>`;
+    $('#wag').onclick = wStart; chips($('#wMode'), WMODES(), W.mode, (v) => { W.mode = v; W.cat = 'All'; wStart(); });
   }
   function wDraw() {
     const box = $('#wBox');
-    if (!W.deck.length) { box.innerHTML = `<div class="cy-card"><p class="cy-q">${W.mode === 'again' ? 'No weak terms saved yet. Rate yourself in “Write the definition” first.' : 'Nothing here.'}</p></div>`; return; }
-    if (W.i >= W.deck.length) { box.innerHTML = `<div class="cy-card cy-c"><div class="cy-big">${W.score} / ${W.deck.length}</div><p class="cy-q">Round finished.</p><div class="cy-row"><button id="wag">New round</button></div></div>`; $('#wag').onclick = wStart; return; }
-    const { i, d } = W.deck[W.i];
-    const head = `<div class="cy-prog"><i style="width:${W.i / W.deck.length * 100}%"></i></div><div class="cy-meta"><span>${W.i + 1} of ${W.deck.length} · ${esc(d[3])}</span><span>Score ${W.score}</span></div>`;
-    if (W.mode === 'pick') {
-      const others = [...shuf(DEFS.filter((x, k) => k !== i && x[3] === d[3])), ...shuf(DEFS.filter((_, k) => k !== i))].filter((x, k, a) => a.indexOf(x) === k).slice(0, 3);
-      const opts = shuf([d, ...others]);
-      box.innerHTML = head + `<div class="cy-card"><p class="cy-q">${esc(d[1])}</p><div id="opts">${opts.map((o, n) => `<button class="cy-opt" data-ok="${o === d ? 1 : 0}"><span class="k">${n + 1}</span><span>${esc(o[0])}</span></button>`).join('')}</div><div id="fb"></div></div>`;
-      $('#opts').onclick = (e) => { const b = e.target.closest('.cy-opt'); if (!b || $('#fb').innerHTML) return; const ok = b.dataset.ok === '1'; root.querySelectorAll('#opts .cy-opt').forEach((x) => { if (x.dataset.ok === '1') x.classList.add('right'); else if (x === b) x.classList.add('wrong'); }); if (ok) W.score++; tally(ok, 'd' + i, ok ? 8 : 2, b); $('#fb').innerHTML = `<div class="cy-row"><button id="next">Next →</button></div>`; $('#next').onclick = () => { W.i++; wDraw(); }; $('#next').focus(); };
+    if (!W.deck.length) { box.innerHTML = `<div class="cy-card"><p class="cy-q">Nothing in this topic.</p></div>`; return; }
+    if (W.i >= W.deck.length) return wEnd();
+    const { i } = W.deck[W.i];
+    if (W.mode === 'def') {
+      const d = DEFS[i];
+      box.innerHTML = wHead('Definition') + `<div class="cy-card cy-wcard"><p class="cy-label">Define</p><p class="cy-term">${esc(d[0])}</p><textarea id="wt" rows="4" placeholder="Write the definition as in the exam – full sentence, key words…" aria-label="Your definition"></textarea><div class="cy-row"><button id="chk">Check my answer</button><button class="ghost" id="idk">I don't know – show me</button></div><div id="fb"></div></div>`;
+      const check = (blank) => {
+        const ans = $('#wt').value, toks = sig(ans), hits = d[2].map((k) => ({ k: k.split('|')[0], ok: !blank && groupIn(k, toks) }));
+        const n = hits.filter((h) => h.ok).length, sug = blank ? 0 : n / hits.length >= 0.75 ? 2 : n / hits.length >= 0.4 ? 1 : 0;
+        $('#chk').hidden = $('#idk').hidden = true; $('#wt').readOnly = true;
+        $('#fb').innerHTML = `<div class="cy-model"><p class="cy-label">Model answer</p><p>${esc(d[1])}</p></div>
+          <p class="cy-label">Key words${blank ? '' : ` you used: ${n} of ${hits.length}`}</p><p>${hits.map((h) => `<span class="cy-kw${h.ok ? ' ok' : ''}">${h.ok ? '✓ ' : ''}${esc(h.k)}</span>`).join('')}</p>
+          <p class="cy-hint">${blank ? 'Read it once, say it out loud – it comes back soon.' : 'Compare with the model answer. Other words with the same meaning count too – you decide:'}</p>
+          <div class="cy-rate" id="rate"><button data-r="2" class="${sug === 2 ? 'sug' : ''}">✅ I knew it</button><button data-r="1" class="${sug === 1 ? 'sug' : ''}">🟡 Partly</button><button data-r="0" class="${sug === 0 ? 'sug' : ''}">❌ Not yet</button></div>`;
+        $('#rate').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const r = +b.dataset.r; rate('d' + i, r); const kn = new Set(store.get('known', [])); r === 2 ? kn.add(i) : kn.delete(i); store.set('known', [...kn]); if (r === 2) W.score++; W.res.push(r === 2); tally(r === 2, 'd' + i, r === 2 ? 15 : r === 1 ? 6 : 2, b); W.i++; wDraw(); };
+      };
+      $('#chk').onclick = () => check(!$('#wt').value.trim()); $('#idk').onclick = () => check(true);
       return;
     }
-    box.innerHTML = head + `<div class="cy-card"><p class="cy-q">Define: <span class="cy-acc">${esc(d[0])}</span></p><textarea id="wt" rows="5" placeholder="Write your definition as in the written exam…" aria-label="Your definition"></textarea><div class="cy-row"><button id="chk">Check</button><button class="ghost" id="skip">Show answer</button></div><div id="fb"></div></div>`;
-    const check = () => {
-      const t = norm($('#wt').value), hits = d[2].map((k) => ({ k, ok: norm(k).trim().split(/\s+/).every((w) => t.includes(w.length > 5 ? w.slice(0, 5) : w)) }));
-      const n = hits.filter((h) => h.ok).length;
-      $('#fb').innerHTML = `<div class="cy-expl"><b>Model answer:</b> ${esc(d[1])}<p><b>Key words: ${n}/${hits.length}</b> ${hits.map((h) => `<span class="cy-kw${h.ok ? ' ok' : ''}">${h.ok ? '✓ ' : ''}${esc(h.k)}</span>`).join('')}</p></div><p class="cy-hint">How was your definition?</p><div class="cy-row" id="rate"><button data-r="2">Complete</button><button class="ghost" data-r="1">Partly</button><button class="ghost" data-r="0">Didn't know</button></div>`;
-      $('#rate').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const r = +b.dataset.r, weak = new Set(store.get('weak', [])); r === 2 ? weak.delete(i) : weak.add(i); store.set('weak', [...weak]); const kn = new Set(store.get('known', [])); r === 2 ? kn.add(i) : kn.delete(i); store.set('known', [...kn]); if (r === 2) W.score++; tally(r === 2, 'd' + i, r === 2 ? 15 : r === 1 ? 6 : 2, b); W.i++; wDraw(); };
+    const q = SHORT[i];
+    box.innerHTML = wHead('Question') + `<div class="cy-card cy-wcard"><p class="cy-term cy-small-term">${esc(q[0])}</p><textarea id="wt" rows="3" placeholder="Your answer (a list can be separated by commas)" aria-label="Your answer"></textarea><div class="cy-row"><button id="chk">Check</button><button class="ghost" id="idk">Show answer</button></div><div id="fb"></div></div>`;
+    const check = (blank) => {
+      const toks = sig($('#wt').value), res = q[1].map((g) => ({ g: g.split('|')[0], ok: !blank && groupIn(g, toks) }));
+      const found = res.filter((r) => r.ok).length, need = q[2] || q[1].length, ok = found >= need;
+      $('#chk').hidden = $('#idk').hidden = true; $('#wt').readOnly = true;
+      $('#fb').innerHTML = `<div class="cy-expl ${ok ? 'good' : 'bad'}"><b>${ok ? pick(PRAISE) : blank ? 'Here is the answer:' : `Found ${found} of ${need} needed`}</b><p>${res.map((r) => `<span class="cy-kw${r.ok ? ' ok' : ''}">${r.ok ? '✓ ' : ''}${esc(r.g)}</span>`).join('')}</p>${q[2] && q[2] < q[1].length ? `<p class="cy-hint">Any ${q[2]} of these count.</p>` : ''}</div>
+        <div class="cy-row">${ok || blank ? '' : '<button class="ghost" id="mine">My answer was right</button>'}<button id="next">Next →</button></div>`;
+      const fin = (good) => { rate('s' + i, good ? 2 : 0); if (good) W.score++; W.res.push(good); tally(good, 's' + i, good ? 10 : 2, $('#next')); W.i++; wDraw(); };
+      $('#next').onclick = () => fin(ok); if ($('#mine')) $('#mine').onclick = () => fin(true); $('#next').focus();
     };
-    $('#chk').onclick = check; $('#skip').onclick = check;
+    $('#chk').onclick = () => check(!$('#wt').value.trim()); $('#idk').onclick = () => check(true);
+    $('#wt').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#chk').click(); } };
+  }
+  // ---- written questions (essay) on the 114 syllabus questions
+  function essayList() {
+    const best = store.get('essay', {}), box = $('#wBox');
+    box.innerHTML = `<div class="cy-card"><p class="cy-q">Written questions from the syllabus</p><p class="cy-hint">Pick a question, write your answer like in the exam (aim for ~10 minutes), then compare with the model answer point by point.</p><div class="cy-row"><button id="esr">🎲 Random question</button><button class="ghost" id="esw">Random from my weakest</button></div></div>` +
+      ['Cytology', 'General histology', 'General embryology'].map((s) => `<h3>${s}</h3><div class="cy-olist">${ORAL.filter((o) => secOf(o[0]) === s).map((o) => { const v = best[o[0]]; return `<button class="cy-oq" data-n="${o[0]}"><span class="n">${o[0]}</span><span>${esc(o[1])}</span><span class="cy-score ${v == null ? '' : v >= 70 ? 'ok' : 'low'}">${v == null ? '–' : v + ' %'}</span></button>`; }).join('')}</div>`).join('');
+    box.onclick = (e) => {
+      if (e.target.id === 'esr') return essay(ORAL[Math.random() * ORAL.length | 0]);
+      if (e.target.id === 'esw') { const l = [...ORAL].sort((a, b) => (best[a[0]] ?? -1) - (best[b[0]] ?? -1)).slice(0, 15); return essay(l[Math.random() * l.length | 0]); }
+      const b = e.target.closest('.cy-oq'); if (b) essay(QN[+b.dataset.n]);
+    };
+  }
+  function essay(o) {
+    const box = $('#wBox'); box.onclick = null; let t0 = Date.now(), tm;
+    box.innerHTML = `<div class="cy-card cy-wcard"><div class="cy-meta"><span>Q${o[0]} · ${secOf(o[0])}</span><span id="eclock" class="cy-eclock">10:00</span></div><p class="cy-term cy-small-term">${esc(o[1])}</p>
+      <details class="cy-plan"><summary>Need a start? Show the answer plan</summary><p>Definition → structure (LM / EM) → chemical composition → function → examples & clinical relevance.</p></details>
+      <textarea id="et" rows="12" placeholder="Write your answer here…" aria-label="Your answer"></textarea><div class="cy-row"><button id="edone">Finish & compare</button><button class="ghost" id="eback">‹ All questions</button></div><div id="efb"></div></div>`;
+    tm = setInterval(() => { const c = $('#eclock'); if (!c) return clearInterval(tm); const s = Math.max(0, 600 - ((Date.now() - t0) / 1000 | 0)); c.textContent = String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); c.classList.toggle('late', s === 0); }, 500);
+    $('#eback').onclick = () => { clearInterval(tm); essayList(); };
+    $('#edone').onclick = () => {
+      clearInterval(tm); const toks = sig($('#et').value);
+      const auto = o[3].map((pt) => { const ws = [...new Set(sig(pt).filter((w) => w.length >= 4 || /\d/.test(w)))]; const hit = ws.filter((w) => wordIn(w, toks)).length; return ws.length ? hit >= Math.min(2, ws.length) && hit / ws.length >= 0.34 : false; });
+      $('#edone').hidden = true; $('#et').readOnly = true;
+      $('#efb').innerHTML = `<p class="cy-label">Model answer – the points a full answer contains</p><p class="cy-hint">✓ = found in your text automatically. Tick or untick if you wrote it in other words.</p>${o[3].map((pt, j) => `<label class="cy-ck cy-pt${auto[j] ? ' got' : ''}"><input type="checkbox" id="ep${j}"${auto[j] ? ' checked' : ''}><span>${esc(pt)}</span></label>`).join('')}<div class="cy-row"><button id="esave">Save my score</button></div><div id="eres"></div>`;
+      $('#efb').onchange = (e) => { const l = e.target.closest('.cy-pt'); if (l) l.classList.toggle('got', e.target.checked); };
+      $('#esave').onclick = () => {
+        const got = o[3].filter((_, j) => $('#ep' + j).checked).length, pct = Math.round(got / o[3].length * 100), best = store.get('essay', {});
+        best[o[0]] = Math.max(best[o[0]] ?? 0, pct); store.set('essay', best); addXP(got * 4, $('#esave')); if (pct >= 70) G.confetti();
+        $('#esave').hidden = true;
+        $('#eres').innerHTML = `<div class="cy-card cy-c"><div class="cy-big">${pct} %</div><p class="cy-q">${got} of ${o[3].length} points · ${pct >= 85 ? 'excellent written answer' : pct >= 70 ? 'very good' : pct >= 50 ? 'good start – add the missing points' : 'read the model answer, then try again tomorrow'}</p><div class="cy-row"><button id="enext">Next question →</button><button class="ghost" id="elist">All questions</button></div></div>`;
+        $('#enext').onclick = () => essay(ORAL[Math.random() * ORAL.length | 0]); $('#elist').onclick = essayList;
+        chips($('#wMode'), WMODES(), W.mode, (v) => { W.mode = v; W.cat = 'All'; wStart(); });
+      };
+    };
+  }
+  // ---- schemes: label, or draw from memory
+  function schemeList() {
+    const best = store.get('schemes', {}), box = $('#wBox');
+    box.innerHTML = `<p class="cy-hint">The exam asks you to draw and label. Practise both: label the numbers, or draw from memory and compare.</p><div class="cy-sgrid">${SCHEMES.map((s, k) => { const v = best[s.id]; return `<button class="cy-scard" data-k="${k}"><svg viewBox="0 0 400 300" aria-hidden="true">${s.svg}</svg><span>${esc(s.t)}</span><small class="cy-score ${v == null ? '' : v >= 80 ? 'ok' : 'low'}">${v == null ? 'not done' : v + ' %'}</small></button>`; }).join('')}</div>`;
+    box.onclick = (e) => { const b = e.target.closest('.cy-scard'); if (b) scheme(SCHEMES[+b.dataset.k]); };
+  }
+  function scheme(s, draw) {
+    const box = $('#wBox'); box.onclick = null;
+    const pins = s.p.map((p, j) => `<g class="cy-pin" data-j="${j}"><circle cx="${p[0]}" cy="${p[1]}" r="12"/><text x="${p[0]}" y="${p[1] + 4}">${j + 1}</text></g>`).join('');
+    box.innerHTML = `<div class="cy-card cy-wcard"><div class="cy-meta"><span>${esc(s.s)}</span><span><button class="ghost cy-mini" id="sback">‹ All schemes</button></span></div><p class="cy-term cy-small-term">${esc(s.t)}</p>
+      <div class="cy-row cy-tabs2"><button class="${draw ? 'ghost' : ''}" id="slab">Label the numbers</button><button class="${draw ? '' : 'ghost'}" id="sdraw">Draw from memory</button></div>
+      ${draw ? `<div class="cy-drawbox" id="dbox"><p class="cy-q">✏️ Draw “${esc(s.t)}” on paper and label at least ${s.p.length} structures.</p><p class="cy-hint">When you are done, open the scheme and tick what you drew correctly.</p><button id="dshow">Show the scheme</button></div>` : ''}
+      <div class="cy-scheme"${draw ? ' hidden' : ''} id="sbox"><svg viewBox="0 0 400 300" role="img" aria-label="${esc(s.t)}">${s.svg}${pins}</svg></div>
+      <div id="sfb">${draw ? '' : `<div class="cy-slist">${s.p.map((p, j) => `<label class="cy-sl"><span class="n">${j + 1}</span><input id="si${j}" autocomplete="off" placeholder="name of structure ${j + 1}"><em id="sa${j}"></em></label>`).join('')}</div><div class="cy-row"><button id="scheck">Check</button><button class="ghost" id="sshow">Show all names</button></div><div id="sres"></div>`}</div></div>`;
+    $('#sback').onclick = schemeList; $('#slab').onclick = () => scheme(s, false); $('#sdraw').onclick = () => scheme(s, true);
+    const save = (pct) => { const b = store.get('schemes', {}); b[s.id] = Math.max(b[s.id] ?? 0, pct); store.set('schemes', b); chips($('#wMode'), WMODES(), W.mode, (v) => { W.mode = v; W.cat = 'All'; wStart(); }); };
+    const done = (pct, got) => { addXP(got * 3, $('#sres') || $('#sfb')); if (pct >= 80) G.confetti(); save(pct); };
+    if (draw) {
+      $('#dshow').onclick = () => {
+        $('#sbox').hidden = false; $('#dbox').hidden = true;
+        $('#sfb').innerHTML = `<p class="cy-label">Tick what you drew and labelled correctly</p>${s.p.map((p, j) => `<label class="cy-ck"><input type="checkbox" id="dc${j}"><span><b>${j + 1}</b> · ${esc(p[2].split('|')[0])}</span></label>`).join('')}<div class="cy-row"><button id="dsave">Save</button></div><div id="sres"></div>`;
+        $('#dsave').onclick = () => { const got = s.p.filter((_, j) => $('#dc' + j).checked).length, pct = Math.round(got / s.p.length * 100); $('#sres').innerHTML = `<div class="cy-expl ${pct >= 80 ? 'good' : 'bad'}"><b>${pct} % – ${got} of ${s.p.length} structures</b></div>`; done(pct, got); $('#dsave').hidden = true; };
+      };
+      return;
+    }
+    const svg = $('#sbox svg');
+    root.querySelectorAll('.cy-sl input').forEach((inp, j) => { inp.onfocus = () => svg.querySelectorAll('.cy-pin').forEach((g) => g.classList.toggle('on', +g.dataset.j === j)); inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); const nx = $('#si' + (j + 1)); nx ? nx.focus() : $('#scheck').click(); } }; });
+    svg.onclick = (e) => { const g = e.target.closest('.cy-pin'); if (g) $('#si' + g.dataset.j).focus(); };
+    const mark = (show) => {
+      let got = 0;
+      s.p.forEach((p, j) => { const inp = $('#si' + j), ok = !show && groupIn(p[2], sig(inp.value)); if (ok) got++; inp.classList.toggle('ok', ok); inp.classList.toggle('no', !ok && !show); $('#sa' + j).textContent = ok ? '✓' : p[2].split('|')[0]; svg.querySelector(`.cy-pin[data-j="${j}"]`).classList.toggle(ok ? 'good' : 'bad', true); });
+      return got;
+    };
+    $('#scheck').onclick = () => { const got = mark(false), pct = Math.round(got / s.p.length * 100); $('#sres').innerHTML = `<div class="cy-expl ${pct >= 80 ? 'good' : 'bad'}"><b>${pct >= 80 ? pick(PRAISE) : 'Keep going'} – ${got} of ${s.p.length} correct</b><br>Red numbers show the right name next to the box. Then try “Draw from memory”.</div>`; done(pct, got); $('#scheck').hidden = true; tally(pct >= 80, 'sch-' + s.id, 0); };
+    $('#sshow').onclick = () => { mark(true); $('#scheck').hidden = true; };
   }
 
   /* ---------- 4. Oral (official questionary: 114 questions, 40 tickets) ---------- */
