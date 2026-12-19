@@ -2119,3 +2119,10 @@ section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-
 .ma-wall-card .btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 body.ma-walled{overflow:hidden}
 @media (max-width:640px){.ma-join,.ma-account{padding:8px 16px 18px}.ma-lockcard{padding:14px}}
+
+/* ===== Legal pages (Impressum, privacy) ===== */
+.legal{max-width:760px}
+.legal h2{font-size:1.45rem;margin:26px 0 6px}
+.legal ul{padding-left:20px}
+.legal hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.legal-en{color:var(--muted)}

@@ -90,9 +90,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <meta property="og:type" content="website">
 <meta name="author" content="${OWNER.name}">
 <script type="application/ld+json">${structuredData(site)}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${u('assets/fonts.css')}?v=${site.v || ''}">
 <link rel="stylesheet" href="${u('assets/style.css')}?v=${site.v || ''}">
 <link rel="icon" type="image/png" sizes="32x32" href="${u('assets/logo-32.png?v=2')}">
 <link rel="apple-touch-icon" href="${u('assets/logo-180.png?v=2')}">
@@ -114,7 +112,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 ${body.replace(/__BASE__/g, site.base)}
 </main>
 <footer>
-  <div class="wrap"><span>${esc(site.footer)} · Made by <a href="${u('about/')}" rel="author">${OWNER.name}</a></span><span><a href="${COMMUNITY}" target="_blank" rel="noopener">💬 WhatsApp community</a> · Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a></span></div>
+  <div class="wrap"><span>${esc(site.footer)} · Made by <a href="${u('about/')}" rel="author">${OWNER.name}</a></span><span><a href="${COMMUNITY}" target="_blank" rel="noopener">💬 WhatsApp community</a> · Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a> · <a href="${u('impressum/')}">Impressum</a> · <a href="${u('privacy/')}">Privacy</a></span></div>
 </footer>
 ${site.members ? `<script src="${u('assets/members.js')}?v=${site.v || ''}" defer data-base="${site.base}"></script>` : ''}
 <script src="${u('assets/site.js')}?v=${site.v || ''}" defer></script>
@@ -487,7 +485,7 @@ export function membershipPage({ site, endpoint = '' }) {
     <label class="lx-ok"><input type="checkbox" name="agree" required> I understand: this is a one-time payment, my pass starts when Mumen has seen my payment, and it ends by itself (no automatic renewal).</label>
     <p class="lx-err" id="maErr" role="alert"></p>
     <div class="btns"><button class="btn primary" type="submit" id="maSend">Continue to payment</button></div>
-    <p class="lx-small">Your name and email are only used for your pass and the emails about it (activation, login codes, a reminder before it ends). They are never shown on the website.</p>
+    <p class="lx-small">Your name and email are only used for your pass and the emails about it (activation, login codes, a reminder before it ends). They are never shown on the website. <a href="${u('privacy/')}">Privacy policy</a></p>
   </form>
   <div id="maDone" class="lx-done" hidden></div>
 </section>
@@ -1260,7 +1258,7 @@ export function lessonsPage({ site, endpoint = '' }) {
     <label class="lx-ok"><input type="checkbox" name="agree" required> I will pay within 24 hours. If I don't, the place can be given to someone else.</label>
     <p class="lx-err" id="lxErr" role="alert"></p>
     <div class="btns"><button class="btn primary" type="submit" id="lxSend">Book and go to payment</button><button class="btn" type="button" id="lxBack">Choose another time</button></div>
-    <p class="lx-small">Your name and email are only used for this lesson and are not shown on the website.</p>
+    <p class="lx-small">Your name and email are only used for this lesson and are not shown on the website. <a href="${site.base}privacy/">Privacy policy</a></p>
   </form>
   <div id="lxDone" class="lx-done" hidden></div>
 </section>
@@ -1278,4 +1276,72 @@ export function lessonsPage({ site, endpoint = '' }) {
 
 export function lessonsPromo(site) {
   return `<section class="lx-promo" aria-labelledby="h-lx"><div class="community-ico" aria-hidden="true">📅</div><div class="community-text"><h2 id="h-lx">Private lessons with me</h2><p>One hour, just you (€30) – or learn together in a small group (€10 per seat). Pick a free time and book online.</p></div><a class="btn primary community-btn" href="${site.base}lessons/">Book a lesson</a></section>`;
+}
+
+// ---- legal pages: Impressum (§ 5 DDG) and privacy policy (GDPR) ----
+export function impressumPage({ site, legal = {} }) {
+  const addr = (legal.address || []).filter(Boolean);
+  const mail = '<a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a>';
+  return `
+<div class="eyebrow">Legal notice</div>
+<h1>Impressum</h1>
+<div class="legal">
+<h2>Angaben gemäß § 5 DDG</h2>
+<p>${esc(OWNER.name)}${addr.map((l) => `<br>${esc(l)}`).join('')}</p>
+<h2>Kontakt</h2>
+<p>E-Mail: ${mail}</p>
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+<p>${esc(OWNER.name)}${addr.length ? ', Anschrift wie oben' : ''}</p>
+<h2>Verbraucherstreitbeilegung</h2>
+<p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+<h2>Haftung für Inhalte und Links</h2>
+<p>Die Inhalte dieser Website erstelle ich mit großer Sorgfalt als Medizinstudent. Für Richtigkeit, Vollständigkeit und Aktualität kann ich jedoch keine Gewähr übernehmen. Für die Inhalte verlinkter externer Seiten sind ausschließlich deren Betreiber verantwortlich; bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
+<h2>Urheberrecht</h2>
+<p>Texte, eigene Fotos, Videos, Spiele und Zusammenfassungen auf dieser Website sind meine eigenen Werke. Fremde Bilder und 3D-Modelle sind mit Quelle und Lizenz gekennzeichnet. Eine Vervielfältigung über den persönlichen Lerngebrauch hinaus ist nur mit meiner Zustimmung erlaubt.</p>
+<h2>Kein medizinischer Rat</h2>
+<p>Mumen Anatomy dient ausschließlich dem Lernen für das Medizinstudium. Die Inhalte ersetzen keine ärztliche Beratung, Diagnose oder Behandlung.</p>
+<hr>
+<p class="legal-en"><b>In English:</b> This website is run by ${esc(OWNER.name)}, medical student (contact above). It is made for studying medicine and is not medical advice. Own texts, photos, videos and games are my work; other images and 3D models are credited with source and licence. See also the <a href="${site.base}privacy/">privacy policy</a>.</p>
+</div>`;
+}
+
+export function privacyPage({ site, legal = {} }) {
+  const addr = (legal.address || []).filter(Boolean);
+  const u = (p = '') => site.base + p;
+  return `
+<div class="eyebrow">Datenschutzerklärung</div>
+<h1>Privacy policy</h1>
+<p class="lede">Short and honest: this website has no ads, no analytics, no tracking and no cookies. I only get personal data when you book a lesson or buy a pass – and then only what is needed for that.</p>
+<div class="legal">
+<h2>1. Who is responsible</h2>
+<p>${esc(OWNER.name)}${addr.map((l) => `, ${esc(l)}`).join('')} · <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a> (see the <a href="${u('impressum/')}">Impressum</a>).</p>
+
+<h2>2. Visiting the website</h2>
+<p>The website is hosted by <b>GitHub Pages</b> (GitHub Inc., USA). When you open a page, GitHub's servers process your IP address and technical data (browser, time, page) to deliver the page and protect it against attacks; GitHub may keep these logs for a short time. Legal basis: Art. 6(1)(f) GDPR (my legitimate interest in a working, secure website). GitHub is certified under the EU–US Data Privacy Framework.</p>
+<p>Fonts, images, 3D models and scripts are stored on the website itself – your browser does not load them from Google or other companies.</p>
+
+<h2>3. What stays only in your browser</h2>
+<p>Your progress (“How well do you know this?”, “Mark as read”, game scores and review dates), your prayer-time city and settings, the free game tries and – if you have a pass – your login are saved in your browser's local storage on your own device. I cannot see this data. You can delete it at any time by clearing the site data in your browser.</p>
+
+<h2>4. Prayer times</h2>
+<p>Prayer times are calculated in your browser. If you search for a city, the name you type is sent to <b>Open-Meteo</b> (Switzerland) to find its coordinates. If you press “My location”, your browser asks for permission and the location is used only on your device, not sent to me. Legal basis: Art. 6(1)(a) GDPR (your choice to use it).</p>
+
+<h2>5. Booking a lesson and buying a pass</h2>
+<p>When you book a lesson or choose a pass, I process your <b>name, email address</b>, optionally your WhatsApp number and topic, the chosen lesson or pass, the payment method and reference, and whether you paid. I use this to reserve your place, check your payment, activate your pass, send you emails about it (payment details, confirmation, login codes, a reminder 7 days before your pass ends) and to keep my accounts. Legal basis: Art. 6(1)(b) GDPR (contract) and Art. 6(1)(c) GDPR (tax records).</p>
+<p>The data is handled by these services, which work for me:</p>
+<ul>
+<li><b>Google</b> (Google Apps Script and Gmail; Google Ireland Ltd. / Google LLC, USA) – receives the form, sends the emails and the login codes.</li>
+<li><b>Notion</b> (Notion Labs Inc., USA) – where the list of bookings and passes is stored.</li>
+</ul>
+<p>Both are certified under the EU–US Data Privacy Framework. You pay directly with <b>PayPal</b> or <b>Revolut</b>; their own privacy policies apply there, and I only see the payment and the note you write.</p>
+<p><b>How long:</b> booking and pass data is kept while the lesson or pass is running and then for as long as tax law requires me to keep payment records (up to 10 years). Login codes are deleted after 15 minutes.</p>
+
+<h2>6. Videos and links</h2>
+<p>Some topics show embedded videos from YouTube (in privacy-enhanced mode, youtube-nocookie.com) or Vimeo. They only load when the page with the video is open, and then the video provider receives your IP address. Links to WhatsApp, Instagram, PayPal, Revolut and other sites only send data to them when you click them.</p>
+
+<h2>7. Your rights</h2>
+<p>You can ask me at any time what data I have about you, and have it corrected, deleted, restricted or sent to you (Art. 15–20 GDPR). You can object to processing based on my legitimate interest (Art. 21 GDPR) and withdraw a consent at any time. Just write to <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a>. You also have the right to complain to a data protection supervisory authority.</p>
+<p>There is no automated decision-making or profiling.</p>
+<p class="ma-small">Last updated: December 2026</p>
+</div>`;
 }
