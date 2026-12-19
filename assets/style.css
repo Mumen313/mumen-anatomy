@@ -2071,3 +2071,51 @@ section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-
 .cy-kp ul{margin:6px 0 4px;padding-left:20px;color:var(--muted)}.cy-kp li{margin:3px 0}
 .cy-gitem .cy-row{padding-bottom:14px}
 .cy-sum p{line-height:1.7;margin:6px 0 4px}
+
+/* ===== Membership (Games pass / Full pass, login, locked parts, free tries) ===== */
+.ma-acct{order:3;text-decoration:none;font-weight:700;font-size:.92rem;padding:6px 14px;border-radius:99px;border:2px solid var(--nerve);color:var(--ink);white-space:nowrap}
+.ma-acct:hover{background:var(--nerve-soft);color:var(--ink)}
+.ma-acct.on{background:var(--nerve);border-color:var(--nerve);color:#1b1500}
+.ma-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:28px 0;max-width:900px}
+.ma-plan{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.ma-plan.best{border:2.5px solid var(--nerve);box-shadow:0 8px 28px rgba(224,177,0,.18)}
+.ma-plan h2{font-size:1.9rem}
+.ma-plan ul{margin:6px 0 14px;padding-left:20px;flex:1}
+.ma-plan li{margin:4px 0}
+.ma-plan .btn{align-self:flex-start}
+.ma-plan-ico{font-size:2.2rem}
+.ma-price{margin:0;color:var(--muted)}
+.ma-price b{font-family:var(--display);font-weight:400;font-size:2.6rem;color:var(--ink);line-height:1}
+.ma-best{position:absolute;top:-13px;right:18px;background:var(--nerve);color:#1b1500;font-style:normal;font-weight:700;font-size:.82rem;padding:3px 12px;border-radius:99px}
+.ma-free,.ma-how{max-width:820px;margin:28px 0}
+.ma-free{background:var(--nerve-soft);border-radius:14px;padding:16px 20px}
+.ma-free h2,.ma-how h2{font-size:1.6rem}
+.ma-how ol li{margin:6px 0}
+.ma-join,.ma-account{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 24px 24px;max-width:820px}
+.ma-account{padding-top:20px;margin-top:20px}
+.ma-account .lx-form{margin-top:0;padding-top:0;border-top:0}
+.ma-pick{flex-direction:column;gap:6px!important}
+.ma-code-in{font-size:1.6rem!important;letter-spacing:.3em;font-family:ui-monospace,monospace;max-width:240px}
+.ma-passes{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.ma-passes li{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);color:var(--muted)}
+.ma-passes li.on{border-color:#2e9b57;background:color-mix(in srgb,#2e9b57 10%,var(--surface));color:var(--ink)}
+.ma-passes li span{font-size:1.4rem}
+.ma-small{font-size:.88rem;color:var(--muted)}
+.ma-tag{font-family:var(--body);font-size:.8rem;font-weight:700;vertical-align:middle;background:var(--nerve);color:#1b1500;border-radius:99px;padding:2px 10px}
+.ma-pdf-note{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.ma-locked{margin:14px 0}
+.ma-lockcard{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:14px;border:2px dashed var(--nerve);background:linear-gradient(180deg,var(--nerve-soft),var(--surface))}
+.ma-lock-ico{font-size:2rem;line-height:1}
+.ma-lock-txt{flex:1 1 260px;display:flex;flex-direction:column;gap:2px}
+.ma-lock-txt span{color:var(--muted)}
+.ma-lock-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ma-lead{font-size:1.1rem}
+.ma-free-note{font-weight:600;color:var(--nerve-ink);margin-top:18px}
+.ma-trybar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:8px 14px;border-radius:10px;background:var(--nerve-soft);font-size:.92rem}
+.ma-trybar a{font-weight:700}
+.ma-wall{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(10,14,20,.72);backdrop-filter:blur(6px)}
+.ma-wall-card{max-width:520px;background:var(--surface);color:var(--ink);border-radius:20px;padding:28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.ma-wall-card h2{margin:8px 0}
+.ma-wall-card .btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+body.ma-walled{overflow:hidden}
+@media (max-width:640px){.ma-join,.ma-account{padding:8px 16px 18px}.ma-lockcard{padding:14px}}

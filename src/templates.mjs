@@ -68,6 +68,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['histology/', 'Histology', 'histology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
+    ...(site.members ? [['membership/', 'Membership ⭐', 'membership']] : []),
     ['lessons/', 'Book a lesson', 'lessons'],
     ['about/', 'About me', 'about'],
     ['donate/', 'Donate ☕', 'donate'],
@@ -103,6 +104,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
   <div class="prayer-top"><div class="wrap"><div class="prayer-bar" id="prayerBar" data-href="${u('prayer-times/')}"><a href="${u('prayer-times/')}">🕌 Don't forget your prayer – prayer times ›</a></div></div></div>
   <div class="wrap">
     <a class="brand" href="${u()}">${brandMark}${esc(site.name)}</a>
+    ${site.members ? `<a class="ma-acct" id="maAcct" href="${u('account/')}">Log in</a>` : ''}
     <nav class="main" aria-label="Main">
       ${nav.map(([p, l, k]) => `<a href="${u(p)}"${k === active ? ' aria-current="page"' : ''}>${l}</a>`).join('\n      ')}
     </nav>
@@ -114,6 +116,7 @@ ${body.replace(/__BASE__/g, site.base)}
 <footer>
   <div class="wrap"><span>${esc(site.footer)} · Made by <a href="${u('about/')}" rel="author">${OWNER.name}</a></span><span><a href="${COMMUNITY}" target="_blank" rel="noopener">💬 WhatsApp community</a> · Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a></span></div>
 </footer>
+${site.members ? `<script src="${u('assets/members.js')}?v=${site.v || ''}" defer data-base="${site.base}"></script>` : ''}
 <script src="${u('assets/site.js')}?v=${site.v || ''}" defer></script>
 <script src="${u('assets/prayer.js')}?v=${site.v || ''}" defer></script>
 </body>
@@ -288,6 +291,11 @@ ${feelWidget(feelKey, topic.name, href).replace('class="feel"', 'class="feel fee
 function pdfBox(lec) {
   if (!lec.pdfs?.length) return '';
   const first = lec.pdfs[0];
+  if (first.enc) return `<section class="sum-pdf ma-pdf" aria-label="Summary sheet PDF">
+    <div class="sum-pdf-head"><span class="sum-pdf-icon" aria-hidden="true">📄</span><div><h2>Summary sheet (PDF) <span class="ma-tag">Full pass</span></h2><p>The whole lecture on 1–2 pages, made for printing, GoodNotes and the last review before the exam.</p></div></div>
+    <div class="btns">${lec.pdfs.map((f, i) => `<a class="btn primary" href="__BASE__membership/" data-enc-pdf="${f.enc}" data-name="${esc(f.download)}">Open PDF${lec.pdfs.length > 1 ? ' ' + (i + 1) : ''}</a> <a class="btn" href="__BASE__membership/" data-enc-pdf="${f.enc}" data-name="${esc(f.download)}" data-dl="1">Download</a>`).join(' ')}</div>
+    <p class="ma-pdf-note">🔒 The PDF sheets are part of the <a href="__BASE__membership/">Full pass</a>. Already a member? <a href="__BASE__account/">Log in</a>.</p>
+  </section>`;
   return `<section class="sum-pdf" aria-label="Summary sheet PDF">
     <div class="sum-pdf-head"><span class="sum-pdf-icon" aria-hidden="true">📄</span><div><h2>Summary sheet (PDF)</h2><p>The whole lecture on 1–2 pages, made for printing, GoodNotes and the last review before the exam.</p></div></div>
     <div class="btns">${lec.pdfs.map((f, i) => `<a class="btn primary" href="${f.href}" target="_blank" rel="noopener">Open PDF${lec.pdfs.length > 1 ? ' ' + (i + 1) : ''}</a> <a class="btn" href="${f.href}" download="${esc(f.download)}">Download</a>`).join(' ')}</div>
@@ -406,7 +414,7 @@ export function donatePage({ site }) {
   return `
 <div class="eyebrow">Donate</div>
 <h1>A small thank-you – only if you want.</h1>
-<p class="lede">Mumen Anatomy is free and stays free. If it helped you, you can give a small amount of your choice. Nothing here is required – every option is voluntary.</p>
+<p class="lede">The summaries on Mumen Anatomy stay free for everyone. If they helped you, you can give a small amount of your choice. Nothing here is required – every option is voluntary.${site.members ? ` (Looking for the games and full material? See the <a href="${site.base}membership/">membership passes</a>.)` : ''}</p>
 <div class="donate-grid">
   <section class="donate-card">
     <div class="donate-ico" aria-hidden="true">☕</div>
@@ -425,8 +433,97 @@ export function donatePage({ site }) {
 <p class="empty game-note">Payments go directly to my personal Revolut or PayPal account. They are private gifts, not purchases – you get nothing in return except my sincere thanks. Jazakum Allahu khairan.</p>`;
 }
 
-export function membershipPage({ site }) {
-  return `<p class="lede">This page has moved: <a href="${site.base}donate/">Donate</a>.</p><script>location.replace(${JSON.stringify(site.base + 'donate/')})</script>`;
+export function membershipPage({ site, endpoint = '' }) {
+  const u = (p = '') => site.base + p;
+  return `
+<div class="eyebrow">Membership</div>
+<h1>Learn more with a pass – pay once, no subscription.</h1>
+<p class="lede">The short summaries of every lecture and topic stay free. A pass opens the games and the full material. You pay once by PayPal or Revolut; nothing renews automatically – the pass simply ends, and I remind you a week before.</p>
+<div class="ma-plans">
+  <section class="ma-plan" data-plan="games">
+    <div class="ma-plan-ico" aria-hidden="true">🎮</div>
+    <h2>Games pass</h2>
+    <p class="ma-price"><b>€10</b> <span>for 3 months</span></p>
+    <ul>
+      <li>Every game without limits: Clip Test Coach, 3D muscles, Learn the Plexus, Cranial Nerve Metro, Arterial &amp; Venous Tree, Nerve Master, heart and biochemistry games, Cyto Exam Arena …</li>
+      <li>The 3D Body Explorer and the Histology atlas</li>
+      <li>All new games I add during your 3 months</li>
+    </ul>
+    <button type="button" class="btn" data-pick="games">Choose the Games pass</button>
+  </section>
+  <section class="ma-plan best" data-plan="full">
+    <em class="ma-best">Best value</em>
+    <div class="ma-plan-ico" aria-hidden="true">⭐</div>
+    <h2>Full pass</h2>
+    <p class="ma-price"><b>€30</b> <span>for a whole year · €2.50 a month</span></p>
+    <ul>
+      <li><b>Everything in the Games pass</b>, for 12 months</li>
+      <li>All “Read more” pages of physiology and biochemistry, the practicals and every anatomy section</li>
+      <li>The 2-page PDF summary sheet of every lecture (for printing and GoodNotes)</li>
+      <li>All exam questions and flashcards</li>
+      <li>Everything new I publish during your year</li>
+    </ul>
+    <button type="button" class="btn primary" data-pick="full">Choose the Full pass</button>
+  </section>
+</div>
+<section class="ma-free">
+  <h2>Free for everyone</h2>
+  <p>The summary page of every lecture and topic, the first “Read more” page of each lecture, the first questions and flashcards, and <b>3 free tries of every game</b> – so you can see if it helps you before you pay.</p>
+</section>
+<section class="ma-join" id="maJoin" data-endpoint="${esc(endpoint)}">
+  <form id="maForm" class="lx-form" novalidate>
+    <h2>Get your pass</h2>
+    <fieldset class="lx-pay ma-pick"><legend>Pass</legend>
+      <label><input type="radio" name="plan" value="games"> 🎮 Games pass – €10 · 3 months</label>
+      <label><input type="radio" name="plan" value="full" checked> ⭐ Full pass – €30 · 1 year</label>
+    </fieldset>
+    <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Email <small>(you log in with it – use one you check)</small><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+    <label class="lx-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <fieldset class="lx-pay"><legend>I will pay with</legend>
+      <label><input type="radio" name="pay" value="PayPal" checked> PayPal</label>
+      <label><input type="radio" name="pay" value="Revolut"> Revolut</label>
+    </fieldset>
+    <label class="lx-ok"><input type="checkbox" name="agree" required> I understand: this is a one-time payment, my pass starts when Mumen has seen my payment, and it ends by itself (no automatic renewal).</label>
+    <p class="lx-err" id="maErr" role="alert"></p>
+    <div class="btns"><button class="btn primary" type="submit" id="maSend">Continue to payment</button></div>
+    <p class="lx-small">Your name and email are only used for your pass and the emails about it (activation, login codes, a reminder before it ends). They are never shown on the website.</p>
+  </form>
+  <div id="maDone" class="lx-done" hidden></div>
+</section>
+<section class="ma-how">
+  <h2>How it works</h2>
+  <ol>
+    <li><b>Choose a pass</b> and write your email – you get a reference like <code>MA-7K2Q</code>.</li>
+    <li><b>Pay</b> by PayPal or Revolut and write the reference in the payment note.</li>
+    <li><b>I activate your pass</b> as soon as I see the payment – usually the same day – and you get an email.</li>
+    <li><b>Log in</b> with your email: you get a 6-digit code, no password to remember. Your device stays logged in until the pass ends.</li>
+  </ol>
+  <p>Already have a pass? <a href="${u('account/')}">Log in here</a>. Questions? <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Email me</a> or ask in the <a href="${COMMUNITY}" target="_blank" rel="noopener">WhatsApp community</a>.</p>
+</section>`;
+}
+
+export function accountPage({ site, endpoint = '' }) {
+  const u = (p = '') => site.base + p;
+  return `
+<div class="eyebrow">My pass</div>
+<h1 id="maAccTitle">Log in</h1>
+<section class="ma-account" id="maAccount" data-endpoint="${esc(endpoint)}">
+  <form id="maLogin" class="lx-form ma-login" novalidate>
+    <p>Type the email you used for your pass. You get a <b>6-digit code</b> by email – no password needed.</p>
+    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+    <div class="btns"><button class="btn primary" type="submit">Send me a code</button></div>
+    <p class="lx-err" id="maLoginErr" role="alert"></p>
+  </form>
+  <form id="maCode" class="lx-form ma-login" hidden novalidate>
+    <p id="maCodeTxt">Check your email and type the code.</p>
+    <label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required class="ma-code-in"></label>
+    <div class="btns"><button class="btn primary" type="submit">Log in</button><button class="btn" type="button" id="maCodeBack">Other email</button></div>
+    <p class="lx-err" id="maCodeErr" role="alert"></p>
+  </form>
+  <div id="maMe" hidden></div>
+</section>
+<p class="empty game-note">No pass yet? <a href="${u('membership/')}">See the Games pass and the Full pass</a>.</p>`;
 }
 
 export function notFoundPage({ site }) {
@@ -515,7 +612,8 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
   return `
 <div class="eyebrow">Games</div>
 <h1>Learn by playing.</h1>
-<p class="lede">Free study games for anatomy, physiology, biochemistry, histology and parasitology. Your progress is saved on this device – no account needed.</p>
+<p class="lede">Study games for anatomy, physiology, biochemistry, histology and parasitology. ${site.members ? 'Every game has 3 free tries; your' : 'Your'} progress is saved on this device.</p>
+${site.members ? `<div class="ma-trybar"><span>🎮 <b>Games pass</b>: every game without limits – €10 for 3 months. ⭐ <b>Full pass</b>: everything on the site – €30 for a year.</span><a href="__BASE__membership/">See the passes ›</a></div>` : ''}
 
 <div class="gh-start">
   <h2>New here? Pick your goal</h2>

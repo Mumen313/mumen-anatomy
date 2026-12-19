@@ -35,3 +35,37 @@ If you change the code later: **Deploy → Manage deployments → ✏️ → Ver
 
 Prices are set at the top of `Code.gs` (`PRICE`): Private €30, Group €10 per seat (= €50 for 5).
 Gmail allows about 100 emails per day from a script, which is more than enough.
+
+---
+
+# Membership passes – one-time setup (about 5 minutes)
+
+**Games pass** €10 = every game for 3 months · **Full pass** €30 = everything for 1 year.
+Students pay by PayPal/Revolut with a reference (MA-XXXX). You tick **Paid** in Notion – the rest is automatic.
+
+Notion: Mumen Anatomy › Private lessons – booking › **Members – passes** (list *Members* + the content key).
+It sits inside the booking page, so the connection `Mumen Anatomy Booking` already has access – nothing to add.
+
+1. Open the Apps Script project **Mumen Anatomy Booking** (script.google.com).
+2. Replace everything in `Code.gs` with the new `booking/Code.gs` from the repository → 💾 Save.
+3. Choose the function **testMembers** at the top → **Run** (allow permissions if asked).
+   The log must say `Members list OK … content key found`.
+4. **Deploy → Manage deployments → ✏️ → Version: New version → Deploy.** The URL stays the same.
+5. Tell Claude "done" – Claude switches membership on (`site.config.json` → `"members": { "enabled": true }`).
+
+## Daily use
+- **New pass:** you get an email "New Games pass MA-XXXX …" and a row appears (Status *Pending payment*).
+- **Money arrived** with that reference → tick **Paid**. Within 10 minutes: Start + Expires are filled in, Status *Active*,
+  the student gets the welcome email and can log in at `/account/` with a 6-digit code.
+- **Renewal:** if the student buys again before the end, the new pass starts the day after the old one ends.
+- **7 days before the end:** reminder email (once). **After the end:** Status *Expired* + a short email.
+- **Stop a pass** (e.g. refund): Status *Cancelled* – on their next daily check the site locks again.
+- **Prices / lengths:** `PLANS` near the end of `Code.gs` (and the texts on the membership page).
+
+## What is free, what is locked
+- Free: summary page of every lecture and topic, the first "Read more" page of each lecture, the first 3 exam questions / flashcards,
+  the first 2 sections of each anatomy topic, and 3 free tries of every game (3D Body, Histology atlas included).
+- Games pass: every game without limits. Full pass: games + all read-more pages, practicals, anatomy sections, PDF sheets, questions, flashcards.
+- Locked text and PDFs are encrypted on the website; only Full-pass members get the key after logging in.
+  The game limit is a lock in the browser – fine for students, but a tech-savvy person could get around it.
+- Gmail lets the script send about 100 emails a day (login codes, welcome, reminders). A login stays on the device until the pass ends.

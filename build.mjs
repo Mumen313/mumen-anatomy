@@ -9,8 +9,9 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage } from './src/templates.mjs';
 import { makeClassSheet } from './src/sheet.mjs';
+import { loadMembersKey, makeLocker } from './src/members.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
 import { loadPlexuses, PLEXUS_PLANNED } from './src/plexus.mjs';
 
@@ -126,6 +127,12 @@ ${qs}
     }
   }
 
+  // ---- members-only parts (Full pass): encrypted with the content key from Notion ----
+  site.members = !!(process.env.MEMBERS_ON || config.members?.enabled);   // switch in site.config.json → members.enabled
+  const locker = makeLocker(site.members ? await loadMembersKey({ client, config, warn: (w) => stats.warnings.push(w) }) : '', base);
+  const FREE_TOPIC_SECTIONS = 2;   // anatomy topics: the first sections are free, the rest is for members
+  log(locker.on ? '  🔒 Members-only parts are locked (content key found)' : site.members ? '  ! Members-only parts are NOT locked (no content key)' : '  · Membership is switched off (site.config.json → members.enabled)');
+
   // ---- regions ----
   const regions = [];
   for (const r of config.regions) {
@@ -194,6 +201,7 @@ ${qs}
         } catch {}
       }
       if (!html.trim()) continue; // section still empty in Notion: leave it out
+      if (sections.length >= FREE_TOPIC_SECTIONS) html = locker.block(html, 'This section');
       sections.push({ ...s, html });
     }
     const crumbs = [{ label: 'Anatomy', href: '' }, { label: region.name, href: `regions/${region.slug}/` }, { label: topic.section, href: `regions/${region.slug}/#${slugify(topic.section)}` }];
@@ -233,6 +241,25 @@ ${qs}
   const PRACTICAL = /^\s*(🔬|🧪)|\bpractical\b|the experiment for this lecture/iu;
   const SPECIAL = { summary: /^\s*📄|^\s*(summary|kurzfassung)\b/iu, wrap: /wrap-up/i, exam: /exam questions|lippincott questions/i, cards: /flashcards/i };
   const calloutTexts = (c) => [plain(c.callout.rich_text), ...(c.children || []).filter((b) => b.type === 'paragraph').map((b) => plain(b.paragraph.rich_text))].map((t) => t.trim()).filter(Boolean);
+  // members-only read-more page: free lead sentence (topics) or the first 3 questions/cards (practice), the rest encrypted
+  const escH = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  async function lockedSection(s, lctx) {
+    if (s.kind === 'exam' || s.kind === 'cards') {
+      let n = 0, cut = s.blocks.length;
+      for (let i = 0; i < s.blocks.length; i++) {
+        const b = s.blocks[i];
+        const item = b.type === 'toggle' || /list_item/.test(b.type) || (/^heading_\d$/.test(b.type) && b[b.type].is_toggleable);
+        if (item && ++n > 3) { cut = i; break; }
+      }
+      if (n > 3) {
+        const free = await renderBlocks(s.blocks.slice(0, cut), lctx);
+        const rest = await renderBlocks(s.blocks.slice(cut), lctx);
+        return `${free}<p class="ma-free-note">These were the first 3 for free – the rest is for members.</p>${locker.block(rest, `The other ${s.kind === 'cards' ? 'flashcards' : 'questions'}`)}`;
+      }
+      return locker.block(s.html, s.kind === 'cards' ? 'These flashcards' : 'These exam questions');
+    }
+    return (s.lead ? `<p class="ma-lead">${escH(s.lead)}</p>` : '') + locker.block(s.html, s.kind === 'practical' ? 'The full practical' : 'The full explanation');
+  }
   async function buildSubject(S) {
     const list = [];
     if (!S.databaseId) return list;
@@ -329,13 +356,26 @@ ${qs}
           if (ok) lec.pdfs.push({ href: `${siteBase}pdfs/${S.key}/${lec.slug}.pdf`, download: `Mumen-Uthman_${S.key === 'physiology' ? '' : S.label + '_'}L${no2}_${lec.slug}.pdf`, name: `${lec.slug}.pdf`, auto: true, pages: ok.pages });
         } catch (e) { stats.warnings.push(`class sheet ${lec.slug}: ${e.message}`); }
       }
+      if (locker.on) { // the PDF summary sheets are for members: stored encrypted, decrypted in the browser
+        for (const f of lec.pdfs) {
+          const rel = decodeURIComponent(f.href.slice(siteBase.length));
+          const file = path.join(outDir, rel);
+          try {
+            await writeFile(file + '.enc', locker.bytes(await readFile(file)));
+            await rm(file, { force: true });
+            f.enc = f.href + '.enc';
+          } catch (e) { stats.warnings.push(`could not lock PDF ${rel}: ${e.message}`); }
+        }
+      }
       const intro = await renderBlocks((all.intro || []).filter((b) => b.type === 'callout' && /^(❓|🌍)/u.test(b.callout.icon?.emoji || '')), ctx);
       const base = `${S.key}/${lec.slug}/`;
       const crumbs = [{ label: S.label, href: `${S.key}/` }, { label: lec.block, href: `${S.key}/#${slugify(lec.block)}` }];
       const chips = [lec.no != null && `Lecture ${lec.no}`, lec.block, lec.midterm, lec.book && `Lippincott ${lec.book}`];
       await write(`${base}index.html`, layout({ site, title: lec.name, active: S.key, description: `${lec.name} – short summary, ${S.label.toLowerCase()} explained simply.`, body: physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam: S.exam(base), feelKey: `${S.key}/${lec.slug}`, subj: S }) }));
+      const freeId = (parts.find((x) => x.kind === 'topic') || {}).id;   // the first read-more page of each lecture stays free (a taste)
       for (let i = 0; i < parts.length; i++) {
-        const s = parts[i];
+        let s = parts[i];
+        if (locker.on && s.id !== freeId) s = { ...s, html: await lockedSection(s, lctx) };
         await write(`${base}${s.id}/index.html`, layout({ site, title: `${s.title} – ${lec.name}`, active: S.key, description: `${s.title} – in depth (${lec.name}).`, body: physSectionPage({ site, lec, crumbs: [...crumbs, { label: lec.name, href: base }], s, prev: parts[i - 1], next: parts[i + 1], base, exam: S.exam(`${base}${s.id}/`, true), subj: S }) }));
       }
       log(`  ✓ ${S.label}: ${lec.name}  (summary + ${parts.length} read-more pages${own ? ', own summary' : ''}${lec.pdfs.length ? `, ${lec.pdfs.length} PDF${lec.pdfs[0].auto ? ` (auto, ${lec.pdfs[0].pages} p.)` : ''}` : ''})`);
@@ -487,7 +527,10 @@ ${qs}
   await write('about/index.html', layout({ site, title: 'About me', fullTitle: 'Mumen Uthman – medical student, creator of Mumen Anatomy', description: 'Mumen Uthman is a medical student and the creator of Mumen Anatomy: anatomy and physiology explained simply, with 3D models and clip-test games.', active: 'about', body: aboutPage({ site, html: aboutHtml }) }));
   await write('donate/index.html', layout({ site, title: 'Donate', active: 'donate', description: 'Support Mumen Anatomy with a coffee, help women and children in Sbeineh camp, or support my studies.', body: donatePage({ site }) }));
   await write('lessons/index.html', layout({ site, title: 'Book a private lesson', active: 'lessons', description: 'Book a private anatomy or physiology lesson with Mumen Uthman: €30 per hour, or a small group lesson (up to 5 students) for €10 per seat. Pick a free time and pay by PayPal or Revolut.', body: lessonsPage({ site, endpoint: process.env.BOOKING_ENDPOINT || (config.booking && config.booking.endpoint) || '' }) }));
-  await write('membership/index.html', layout({ site, title: 'Donate', active: 'donate', body: membershipPage({ site }) }));
+  const membersEndpoint = process.env.BOOKING_ENDPOINT || (config.booking && config.booking.endpoint) || '';
+  if (!site.members) await write('membership/index.html', `<!doctype html><meta charset="utf-8"><title>Donate</title><meta http-equiv="refresh" content="0; url=${site.base}donate/"><a href="${site.base}donate/">Donate ›</a>`);
+  else await write('membership/index.html', layout({ site, title: 'Membership – Games pass and Full pass', active: 'membership', description: 'Mumen Anatomy membership: the Games pass (€10 for 3 months, all games) or the Full pass (€30 for a whole year, everything). Pay once by PayPal or Revolut – no automatic renewal.', body: membershipPage({ site, endpoint: membersEndpoint }) }));
+  if (site.members) await write('account/index.html', layout({ site, title: 'Log in – my pass', active: 'membership', description: 'Log in to Mumen Anatomy with your email and a 6-digit code.', body: accountPage({ site, endpoint: membersEndpoint }) }));
   await write('index.html', layout({ site, active: 'home', description: `${site.tagline} Made by Mumen Uthman, medical student – free anatomy and physiology summaries, a 3D body explorer and clip-test games.`, body: homePage({ site, regions, topics, phys, bioc, explorer }) }));
   await write('404.html', layout({ site, title: 'Not found', body: notFoundPage({ site }) }));
   await writeFile(path.join(outDir, '.nojekyll'), '');
@@ -495,7 +538,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
+    const urls = ['', ...(site.members ? ['membership/'] : []), 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

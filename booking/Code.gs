@@ -10,6 +10,8 @@
  *    Status "Confirmed" and ✅ Confirmation sent (untick it to send the email again);
  *    cancelled bookings free their seat again.
  *
+ * + Membership passes (Games pass / Full pass): see the MEMBERSHIP PASSES part at the end and booking/SETUP.md.
+ *
  * Setup: see booking/SETUP.md. Script properties needed: NOTION_TOKEN (and optionally OWNER_EMAIL).
  * Student names, emails and phone numbers are only stored in Notion – never on the website.
  */
@@ -103,6 +105,9 @@ function doGet(e) {
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, error: 'Bad request' }); }
+  if (d.action) {                                                        // membership (see members part at the end)
+    try { return json_(memberAction_(d)); } catch (err) { return json_({ ok: false, error: 'Something went wrong – please try again in a minute. (' + String(err.message || err).slice(0, 120) + ')' }); }
+  }
   if (d.website) return json_({ ok: true, ref: 'MA-0000' });            // honeypot field filled → a bot
   const name = String(d.name || '').trim().slice(0, 80);
   const email = String(d.email || '').trim().toLowerCase().slice(0, 120);
@@ -216,6 +221,8 @@ function sync() {
         notion_('patch', '/pages/' + id, { properties: { 'Seats taken': { number: count[id] }, Status: { select: { name: want } } } });
       }
     }
+    // 3) membership passes: Paid → start the pass, reminders, expiry
+    try { syncMembers_(); } catch (x) { Logger.log('members: ' + x); }
   } finally {
     lock.releaseLock();
   }
@@ -238,4 +245,205 @@ function setup() {
   ScriptApp.newTrigger('sync').timeBased().everyMinutes(10).create();
   const n = query_(SLOTS_DB, { page_size: 1 }).length;
   Logger.log('OK – Notion connected, trigger created. Owner email: ' + owner_() + ' (slots found: ' + n + ')');
+}
+
+// =====================================================================
+//  MEMBERSHIP PASSES  (Notion › Private lessons – booking › Members – passes)
+//  Games pass €10 = all games for 3 months · Full pass €30 = everything for 1 year.
+//  Students pay by PayPal/Revolut with a reference; Mumen ticks "Paid" → sync() starts the pass.
+//  Login: the student types the email → gets a 6-digit code by email → the browser keeps a signed token.
+//  Members with the Full pass also get the content key that unlocks the members-only pages.
+// =====================================================================
+const MEMBERS_DB = '43bd43edb34f81ee87aee1026c031cb1';
+const KEY_PAGE = '43bd43edb34f81e6b461e07c5f0d3cd1';   // page with the content key (code block)
+const PLANS = {
+  games: { name: 'Games – 3 months', price: 10, months: 3, label: 'Games pass', what: 'all games of Mumen Anatomy' },
+  full: { name: 'Full – 1 year', price: 30, months: 12, label: 'Full pass', what: 'everything on Mumen Anatomy – all games, read-more pages, PDF summary sheets, exam questions and flashcards' },
+};
+const REMIND_DAYS = 7;
+
+const today_ = () => Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+function addDays_(ymd, n) { const p = ymd.split('-').map(Number); return Utilities.formatDate(new Date(Date.UTC(p[0], p[1] - 1, p[2] + n, 12)), 'UTC', 'yyyy-MM-dd'); }
+function addMonths_(ymd, n) { const p = ymd.split('-').map(Number); return Utilities.formatDate(new Date(Date.UTC(p[0], p[1] - 1 + n, p[2], 12)), 'UTC', 'yyyy-MM-dd'); }
+const nice_ = (ymd) => ymd ? Utilities.formatDate(new Date(ymd + 'T12:00:00Z'), 'UTC', 'd MMMM yyyy') : '';
+const planKey_ = (name) => (name === PLANS.full.name ? 'full' : name === PLANS.games.name ? 'games' : '');
+const date_ = (p) => (p && p.date && p.date.start ? p.date.start.slice(0, 10) : '');
+const cleanEmail_ = (s) => String(s || '').trim().toLowerCase().slice(0, 120);
+const okEmail_ = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+
+function memberRow_(page) {
+  const p = page.properties;
+  return { id: page.id, name: txt_(p.Name), email: (p.Email && p.Email.email || '').toLowerCase(), plan: planKey_(sel_(p.Plan)),
+    status: sel_(p.Status), paid: !!(p.Paid && p.Paid.checkbox), start: date_(p.Start), expires: date_(p.Expires),
+    welcome: !!(p['Welcome sent'] && p['Welcome sent'].checkbox), reminded: !!(p['Reminder sent'] && p['Reminder sent'].checkbox),
+    ref: txt_(p.Reference), amount: (p['Amount €'] && p['Amount €'].number) || 0 };
+}
+function rowsFor_(email) {
+  return query_(MEMBERS_DB, { filter: { property: 'Email', email: { equals: email } } }).map(memberRow_);
+}
+/** What this email may use today: { games: 'yyyy-mm-dd'|null, full: …|null, name, pending } */
+function status_(email) {
+  const rows = rowsFor_(email), t = today_();
+  const out = { games: null, full: null, name: '', pending: false };
+  for (const r of rows) {
+    if (r.name && !out.name) out.name = r.name;
+    if (r.status === 'Pending payment') out.pending = true;
+    if (r.status !== 'Active' || !r.expires || r.expires < t || !r.plan) continue;
+    if (r.plan === 'full' && (!out.full || r.expires > out.full)) out.full = r.expires;
+    if (!out.games || r.expires > out.games) out.games = r.expires;   // the Full pass includes the games
+  }
+  return out;
+}
+
+function contentKey_() {
+  const cache = CacheService.getScriptCache();
+  const c = cache.get('content-key');
+  if (c) return c;
+  const blocks = notion_('get', '/blocks/' + KEY_PAGE + '/children?page_size=100').results;
+  const code = blocks.find((b) => b.type === 'code');
+  const key = code ? code.code.rich_text.map((t) => t.plain_text).join('').trim() : '';
+  if (key) cache.put('content-key', key, 21600);
+  return key;
+}
+function secret_() {
+  const props = PropertiesService.getScriptProperties();
+  let s = props.getProperty('TOKEN_SECRET');
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); props.setProperty('TOKEN_SECRET', s); }
+  return s;
+}
+const b64u_ = (bytesOrStr) => Utilities.base64EncodeWebSafe(bytesOrStr).replace(/=+$/, '');
+function sign_(s) { return b64u_(Utilities.computeHmacSha256Signature(s, secret_())); }
+function makeToken_(email) { const body = b64u_(email) + '.' + Date.now(); return body + '.' + sign_(body); }
+function readToken_(token) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 3 || sign_(parts[0] + '.' + parts[1]) !== parts[2]) return '';
+  try { return Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0] + '==='.slice((parts[0].length + 3) % 4))).getDataAsString(); } catch (x) { return ''; }
+}
+function session_(email, st, token) {
+  return { ok: true, email: email, name: st.name, games: st.games, full: st.full, today: today_(), token: token || makeToken_(email), key: st.full ? contentKey_() : null };
+}
+
+function memberAction_(d) {
+  const email = cleanEmail_(d.email);
+  const cache = CacheService.getScriptCache();
+  if (d.action === 'join') {
+    if (d.website) return { ok: true, ref: 'MA-0000' };              // honeypot → bot
+    const plan = PLANS[d.plan] ? d.plan : '';
+    const name = String(d.name || '').trim().slice(0, 80);
+    const pay = d.pay === 'Revolut' ? 'Revolut' : 'PayPal';
+    if (!plan) return { ok: false, error: 'Please choose a pass.' };
+    if (name.length < 2) return { ok: false, error: 'Please write your name.' };
+    if (!okEmail_(email)) return { ok: false, error: 'Please check your email address.' };
+    const P = PLANS[plan];
+    // same email + pass already waiting for payment → reuse that reference instead of a second row
+    const waiting = rowsFor_(email).find((r) => r.plan === plan && r.status === 'Pending payment' && !r.paid);
+    const ref = waiting ? waiting.ref : 'MA-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    if (!waiting) {
+      notion_('post', '/pages', { parent: { database_id: MEMBERS_DB }, properties: {
+        Name: { title: rt_(name) }, Email: { email: email }, Plan: { select: { name: P.name } }, 'Amount €': { number: P.price },
+        'Pay with': { select: { name: pay } }, Reference: { rich_text: rt_(ref) }, Status: { select: { name: 'Pending payment' } },
+      } });
+      mail_(owner_(), 'New ' + P.label + ' ' + ref + ': ' + name + ' (€' + P.price + ' via ' + pay + ')',
+        name + ' <' + email + '> wants the ' + P.label + ' (€' + P.price + ', ' + P.months + ' months) and pays with ' + pay + '.\n\n' +
+        'When the money with the note ' + ref + ' arrives, tick "Paid" in Notion › Mumen Anatomy › Private lessons – booking › Members – passes.\nThe pass then starts automatically within 10 minutes.');
+    }
+    mail_(email, 'Your ' + P.label + ' ' + ref + ' – please pay to activate it',
+      'Hi ' + name + ',\n\nthank you for choosing the ' + P.label + ' of Mumen Anatomy: ' + P.what + ' for ' + (P.months === 12 ? '1 year' : P.months + ' months') + '.\n\n' +
+      'Please send €' + P.price + ' and write ' + ref + ' in the payment note:\n' + payLines_(P.price, pay) + '\n\n' +
+      'As soon as I see your payment I activate your pass and you get an email. Then log in with this email address here:\n' + SITE + 'account/\n\n' +
+      'There is no automatic renewal – the pass simply ends after ' + (P.months === 12 ? '1 year' : P.months + ' months') + '.\n' +
+      'Questions? Just reply to this email.\n\nMumen Uthman\nMumen Anatomy · ' + SITE);
+    return { ok: true, ref: ref, amount: P.price, plan: plan, pay: pay, again: !!waiting };
+  }
+  if (d.action === 'code') {
+    if (!okEmail_(email)) return { ok: false, error: 'Please check your email address.' };
+    if (cache.get('sent:' + email)) return { ok: true, again: true };       // a code was sent less than a minute ago
+    const st = status_(email);
+    if (!st.games) return { ok: false, error: st.pending
+      ? 'Your pass is not active yet – I activate it as soon as I see your payment (you get an email). Please check that the reference is in the payment note.'
+      : 'There is no active pass for this email. Check the spelling, or get a pass below.', nopass: true, pending: st.pending };
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    cache.put('code:' + email, code, 900);
+    cache.put('tries:' + email, '0', 900);
+    cache.put('sent:' + email, '1', 60);
+    mail_(email, code + ' is your Mumen Anatomy login code',
+      'Your login code: ' + code + '\n\nType it on the website within 15 minutes. If you did not ask for it, you can ignore this email.\n\nMumen Anatomy · ' + SITE);
+    return { ok: true };
+  }
+  if (d.action === 'verify') {
+    const want = cache.get('code:' + email);
+    const tries = Number(cache.get('tries:' + email) || 0);
+    if (!want || tries >= 5) return { ok: false, error: 'This code has expired. Please ask for a new one.', expired: true };
+    if (String(d.code || '').replace(/\D/g, '') !== want) { cache.put('tries:' + email, String(tries + 1), 900); return { ok: false, error: 'Wrong code – please check the email again.' }; }
+    cache.remove('code:' + email);
+    const st = status_(email);
+    if (!st.games) return { ok: false, error: 'Your pass is not active (any more).', nopass: true };
+    return session_(email, st);
+  }
+  if (d.action === 'me') {
+    const who = readToken_(d.token);
+    if (!who) return { ok: false, error: 'Please log in again.', logout: true };
+    const st = status_(who);
+    if (!st.games) return { ok: true, email: who, name: st.name, games: null, full: null, today: today_(), token: d.token, key: null, pending: st.pending };
+    return session_(who, st, d.token);
+  }
+  return { ok: false, error: 'Unknown action' };
+}
+
+function payLines_(amount, pay) {
+  const pp = 'PayPal: ' + PAYPAL + amount + 'EUR  (or send to @mumenU)';
+  const rv = 'Revolut: ' + REVOLUT + '  (enter €' + amount + ' – or in the Revolut app: Mumen Uthman)';
+  return pay === 'Revolut' ? rv + '\n' + pp : pp + '\n' + rv;
+}
+
+/** Called from sync() every 10 minutes. */
+function syncMembers_() {
+  const t = today_();
+  const all = query_(MEMBERS_DB, { filter: { or: [
+    { property: 'Status', select: { equals: 'Active' } },
+    { and: [{ property: 'Paid', checkbox: { equals: true } }, { property: 'Welcome sent', checkbox: { equals: false } }] },
+  ] } }).map(memberRow_);
+  const latestActive = (email, plan, exceptId) => all.filter((r) => r.email === email && r.plan === plan && r.status === 'Active' && r.id !== exceptId && r.expires)
+    .reduce((m, r) => (r.expires > m ? r.expires : m), '');
+
+  // 1) Paid → start the pass (after the current one of the same kind, if it is still running)
+  for (const r of all.filter((x) => x.paid && !x.welcome && x.status !== 'Cancelled' && x.plan)) {
+    const P = PLANS[r.plan];
+    const prev = latestActive(r.email, r.plan, r.id);
+    const start = r.start || (prev && prev >= t ? addDays_(prev, 1) : t);
+    const expires = r.expires || addDays_(addMonths_(start, P.months), -1);
+    notion_('patch', '/pages/' + r.id, { properties: {
+      Status: { select: { name: 'Active' } }, Start: { date: { start: start } }, Expires: { date: { start: expires } },
+      'Welcome sent': { checkbox: true }, 'Reminder sent': { checkbox: false },
+    } });
+    r.status = 'Active'; r.start = start; r.expires = expires; r.welcome = true; r.reminded = false;
+    if (r.email) mail_(r.email, 'Your ' + P.label + ' is active – welcome to Mumen Anatomy!',
+      'Hi ' + r.name + ',\n\nI received your payment – thank you! Your ' + P.label + ' is now active' + (start > t ? ' from ' + nice_(start) + ' (right after your current pass)' : '') + '.\n\n' +
+      'It includes ' + P.what + '.\nValid until: ' + nice_(expires) + '\n\n' +
+      'Log in with this email address (you get a 6-digit code by email):\n' + SITE + 'account/\n\n' +
+      'Join the WhatsApp community too: https://chat.whatsapp.com/H0SbSjHP0yfFBNV2yWgwD7\n\nGood luck with your studies!\nMumen Uthman\nMumen Anatomy · ' + SITE);
+  }
+  // 2) reminder 7 days before the end · 3) expired → lock
+  for (const r of all.filter((x) => x.status === 'Active' && x.expires && x.plan)) {
+    const P = PLANS[r.plan];
+    const renewed = latestActive(r.email, r.plan, r.id) > r.expires;
+    if (r.expires < t) {
+      notion_('patch', '/pages/' + r.id, { properties: { Status: { select: { name: 'Expired' } } } });
+      if (!renewed && r.email) mail_(r.email, 'Your ' + P.label + ' has ended',
+        'Hi ' + r.name + ',\n\nyour ' + P.label + ' of Mumen Anatomy ended on ' + nice_(r.expires) + '. Your progress in the games stays saved in your browser.\n\n' +
+        'If you want to continue, get a new pass here: ' + SITE + 'membership/\n\nThank you for learning with me!\nMumen Uthman');
+    } else if (!r.reminded && r.expires <= addDays_(t, REMIND_DAYS)) {
+      notion_('patch', '/pages/' + r.id, { properties: { 'Reminder sent': { checkbox: true } } });
+      if (!renewed && r.email) mail_(r.email, 'Your ' + P.label + ' ends on ' + nice_(r.expires),
+        'Hi ' + r.name + ',\n\na short reminder: your ' + P.label + ' of Mumen Anatomy ends on ' + nice_(r.expires) + '.\n\n' +
+        'To continue without a break, choose your pass again here (same email address): ' + SITE + 'membership/\n\n' +
+        'If you renew before the end, the new pass starts the day after the old one ends – you lose no days.\n\nMumen Uthman\nMumen Anatomy · ' + SITE);
+    }
+  }
+}
+
+/** Run once by hand to check the membership part: reads the Members list and the content key. */
+function testMembers() {
+  const n = query_(MEMBERS_DB, { page_size: 1 }).length;
+  Logger.log('Members list OK (rows found: ' + n + '), content key ' + (contentKey_() ? 'found' : 'MISSING') + ', token secret ready: ' + !!secret_());
 }

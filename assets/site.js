@@ -1,3 +1,5 @@
+// Waits for assets/members.js (members-only parts are unlocked first, then quizzes etc. are wired up).
+(window.MA_READY || Promise.resolve()).catch(function () {}).then(function () {
 // Small enhancements: "show all answers", table-of-contents highlight, interactive plexus diagram.
 (function () {
   // Show / hide all answers in any section with several toggles (exam questions).
@@ -229,3 +231,5 @@
   window.addEventListener('pageshow', () => { data = load(); paint(); });
   paint();
 })();
+
+});
