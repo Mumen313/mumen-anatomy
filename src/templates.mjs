@@ -595,6 +595,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
   physio.push(card({ id: 'biochem-cycles', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" class="ln"/><path d="M44 14 L50 19 L43 22" class="ln"/><circle cx="32" cy="14" r="4" class="hl"/><circle cx="50" cy="32" r="4" class="hl"/><circle cx="32" cy="50" r="4" class="hl"/><circle cx="14" cy="32" r="4" class="hl"/></svg>`, badge: 'New', title: 'Biochemistry Cycles', text: 'Every pathway of the course as a cycle you can explore, put in order, label and rebuild from memory – enzymes, cofactors, ATP and regulation.', meta: `${BIOCHEM_PATHWAYS} pathways · spaced reviews`, ids: ['biochem-cycles'] }));
   const micro = [
     card({ href: '__BASE__histology/', icon: HISTO, title: 'Histology atlas', text: 'Tap every label on the original seminar slides to learn it – then hide the labels and quiz yourself.', meta: '215 slides · 52 specimens' }),
+    card({ id: 'cyto-anki', lock: true, icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="34" height="40" rx="5" class="ln"/><rect x="20" y="8" width="34" height="40" rx="5" class="hl"/><path d="M37 20l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" class="ln"/></svg>`, title: 'Cyto Anki', text: 'Spaced-repetition flashcards for the cytology exam – the Anki method: one fact per card, Again/Hard/Good/Easy, and a plan built from your exam date.', meta: '190 core cards · 236 definitions · 200 old exam questions · 125 short answers · 145 exam pictures', ids: [] }),
     card({ id: 'cyto-exam', lock: true, icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" class="ln"/><circle cx="30" cy="30" r="8" class="hl"/><circle cx="46" cy="20" r="3" class="hl"/><circle cx="18" cy="44" r="3" class="hl"/></svg>`, title: 'Cyto Exam Arena', text: 'Cytology, general histology and embryology: MCQ test, real exam pictures, written definitions, an oral exam draw and a must-know study guide.', meta: '200 questions · 124 exam pictures · 236 definitions · 125 short questions · 15 schemes · oral exam draw · 114 must-know summaries', ids: ['cyto-exam'] }),
     card({ id: 'parasite-hunter', title: 'Parasite Hunter', badge: 'Colloquium', text: 'All parasites of the course: cards, classification, life cycles, the practical exam and a 45-question simulation.', meta: '52 parasites · 390 questions', ids: ['parasito-colloq', 'parasito-tree'] }),
   ];
@@ -1168,6 +1169,16 @@ ${gameShellTop('Cyto Exam Arena', 'Games · Cytology, general histology &amp; em
 <p class="px-credit">Questions, definitions and oral checklists: Mumen Anatomy, written from the MU Varna cytology course, the syllabus and past exams (student answer keys checked and corrected). Password-protected for our class. Your progress stays on this device.</p>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cyto.js" defer></script>`;
+}
+
+export function cytoAnkiPage({ site }) {
+  return `
+<div class="ak-wrap">
+<div class="ak" id="ak" data-base="__BASE__"><p class="ak-loading">Loading Cyto Anki…</p></div>
+<p class="px-credit">Cards: Mumen Anatomy – one-fact core cards written from Junqueira’s Basic Histology (13th ed.) and the MU Varna syllabus, the syllabus definitions, past exam questions (answer keys checked and corrected) and the real exam pictures. Spaced repetition in the style of Anki (SM-2). Password-protected for our class; your progress stays on this device.</p>
+</div>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/cyto-anki.js" defer></script>`;
 }
 
 export function histologyPage({ site, data }) {

@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage } from './src/templates.mjs';
 import { CHAPTERS as CYTO_CHAPTERS } from './cytology/index.mjs';
 import { FIGS as CYTO_FIGS } from './cytology/figs.mjs';
 import { LEEDS as CYTO_LEEDS } from './cytology/leeds.mjs';
@@ -498,6 +498,7 @@ ${qs}
     try { // Cyto Exam Arena: locked picture pack (real past-exam pictures), AES-GCM encrypted, unlocked in the browser
       await cp(path.join(ROOT, 'games', 'cyto', 'pack'), path.join(outDir, 'games', 'cyto-exam', 'pack'), { recursive: true });
     } catch (e) { stats.warnings.push('cyto pack skipped: ' + e.message); }
+    await write('games/cyto-anki/index.html', layout({ site, title: 'Cyto Anki – spaced-repetition flashcards for the cytology exam', active: 'games', description: 'Anki-style flashcards for cytology, general histology and embryology with a plan built from your exam date.', body: cytoAnkiPage({ site }) }).replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">'));
     await write('games/cyto-exam/index.html', layout({ site, title: 'Cyto Exam Arena – cytology, general histology and embryology exam trainer', active: 'games', description: 'Train the cytology exam: multiple-choice questions with explanations, real exam pictures, written definitions with keyword check and an oral ticket simulator for every syllabus topic.', body: cytoPage({ site }) }).replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">'));
     await write('prayer-times/index.html', layout({ site, title: 'Prayer times for your city', active: '', description: 'Islamic prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) for your city, with Qibla direction – calculated in your browser.', body: prayerPage() }));
     // ---- Clip Test Coach: every clippable structure from pins, cadaver photos, plexus schematics and spaces ----
