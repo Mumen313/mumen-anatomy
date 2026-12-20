@@ -2145,3 +2145,7 @@ body.ma-walled{overflow:hidden}
 .cyr-ask p{margin:8px 0 2px;line-height:1.6}
 html[data-theme=dark] .cyr-fig,.dark .cyr-fig{background:#fff}
 @media (prefers-color-scheme:dark){.cyr-fig{background:#fff;color:#2d2238}.cyr-fig figcaption,.cyr-legend{color:#2d2238}}
+.cyr-leeds{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px dashed var(--line);font-size:.93rem}
+.cyr-leeds-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cyr-leeds-links a{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.88rem;background:var(--paper)}
+.cyr-leeds-links a:hover{border-color:currentColor}

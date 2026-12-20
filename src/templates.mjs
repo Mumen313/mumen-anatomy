@@ -1372,7 +1372,7 @@ ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row" href="${u(`cytology/${c.slug}/`)}" data-key="cytology/${c.slug}" data-read="${esc(`cytology/${c.slug}/#must-know`)}"><span><span class="t">${c.no} · ${esc(c.title)}</span><span class="s">Syllabus Q${c.syl.join(', ')} · ${esc(c.book.split(' · ')[0])}</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
 </section>`).join('\n')}`;
 }
-export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH }) {
+export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [] }) {
   const u = (p = '') => site.base + p;
   const href = `cytology/${ch.slug}/`;
   const sections = ch.sections.map(([title, html]) => ({ id: slugify(title), title, html: cytologyChapterHtml(html, FIGS, SCH) }));
@@ -1382,7 +1382,7 @@ export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH }) {
     site, topic: { name: ch.title, slug: ch.slug }, hrefOverride: href, feelKey: `cytology/${ch.slug}`,
     crumbs: [{ href: 'cytology/', label: 'Cytology' }, { href: `cytology/#${slugify(ch.part)}`, label: ch.part }],
     chips: [`Chapter ${ch.no} of 25`, `Syllabus Q${ch.syl.join(', ')}`, `📖 ${ch.book.split(' · ')[0]}`],
-    intro: `<p class="cyr-lead">${esc(ch.lead)}</p><p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Junqueira /, 'Junqueira’s Basic Histology, 13th ed., '))}</p>`,
+    intro: `<p class="cyr-lead">${esc(ch.lead)}</p><p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Junqueira /, 'Junqueira’s Basic Histology, 13th ed., '))}</p>${leeds.length ? `<div class="cyr-leeds"><b>🔬 See the real micrographs</b> – The Histology Guide, University of Leeds (opens in a new tab):<div class="cyr-leeds-links">${leeds.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>` : ''}`,
     sections,
   });
   const link = (c, dir) => c ? `<a class="btn" href="${u(`cytology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';

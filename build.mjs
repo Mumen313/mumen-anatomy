@@ -12,6 +12,7 @@ import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify
 import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage } from './src/templates.mjs';
 import { CHAPTERS as CYTO_CHAPTERS } from './cytology/index.mjs';
 import { FIGS as CYTO_FIGS } from './cytology/figs.mjs';
+import { LEEDS as CYTO_LEEDS } from './cytology/leeds.mjs';
 import { makeClassSheet } from './src/sheet.mjs';
 import { loadMembersKey, makeLocker } from './src/members.mjs';
 import { buildClipTest } from './src/cliptest.mjs';
@@ -405,7 +406,7 @@ ${qs}
   const cytoSch = JSON.parse(await readFile(path.join(ROOT, 'cytology', 'schemes.json'), 'utf8'));
   await write('cytology/index.html', layout({ site, title: 'Cytology & general histology – short chapters', active: 'cytology', description: 'Cytology and general histology in short, clear chapters following Junqueira’s Basic Histology and the MU Varna syllabus: the cell, nucleus, epithelium, connective tissue, cartilage, bone, nerve, muscle, blood and hemopoiesis – with schemes, must-know points and exam questions.', body: cytologyIndexPage({ site, chapters: CYTO_CHAPTERS }) }));
   for (const [i, ch] of CYTO_CHAPTERS.entries()) {
-    await write(`cytology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Cytology`, active: 'cytology', description: ch.lead, body: cytologyChapterPage({ site, ch, prev: CYTO_CHAPTERS[i - 1], next: CYTO_CHAPTERS[i + 1], FIGS: CYTO_FIGS, SCH: cytoSch }) }));
+    await write(`cytology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Cytology`, active: 'cytology', description: ch.lead, body: cytologyChapterPage({ site, ch, prev: CYTO_CHAPTERS[i - 1], next: CYTO_CHAPTERS[i + 1], FIGS: CYTO_FIGS, SCH: cytoSch, leeds: CYTO_LEEDS[ch.slug] || [] }) }));
   }
   log(`  ✓ Cytology: ${CYTO_CHAPTERS.length} chapters`);
 
