@@ -858,7 +858,7 @@ function m3dWidget({ regions, embed = false, region = '' }) {
     <button class="btn primary" type="button" id="m3dNext" hidden>Next ›</button>
   </div>
   ${embed ? '<p class="m3-embed-tip">🔍 Click a muscle to see its origin, insertion and nerve · ✋ Hide muscles to look underneath · <a href="__BASE__games/muscle-3d/?region=head">Train these muscles in the 3D game →</a></p>' : ''}
-  <p class="m3-credit">3D models: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a>, derived from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" rel="noopener">BodyParts3D</a> © DBCLS – CC BY-SA 4.0. Muscle facts: Mumen Anatomy. Tap ✋ Hide muscles, then click a muscle to peel it away and see what lies underneath. Drag to turn · scroll or pinch to zoom · right-drag or two fingers to move.</p>
+  <p class="m3-credit">3D models: <a href="https://www.z-anatomy.com/" rel="noopener">Z-Anatomy</a>, derived from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" rel="noopener">BodyParts3D</a> © DBCLS – CC BY-SA 4.0. Tap ✋ Hide muscles, then click a muscle to peel it away and see what lies underneath. Drag to turn · scroll or pinch to zoom · right-drag or two fingers to move.</p>
 </div>
 <script type="application/json" id="m3dRegions">${JSON.stringify(regions.map((r) => ({ slug: r.slug, title: r.title }))).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
@@ -939,7 +939,7 @@ ${gameShellTop('Learn the Plexus', 'Games · interactive schematic', 'Understand
     <section class="px-build" id="pxBuild" hidden></section>
     <section class="px-info" id="pxInfo" aria-live="polite"></section>
   </div>
-  <p class="px-credit">Schematic, texts and clinical notes: Mumen Anatomy (Latin terminology after the Terminologia Anatomica). Muscle pictures: Sobotta, <i>Atlas and Text-book of Human Anatomy</i> (1909), public domain via Wikimedia Commons. Abbreviations: N. = Nervus, Nn. = Nervi, M. = Musculus, Mm. = Musculi, A. = Arteria, V. = Vena, R. = Ramus, Rr. = Rami, Fasc. = Fasciculus, Div. = Divisio.</p>
+  <p class="px-credit">Muscle pictures: Sobotta, <i>Atlas and Text-book of Human Anatomy</i> (1909), public domain via Wikimedia Commons. Abbreviations: N. = Nervus, Nn. = Nervi, M. = Musculus, Mm. = Musculi, A. = Arteria, V. = Vena, R. = Ramus, Rr. = Rami, Fasc. = Fasciculus, Div. = Divisio.</p>
 </div>
 <script type="application/json" id="pxData">${JSON.stringify(plexuses).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
@@ -986,7 +986,6 @@ ${gameShellTop('Cranial Nerve Metro', 'Games · cranial nerves', 'Every cranial 
     <section class="cn-panel" id="cnPanel" hidden></section>
     <section class="px-info cn-info" id="cnInfo" aria-live="polite"></section>
   </div>
-  <p class="px-credit">Map, texts and cases: Mumen Anatomy (Latin terminology after the Terminologia Anatomica). The map is a schematic “metro” map – distances are not to scale. Progress is saved only in this browser.</p>
 </div>
 <script type="application/json" id="cnData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
@@ -1017,7 +1016,7 @@ ${gameShellTop(title, eyebrow, lede)}
       <div class="ar-bottom"><section class="ar-panel" id="arPanel" aria-live="polite"></section><section class="ar-info" id="arInfo"></section></div>
     </div>
   </div>
-  <p class="px-credit">${credit} Progress and review dates are saved only in this browser.</p>
+  ${credit ? `<p class="px-credit">${credit}</p>` : ''}
 </div>
 <script type="application/json" id="arData">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
@@ -1029,7 +1028,7 @@ export function arteriesPage({ site, data }) {
   return treeGamePage({ site, data, title: 'Arterial Tree', eyebrow: 'Games · arteries',
     lede: `Draw the arteries of the whole body step by step – from the left ventricle to the terminal branches, always in the same order. After every branch you learn what it supplies and why it matters. Watch it grow, trace it, recall it, then draw it from memory: ${data.chapters.length} trees, ${total} arteries.`,
     routeBtn: '🧭 Route from the heart', quizBtn: '🩺 What does it supply?',
-    credit: 'Trees, texts and memory hooks: Mumen Anatomy (Latin after the Terminologia Anatomica; common variants exist – learn the textbook pattern first).' });
+    credit: '' });
 }
 
 export function veinsPage({ site, data }) {
@@ -1038,7 +1037,7 @@ export function veinsPage({ site, data }) {
     lede: `Learn the veins of the whole body as drainage trees – every tree ends at the right atrium. Build each one from the big trunk out to the small tributaries, and for every vein learn what it drains and why it matters (varices, thrombosis, central lines, portosystemic anastomoses). ${data.chapters.length} trees, ${total} veins.`,
     routeBtn: '🧭 Back to the heart', quizBtn: '🩺 What does it drain?',
     cfg: { key: 'ma-veins', title: 'Venous tree', noun: 'vein', sup: 'Drains', from: 'Drains into', kids: 'Tributaries', ask: 'Which vein drains …', example: 'V. facialis', up: true, maps: 'veins' },
-    credit: 'Trees, texts and memory hooks: Mumen Anatomy (Latin after the Terminologia Anatomica; veins vary much more than arteries – learn the textbook pattern first). Read every line as blood flowing towards the heart.' });
+    credit: 'Read every line as blood flowing towards the heart.' });
 }
 
 export function nerveMasterPage({ site, data }) {
@@ -1056,7 +1055,6 @@ ${gameShellTop('Nerve Master', 'Games · nerves', `Master the ${data.nerves.leng
     </div>
   </div>
   <div id="nmMain" class="nm-main" aria-live="polite"></div>
-  <p class="px-credit">Nerves, courses, skin maps (schematic) and cases: Mumen Anatomy – segment numbers are the usual textbook values; always check with your atlas. Progress and review dates are saved only in this browser.</p>
 </div>
 <script type="application/json" id="nmData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
@@ -1072,7 +1070,6 @@ ${gameShellTop('Clip Words', 'Games · clip test', `Write every Latin name of th
   <div class="cw-goal" id="cwGoal"></div>
   <div class="px-top"><div class="px-modes"><button type="button" class="on" data-act="home">🗂️ Regions</button><button type="button" data-act="today">🎯 Today</button><button type="button" data-act="sim">⏱️ Simulation</button><button type="button" id="cwSound" class="px-sound" aria-label="Sound on or off">🔊</button></div></div>
   <div id="cwMain" class="cw-main" aria-live="polite"></div>
-  <p class="px-credit">Word list: Mumen Anatomy, built from the structures written on the board in real MU Varna clip tests and the seminar plan (Terminologia Anatomica spelling; common alternatives are accepted). Abbreviations M., A., V., N., R., Rr., Lig., Gl. are accepted. Progress is saved only in this browser.</p>
 </div>
 <script type="application/json" id="cwData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
@@ -1085,7 +1082,7 @@ ${gameShellTop('Clip Test Coach', 'Games · practical test', 'How ready are you 
 <div class="ct" id="ct" data-base="__BASE__">
   <div class="px-top"><p class="ct-exam">📅 Practical test: back, head, neck, thorax, abdomen and pelvis – the path follows your seminar plan.</p><button type="button" id="ctSound" class="px-sound" aria-label="Sound on or off">🔊</button></div>
   <div id="ctMain"></div>
-  <p class="px-credit">Atlas paintings: Sobotta, Atlas and Text-book of Human Anatomy (1909), public domain. Cadaver photos: Bassett Collection, © Stanford University, CC BY-SA 4.0 (pins added by Mumen Anatomy). Schematics and questions: Mumen Anatomy. Progress is saved only in this browser.</p>
+  <p class="px-credit">Atlas paintings: Sobotta, Atlas and Text-book of Human Anatomy (1909), public domain. Cadaver photos: Bassett Collection, © Stanford University, CC BY-SA 4.0 (pins added by Mumen Anatomy).</p>
 </div>
 <script type="application/json" id="ctData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="__BASE__assets/game-sound.js" defer></script>
@@ -1190,7 +1187,6 @@ export function cvCoachPage({ site, data }) {
   return `
 ${gameShellTop('Cardiovascular Midterm II – Exam Coach', 'Physiology · cardiovascular system · midterm 2', `All ${n} points of the official Midterm II syllabus in the order of the syllabus, with ${data.mcq.length} exam-style questions. Recall each point from memory, let the coach bring it back just before you would forget it, and drill mixed questions like in the real exam. Every point links to the place in the lecture and the game where you learn it.`)}
 <div class="cvm" id="cvm" data-base="__BASE__"><p class="mute">Loading the syllabus…</p></div>
-<p class="px-credit">Syllabus: MU Varna, Physiology – Midsemester exam 2, Cardiovascular system. Answers: Mumen Anatomy, from the lectures and Guyton & Hall. Your progress stays on this device.</p>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cv-coach.js" defer></script>`;
 }
@@ -1199,7 +1195,6 @@ export function parasitologyPage({ site }) {
   return `
 ${gameShellTop('Parasite Hunter – Medical Parasitology', 'Games · biology · parasitology', 'Every parasite of the course, chapter by chapter: learn the cards, place each parasite in the classification, rebuild the life cycles, spot the differences, train the practical exam – and check if you are ready for the colloquium.')}
 <div class="pz" id="pz" data-base="__BASE__"><p class="mute">Loading the parasites…</p></div>
-<p class="px-credit">Texts and questions: Mumen Anatomy, written from my own parasitology revision notes (MU Varna, Department of Biology). Drawings are schematic. Your progress stays on this device.</p>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/parasitology-data.js" defer></script>
 <script src="__BASE__assets/parasitology.js" defer></script>`;
@@ -1209,7 +1204,6 @@ export function cytoPage({ site }) {
   return `
 ${gameShellTop('Cyto Exam Arena', 'Games · Cytology, general histology &amp; embryology · exam', 'Train all three parts of the exam: the test (multiple choice and real exam pictures), the written definitions and the oral – a random draw of 2–3 topics like the real exam (cytology/histology + embryology) and a study guide with a must-know summary for all 114 syllabus questions.')}
 <div class="cy" id="cy" data-base="__BASE__"><p class="mute">Loading the exam arena…</p></div>
-<p class="px-credit">Questions, definitions and oral checklists: Mumen Anatomy, written from the MU Varna cytology course, the syllabus and past exams (student answer keys checked and corrected). Password-protected for our class. Your progress stays on this device.</p>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cyto.js" defer></script>`;
 }
@@ -1218,7 +1212,6 @@ export function cytoAnkiPage({ site }) {
   return `
 <div class="ak-wrap">
 <div class="ak" id="ak" data-base="__BASE__"><p class="ak-loading">Loading Cyto Anki…</p></div>
-<p class="px-credit">Cards: Mumen Anatomy – one-fact core cards written from Junqueira’s Basic Histology (13th ed.) and the MU Varna syllabus, the syllabus definitions, past exam questions (answer keys checked and corrected) and the real exam pictures. Spaced repetition in the style of Anki (SM-2). Password-protected for our class; your progress stays on this device.</p>
 </div>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cyto-anki.js" defer></script>`;
@@ -1273,7 +1266,6 @@ export function biochemCyclesPage({ site }) {
   return `
 ${gameShellTop('Biochemistry Cycles', 'Games · biochemistry · metabolism', 'Every pathway you need for the biochemistry exam, as a game. Pick a pathway, explore it step by step, then put the steps in order, name the missing enzyme or molecule, count the ATP and finally rebuild the whole cycle from memory. Your progress and review dates stay on this device.')}
 <div class="bcg" id="bcg" data-base="${site.base}"><p class="mute">Loading the pathways…</p></div>
-<p class="px-credit">Pathways, enzymes and numbers follow the MU Varna biochemistry lectures; where textbooks differ (e.g. ATP per NADH = 3 in the lectures, 2.5 in newer books) the game uses the lecture value and says so.</p>
 <script src="__BASE__assets/biochem-data.js" defer></script>
 <script src="__BASE__assets/biochem-cycles.js" defer></script>`;
 }
@@ -1450,5 +1442,5 @@ export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [
   const link = (c, dir) => c ? `<a class="btn" href="${u(`cytology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';
   return `${body}
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u('cytology/')}">All chapters</a> ${link(next, 'next')}</nav>
-<p class="px-credit">Text and schemes written for Mumen Anatomy, following the order of Junqueira’s Basic Histology (13th ed.) and the MU Varna syllabus. Look up the real micrographs in the book on the pages given at the top.</p>`;
+<p class="px-credit">Look up the real micrographs in the book on the pages given at the top.</p>`;
 }
