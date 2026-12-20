@@ -175,7 +175,10 @@ ${qs}
     };
   });
 
+  let quickGames = [];          // quick games (best scores) for the My progress page
+  const readKeys = new Set();   // every "Mark as read" chapter, for the My progress page
   const write = async (rel, html) => {
+    if (typeof html === 'string') for (const m of html.matchAll(/data-read="([^"]+)"/g)) readKeys.add(m[1].replace(/&amp;/g, '&'));
     const file = path.join(outDir, rel);
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, html);
@@ -418,7 +421,7 @@ ${qs}
     ...bioc.map((l) => ({ key: `biochemistry/${l.slug}`, name: l.name, group: `Biochemistry · ${l.block}`, href: `biochemistry/${l.slug}/` })),
     ...CYTO_CHAPTERS.map((c) => ({ key: `cytology/${c.slug}`, name: c.title, group: `Cytology · ${c.part}`, href: `cytology/${c.slug}/` })),
   ];
-  await write('progress/index.html', layout({ site, title: 'My progress', active: 'progress', body: progressPage({ site, allTopics }) }));
+  // (the progress page itself is written at the end, when every page and game is known)
 
   // ---- about ----
   let aboutHtml = '';
@@ -512,6 +515,12 @@ ${qs}
       clipwords = JSON.parse(await readFile(path.join(ROOT, 'games', 'clipwords', 'words.json'), 'utf8'));
       await write('games/clip-words/index.html', layout({ site, title: 'Clip Words – write every Latin name of the clip test', active: 'games', description: 'Latin spelling trainer for the anatomy clip test: head, neck, back, thorax, abdomen and pelvis sorted by region, most likely clips first, 60-second simulation.', body: clipWordsPage({ site, data: clipwords }) }));
     } catch (e) { clipwords = null; stats.warnings.push('clip words skipped: ' + e.message); }
+    quickGames = [
+      { name: 'Pin test', href: 'games/pin-test/', subject: 'anatomy', year: 1, ids: plates.map((p) => p.id) },
+      { name: '3D muscles', href: 'games/muscle-3d/', subject: 'anatomy', year: 1, ids: m3d.filter((r) => !r.hidden).map((r) => 'm3d-' + r.slug) },
+      { name: 'Name it!', href: 'games/name-it/', subject: 'anatomy', year: 1, ids: decks.map((d) => d.id) },
+      { name: 'Real cadaver clip test', href: 'games/cadaver-clip-test/', subject: 'anatomy', year: 2, ids: cadaver.map((p) => p.id).filter(Boolean) },
+    ].filter((q) => q.ids.length);
     await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d: m3d.filter((r) => !r.hidden), plexus, cranial, clipcoach, arteries, veins, nervemaster, clipwords, heart: true }) }));
     await write('games/name-it/index.html', layout({ site, title: 'Name it! – anatomy spelling game', active: 'games', description: 'Read the clue, type the anatomical term.', body: nameItPage({ site, decks }) }));
     await write('games/pin-test/index.html', layout({ site, title: 'Pin test – clip-test practice', active: 'games', description: 'Name the pinned muscle – practise for the anatomy clip test.', body: pinTestPage({ site, plates }) }));
@@ -552,6 +561,15 @@ ${qs}
   await write('privacy/index.html', layout({ site, title: 'Privacy policy', description: 'Privacy policy (Datenschutzerklärung) of Mumen Anatomy: no tracking, no cookies – what happens with your data when you book a lesson or buy a pass.', body: privacyPage({ site, legal: config.legal }) }));
   await write('404.html', layout({ site, title: 'Not found', body: notFoundPage({ site }) }));
   await writeFile(path.join(outDir, '.nojekyll'), '');
+
+  // ---- My progress: Physikum dashboard (needs the list of all chapters and games) ----
+  {
+    const group = (k) => /(^|\/)topics\//.test(k) ? 'anatomy' : /^physiology\//.test(k) ? 'physiology' : /^biochemistry\//.test(k) ? 'biochemistry' : /^cytology\//.test(k) ? 'histology' : '';
+    const reading = {};
+    for (const k of readKeys) { const g = group(k.replace(site.base, '')); if (g) (reading[g] ||= []).push(k); }
+    const quick = quickGames;
+    await write('progress/index.html', layout({ site, title: 'My progress – how ready am I for the Physikum?', active: 'progress', description: 'Your study dashboard: how much of anatomy, histology, physiology and biochemistry you already know, what to train next and how ready you are for the Physikum.', body: progressPage({ site, allTopics, reading, quick }) }));
+  }
 
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');

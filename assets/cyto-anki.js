@@ -85,7 +85,17 @@
     const KEY_S = 'ma-canki';
     const load = () => { try { return JSON.parse(localStorage.getItem(KEY_S)) || {}; } catch { return {}; } };
     const S = Object.assign({ c: {}, exam: '', npd: 0, decks: { core: 1, defs: 1, old: 1, short: 1, pics: 1 }, parts: { C: 1, H: 1, E: 1 }, log: {}, streak: 0, last: '' }, load());
-    const save = () => { try { localStorage.setItem(KEY_S, JSON.stringify(S)); } catch {} };
+    const save = () => { try { localStorage.setItem(KEY_S, JSON.stringify(S)); } catch {} maReport(true); };
+    function maReport(active) {
+      if (!window.MAReport) return;
+      const now = Date.now(), v = (c) => { const s = S.c[c.id]; return !s ? 0 : s.q === 2 ? Math.min(s.i || 0, 21) / 21 : 0.1; };
+      const topics = [...new Set(CARDS.map((c) => c.topic))];
+      window.MAReport('cyto-anki', { name: 'Cyto Anki', href: 'games/cyto-anki/', subject: 'histology', year: 1,
+        total: CARDS.length, done: CARDS.filter((c) => S.c[c.id]).length, mastered: CARDS.filter((c) => { const s = S.c[c.id]; return s && s.q === 2 && s.i >= 21; }).length,
+        due: CARDS.filter((c) => { const s = S.c[c.id]; return s && s.d && s.d <= now; }).length, score: CARDS.reduce((a, c) => a + v(c), 0) / (CARDS.length || 1),
+        areas: topics.map((t) => { const l = CARDS.filter((c) => c.topic === t); return { name: 'Cytology · ' + t, score: l.reduce((a, c) => a + v(c), 0) / l.length, n: l.length, href: 'games/cyto-anki/' }; }) }, active);
+    }
+    setTimeout(() => maReport(false), 0);
     const active = () => CARDS.filter((c) => S.decks[c.deck] && S.parts[c.part]);
     const st = (id) => S.c[id];
     const examT = () => S.exam ? new Date(S.exam + 'T08:00:00').getTime() : 0;

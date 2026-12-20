@@ -20,7 +20,16 @@
   const KEY = 'ma-clipwords';
   let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
   S.w = S.w || {}; S.opt = Object.assign({ top: false, girdle: false, prompt: 'en' }, S.opt || {}); S.best = S.best || 0;
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} maReport(true); };
+  function maReport(active) {
+    if (!window.MAReport || typeof W === 'undefined') return;
+    const list = W.filter((w) => !w.r.optional), regs = [...new Set(list.map((w) => w.r.title))];
+    window.MAReport('clip-words', { name: 'Clip Words', href: 'games/clip-words/', subject: 'anatomy', year: 2,
+      total: list.length, done: list.filter((w) => S.w[w.id]).length, mastered: list.filter((w) => box(w) >= 3).length, due: list.filter(due).length,
+      score: readiness(list) / 100,
+      areas: regs.map((r) => { const l = list.filter((w) => w.r.title === r); return { name: 'Latin spelling · ' + r, score: readiness(l) / 100, n: l.length, href: 'games/clip-words/' }; }) }, active);
+  }
+  setTimeout(() => maReport(false), 0);
   const day = () => Math.floor(Date.now() / 864e5);
   const ws = (id) => (S.w[id] = S.w[id] || { b: 0, ok: 0, bad: 0 });
   const box = (w) => S.w[w.id]?.b || 0;

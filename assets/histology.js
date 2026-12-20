@@ -10,7 +10,16 @@
   let D, GL, IDX = {};
   let st = load();
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { seen: {}, best: {} }; } catch { return { seen: {}, best: {} }; } }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} maReport(true); }
+  function maReport(active) {
+    if (!window.MAReport || !D || !D.ch) return;
+    const sc = (c) => { const p = chProgress(c); return 0.5 * (p.total ? p.seen / p.total : 0) + 0.5 * (p.maxStars ? p.stars / p.maxStars : 0); };
+    const all = D.ch.flatMap((c) => c.sp.flatMap((s) => s.sl));
+    window.MAReport('histology', { name: 'Histology atlas', href: 'histology/', subject: 'histology', year: 2,
+      total: all.length, done: all.filter((x) => st.seen[x.p]).length, mastered: D.ch.reduce((a, c) => a + chProgress(c).stars, 0) / 3 | 0, due: 0,
+      score: D.ch.reduce((a, c) => a + sc(c), 0) / (D.ch.length || 1),
+      areas: D.ch.map((c) => ({ name: 'Histology · ' + (c.t || c.title || c.name || c.id), score: sc(c), n: c.sp.length, href: 'histology/' })) }, active);
+  }
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const img = (p) => `${BASE}histology/img/s${String(p).padStart(3, '0')}.webp`;
@@ -34,6 +43,7 @@
     if (h[0] === 's' && IDX[h[1] + '/' + h[2]]) return viewer(IDX[h[1] + '/' + h[2]], +h[3] || 0, h[4] === 'quiz');
     if (h[0] === 'q' && D.ch.find((c) => c.id === h[1])) return bigQuiz(D.ch.find((c) => c.id === h[1]));
     home();
+    maReport(false);
   }
   function top() { const r = ROOT.getBoundingClientRect(); if (r.top < 0) window.scrollTo({ top: window.scrollY + r.top - 12 }); }
   function chProgress(c) {

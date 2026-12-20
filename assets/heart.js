@@ -13,7 +13,16 @@ const GAPS=[1,3,7,14,30,60];
 const DAY=864e5;
 let S=load();
 function load(){try{return JSON.parse(localStorage.getItem(STORE))||{st:{},rv:{}}}catch(e){return{st:{},rv:{}}}}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}maReport(true)}
+function maReport(active){if(!window.MAReport)return;
+ const sc=L=>{const v=L.stages.reduce((a,s)=>a+((S.st[L.id+"."+s.id]||{}).best||0)/3,0)/(L.stages.length||1);const r=S.rv[L.id];return v*(r&&r.due&&Date.now()-r.due>14*864e5?0.85:1)};
+ const st=LECTURES.flatMap(L=>L.stages.map(s=>S.st[L.id+"."+s.id]));
+ window.MAReport("heart",{name:"Heart Physiology Games",href:"games/heart-games/",subject:"physiology",year:2,
+  total:st.length,done:st.filter(Boolean).length,mastered:st.filter(x=>x&&x.best>=3).length,
+  due:LECTURES.filter(L=>{const r=S.rv[L.id];return r&&r.due<=Date.now()}).length,
+  score:LECTURES.reduce((a,L)=>a+sc(L),0)/(LECTURES.length||1),
+  areas:LECTURES.map(L=>({name:"Heart · "+L.title,score:sc(L),n:L.stages.length,href:"games/heart-games/"}))},active)}
+setTimeout(()=>maReport(false),0);
 S.st=S.st||{};S.rv=S.rv||{};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

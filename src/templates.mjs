@@ -93,6 +93,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <meta name="author" content="${OWNER.name}">
 <script type="application/ld+json">${structuredData(site)}</script>
 <link rel="stylesheet" href="${u('assets/fonts.css')}?v=${site.v || ''}">
+<script src="${u('assets/progress-report.js')}?v=${site.v || ''}"></script>
 <link rel="stylesheet" href="${u('assets/style.css')}?v=${site.v || ''}">
 <link rel="icon" type="image/png" sizes="32x32" href="${u('assets/logo-32.png?v=2')}">
 <link rel="apple-touch-icon" href="${u('assets/logo-180.png?v=2')}">
@@ -384,16 +385,58 @@ ${lectures.some((l) => /cardio/i.test(l.block || '')) ? cvCoachBanner(site) : ''
 ${groups || '<p class="empty">The first lectures are being prepared.</p>'}`;
 }
 
-export function progressPage({ site, allTopics }) {
+export function progressPage({ site, allTopics, reading = {}, quick = [] }) {
+  const manifest = {
+    subjects: [
+      { id: 'anatomy', name: 'Anatomy', icon: '🦴', w: 35, years: [1, 2], href: '' },
+      { id: 'histology', name: 'Histology, cytology & embryology', icon: '🔬', w: 15, years: [1, 2], href: 'histology/' },
+      { id: 'physiology', name: 'Physiology', icon: '❤️', w: 25, years: [2], href: 'physiology/' },
+      { id: 'biochemistry', name: 'Biochemistry', icon: '⚗️', w: 20, years: [2], href: 'biochemistry/' },
+      { id: 'biology', name: 'Medical biology & parasitology', icon: '🧬', w: 5, years: [1], href: 'games/parasite-hunter/' },
+    ],
+    games: [
+      { id: 'cliptest', name: 'Clip Test Coach', href: 'games/clip-test-coach/', subject: 'anatomy', year: 2 },
+      { id: 'clip-words', name: 'Clip Words', href: 'games/clip-words/', subject: 'anatomy', year: 2 },
+      { id: 'plexus', name: 'Learn the Plexus', href: 'games/learn-the-plexus/', subject: 'anatomy', year: 2 },
+      { id: 'cranial', name: 'Cranial Nerve Metro', href: 'games/cranial-nerves/', subject: 'anatomy', year: 2 },
+      { id: 'nerve-master', name: 'Nerve Master', href: 'games/nerve-master/', subject: 'anatomy', year: 2 },
+      { id: 'arteries', name: 'Arterial tree', href: 'games/arterial-tree/', subject: 'anatomy', year: 2 },
+      { id: 'veins', name: 'Venous tree', href: 'games/venous-tree/', subject: 'anatomy', year: 2 },
+      { id: 'cyto-anki', name: 'Cyto Anki', href: 'games/cyto-anki/', subject: 'histology', year: 1 },
+      { id: 'cyto-exam', name: 'Cyto Exam Arena', href: 'games/cyto-exam/', subject: 'histology', year: 1 },
+      { id: 'histology', name: 'Histology atlas', href: 'histology/', subject: 'histology', year: 2 },
+      { id: 'heart', name: 'Heart Physiology Games', href: 'games/heart-games/', subject: 'physiology', year: 2 },
+      { id: 'cv-midterm', name: 'Cardiovascular Midterm Coach', href: 'games/cv-midterm/', subject: 'physiology', year: 2 },
+      { id: 'biochem', name: 'Biochemistry Cycles', href: 'games/biochem-cycles/', subject: 'biochemistry', year: 2 },
+      { id: 'parasito', name: 'Parasite Hunter', href: 'games/parasite-hunter/', subject: 'biology', year: 1 },
+    ],
+    quick, reading,
+  };
+  const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
   return `
 <div class="eyebrow">My progress</div>
-<h1>How well do you know each topic?</h1>
-<p class="lede">Rate any topic with the buttons on its page. Your ratings are saved only in this browser, so nobody else sees them.</p>
+<h1>How ready am I for the Physikum?</h1>
+<p class="lede">Everything you practise in the games and every chapter you mark as read is counted here – so you can see what you already know, where you need more energy, and how close you are to being ready.</p>
+<div class="pg-years" role="group" aria-label="Which years">
+  <button type="button" data-year="1">1st year</button><button type="button" data-year="2">2nd year</button><button type="button" data-year="all" class="on">Both years · Physikum</button>
+</div>
+<div id="pgDash" class="pg-dash" data-base="${site.base}"><p class="empty">Loading your progress…</p></div>
+<details class="pg-how"><summary>How is this calculated?</summary>
+  <p>Each game measures how well you really know its material – not how often you played it: structures named correctly several times, cards that reached long review gaps, pathways drawn from memory, and so on. Material you have not touched counts as 0 %, and things you have not reviewed for a long time count a little less, because we forget.</p>
+  <p>A subject's score is the average of its games (75 %) and the share of its chapters you marked as read (25 %). The Physikum score weighs the subjects roughly like the exam: anatomy 35 %, physiology 25 %, biochemistry 20 %, histology 15 %, biology 5 %.</p>
+  <p><b>Honest limits:</b> it only knows what you did on <b>this device</b> in this browser, and only the subjects on Mumen Anatomy – the Physikum also tests chemistry, physics and psychology. Use it as a compass, not as a promise.</p>
+</details>
+<section class="pg-feel">
+<h2>Your own feeling per topic</h2>
+<p class="muted">Rate any topic with the buttons on its page (😟 to 💪). Your own feeling next to the numbers above is often the best warning sign.</p>
 <div class="progress-summary" id="progressSummary" aria-live="polite"></div>
 <div id="progressList" class="progress-list"></div>
 <p class="empty" id="progressEmpty">You have not rated any topic yet. Open a topic and choose how well you know it.</p>
 <div class="btns"><button type="button" class="btn" id="progressReset">Clear my ratings</button></div>
-<script type="application/json" id="allTopics">${JSON.stringify(allTopics.map((t) => ({ ...t, href: site.base + t.href }))).replace(/</g, '\\u003c')}</script>`;
+</section>
+<script type="application/json" id="allTopics">${json(allTopics.map((t) => ({ ...t, href: site.base + t.href })))}</script>
+<script type="application/json" id="pgManifest">${json(manifest)}</script>
+<script src="${site.base}assets/progress.js" defer></script>`;
 }
 
 export function aboutPage({ site, html }) {

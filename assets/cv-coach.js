@@ -15,7 +15,15 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
   let S = load();
   S.it = S.it || {}; S.mq = S.mq || {}; S.days = S.days || {}; S.goal = S.goal || 20; S.sw = S.sw || {};
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} maReport(true); };
+  function maReport(active) {
+    if (!W.MAReport || !DATA) return;
+    const val = (id) => { const r = S.it[id]; return !r || !r.n ? 0 : Math.min(r.b || 0, 4) / 4; };
+    W.MAReport('cv-midterm', { name: 'Cardiovascular Midterm Coach', href: 'games/cv-midterm/', subject: 'physiology', year: 2,
+      total: ITEMS.length, done: ITEMS.filter((i) => status(i.id) !== 'new').length, mastered: ITEMS.filter((i) => status(i.id) === 'solid').length,
+      due: ITEMS.filter((i) => due(i.id)).length, score: ITEMS.reduce((a, i) => a + val(i.id), 0) / (ITEMS.length || 1),
+      areas: DATA.chapters.map((c) => ({ name: 'Cardiovascular · ' + (c.title || c.name || c.id), score: c.items.reduce((a, i) => a + val(i.id), 0) / (c.items.length || 1), n: c.items.length, href: 'games/cv-midterm/' })) }, active);
+  }
 
   const status = (id) => { const r = S.it[id]; if (!r || !r.n) return 'new'; if (r.b >= 3) return 'solid'; if (r.b >= 2) return 'ok'; return 'weak'; };
   const STXT = { new: 'not started', weak: 'shaky', ok: 'learning', solid: 'solid' };
@@ -31,6 +39,7 @@
     d.chapters.forEach((c, ci) => c.items.forEach((it) => { it.ch = c; it.ci = ci; ITEMS.push(it); BY[it.id] = it; CH[c.id] = c; }));
     D.querySelectorAll('.cvm-dot[data-id]').forEach(paintDot);
     D.querySelectorAll('.cvm-lec').forEach(lecBox);
+    maReport(false);
     if (ROOT) boot();
   }).catch(() => { if (ROOT) ROOT.innerHTML = '<p>Could not load the syllabus – please reload the page.</p>'; });
 

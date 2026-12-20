@@ -28,7 +28,18 @@
   // ---------- storage (progress stays in this browser) ----------
   const KEY = 'ma-cranial';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-  const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
+  const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} maReport(v, true); };
+  function maReport(st, active) {
+    if (!window.MAReport) return;
+    const q = st.q || {}, ride = st.ride || {}, now = Date.now();
+    const per = ROMAN.map((n) => { const ids = D.q[n].map((t, i) => `${n}-${i}`); const sc = ids.reduce((a, id) => a + Math.min((q[id] || {}).b || 0, 4) / 4, 0) / (ids.length || 1);
+      const lines = D.lines.filter((l) => l.nerve === n); const rd = lines.filter((l) => ride[l.key]).length / (lines.length || 1); return { n, ids, sc: 0.75 * sc + 0.25 * rd }; });
+    const ids = per.flatMap((p) => p.ids);
+    window.MAReport('cranial', { name: 'Cranial Nerve Metro', href: 'games/cranial-nerves/', subject: 'anatomy', year: 2,
+      total: ids.length, done: ids.filter((id) => q[id]).length, mastered: ids.filter((id) => (q[id] || {}).b >= 3).length,
+      due: ids.filter((id) => q[id] && q[id].d <= now).length, score: per.reduce((a, p) => a + p.sc, 0) / per.length,
+      areas: per.map((p) => ({ name: 'Cranial nerve ' + p.n + ' · ' + NV[p.n].la, score: p.sc, n: p.ids.length, href: 'games/cranial-nerves/?mode=quiz' })) }, active);
+  }
   const DAY = 864e5, BOX_GAP = [0, 1, 3, 7, 16, 35];
 
   // ---------- map ----------
@@ -429,6 +440,7 @@
     if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   });
   draw();
+  maReport(load(), false);
   if ($('#cnSound')) G.sound($('#cnSound'));
   const p = new URLSearchParams(location.search).get('mode');
   setMode(['ride', 'clinic', 'quiz'].includes(p) ? p : 'explore');

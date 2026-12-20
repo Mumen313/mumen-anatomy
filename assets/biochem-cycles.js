@@ -19,7 +19,18 @@
   let S = {};
   try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { S = {}; }
   S.p ||= {};
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} maReport(true); };
+  function maReport(active) {
+    if (!window.MAReport) return;
+    const P = D.pathways, sc = (p) => { const r = S.p[p.id] || { best: {}, box: -1 }; const b = r.best || {};
+      const m = ((b.order || 0) + (b.gap || 0) + (b.quiz || 0) + 2 * (b.mem || 0)) / 500; const overdue = r.box >= 0 && r.due && Date.now() - r.due > 14 * 864e5; return Math.min(1, m) * (overdue ? 0.8 : 1); };
+    window.MAReport('biochem', { name: 'Biochemistry Cycles', href: 'games/biochem-cycles/', subject: 'biochemistry', year: 2,
+      total: P.length, done: P.filter((p) => S.p[p.id] && Object.keys(S.p[p.id].best || {}).length).length,
+      mastered: P.filter((p) => (S.p[p.id] || {}).box >= 1).length, due: P.filter((p) => { const r = S.p[p.id]; return r && r.box >= 0 && r.due <= Date.now(); }).length,
+      score: P.reduce((a, p) => a + sc(p), 0) / (P.length || 1),
+      areas: P.map((p) => ({ name: 'Pathway · ' + p.name, score: sc(p), n: p.steps.length, href: 'games/biochem-cycles/?p=' + p.id })) }, active);
+  }
+  setTimeout(() => maReport(false), 0);
   const rec = (id) => (S.p[id] ||= { best: {}, box: -1, due: 0 });
   const mastery = (id) => { const b = rec(id).best; return Math.round(((b.order || 0) + (b.gap || 0) + (b.quiz || 0) + 2 * (b.mem || 0)) / 5); };
   const isDue = (id) => { const r = rec(id); return r.box >= 0 && r.due <= Date.now(); };

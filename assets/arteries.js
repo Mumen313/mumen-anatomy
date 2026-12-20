@@ -28,12 +28,24 @@
   // ---------- storage ----------
   const KEY = CFG.key;
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-  const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+  const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} maReport(true); };
+  function maReport(active) {
+    if (!window.MAReport || !S) return;
+    const W8 = { 1: 0.1, 2: 0.2, 3: 0.3, 4: 0.4 };
+    const sc = (c) => { const x = S.ch[c.id]; if (!x) return 0; let v = 0; for (const k in W8) if (x.st && x.st[k]) v += W8[k]; return v * (x.due != null && today() - x.due > 14 ? 0.8 : 1); };
+    const vein = KEY === 'ma-veins';
+    window.MAReport(vein ? 'veins' : 'arteries', { name: CFG.title, href: vein ? 'games/venous-tree/' : 'games/arterial-tree/', subject: 'anatomy', year: 2,
+      total: CH.length, done: CH.filter((c) => S.ch[c.id] && Object.keys(S.ch[c.id].st || {}).length).length,
+      mastered: CH.filter((c) => S.ch[c.id] && S.ch[c.id].st && S.ch[c.id].st[4]).length, due: CH.filter((c) => isDue(c.id)).length,
+      score: CH.reduce((a, c) => a + sc(c), 0) / (CH.length || 1),
+      areas: CH.map((c) => ({ name: CFG.title + ' · ' + c.title.replace(/^\d+ · /, ''), score: sc(c), n: 1, href: vein ? 'games/venous-tree/' : 'games/arterial-tree/' })) }, active);
+  }
   let S = load();
   S.ch = S.ch || {}; S.level = S.level || 2;
   const today = () => Math.floor(Date.now() / 864e5);
   const chState = (id) => (S.ch[id] = S.ch[id] || { st: {} });
   const isDue = (id) => { const c = S.ch[id]; return c && c.due != null && c.due <= today(); };
+  setTimeout(() => maReport(false), 0);
 
   // ---------- filtered tree for the current level ----------
   function visibleTree(c, level = S.level) {

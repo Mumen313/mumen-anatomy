@@ -21,7 +21,8 @@
   let S = load();
   S.st = S.st || {}; S.sims = S.sims || []; S.steps = S.steps || {}; S.regions = S.regions || D.regions.slice(); S.timer = !!S.timer;
   const st = (k) => (S.st[k] = S.st[k] || { lv: 0, seen: 0, ok: 0, bad: 0, due: 0 });
-  const persist = () => save(S);
+  const persist = () => { save(S); maReport(true); };
+  setTimeout(() => maReport(false), 0);
 
   // ---------- names & answer check ----------
   const ABBR = [
@@ -80,6 +81,17 @@
     const sim = sims.length ? sims.reduce((a, s) => a + (s.exact + 0.5 * s.spell) / s.n, 0) / sims.length : null;
     const score = sim === null ? mastery * 0.9 : 0.5 * mastery + 0.5 * sim;
     return { mastery, sim, score };
+  }
+  function maReport(active) {
+    if (!window.MAReport) return;
+    const now = Date.now(), all = ITEMS.map((it) => S.st[it.k]).filter(Boolean);
+    const last = S.sims[S.sims.length - 1];
+    window.MAReport('cliptest', { name: 'Clip Test Coach', href: 'games/clip-test-coach/', subject: 'anatomy', year: 2,
+      total: ITEMS.length, done: all.filter((s) => s.seen).length, mastered: ITEMS.filter((it) => effLv(it.k) >= 3).length,
+      due: all.filter((s) => s.lv > 0 && s.due && s.due <= now).length,
+      score: ITEMS.reduce((a, it) => a + Math.min(effLv(it.k), 3) / 3, 0) / (ITEMS.length || 1),
+      best: last ? 'Last 60-s simulation: ' + Math.round((100 * (last.exact + 0.5 * (last.spell || 0))) / last.n) + '%' : '',
+      areas: D.regions.map((r) => ({ name: 'Clip test · ' + r, score: regionMastery(r), n: ITEMS.filter((it) => it.region === r).length, href: 'games/clip-test-coach/' })) }, active);
   }
   function regionMastery(r) {
     const its = ITEMS.filter((it) => it.region === r);

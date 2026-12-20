@@ -72,7 +72,11 @@ function cyBoot() {
     const ob = store.get('oral', {}), oral = Object.values(ob).reduce((a, b) => a + b, 0) / (Math.max(1, ORAL.length) * 100);
     return Math.round(100 * (0.4 * mcq + 0.25 * known + 0.35 * oral));
   }
+  let maDrawn = 0;
   function drawStats() {
+    if (window.MAReport) window.MAReport('cyto-exam', { name: 'Cyto Exam Arena', href: 'games/cyto-exam/', subject: 'histology', year: 1,
+      total: DEFS.length + ORAL.length, done: store.get('known', []).length + Object.keys(store.get('oral', {})).length, mastered: store.get('known', []).length,
+      due: 0, score: readiness() / 100, best: S.ans ? `${S.ok} of ${S.ans} MCQ answers right` : '' }, maDrawn++ > 0);
     touchDay();
     const r = readiness(), L = lvl(X.xp), next = LEVELS[L + 1], cur = LEVELS[L];
     $('#cyReady').textContent = r + '%';

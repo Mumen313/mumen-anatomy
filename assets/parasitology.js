@@ -20,7 +20,16 @@
   // ---------- storage ----------
   let S = { q: {}, seen: {}, best: {}, cyc: {}, cmp: {}, prac: {}, who: 0 };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} maReport(true); };
+  function maReport(active) {
+    if (!window.MAReport || !BANK.length) return;
+    const v = (q) => Math.min((S.q[q.id] || {}).b || 0, 3) / 3, avg = (l) => l.reduce((a, q) => a + v(q), 0) / (l.length || 1);
+    window.MAReport('parasito', { name: 'Parasite Hunter', href: 'games/parasite-hunter/', subject: 'biology', year: 1,
+      total: BANK.length, done: BANK.filter((q) => S.q[q.id]).length, mastered: BANK.filter((q) => ((S.q[q.id] || {}).b || 0) >= 3).length,
+      due: BANK.filter((q) => { const r = S.q[q.id]; return r && r.due <= DAY(); }).length, score: avg(BANK),
+      areas: D.chapters.map((c) => { const l = BANK.filter((q) => q.ch === c.id); return { name: 'Parasitology · ' + c.name, score: avg(l), n: l.length, href: 'games/parasite-hunter/' }; }).filter((a) => a.n) }, active);
+  }
+  setTimeout(() => maReport(false), 0);
   function mark(id, ok) {
     const r = S.q[id] || { b: 0, n: 0, ok: 0 };
     r.n++; if (ok) r.ok++;

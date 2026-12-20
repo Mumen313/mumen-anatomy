@@ -34,7 +34,16 @@
   const KEY = 'ma-nerve-master';
   let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
   S.n = S.n || {}; S.clinic = S.clinic || { best: 0, games: 0 };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} maReport(true); };
+  function maReport(active) {
+    if (!window.MAReport || typeof NV === 'undefined') return;
+    const sc = (n) => { const k = skillsOf(n).length; return k ? stars(n) / k * (due(n) ? 0.85 : 1) : 0; };
+    window.MAReport('nerve-master', { name: 'Nerve Master', href: 'games/nerve-master/', subject: 'anatomy', year: 2,
+      total: NV.length, done: NV.filter((n) => stars(n) > 0).length, mastered: NV.filter(mastered).length, due: NV.filter(due).length,
+      score: NV.reduce((a, n) => a + sc(n), 0) / (NV.length || 1), best: S.clinic.best ? 'Best clinic score: ' + S.clinic.best : '',
+      areas: NV.map((n) => ({ name: 'Nerve · ' + (n.la || n.name || n.id), score: sc(n), n: skillsOf(n).length, href: 'games/nerve-master/' })) }, active);
+  }
+  setTimeout(() => maReport(false), 0);
   const today = () => Math.floor(Date.now() / 864e5);
   const st = (id) => (S.n[id] = S.n[id] || { sk: {} });
   const stars = (n) => skillsOf(n).filter((k) => S.n[n.id]?.sk?.[k]).length;

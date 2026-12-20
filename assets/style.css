@@ -2227,3 +2227,50 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .ak-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--night);color:var(--gold2);border:1px solid var(--gold);padding:10px 18px;border-radius:999px;font-weight:700;z-index:50;animation:akIn .3s}
 @media (max-width:560px){.ak-hero{flex-direction:column-reverse;text-align:center}.ak-counts{justify-content:center}.ak-tiles{grid-template-columns:repeat(2,1fr)}.ak-flash{padding:18px 14px}.ak-front{font-size:1.1rem}}
 @media (prefers-color-scheme:dark){.ak{color:#2a2130}}
+
+/* ===== My progress – Physikum dashboard ===== */
+.pg-dash{--pg-go:#2e9b57;--pg-ok:#7bb33a;--pg-mid:#e0a800;--pg-low:#d1495b}
+.pg-years{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.pg-years button{font:inherit;font-weight:600;padding:7px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.pg-years button.on{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
+.pg-hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+.pg-hero h2{font-size:2rem;margin:2px 0 6px}
+.pg-hero-t{flex:1 1 320px}
+.pg-gauge{width:150px;height:150px;flex:none}
+.pg-g-bg{fill:none;stroke:var(--line);stroke-width:12}
+.pg-g-fg{fill:none;stroke-width:12;stroke-linecap:round;transform:rotate(-90deg);transform-origin:70px 70px;transition:stroke-dasharray .6s}
+.pg-gauge text{font-family:var(--display);font-size:34px;fill:var(--ink)}
+.pg-due{background:var(--nerve-soft);border-radius:10px;padding:8px 12px;margin:10px 0 0}
+.pg-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.pg-stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.pg-stats b{display:block;font-family:var(--display);font-weight:400;font-size:2.2rem;line-height:1.1}
+.pg-stats span{color:var(--muted);font-size:.9rem}
+.pg-energy,.pg-subjects,.pg-activity{margin:28px 0}
+.pg-energy h2,.pg-subjects h2,.pg-activity h2,.pg-feel h2{font-size:1.7rem}
+.pg-energy ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pg-energy li{display:grid;grid-template-columns:auto 1fr 120px auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pg-e-ico{font-size:1.5rem}
+.pg-e-t{display:flex;flex-direction:column}
+.pg-e-t small{color:var(--muted)}
+.pg-bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.pg-bar i{display:block;height:100%;border-radius:99px}
+.pg-sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pg-sub{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.pg-sub header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pg-sub h3{flex:1;margin:0;font-size:1.25rem}
+.pg-s-ico{font-size:1.6rem}
+.pg-s-pc{font-family:var(--display);font-weight:400;font-size:1.8rem}
+.pg-games{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.pg-games li{display:grid;grid-template-columns:1fr 90px 42px;gap:4px 10px;align-items:center}
+.pg-games li small{grid-column:1/-1;color:var(--muted);font-size:.84rem}
+.pg-games a{font-weight:600}
+.pg-g-pc{text-align:right;font-weight:700;font-size:.92rem}
+.pg-dueb{color:var(--pg-low)}
+.pg-read{display:grid;grid-template-columns:auto 90px;gap:10px;align-items:center;margin:14px 0 0;color:var(--muted);font-size:.92rem}
+.pg-heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px;overflow-x:auto;padding:4px 0}
+.pg-heat i{border-radius:3px;background:var(--line)}
+.pg-heat i.h1{background:#9fd8b1}.pg-heat i.h2{background:#4fb478}.pg-heat i.h3{background:#1f7a45}
+.pg-how{max-width:820px;margin:10px 0 28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.pg-how summary{cursor:pointer;font-weight:700}
+.pg-feel{margin-top:30px}
+@media (max-width:640px){.pg-energy li{grid-template-columns:auto 1fr auto}.pg-energy li .pg-bar{grid-column:2/3}.pg-hero{padding:18px}.pg-gauge{width:120px;height:120px}}

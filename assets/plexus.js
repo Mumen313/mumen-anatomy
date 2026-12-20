@@ -414,6 +414,7 @@
     const stars = G.stars(ratio);
     const id = `plexus-${P.slug}-${Q.level}`;
     const res = G.saveBest(id, { score: Q.score, stars });
+    maReport(true);
     ratio >= 0.9 ? (G.sfx.win(), G.confetti()) : G.sfx.good();
     const end = $('#pxEnd');
     end.hidden = false;
@@ -455,7 +456,19 @@
   const BKEY = 'ma-plexus-build';
   const DAY = 864e5, GAPS = [1, 3, 7, 14, 30, 60];
   const bLoad = () => { try { return JSON.parse(localStorage.getItem(BKEY)) || {}; } catch { return {}; } };
-  const bSave = (all) => { try { localStorage.setItem(BKEY, JSON.stringify(all)); } catch {} };
+  const bSave = (all) => { try { localStorage.setItem(BKEY, JSON.stringify(all)); } catch {} maReport(true); };
+  function maReport(active) {
+    if (!window.MAReport) return;
+    const b = bLoad(), best = G.load(), now = Date.now();
+    const sc = (p) => { const r = b[p.slug] || {}; const lv = (r.level || 0) / 4 * (r.due && now - r.due > 14 * DAY ? 0.8 : 1);
+      const q = Math.max(0, ...Object.keys(best).filter((k) => k.startsWith('plexus-' + p.slug + '-')).map((k) => (best[k].stars || 0) / 3)); return 0.6 * lv + 0.4 * q; };
+    window.MAReport('plexus', { name: 'Learn the Plexus', href: 'games/learn-the-plexus/', subject: 'anatomy', year: 2,
+      total: ALL.length, done: ALL.filter((p) => b[p.slug] || Object.keys(best).some((k) => k.startsWith('plexus-' + p.slug + '-'))).length,
+      mastered: ALL.filter((p) => (b[p.slug] || {}).level >= 4).length, due: ALL.filter((p) => (b[p.slug] || {}).due && b[p.slug].due <= now).length,
+      score: ALL.reduce((a, p) => a + sc(p), 0) / (ALL.length || 1),
+      areas: ALL.map((p) => ({ name: 'Plexus ' + (p.slug), score: sc(p), n: (p.structures || []).length, href: 'games/learn-the-plexus/?plexus=' + p.slug })) }, active);
+  }
+  setTimeout(() => maReport(false), 0);
   const nameOf = (n) => n.answers[0];
   function recipe() {
     if (P.build) return P.build.map((c) => ({ ...c, ids: c.ids.filter((id) => byId[id]) }));
