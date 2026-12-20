@@ -2149,3 +2149,6 @@ html[data-theme=dark] .cyr-fig,.dark .cyr-fig{background:#fff}
 .cyr-leeds-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cyr-leeds-links a{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.88rem;background:var(--paper)}
 .cyr-leeds-links a:hover{border-color:currentColor}
+.cyr-photo img{width:100%;height:auto;display:block;border-radius:10px;background:#eee}
+.cyr-credit{display:block;margin-top:4px;font-size:.78rem;opacity:.85}
+.cyr-credit a{color:inherit}

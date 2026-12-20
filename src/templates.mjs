@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { esc, formatDate, slugify } from './render.mjs';
 
 export const FEELINGS = [
@@ -1372,10 +1373,17 @@ ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row" href="${u(`cytology/${c.slug}/`)}" data-key="cytology/${c.slug}" data-read="${esc(`cytology/${c.slug}/#must-know`)}"><span><span class="t">${c.no} · ${esc(c.title)}</span><span class="s">Syllabus Q${c.syl.join(', ')} · ${esc(c.book.split(' · ')[0])}</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
 </section>`).join('\n')}`;
 }
-export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [] }) {
+function cyPhoto(file, cap) {
+  const n = file.replace(/ /g, '_');
+  const enc = encodeURIComponent(n).replace(/'/g, '%27');
+  const h = createHash('md5').update(n).digest('hex');
+  const src = (w) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enc}/${w}px-${enc}`;
+  return `<figure class="cyr-fig cyr-photo"><img src="${src(960)}" srcset="${src(500)} 500w, ${src(960)} 960w, ${src(1920)} 1920w" sizes="(max-width: 760px) 100vw, 720px" alt="${esc(cap)}" loading="lazy" decoding="async"><figcaption>${esc(cap)}<span class="cyr-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:${enc}" target="_blank" rel="noopener">Berkshire Community College Bioscience Image Library</a> · CC0 (public domain)</span></figcaption></figure>`;
+}
+export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [], photos = [] }) {
   const u = (p = '') => site.base + p;
   const href = `cytology/${ch.slug}/`;
-  const sections = ch.sections.map(([title, html]) => ({ id: slugify(title), title, html: cytologyChapterHtml(html, FIGS, SCH) }));
+  const sections = ch.sections.map(([title, html]) => ({ id: slugify(title), title, html: cytologyChapterHtml(html, FIGS, SCH) + photos.filter((p) => p[0] === title).map((p) => cyPhoto(p[1], p[2])).join('') }));
   sections.push({ id: 'must-know', title: 'Must know before the exam', html: `<ul class="cyr-keys">${ch.keys.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
 <h3>Say it out loud</h3>${ch.ask.map(([q, a]) => `<details class="cyr-ask"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}` });
   const body = topicPage({
