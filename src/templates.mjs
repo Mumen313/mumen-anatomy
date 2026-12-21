@@ -406,6 +406,7 @@ export function progressPage({ site, allTopics, reading = {}, quick = [] }) {
       { id: 'cyto-exam', name: 'Cyto Exam Arena', href: 'games/cyto-exam/', subject: 'histology', year: 1 },
       { id: 'histology', name: 'Histology atlas', href: 'histology/', subject: 'histology', year: 2 },
       { id: 'heart', name: 'Heart Physiology Games', href: 'games/heart-games/', subject: 'physiology', year: 2 },
+      { id: 'physio-anki', name: 'Physio Anki', href: 'games/physio-anki/', subject: 'physiology', year: 2 },
       { id: 'cv-midterm', name: 'Cardiovascular Midterm Coach', href: 'games/cv-midterm/', subject: 'physiology', year: 2 },
       { id: 'biochem', name: 'Biochemistry Cycles', href: 'games/biochem-cycles/', subject: 'biochemistry', year: 2 },
       { id: 'parasito', name: 'Parasite Hunter', href: 'games/parasite-hunter/', subject: 'biology', year: 1 },
@@ -635,6 +636,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
     card({ id: 'cv-midterm', title: 'Cardiovascular Midterm II – Exam Coach', badge: 'Exam', text: 'Every syllabus point, spaced reviews, exam questions and a mock midterm with a readiness meter.', meta: '72 points · 99 questions · lectures 8–14', ids: ['cardiology'] }),
     card({ id: 'heart-games', title: 'Heart Physiology Games', text: 'One game per heart lecture: conduction, action potentials, ECG, valves on a live pressure curve, cardiac output.', meta: '4 lectures · 32 stages' }),
   ] : [];
+  physio.unshift(card({ id: 'physio-anki', badge: 'New', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="18" width="34" height="40" rx="5" class="ln"/><rect x="20" y="8" width="34" height="40" rx="5" class="hl"/><path d="M24 30h6l3-7 5 14 3-7h6" class="ln"/></svg>`, title: 'Physio Anki', text: 'Golden spaced-repetition flashcards for Physiology Colloquium 1 and 2 – understand the why, learn the facts, answer exam questions, explain out loud. Plans itself from your colloquium date.', meta: 'L1–L14 · flashcards · exam MCQs · explain-it · practicals', ids: [] }));
   physio.push(card({ id: 'biochem-cycles', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" class="ln"/><path d="M44 14 L50 19 L43 22" class="ln"/><circle cx="32" cy="14" r="4" class="hl"/><circle cx="50" cy="32" r="4" class="hl"/><circle cx="32" cy="50" r="4" class="hl"/><circle cx="14" cy="32" r="4" class="hl"/></svg>`, badge: 'New', title: 'Biochemistry Cycles', text: 'Every pathway of the course as a cycle you can explore, put in order, label and rebuild from memory – enzymes, cofactors, ATP and regulation.', meta: `${BIOCHEM_PATHWAYS} pathways · spaced reviews`, ids: ['biochem-cycles'] }));
   const micro = [
     card({ href: '__BASE__histology/', icon: HISTO, title: 'Histology atlas', text: 'Tap every label on the original seminar slides to learn it – then hide the labels and quiz yourself.', meta: '215 slides · 52 specimens' }),
@@ -1206,6 +1208,18 @@ ${gameShellTop('Cyto Exam Arena', 'Games · Cytology, general histology &amp; em
 <div class="cy" id="cy" data-base="__BASE__"><p class="mute">Loading the exam arena…</p></div>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cyto.js" defer></script>`;
+}
+
+export function physioAnkiPage({ site, lecs = [] }) {
+  const json = JSON.stringify(lecs.map((l) => ({ no: l.no, name: l.name, slug: l.slug, mid: l.midterm === 'Midterm II' ? 2 : 1 }))).replace(/</g, '\\u003c').replace(/'/g, '&#39;');
+  return `
+<div class="ak-wrap pa-wrap">
+<div class="pa-head"><div class="eyebrow">Games · Physiology · Colloquium 1 &amp; 2</div><h1>Physio Anki</h1>
+<p class="lede">The golden way to master physiology: every lecture of both colloquia as smart flashcards that come back exactly before you forget them – understand the why, learn the facts, answer exam questions, explain out loud. Set your colloquium date and the plan builds itself.</p></div>
+<div class="ak pa" id="pa" data-base="__BASE__" data-lecs='${json}'><p class="ak-loading">Loading Physio Anki…</p></div>
+</div>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/physio-anki.js" defer></script>`;
 }
 
 export function cytoAnkiPage({ site }) {

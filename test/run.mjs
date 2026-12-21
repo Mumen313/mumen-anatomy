@@ -119,7 +119,7 @@ tree.l1 = [
   h2('✅ Close the session'),
   todo('All sections ticked'),
 ];
-const physPages = [{ id: 'l1', properties: { Lecture: { title: [rt('L1 · Homeostasis & control systems')] }, 'No.': { number: 1 }, 'Topic block': { select: { name: 'Foundations' } }, 'Summary PDF': { files: [{ type: 'file', name: 'L01_Homeostasis_Class_Sheet.pdf', file: { url: 'https://files.test/abc/L01_Homeostasis_Class_Sheet.pdf?sig=1' } }] } } }, { id: 'l11', properties: { Lecture: { title: [rt('L11 · Cardiac output')] }, 'No.': { number: 11 }, 'Topic block': { select: { name: 'Cardiovascular' } } } }];
+const physPages = [{ id: 'l1', properties: { Lecture: { title: [rt('L1 · Homeostasis & control systems')] }, 'No.': { number: 1 }, 'Topic block': { select: { name: 'Foundations' } }, Midterm: { select: { name: 'Midterm I' } }, 'Summary PDF': { files: [{ type: 'file', name: 'L01_Homeostasis_Class_Sheet.pdf', file: { url: 'https://files.test/abc/L01_Homeostasis_Class_Sheet.pdf?sig=1' } }] } } }, { id: 'l11', properties: { Lecture: { title: [rt('L11 · Cardiac output')] }, 'No.': { number: 11 }, 'Topic block': { select: { name: 'Cardiovascular' } } } }];
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, o) => (String(url).startsWith('https://files.test/') ? new Response(Buffer.from('%PDF-1.4 test')) : realFetch(url, o));
 

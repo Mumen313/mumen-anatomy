@@ -2279,3 +2279,63 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .ma-clock{font-variant-numeric:tabular-nums;font-size:1.05em}
 .ma-trial-low{background:color-mix(in srgb,var(--artery) 16%,var(--surface))}
 .ma-wall-best{display:flex;flex-direction:column;gap:4px;text-align:left;margin:14px 0 4px;padding:12px 14px;border:2px solid var(--nerve);border-radius:14px;background:var(--nerve-soft)}
+
+/* ===== Physio Anki (gold, builds on the .ak Cyto Anki styles) ===== */
+.pa-wrap{max-width:820px}
+.pa-head h1{margin:.15em 0 .2em}.pa-head .lede{margin-bottom:18px}
+.pa-tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.pa-tracks button{appearance:none;cursor:pointer;text-align:left;border:1.5px solid #eadcb4;background:#fffaf0;border-radius:16px;padding:10px 14px;font:inherit;color:#2a2130;display:flex;flex-direction:column;gap:2px;transition:transform .15s}
+.pa-tracks button b{font-size:1rem}.pa-tracks button small{font-size:.76rem;color:#7a6c57}
+.pa-tracks button.on{border-color:var(--gold);background:linear-gradient(135deg,#3a2a12,#221a2b);color:#fff;box-shadow:0 12px 26px -18px rgba(212,175,55,.9)}
+.pa-tracks button.on b{color:var(--gold2)}.pa-tracks button.on small{color:#e9dfc8}
+.pa-tracks button:hover{transform:translateY(-1px)}
+.pa-rings{display:flex;gap:12px;flex:none}
+.pa-goal .fg{stroke:#7ee0a1}.pa-goal b small{font-size:.8rem;color:#e9dfc8;font-weight:500}
+.pa-rank{display:flex;align-items:center;gap:14px;margin:14px 0;padding:12px 16px;border-radius:18px;background:linear-gradient(90deg,#fff7df,#fffdf6);border:1.5px solid var(--gold)}
+.pa-rank-i{font-size:2rem;filter:drop-shadow(0 4px 8px rgba(168,132,31,.35))}
+.pa-rank-t{flex:1;display:flex;flex-direction:column;gap:4px}.pa-rank-t b{font-size:1.1rem;color:#5a420c}.pa-rank-t small{color:#7a6c57;font-size:.82rem}
+.pa-xpbar{display:block;height:8px;border-radius:99px;background:#efe3c2;overflow:hidden}
+.pa-xpbar i,.pa-goalbar i,.pa-lbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));transition:width .6s}
+.pa-streak{text-align:center;line-height:1.1}.pa-streak b{display:block;font-size:1.4rem;color:#c2410c}.pa-streak small{font-size:.72rem;color:#7a6c57}
+.pa-h-note{display:block;font-weight:500;font-size:.76rem;color:#8a7a5e;margin-top:2px}
+.pa-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pa-lec{appearance:none;cursor:pointer;text-align:left;font:inherit;color:#2a2130;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:14px;border:1.5px solid #eee3c6;background:#fff;transition:transform .15s,border-color .15s}
+.pa-lec:hover{transform:translateY(-1px);border-color:var(--gold)}
+.pa-lec.off{opacity:.45}
+.pa-li{font-size:1.4rem;grid-row:span 2}
+.pa-lt{font-size:.9rem;line-height:1.25}.pa-lt b{color:var(--gold3)}
+.pa-stars{color:var(--gold);letter-spacing:1px;font-size:.95rem}
+.pa-lbar{grid-column:2/3;display:block;height:6px;border-radius:99px;background:#f1e7cc;overflow:hidden}
+.pa-lec small{font-size:.72rem;color:#8a7a5e;text-align:right}
+.pa-lec.st3{border-color:var(--gold);background:linear-gradient(135deg,#fff7df,#fff);box-shadow:0 10px 22px -18px rgba(212,175,55,.9)}
+.pa-lec-toggle{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pa-prog{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:.82rem;color:#7a6c57}
+.pa-goalbar{flex:1;display:block;height:8px;border-radius:99px;background:#efe3c2;overflow:hidden}
+.pa-combo{color:#c2410c;font-weight:700;animation:akIn .3s ease}
+.pa-sxp{font-weight:700;color:var(--gold3)}
+.pa-new{color:#3b82f6}
+.pa-flash .ak-front{font-size:1.18rem}
+.pa-kq{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold3);margin-bottom:4px}
+.pa-q{margin:0 0 6px;font-size:1.1rem}
+.pa-opts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.pa-opts button{appearance:none;width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;font:500 1rem/1.4 system-ui;color:#2a2130;background:#fff;border:1.5px solid #efe3c2;border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.pa-opts button:hover:not(:disabled){border-color:var(--gold);transform:translateX(2px)}
+.pa-opts button b{color:var(--gold3);min-width:1.2em}
+.pa-opts button.right{border-color:#2f8f5b;background:#eaf7ef}.pa-opts button.right b{color:#1f6f3f}
+.pa-opts button.wrong{border-color:#d1495b;background:#fdecee}.pa-opts button.wrong b{color:#b0263a}
+.pa-opts button:disabled{cursor:default}
+.pa-tap{text-align:center;color:#7a6c57;font-size:.9rem;margin:4px 0}
+.pa-verdict{margin:10px 0 0;font-size:.95rem}.pa-verdict .ok{color:#1f6f3f}.pa-verdict .no{color:#b0263a}
+.ak-actions .sugg{outline:3px solid var(--gold);outline-offset:2px;transform:translateY(-2px)}
+.pa-ans{line-height:1.6}.pa-ans.long{font-size:1rem}
+.pa-keys{margin:4px 0 0;padding-left:20px}.pa-keys li{margin:4px 0}
+.pa-asks{font-size:.9rem;color:#55493a;margin:10px 0 0}
+.pa-tip{font-size:.85rem;color:#7a6c57;background:#fff7df;border-radius:10px;padding:8px 10px;margin:12px 0 0}
+.pa-read{display:inline-block;margin-top:12px;font-weight:700;font-size:.9rem;color:var(--gold3);text-decoration:none;border-bottom:1.5px solid var(--gold2)}
+.pa-read:hover{color:#5a420c}
+.pa-hint{margin:12px 0 0;font-size:.95rem;color:#7a5b0c;background:#fff7df;border:1px dashed var(--gold);border-radius:10px;padding:8px 10px}
+.ak-actions:has(.pa-hintb){grid-template-columns:1fr auto}
+.pa-hintb{appearance:none;border:1.5px solid var(--gold);background:#fff;color:var(--gold3);border-radius:14px;padding:0 16px;font:700 .95rem system-ui;cursor:pointer}
+.pa-hintb small{opacity:.6;font-weight:500;margin-left:4px}
+.pa-d-why .ak-tag{color:#b45309}.pa-d-mcq .ak-tag{color:#9b2c2c}.pa-d-explain .ak-tag{color:#6b21a8}.pa-d-prac .ak-tag{color:#166534}.pa-d-keys .ak-tag{color:#1e40af}
+@media (max-width:640px){.pa-tracks{grid-template-columns:1fr 1fr 1fr}.pa-tracks button{padding:8px 10px}.pa-tracks button small{display:none}.pa-rings{gap:8px}.pa-rings .ak-ring{width:104px;height:104px}.pa-map{grid-template-columns:1fr}}

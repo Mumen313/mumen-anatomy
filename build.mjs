@@ -9,7 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage, physioAnkiPage } from './src/templates.mjs';
 import { CHAPTERS as CYTO_CHAPTERS } from './cytology/index.mjs';
 import { FIGS as CYTO_FIGS } from './cytology/figs.mjs';
 import { LEEDS as CYTO_LEEDS } from './cytology/leeds.mjs';
@@ -335,6 +335,18 @@ ${qs}
       }
       lec.sub = parts.map((x) => x.id);
       lec.answer = answer;
+      // Physio Anki: flashcards, exam questions and takeaways of the colloquium lectures straight from Notion
+      if (S.key === 'physiology' && /^Midterm (I|II)$/.test(lec.midterm || '')) {
+        const rtH = (rt = []) => rt.map((r) => { let t = escH(r.plain_text); const a = r.annotations || {}; if (a.bold) t = `<b>${t}</b>`; if (a.italic) t = `<i>${t}</i>`; return t; }).join('');
+        const flat = (bl = []) => bl.flatMap((c) => { const v = c[c.type] || {}; const own = v.rich_text ? [(/list_item/.test(c.type) ? '• ' : '') + rtH(v.rich_text)] : []; return [...own, ...flat(c.children)]; }).filter((x) => x.replace(/<[^>]+>|•/g, '').trim());
+        const togs = (p) => p.blocks.filter((b) => b.type === 'toggle').map((b) => [rtH(b.toggle.rich_text).trim(), flat(b.children).join('<br>'), p.id]).filter((x) => x[0] && x[1]);
+        lec.anki = { cards: [], exam: [], keys: [] };
+        for (const p of parts) {
+          if (p.kind === 'cards') lec.anki.cards.push(...togs(p));
+          else if (p.kind === 'exam') lec.anki.exam.push(...togs(p));
+          else if (p.kind === 'topic' && p.keyList?.length) lec.anki.keys.push([p.title, p.keyList.map(rtH), p.id, p.asks || []]);
+        }
+      }
       // his own 1–2 page summary sheet(s) from the PDF property → copied into the site
       lec.pdfs = [];
       const no2 = String(lec.no ?? '').padStart(2, '0');
@@ -392,6 +404,11 @@ ${qs}
     return list;
   }
   const phys = await buildSubject(SUBJECTS.physiology);
+  {
+    const ak = phys.filter((l) => l.anki).map((l) => ({ no: l.no, name: l.name, slug: l.slug, mid: l.midterm === 'Midterm II' ? 2 : 1, ...l.anki }));
+    await write('games/physio-anki/notion.json', JSON.stringify(ak));
+    log(`  ✓ Physio Anki: ${ak.length} lectures, ${ak.reduce((a, l) => a + l.cards.length + l.exam.length + l.keys.length, 0)} cards from Notion`);
+  }
   const bioc = await buildSubject(SUBJECTS.biochemistry);
   if (cvm) {
     await write('games/cv-midterm/syllabus.json', JSON.stringify(cvm));
@@ -502,6 +519,11 @@ ${qs}
     try { // Cyto Exam Arena: locked picture pack (real past-exam pictures), AES-GCM encrypted, unlocked in the browser
       await cp(path.join(ROOT, 'games', 'cyto', 'pack'), path.join(outDir, 'games', 'cyto-exam', 'pack'), { recursive: true });
     } catch (e) { stats.warnings.push('cyto pack skipped: ' + e.message); }
+    try { // Physio Anki: hand-written cards (core.json) + Notion cards (notion.json, written above)
+      await mkdir(path.join(outDir, 'games', 'physio-anki'), { recursive: true });
+      await copyFile(path.join(ROOT, 'games', 'physio-anki', 'core.json'), path.join(outDir, 'games', 'physio-anki', 'core.json'));
+      await write('games/physio-anki/index.html', layout({ site, title: 'Physio Anki – golden flashcards for Physiology Colloquium 1 and 2', active: 'games', description: 'Spaced-repetition flashcards for physiology colloquium 1 (membranes, nerves, ANS, muscle) and colloquium 2 (cardiovascular): why-cards, key points, exam MCQs, explain-it questions and practicals, planned from your colloquium date.', body: physioAnkiPage({ site, lecs: phys.filter((l) => /^Midterm (I|II)$/.test(l.midterm || '')) }) }));
+    } catch (e) { stats.warnings.push('physio anki skipped: ' + e.message); }
     await write('games/cyto-anki/index.html', layout({ site, title: 'Cyto Anki – spaced-repetition flashcards for the cytology exam', active: 'games', description: 'Anki-style flashcards for cytology, general histology and embryology with a plan built from your exam date.', body: cytoAnkiPage({ site }) }).replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">'));
     await write('games/cyto-exam/index.html', layout({ site, title: 'Cyto Exam Arena – cytology, general histology and embryology exam trainer', active: 'games', description: 'Train the cytology exam: multiple-choice questions with explanations, real exam pictures, written definitions with keyword check and an oral ticket simulator for every syllabus topic.', body: cytoPage({ site }) }).replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">'));
     await write('prayer-times/index.html', layout({ site, title: 'Prayer times for your city', active: '', description: 'Islamic prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) for your city, with Qibla direction – calculated in your browser.', body: prayerPage() }));
