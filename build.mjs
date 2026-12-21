@@ -134,6 +134,7 @@ ${qs}
   // ---- members-only parts (Full pass): encrypted with the content key from Notion ----
   site.members = !!(process.env.MEMBERS_ON || config.members?.enabled);   // switch in site.config.json → members.enabled
   site.freeTries = Number(config.members?.freeTries ?? 3);                 // free tries per game (0 = games only for pass holders)
+  site.trialMinutes = Number(config.members?.trialMinutes ?? 0);           // free trial for all games together, in minutes of play
   const locker = makeLocker(site.members ? await loadMembersKey({ client, config, warn: (w) => stats.warnings.push(w) }) : '', base);
   const FREE_TOPIC_SECTIONS = 2;   // anatomy topics: the first sections are free, the rest is for members
   log(locker.on ? '  🔒 Members-only parts are locked (content key found)' : site.members ? '  ! Members-only parts are NOT locked (no content key)' : '  · Membership is switched off (site.config.json → members.enabled)');

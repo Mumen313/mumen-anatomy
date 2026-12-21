@@ -2274,3 +2274,8 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .pg-how summary{cursor:pointer;font-weight:700}
 .pg-feel{margin-top:30px}
 @media (max-width:640px){.pg-energy li{grid-template-columns:auto 1fr auto}.pg-energy li .pg-bar{grid-column:2/3}.pg-hero{padding:18px}.pg-gauge{width:120px;height:120px}}
+
+.ma-trial{position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.ma-clock{font-variant-numeric:tabular-nums;font-size:1.05em}
+.ma-trial-low{background:color-mix(in srgb,var(--artery) 16%,var(--surface))}
+.ma-wall-best{display:flex;flex-direction:column;gap:4px;text-align:left;margin:14px 0 4px;padding:12px 14px;border:2px solid var(--nerve);border-radius:14px;background:var(--nerve-soft)}

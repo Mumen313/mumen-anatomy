@@ -117,7 +117,7 @@ ${body.replace(/__BASE__/g, site.base)}
 <footer>
   <div class="wrap"><span>${esc(site.footer)} · Made by <a href="${u('about/')}" rel="author">${OWNER.name}</a></span><span><a href="${COMMUNITY}" target="_blank" rel="noopener">💬 WhatsApp community</a> · Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a> · <a href="${u('impressum/')}">Impressum</a> · <a href="${u('privacy/')}">Privacy</a></span></div>
 </footer>
-${site.members ? `<script src="${u('assets/members.js')}?v=${site.v || ''}" defer data-base="${site.base}" data-free="${site.freeTries || 0}"></script>` : ''}
+${site.members ? `<script src="${u('assets/members.js')}?v=${site.v || ''}" defer data-base="${site.base}" data-free="${site.freeTries || 0}" data-trial="${site.trialMinutes || 0}"></script>` : ''}
 <script src="${u('assets/site.js')}?v=${site.v || ''}" defer></script>
 <script src="${u('assets/prayer.js')}?v=${site.v || ''}" defer></script>
 </body>
@@ -511,7 +511,7 @@ export function membershipPage({ site, endpoint = '' }) {
 </div>
 <section class="ma-free">
   <h2>Free for everyone</h2>
-  <p>The summary page of every lecture and topic, the first “Read more” page of each lecture and the first questions and flashcards – so you can see if my way of explaining helps you before you pay. The games are only in the passes.</p>
+  <p>The summary page of every lecture and topic, the first “Read more” page of each lecture and the first questions and flashcards – and <b>${site.trialMinutes || 20} minutes to try all games</b>, so you can feel how much they help before you pay.</p>
 </section>
 <section class="ma-join" id="maJoin" data-endpoint="${esc(endpoint)}">
   <form id="maForm" class="lx-form" novalidate>
@@ -656,7 +656,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
   return `
 <div class="eyebrow">Games</div>
 <h1>Learn by playing.</h1>
-<p class="lede">Study games for anatomy, physiology, biochemistry, histology and parasitology. ${site.members ? 'All games are part of the Games pass and the Full pass. Your' : 'Your'} progress is saved on this device.</p>
+<p class="lede">Study games for anatomy, physiology, biochemistry, histology and parasitology. ${site.members ? (site.trialMinutes ? `Try every game free for ${site.trialMinutes} minutes – then they are part of the Games pass and the Full pass. Your` : 'All games are part of the Games pass and the Full pass. Your') : 'Your'} progress is saved on this device.</p>
 ${site.members ? `<div class="ma-trybar"><span>🎮 <b>Games pass</b>: every game without limits – €10 for 3 months. ⭐ <b>Full pass</b>: everything on the site – €30 for a year.</span><a href="__BASE__membership/">See the passes ›</a></div>` : ''}
 
 <div class="gh-start">

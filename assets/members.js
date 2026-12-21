@@ -131,34 +131,73 @@
     const m = rel.match(/^(games\/[^/]+|explore|histology)\/?$/);
     return m ? m[1] : '';
   }
+  // free trial: TRIAL minutes of play for ALL games together (counted only while a game tab is visible)
+  const TRIAL = Math.max(0, Number((me && me.dataset.trial) || 0)) * 60e3, TRIAL_KEY = 'ma-trial';
+  const mmss = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  function wall(kind) {
+    if (document.querySelector('.ma-wall')) return;
+    const w = document.createElement('div');
+    w.className = 'ma-wall';
+    w.setAttribute('role', 'dialog');
+    w.setAttribute('aria-modal', 'true');
+    const head = kind === 'trial'
+      ? `<h2>Your ${Math.round(TRIAL / 60e3)}-minute free trial is over</h2><p>I hope you felt how much faster you learn when you <b>play</b> anatomy instead of only reading it. Keep going with all the games – and everything new I add:</p>`
+      : kind === 'tries'
+      ? `<h2>Your free tries are used up</h2><p>To keep playing <b>every game</b> without limits, choose a pass:</p>`
+      : `<h2>This game is for members</h2><p>All games of Mumen Anatomy are part of the passes. The summaries of every lecture and topic stay free.</p>`;
+    w.innerHTML = `<div class="ma-wall-card"><div class="ma-lock-ico" aria-hidden="true">🎮</div>${head}
+      <div class="ma-wall-best"><b>⭐ Full pass – €30 for a whole year</b><span>Every game, all read-more pages, the PDF summary sheets, exam questions and flashcards – about <b>€2.50 a month</b>, less than one coffee.</span></div>
+      <div class="btns"><a class="btn primary" href="${BASE}membership/">Get the Full pass – €30 / year</a><a class="btn" href="${BASE}membership/?plan=games">Only the games – €10 / 3 months</a><a class="btn" href="${BASE}account/">I have a pass – log in</a></div>
+      <p class="ma-small"><a href="${BASE}games/">‹ All games</a> · <a href="${BASE}">Free summaries</a></p></div>`;
+    document.body.appendChild(w);
+    document.body.classList.add('ma-walled');
+  }
   function gate() {
     const k = gameKey();
     if (!k || has('games') || has('full')) return;
+    const main = document.getElementById('main');
+    if (TRIAL) {
+      if (document.querySelector('.ma-trial')) return;
+      const T = ls.get(TRIAL_KEY) || { used: 0, start: Date.now() };
+      if (T.used >= TRIAL) { wall('trial'); return; }
+      const bar = document.createElement('div');
+      bar.className = 'ma-trybar ma-trial';
+      if (main) main.prepend(bar);
+      const paint = () => {
+        const left = TRIAL - T.used;
+        bar.innerHTML = `<span>⏳ <b>Free trial:</b> <b class="ma-clock">${mmss(left)}</b> left to try <b>all games</b>${T.used < 5e3 ? ' – play as much as you like, the clock only runs while a game is open' : ''}.</span><a href="${BASE}membership/">Full pass: everything for €30 a year ›</a>`;
+        bar.classList.toggle('ma-trial-low', left < 3 * 60e3);
+      };
+      paint();
+      let lastTick = Date.now(), unsaved = 0;
+      const persist = () => { const f = ls.get(TRIAL_KEY) || {}; T.used = Math.max(T.used, f.used || 0); ls.set(TRIAL_KEY, T); };
+      const tick = () => {
+        const now = Date.now(), dt = Math.min(now - lastTick, 5e3);   // ignore sleep / long pauses
+        lastTick = now;
+        if (document.visibilityState !== 'visible') return;
+        const fresh = ls.get(TRIAL_KEY) || T;                         // other tabs count too
+        T.used = Math.max(T.used, fresh.used || 0) + dt;
+        if (++unsaved >= 5 || T.used >= TRIAL) { persist(); unsaved = 0; }
+        if (T.used >= TRIAL) { clearInterval(iv); persist(); bar.remove(); wall('trial'); return; }
+        paint();
+      };
+      const iv = setInterval(tick, 1000);
+      document.addEventListener('visibilitychange', () => { lastTick = Date.now(); if (document.visibilityState !== 'visible') persist(); });
+      window.addEventListener('pagehide', persist);
+      return;
+    }
     const all = ls.get(TRIES) || {};
     const t = all[k] || { n: 0, last: 0 };
     if (Date.now() - t.last > TRY_GAP) { t.n++; }
     t.last = Date.now(); all[k] = t; ls.set(TRIES, all);
-    const actions = `<a class="btn primary" href="${BASE}membership/">Get the Games pass – €10 / 3 months</a><a class="btn" href="${BASE}account/">I have a pass – log in</a>`;
     if (FREE && t.n <= FREE) {
       const bar = document.createElement('div');
       bar.className = 'ma-trybar';
-      bar.innerHTML = `<span>🎮 Free try <b>${t.n} of ${FREE}</b> for this game.</span><a href="${BASE}membership/">Unlimited with the Games pass (€10 for 3 months) ›</a>`;
-      const main = document.getElementById('main');
+      bar.innerHTML = `<span>🎮 Free try <b>${t.n} of ${FREE}</b> for this game.</span><a href="${BASE}membership/">Unlimited with a pass ›</a>`;
       if (main) main.prepend(bar);
       return;
     }
-    const wall = document.createElement('div');
-    wall.className = 'ma-wall';
-    wall.setAttribute('role', 'dialog');
-    wall.setAttribute('aria-modal', 'true');
-    wall.innerHTML = FREE ? `<div class="ma-wall-card"><div class="ma-lock-ico" aria-hidden="true">🎮</div><h2>Your free tries are used up</h2>
-      <p>You have played this game ${FREE} times for free – I hope it helped! To keep playing <b>every game</b> without limits, get the <b>Games pass</b> (€10 for 3 months) or the <b>Full pass</b> (€30 for a whole year, everything on the site).</p>
-      <div class="btns">${actions}</div><p class="ma-small"><a href="${BASE}games/">‹ Back to all games</a></p></div>`
-      : `<div class="ma-wall-card"><div class="ma-lock-ico" aria-hidden="true">🎮</div><h2>This game is for members</h2>
-      <p>All games of Mumen Anatomy are part of the <b>Games pass</b> (€10 for 3 months, every game) and the <b>Full pass</b> (€30 for a whole year, everything on the site). The summaries of every lecture and topic stay free.</p>
-      <div class="btns">${actions}</div><p class="ma-small"><a href="${BASE}games/">‹ See all games</a> · <a href="${BASE}">Free summaries</a></p></div>`;
-    document.body.appendChild(wall);
-    document.body.classList.add('ma-walled');
+    wall(FREE ? 'tries' : 'members');
   }
 
   // ---------- membership page (join form) ----------
