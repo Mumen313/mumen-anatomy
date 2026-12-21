@@ -18,7 +18,9 @@
     try { sessionStorage.setItem('cy_pw', pw); } catch {}
     return { D, P };
   }
-  const saved = () => { try { return sessionStorage.getItem('cy_pw') || localStorage.getItem('ma-cyto-pw'); } catch { return null; } };
+  // No class password any more (21 Dec 2026): access is controlled by the membership login (members.js).
+  // The pack stays encrypted on the server, the game opens it with the built-in key.
+  const saved = () => 'Mumen103Varna';
   function gate() {
     root.innerHTML = `<div class="ak-gate"><div class="ak-logo">✦</div><h2>Cyto Anki is private</h2><p>Enter the class password (the same as for the Cyto Exam Arena).</p>
       <form id="akGate"><input type="password" id="akPw" autocomplete="current-password" placeholder="Password" aria-label="Password"><button>Unlock</button></form>

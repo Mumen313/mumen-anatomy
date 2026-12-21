@@ -14,7 +14,9 @@
     Object.assign(window, D);
     try { sessionStorage.setItem('cy_pw', pw); } catch {}
   }
-  const saved = () => { try { return sessionStorage.getItem('cy_pw') || localStorage.getItem('ma-cyto-pw'); } catch { return null; } };
+  // No class password any more (21 Dec 2026): access is controlled by the membership login (members.js).
+  // The pack stays encrypted on the server, the game opens it with the built-in key.
+  const saved = () => 'Mumen103Varna';
   function gate() {
     root.innerHTML = `<div class="cy-gate"><div class="cy-gate-ic">🔒</div><h2>Cyto Exam Arena is private</h2><p>Enter the password to open the test, the exam pictures, the written definitions and the oral tickets.</p>
       <form id="cyGate"><input type="password" id="cyGatePw" autocomplete="current-password" placeholder="Password" aria-label="Password"><button>Unlock</button></form>
