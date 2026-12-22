@@ -2043,7 +2043,7 @@ section[data-read].is-read > h2::after{content:"✓ read";margin-left:10px;font-
 .cy .cy-scard:hover{border-color:var(--hem2);transform:translateY(-2px)}
 .cy-scard svg{width:100%;height:auto;background:#fff;border-radius:10px}
 .cy-scard small{text-align:left;min-width:0}
-.cy-scheme svg{width:100%;height:auto;max-height:60vh;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.cy-scheme svg[role=img]{width:100%;height:auto;max-height:60vh;background:#fff;border-radius:14px;border:1px solid var(--line)}
 .cy-pin circle{fill:#1d1226;stroke:#fff;stroke-width:2;cursor:pointer}.cy-pin text{fill:#fff;font:700 11px system-ui,sans-serif;text-anchor:middle;pointer-events:none}
 .cy-pin.on circle{fill:#e8336e;r:13}.cy-pin.good circle{fill:#1f9d6a}.cy-pin.bad circle{fill:#d9363e}
 .cy-slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
@@ -2366,3 +2366,5 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .cy-scheme .cy-pin text{font-size:12px}
 .cy-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.cy-two[hidden]{display:none}
 @media (max-width:700px){.cy-two{grid-template-columns:1fr}.cy-two .cy-scheme{position:static}.cy-scheme svg{max-height:42vh}.cy-scheme figcaption,.cy-cred{background:var(--surface)}}
+.cy .cy-big-btn{margin-top:6px}
+.cy-scheme.cy-full{position:fixed;inset:0;z-index:100000;background:#fff;overflow:auto;padding:8px;-webkit-overflow-scrolling:touch}.cy-scheme.cy-full svg[role=img]{width:max(100%,900px);max-height:none;height:auto;border:0}.cy-scheme.cy-full .cy-big-btn{position:fixed;right:12px;bottom:14px;background:#1d1226;color:#fff}.cy-scheme.cy-full figcaption,.cy-scheme.cy-full .cy-cred{display:none}
