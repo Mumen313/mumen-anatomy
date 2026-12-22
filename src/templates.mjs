@@ -70,7 +70,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['histology/', 'Histology', 'histology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
-    ...(site.members ? [['membership/', 'Membership ⭐', 'membership']] : []),
+    ...(site.members ? [['study-partner/', 'Study partner 🤝', 'partner'], ['membership/', 'Membership ⭐', 'membership']] : []),
     ['lessons/', 'Book a lesson', 'lessons'],
     ['about/', 'About me', 'about'],
     ['donate/', 'Donate ☕', 'donate'],
@@ -182,6 +182,7 @@ ${explorer ? explorePromo(site, explorer) : ''}
   <div class="btns">${(bioc || []).length ? `<a class="btn" href="${u('biochemistry/')}">All biochemistry lectures</a> ` : ''}<a class="btn primary" href="${u('games/biochem-cycles/')}">🔄 Biochemistry Cycles game</a></div>
 </section>
 
+${partnerPromo(site)}
 ${lessonsPromo(site)}
 
 <section class="community" aria-labelledby="h-community">
@@ -491,6 +492,7 @@ export function membershipPage({ site, endpoint = '' }) {
     <ul>
       <li>Every game without limits: Clip Test Coach, 3D muscles, Learn the Plexus, Cranial Nerve Metro, Arterial &amp; Venous Tree, Nerve Master, heart and biochemistry games, Cyto Exam Arena …</li>
       <li>The 3D Body Explorer and the Histology atlas</li>
+      <li>A <a href="${u('study-partner/')}">study partner</a>, matched 1:1 with you</li>
       <li>All new games I add during your 3 months</li>
     </ul>
     <button type="button" class="btn" data-pick="games">Choose the Games pass</button>
@@ -1340,6 +1342,55 @@ export function lessonsPromo(site) {
   return `<section class="lx-promo" aria-labelledby="h-lx"><div class="community-ico" aria-hidden="true">📅</div><div class="community-text"><h2 id="h-lx">Private lessons with me</h2><p>One hour, just you (€30) – or learn together in a small group (€10 per seat). Pick a free time and book online.</p></div><a class="btn primary community-btn" href="${site.base}lessons/">Book a lesson</a></section>`;
 }
 
+// ---- Study partner: 1:1 matching of logged-in students (assets/partner.js + STUDY PARTNER part of booking/Code.gs) ----
+export function partnerPage({ site, endpoint = '', discord = '' }) {
+  const u = (p = '') => site.base + p;
+  const opt = (list) => list.map((x) => `<option>${esc(x)}</option>`).join('');
+  return `
+<div class="eyebrow">Study partner</div>
+<h1>Don't study alone – find your study partner.</h1>
+<p class="lede">I match you with one other medical student, from your class or from another country. You get each other's email, meet online and revise together.</p>
+<section class="ma-account sp" id="sp" data-endpoint="${esc(endpoint)}" data-discord="${esc(discord)}" aria-live="polite">
+  <p class="empty" id="spLoad">One moment…</p>
+  <div id="spBox" hidden></div>
+  <form id="spForm" class="lx-form" hidden novalidate>
+    <h2>Find my partner</h2>
+    <label>First name<input name="name" autocomplete="given-name" required maxlength="40"></label>
+    <label>What do you want to study together?<select name="subject">${opt(['Any subject', 'Cytology & Histology', 'Anatomy', 'Physiology', 'Biochemistry'])}</select></label>
+    <div class="sp-two">
+      <label>Year of study<select name="year"><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option><option value="5">5th year</option><option value="6">6th year</option></select></label>
+      <label>Best time<select name="time">${opt(['Flexible', 'Mornings', 'Afternoons', 'Evenings', 'Weekends'])}</select></label>
+    </div>
+    <label>University <small>(optional)</small><input name="uni" maxlength="80" autocomplete="organization"></label>
+    <fieldset class="sp-langs"><legend>I can study in</legend>${['English', 'German', 'Arabic', 'Bulgarian', 'Turkish', 'French'].map((l, i) => `<label><input type="checkbox" name="langs" value="${l}"${i ? '' : ' checked'}> ${l}</label>`).join('')}</fieldset>
+    <details class="sp-more"><summary>Add topics (optional)</summary>
+      <p class="lx-small" id="spHint">You don't need to be good at anything to get a partner. This only gives you two something to start with.</p>
+      <label>I can explain<input name="strong" maxlength="80" placeholder="e.g. epithelium"></label>
+      <label>I would like help with<input name="weak" maxlength="80" placeholder="e.g. nervous tissue"></label>
+    </details>
+    <label class="lx-ok"><input type="checkbox" name="agree" required> <span>I am 18 or older, and I agree that my partner receives what I wrote here and my login email address.</span></label>
+    <p class="lx-err" id="spErr" role="alert"></p>
+    <div class="btns"><button class="btn primary" type="submit" id="spSend">Find my partner</button></div>
+    <p class="lx-small">Only your one partner sees this, never the website. You can stop at any time. <a href="${u('privacy/')}">Privacy policy</a></p>
+  </form>
+</section>
+<section class="ma-how">
+  <h2>Your first 30 minutes together</h2>
+  <ol>
+    <li><b>5 minutes:</b> say hello and choose two topics, one each.</li>
+    <li><b>10 minutes:</b> you explain your topic without looking at your notes. Your partner asks questions.</li>
+    <li><b>10 minutes:</b> swap roles.</li>
+    <li><b>5 minutes:</b> open the same <a href="${u('games/')}">game</a>, play one round each and compare your results. Then choose the next date.</li>
+  </ol>
+</section>
+<script src="${u('assets/partner.js')}?v=${site.v || ''}" defer></script>`;
+}
+
+export function partnerPromo(site) {
+  if (!site.members) return '';
+  return `<section class="lx-promo sp-promo" aria-labelledby="h-sp"><div class="community-ico" aria-hidden="true">🤝</div><div class="community-text"><h2 id="h-sp">Find a study partner</h2><p>Get matched 1:1 with another medical student and revise together online. Included in every pass.</p></div><a class="btn primary community-btn" href="${site.base}study-partner/">Find my partner</a></section>`;
+}
+
 // ---- legal pages: Impressum (§ 5 DDG) and privacy policy (GDPR) ----
 export function impressumPage({ site, legal = {} }) {
   const addr = (legal.address || []).filter(Boolean);
@@ -1373,7 +1424,7 @@ export function privacyPage({ site, legal = {} }) {
   return `
 <div class="eyebrow">Datenschutzerklärung</div>
 <h1>Privacy policy</h1>
-<p class="lede">Short and honest: this website has no ads, no analytics, no tracking and no cookies. I only get personal data when you book a lesson or buy a pass – and then only what is needed for that.</p>
+<p class="lede">Short and honest: this website has no ads, no analytics, no tracking and no cookies. I only get personal data when you book a lesson, buy a pass or look for a study partner – and then only what is needed for that.</p>
 <div class="legal">
 <h2>1. Who is responsible</h2>
 <p>${esc(OWNER.name)}${addr.map((l) => `, ${esc(l)}`).join('')} · <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a> (see the <a href="${u('impressum/')}">Impressum</a>).</p>
@@ -1398,12 +1449,16 @@ export function privacyPage({ site, legal = {} }) {
 <p>Both are certified under the EU–US Data Privacy Framework. You pay directly with <b>PayPal</b> or <b>Revolut</b>; their own privacy policies apply there, and I only see the payment and the note you write.</p>
 <p><b>How long:</b> booking and pass data is kept while the lesson or pass is running and then for as long as tax law requires me to keep payment records (up to 10 years). Login codes are deleted after 15 minutes.</p>
 
-<h2>6. Videos and links</h2>
-<p>Some topics show embedded videos from YouTube (in privacy-enhanced mode, youtube-nocookie.com) or Vimeo. They only load when the page with the video is open, and then the video provider receives your IP address. Links to WhatsApp, Instagram, PayPal, Revolut and other sites only send data to them when you click them.</p>
+<h2>6. Study partner</h2>
+<p>If you ask for a study partner, I process your <b>first name, login email address, subject, year of study, languages and best time</b>, and – if you add them – your university and the topics you can explain or want help with. The matching is done automatically with these details. <b>When you are matched, your partner receives them, including your email address, and you receive your partner's.</b> Nobody else sees them. Game scores are not sent; if you have practised, your browser suggests topics that you can change or delete before sending.</p>
+<p>Legal basis: Art. 6(1)(a) GDPR (your consent). You can stop at any time on the <a href="${u('study-partner/')}">study partner page</a>; an email address your partner already has cannot be taken back. If you report a problem, I receive your message to look into it (Art. 6(1)(f) GDPR). The data is handled by Google and Notion as described in section 5. If you stop while waiting, your request is deleted; if you had a partner before, or a partnership ends, your entry is kept for up to 90 days so that you are not matched with the same person again. A match is deleted after 6 months at the latest.</p>
 
-<h2>7. Your rights</h2>
+<h2>7. Videos and links</h2>
+<p>Some topics show embedded videos from YouTube (in privacy-enhanced mode, youtube-nocookie.com) or Vimeo. They only load when the page with the video is open, and then the video provider receives your IP address. Links to WhatsApp, Discord, Instagram, PayPal, Revolut and other sites only send data to them when you click them.</p>
+
+<h2>8. Your rights</h2>
 <p>You can ask me at any time what data I have about you, and have it corrected, deleted, restricted or sent to you (Art. 15–20 GDPR). You can object to processing based on my legitimate interest (Art. 21 GDPR) and withdraw a consent at any time. Just write to <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a>. You also have the right to complain to a data protection supervisory authority.</p>
-<p>There is no automated decision-making or profiling.</p>
+<p>There is no automated decision-making with legal or similarly significant effects.</p>
 <p class="ma-small">Last updated: December 2026</p>
 </div>`;
 }

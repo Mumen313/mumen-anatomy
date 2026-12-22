@@ -2339,3 +2339,21 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .pa-hintb small{opacity:.6;font-weight:500;margin-left:4px}
 .pa-d-why .ak-tag{color:#b45309}.pa-d-mcq .ak-tag{color:#9b2c2c}.pa-d-explain .ak-tag{color:#6b21a8}.pa-d-prac .ak-tag{color:#166534}.pa-d-keys .ak-tag{color:#1e40af}
 @media (max-width:640px){.pa-tracks{grid-template-columns:1fr 1fr 1fr}.pa-tracks button{padding:8px 10px}.pa-tracks button small{display:none}.pa-rings{gap:8px}.pa-rings .ak-ring{width:104px;height:104px}.pa-map{grid-template-columns:1fr}}
+
+/* ===== Study partner ===== */
+.lx-form select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+.sp{max-width:720px}
+.sp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lx-form .sp-langs{flex-wrap:wrap;gap:8px 18px}
+.sp-more{border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.sp-more summary{cursor:pointer;font-weight:600}
+.sp-more label{margin-top:10px}
+.sp-card{border:2px solid #2e9b57;border-radius:16px;padding:18px 20px;margin:14px 0;background:color-mix(in srgb,#2e9b57 8%,var(--surface))}
+.sp-card h2{font-size:2.1rem}
+.sp-card dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0 0}
+.sp-card dt{color:var(--muted)}
+.sp-card dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.sp-promo{border-left-color:var(--nerve)}
+.sp-end{margin-top:18px}
+.sp-end summary{cursor:pointer;color:var(--muted)}
+.sp-end textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);margin-top:6px}

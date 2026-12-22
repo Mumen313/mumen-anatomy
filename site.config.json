@@ -4,6 +4,9 @@
   "booking": {
     "endpoint": "https://script.google.com/macros/s/AKfycbwcNVm2ORDfM2V0OZcKX9923grnMISt12ZoLz8iRVkxgXKwJ5HffHbPOzO-ap_RuRPHTA/exec"
   },
+  "community": {
+    "discord": ""
+  },
   "members": {
     "enabled": true,
     "keyPageId": "43bd43edb34f81e6b461e07c5f0d3cd1",

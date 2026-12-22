@@ -10,7 +10,8 @@
  *    Status "Confirmed" and ✅ Confirmation sent (untick it to send the email again);
  *    cancelled bookings free their seat again.
  *
- * + Membership passes (Games pass / Full pass): see the MEMBERSHIP PASSES part at the end and booking/SETUP.md.
+ * + Membership passes (Games pass / Full pass): see the MEMBERSHIP PASSES part and booking/SETUP.md.
+ * + Study partner (1:1 matching of pass holders): see the STUDY PARTNER part at the end.
  *
  * Setup: see booking/SETUP.md. Script properties needed: NOTION_TOKEN (and optionally OWNER_EMAIL).
  * Student names, emails and phone numbers are only stored in Notion – never on the website.
@@ -223,6 +224,8 @@ function sync() {
     }
     // 3) membership passes: Paid → start the pass, reminders, expiry
     try { syncMembers_(); } catch (x) { Logger.log('members: ' + x); }
+    // 4) study partners: match the waiting list, delete old rows
+    try { syncPartners_(); } catch (x) { Logger.log('partners: ' + x); }
   } finally {
     lock.releaseLock();
   }
@@ -232,8 +235,8 @@ function sync() {
 function owner_() {
   return PropertiesService.getScriptProperties().getProperty('OWNER_EMAIL') || Session.getEffectiveUser().getEmail();
 }
-function mail_(to, subject, body) {
-  MailApp.sendEmail({ to: to, subject: subject, body: body, name: 'Mumen Anatomy', replyTo: owner_() });
+function mail_(to, subject, body, replyTo) {
+  MailApp.sendEmail({ to: to, subject: subject, body: body, name: 'Mumen Anatomy', replyTo: replyTo || owner_() });
 }
 function fmt_(iso) {
   return iso ? Utilities.formatDate(new Date(iso), TZ, "EEEE d MMMM yyyy, HH:mm") : '';
@@ -416,6 +419,7 @@ function memberAction_(d) {
     if (t) removeDevice_(t.email, t.dev);
     return { ok: true };
   }
+  if (/^partner_/.test(d.action)) return partnerAction_(d);              // study partner (last part of this file)
   return { ok: false, error: 'Unknown action' };
 }
 
@@ -475,4 +479,178 @@ function syncMembers_() {
 function testMembers() {
   const n = query_(MEMBERS_DB, { page_size: 1 }).length;
   Logger.log('Members list OK (rows found: ' + n + '), content key ' + (contentKey_() ? 'found' : 'MISSING') + ', token secret ready: ' + !!secret_());
+}
+
+// =====================================================================
+//  STUDY PARTNER  (Notion › Private lessons – booking › Study partners)
+//  Logged-in pass holders ask for a partner on study-partner/. Two students who share a language and a subject
+//  are matched 1:1 and get each other's name and email. After 2 days of waiting the subject no longer matters.
+//  Strong/weak topics are optional and only a small bonus.
+// =====================================================================
+const PARTNERS_DB = '43ed43edb34f8166afc3fbeba9be7e86';
+const P_SUBJECTS = ['Cytology & Histology', 'Anatomy', 'Physiology', 'Biochemistry', 'Any subject'];
+const P_LANGS = ['English', 'German', 'Arabic', 'Bulgarian', 'Turkish', 'French'];
+const P_TIMES = ['Mornings', 'Afternoons', 'Evenings', 'Weekends', 'Flexible'];
+const P_ANY_AFTER_DAYS = 2;       // then a partner with another subject is fine too
+const P_KEEP_ENDED_DAYS = 90;     // ended rows are deleted after this
+const P_KEEP_MATCHED_DAYS = 180;  // a match is deleted after this
+
+// free text that is shown to another student: one line, no links
+const clean_ = (s, n) => String(s || '').replace(/(https?:\/\/|www\.)\S*/gi, '').replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, n);
+const oneOf_ = (v, list, def) => (list.indexOf(v) >= 0 ? v : def);
+
+function partnerRow_(page) {
+  const p = page.properties;
+  return { id: page.id, name: txt_(p.Name), email: ((p.Email && p.Email.email) || '').toLowerCase(), status: sel_(p.Status),
+    subject: sel_(p.Subject), year: (p.Year && p.Year.number) || 0, uni: txt_(p.University),
+    langs: ((p.Languages && p.Languages.multi_select) || []).map((x) => x.name), time: sel_(p['Best time']),
+    strong: txt_(p['Can explain']), weak: txt_(p['Wants help with']),
+    partnerEmail: ((p['Partner email'] && p['Partner email'].email) || '').toLowerCase(),
+    avoid: txt_(p['Not again with']).split(' ').filter(Boolean), joined: page.created_time };
+}
+function partnerRowsFor_(email) {
+  return query_(PARTNERS_DB, { filter: { property: 'Email', email: { equals: email } }, sorts: [{ timestamp: 'created_time', direction: 'descending' }] }).map(partnerRow_);
+}
+function waitingPartners_() {
+  return query_(PARTNERS_DB, { filter: { property: 'Status', select: { equals: 'Waiting' } }, sorts: [{ timestamp: 'created_time', direction: 'ascending' }] }).map(partnerRow_);
+}
+/** How well two waiting students fit; -1 = not possible. */
+function partnerFit_(a, b) {
+  if (a.email === b.email || a.avoid.indexOf(b.email) >= 0 || b.avoid.indexOf(a.email) >= 0) return -1;
+  if (!a.langs.some((l) => b.langs.indexOf(l) >= 0)) return -1;
+  const any = 'Any subject', same = a.subject === b.subject;
+  const old = (r) => Date.now() - new Date(r.joined).getTime() > P_ANY_AFTER_DAYS * 864e5;
+  if (!same && a.subject !== any && b.subject !== any && !old(a) && !old(b)) return -1;
+  const eq = (x, y) => !!x && !!y && x.toLowerCase() === y.toLowerCase();
+  return (same ? 4 : a.subject === any || b.subject === any ? 2 : 0) + (a.year && a.year === b.year ? 2 : 0) +
+    (a.time === b.time ? 2 : a.time === 'Flexible' || b.time === 'Flexible' ? 1 : 0) + (eq(a.uni, b.uni) ? 1 : 0) +
+    (eq(a.strong, b.weak) ? 1 : 0) + (eq(b.strong, a.weak) ? 1 : 0);
+}
+/** Best waiting student for `row` who still has an active pass (longest waiting first if equal). */
+function findPartner_(row, waiting) {
+  const list = waiting.map((w) => ({ w: w, fit: partnerFit_(row, w) })).filter((x) => x.fit >= 0).sort((x, y) => y.fit - x.fit);
+  for (const x of list) {
+    if (x.w.gone) continue;
+    if (sel_(notion_('get', '/pages/' + x.w.id).properties.Status) !== 'Waiting') { x.w.gone = true; continue; }   // lists can lag a moment behind
+    if (status_(x.w.email).games) return x.w;
+    x.w.gone = true;
+    setPartner_(x.w.id, { Status: { select: { name: 'Ended' } } });
+  }
+  return null;
+}
+function setPartner_(id, props) { notion_('patch', '/pages/' + id, { properties: props }); }
+const noPartner_ = () => ({ Partner: { rich_text: [] }, 'Partner email': { email: null }, 'Matched at': { date: null } });
+
+function pair_(a, b) {
+  const set = (me, other) => setPartner_(me.id, { Status: { select: { name: 'Matched' } }, Partner: { rich_text: rt_(other.name) }, 'Partner email': { email: other.email }, 'Matched at': { date: { start: today_() } } });
+  set(a, b);
+  try { set(b, a); } catch (x) { setPartner_(a.id, Object.assign({ Status: { select: { name: 'Waiting' } } }, noPartner_())); throw x; }
+  for (const p of [[a, b], [b, a]]) {
+    const me = p[0], o = p[1];
+    try {
+      mail_(me.email, 'You have a study partner: ' + o.name,
+        'Hi ' + me.name + ',\n\ngood news – I found a study partner for you!\n\n' +
+        'Name: ' + o.name + '\nEmail: ' + o.email + '\n' + (o.uni ? 'University: ' + o.uni + '\n' : '') + (o.year ? 'Year: ' + o.year + '\n' : '') +
+        'Subject: ' + o.subject + '\nLanguages: ' + o.langs.join(', ') + '\nBest time: ' + o.time + '\n' +
+        (o.strong ? 'Can explain: ' + o.strong + '\n' : '') + (o.weak ? 'Would like help with: ' + o.weak + '\n' : '') +
+        '\nThe next step is easy: say hello today and suggest a time. If you reply to this email, your answer goes directly to ' + o.name + '.\n\n' +
+        'Where to meet and a simple 30-minute plan for your first session:\n' + SITE + 'study-partner/\n\n' +
+        'If it does not fit, you can end it on the same page and look for somebody else.\n\nHappy studying together!\nMumen Uthman\nMumen Anatomy · ' + SITE, o.email);
+    } catch (x) { Logger.log('partner mail: ' + x); }     // both still see each other on the page
+  }
+}
+
+const card_ = (o) => ({ name: o.name, email: o.email, uni: o.uni, year: o.year, subject: o.subject, langs: o.langs, time: o.time, strong: o.strong, weak: o.weak });
+function partnerView_(row) {
+  if (!row || row.status === 'Ended') return { ok: true, status: 'none' };
+  const out = { ok: true, status: row.status === 'Matched' ? 'matched' : 'waiting', subject: row.subject };
+  if (row.status === 'Matched') {
+    const o = partnerRowsFor_(row.partnerEmail).find((r) => r.status === 'Matched' && r.partnerEmail === row.email);
+    if (!o) return { ok: true, status: 'none' };
+    out.partner = card_(o);
+  }
+  return out;
+}
+
+function partnerAction_(d) {
+  const t = readToken_(d.token);
+  if (!t || !devices_(t.email).some((x) => x.id === t.dev)) return { ok: false, error: 'Please log in again.', logout: true };
+  if (!status_(t.email).games) return { ok: false, error: 'Your pass is not active (any more).', nopass: true };
+  if (d.action === 'partner_get') return partnerView_(partnerRowsFor_(t.email)[0]);
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, error: 'Many students right now – please try again in a moment.' };
+  try {
+    const rows = partnerRowsFor_(t.email), cur = rows[0];
+    if (d.action === 'partner_join') {
+      if (cur && cur.status !== 'Ended') { const v = partnerView_(cur); if (v.status !== 'none') return v; }
+      const name = clean_(d.name, 40), langs = P_LANGS.filter((l) => (d.langs || []).indexOf(l) >= 0);
+      if (name.length < 2) return { ok: false, error: 'Please write your first name.' };
+      if (!langs.length) return { ok: false, error: 'Please choose at least one language.' };
+      if (d.agree !== true) return { ok: false, error: 'Please tick the box above the button.' };
+      const year = Math.round(Number(d.year));
+      const avoid = cur ? cur.avoid : [];
+      const page = notion_('post', '/pages', { parent: { database_id: PARTNERS_DB }, properties: {
+        Name: { title: rt_(name) }, Email: { email: t.email }, Status: { select: { name: 'Waiting' } },
+        Subject: { select: { name: oneOf_(d.subject, P_SUBJECTS, 'Any subject') } }, Year: { number: year >= 1 && year <= 6 ? year : null },
+        University: { rich_text: rt_(clean_(d.uni, 80)) }, Languages: { multi_select: langs.map((l) => ({ name: l })) },
+        'Best time': { select: { name: oneOf_(d.time, P_TIMES, 'Flexible') } },
+        'Can explain': { rich_text: rt_(clean_(d.strong, 80)) }, 'Wants help with': { rich_text: rt_(clean_(d.weak, 80)) },
+        'Not again with': { rich_text: rt_(avoid.join(' ')) },
+      } });
+      rows.forEach((r) => notion_('patch', '/pages/' + r.id, { archived: true }));       // one row per student
+      const me = partnerRow_(page);
+      try {
+        const other = findPartner_(me, waitingPartners_());
+        if (other) { pair_(me, other); return { ok: true, status: 'matched', subject: me.subject, partner: card_(other) }; }
+      } catch (x) { Logger.log('partner match: ' + x); }        // the next sync tries again
+      return { ok: true, status: 'waiting', subject: me.subject };
+    }
+    if (d.action === 'partner_leave') {
+      if (!cur || cur.status === 'Ended') return { ok: true, status: 'none' };
+      if (cur.status === 'Waiting') { notion_('patch', '/pages/' + cur.id, { archived: true }); if (cur.avoid.length) keepAvoid_(cur); return { ok: true, status: 'none' }; }
+      const report = clean_(d.report, 1000);
+      const add = (r, email) => ({ 'Not again with': { rich_text: rt_(r.avoid.filter((x) => x !== email).concat([email]).slice(-25).join(' ')) } });
+      const other = partnerRowsFor_(cur.partnerEmail).find((r) => r.status === 'Matched' && r.partnerEmail === cur.email);
+      if (report) mail_(owner_(), 'Study partner – problem reported', cur.name + ' <' + cur.email + '> reported ' + (other ? other.name : 'the partner') + ' <' + cur.partnerEmail + '>:\n\n' + report + '\n\nThe two are separated and will not be matched again. To exclude somebody completely, set the pass to Cancelled in Notion › Members – passes.');
+      setPartner_(cur.id, Object.assign({ Status: { select: { name: 'Ended' } } }, noPartner_(), add(cur, cur.partnerEmail), report ? { Report: { rich_text: rt_(report) } } : {}));
+      if (other) {
+        setPartner_(other.id, Object.assign({ Status: { select: { name: 'Ended' } } }, noPartner_(), add(other, cur.email)));
+        try {
+          mail_(other.email, 'Your study partnership has ended', 'Hi ' + other.name + ',\n\nyour study partnership with ' + cur.name + ' has ended. That happens – timetables and plans change.\n\n' +
+            'You can look for a new partner in one minute here:\n' + SITE + 'study-partner/\n\nMumen Uthman\nMumen Anatomy · ' + SITE);
+        } catch (x) { Logger.log('partner mail: ' + x); }
+      }
+      return { ok: true, status: 'none', reported: !!report };
+    }
+    return { ok: false, error: 'Unknown action' };
+  } finally { lock.releaseLock(); }
+}
+/** Stopped waiting, but had earlier partners: keep only the "not again" list in an ended row. */
+function keepAvoid_(r) {
+  notion_('post', '/pages', { parent: { database_id: PARTNERS_DB }, properties: { Name: { title: rt_(r.name) }, Email: { email: r.email }, Status: { select: { name: 'Ended' } }, 'Not again with': { rich_text: rt_(r.avoid.join(' ')) } } });
+}
+
+/** Called from sync() every 10 minutes (sync holds the lock). */
+function syncPartners_() {
+  const waiting = waitingPartners_();
+  for (const r of waiting) {
+    if (r.gone) continue;
+    const other = findPartner_(r, waiting.filter((w) => w.id !== r.id && !w.gone));
+    if (!other) continue;
+    if (!status_(r.email).games) { r.gone = true; setPartner_(r.id, { Status: { select: { name: 'Ended' } } }); continue; }
+    pair_(r, other);
+    r.gone = other.gone = true;
+  }
+  const before = (days) => new Date(Date.now() - days * 864e5).toISOString();
+  const old = query_(PARTNERS_DB, { filter: { or: [
+    { and: [{ property: 'Status', select: { equals: 'Ended' } }, { timestamp: 'last_edited_time', last_edited_time: { before: before(P_KEEP_ENDED_DAYS) } }] },
+    { and: [{ property: 'Status', select: { equals: 'Matched' } }, { property: 'Matched at', date: { before: before(P_KEEP_MATCHED_DAYS).slice(0, 10) } }] },
+  ] } });
+  old.forEach((p) => notion_('patch', '/pages/' + p.id, { archived: true }));
+}
+
+/** Run once by hand after pasting: checks that the study partner list can be read. */
+function testPartners() {
+  Logger.log('Study partners OK (waiting now: ' + waitingPartners_().length + ')');
 }

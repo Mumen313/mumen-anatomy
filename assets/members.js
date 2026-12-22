@@ -256,6 +256,7 @@
         <ul class="ma-passes">${row('⭐', 'Full pass', S.full, 'full')}${fullOnly ? '<li class="on"><span>🎮</span><b>All games</b> included in your Full pass</li>' : row('🎮', 'Games pass', S.games, 'games')}</ul>
         ${S.pending ? '<p class="ma-small">You also have a pass waiting for payment – it starts as soon as I see the money.</p>' : ''}
         ${has('games') || has('full') ? `<div class="btns"><a class="btn primary" href="${BASE}games/">Go to the games</a>${has('full') ? ` <a class="btn" href="${BASE}physiology/">Physiology</a> <a class="btn" href="${BASE}biochemistry/">Biochemistry</a>` : ''}</div>` : `<div class="btns"><a class="btn primary" href="${BASE}membership/">Get a new pass</a></div>`}
+        ${has('games') || has('full') ? `<p>🤝 <a href="${BASE}study-partner/"><b>Find a study partner</b></a> – revise 1:1 with another student. Included in your pass.</p>` : ''}
         <p class="ma-small">Your pass works on <b>2 devices</b> at the same time (for example your phone and your laptop). Logging in on a third device logs out the oldest one – use “Log out on this device” on a device you don't use any more.</p>
         <p class="ma-small">Renew before your pass ends and the new one starts the day after – you lose no days. I send you a reminder 7 days before.</p>
         <div class="btns"><button type="button" class="btn" id="maRefresh">Check again</button> <button type="button" class="btn" id="maOut">Log out on this device</button></div>`;

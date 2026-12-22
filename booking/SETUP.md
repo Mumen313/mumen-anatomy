@@ -71,3 +71,18 @@ It sits inside the booking page, so the connection `Mumen Anatomy Booking` alrea
   The game limit is a lock in the browser – fine for students, but a tech-savvy person could get around it.
 - **2 devices per email:** logging in on a 3rd device logs out the oldest (checked about every hour). Change MAX_DEVICES in Code.gs.
 - Gmail lets the script send about 100 emails a day (login codes, welcome, reminders). A login stays on the device until the pass ends.
+
+---
+
+# Study partner – one-time setup (about 3 minutes)
+
+Page: **study-partner/** · Notion list: Private lessons – booking › **Study partners** (the existing connection already has access).
+
+1. Open the Apps Script project **Mumen Anatomy Booking**, replace everything in `Code.gs` with `booking/Code.gs` from the repository → 💾 Save.
+2. Choose **testPartners** at the top → **Run**. The log must say `Study partners OK`.
+3. **Deploy → Manage deployments → ✏️ → Version: New version → Deploy.** The URL stays the same.
+4. Discord link (optional, any time): `site.config.json` → `"community": { "discord": "https://discord.gg/…" }`. No Apps Script change needed.
+
+How it matches: only students with an active pass, at least one common language, same subject (or "Any subject").
+Bonus points: same year, same time, same university, topics that complete each other. After 2 days the subject no longer matters.
+Nobody is matched twice with the same person. Problem reports arrive by email; to exclude somebody, set their pass to *Cancelled*.
