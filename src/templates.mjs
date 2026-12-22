@@ -67,6 +67,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['physiology/', 'Physiology', 'physiology'],
     ['biochemistry/', 'Biochemistry', 'biochemistry'],
     ['cytology/', 'Cytology', 'cytology'],
+    ['embryology/', 'Embryology', 'embryology'],
     ['histology/', 'Histology', 'histology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
@@ -641,6 +642,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
   physio.unshift(card({ id: 'physio-anki', badge: 'New', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="18" width="34" height="40" rx="5" class="ln"/><rect x="20" y="8" width="34" height="40" rx="5" class="hl"/><path d="M24 30h6l3-7 5 14 3-7h6" class="ln"/></svg>`, title: 'Physio Anki', text: 'Golden spaced-repetition flashcards for Physiology Colloquium 1 and 2 – understand the why, learn the facts, answer exam questions, explain out loud. Plans itself from your colloquium date.', meta: 'L1–L14 · flashcards · exam MCQs · explain-it · practicals', ids: [] }));
   physio.push(card({ id: 'biochem-cycles', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" class="ln"/><path d="M44 14 L50 19 L43 22" class="ln"/><circle cx="32" cy="14" r="4" class="hl"/><circle cx="50" cy="32" r="4" class="hl"/><circle cx="32" cy="50" r="4" class="hl"/><circle cx="14" cy="32" r="4" class="hl"/></svg>`, badge: 'New', title: 'Biochemistry Cycles', text: 'Every pathway of the course as a cycle you can explore, put in order, label and rebuild from memory – enzymes, cofactors, ATP and regulation.', meta: `${BIOCHEM_PATHWAYS} pathways · spaced reviews`, ids: ['biochem-cycles'] }));
   const micro = [
+    card({ id: 'embryo-journey', badge: 'New', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" class="ln"/><path d="M40 18c-14-4-22 6-20 18s16 14 23 5c-7 1-12-2-11-8 8 2 14-7 8-15z" class="hl"/></svg>`, title: 'Embryo Journey', text: 'Grow an embryo from one egg to week 8. Nine short stations teach what happens in each phase, then you rebuild the whole film from memory.', meta: '9 stations · 26 steps · 16 cases', ids: [] }),
     card({ href: '__BASE__histology/', icon: HISTO, title: 'Histology atlas', text: 'Tap every label on the original seminar slides to learn it – then hide the labels and quiz yourself.', meta: '215 slides · 52 specimens' }),
     card({ id: 'cyto-anki', badge: 'Exam', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="34" height="40" rx="5" class="ln"/><rect x="20" y="8" width="34" height="40" rx="5" class="hl"/><path d="M37 20l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" class="ln"/></svg>`, title: 'Cyto Anki', text: 'Spaced-repetition flashcards for the cytology exam – the Anki method: one fact per card, Again/Hard/Good/Easy, and a plan built from your exam date.', meta: '190 core cards · 236 definitions · 200 old exam questions · 125 short answers · 145 exam pictures', ids: [] }),
     card({ id: 'cyto-exam', badge: 'Exam', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" class="ln"/><circle cx="30" cy="30" r="8" class="hl"/><circle cx="46" cy="20" r="3" class="hl"/><circle cx="18" cy="44" r="3" class="hl"/></svg>`, title: 'Cyto Exam Arena', text: 'Cytology, general histology and embryology: MCQ test, real exam pictures, written definitions, an oral exam draw and a must-know study guide.', meta: '200 questions · 124 exam pictures · 236 definitions · 125 short questions · 15 schemes · oral exam draw · 114 must-know summaries', ids: ['cyto-exam'] }),
@@ -670,14 +672,14 @@ ${site.members ? `<div class="ma-trybar"><span>🎮 <b>Games pass</b>: every gam
 </div>
 
 <nav class="gh-jump" aria-label="Game sections">
-  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a><a href="#physio">💓 Physiology &amp; biochemistry</a><a href="#micro">🔬 Histology &amp; parasites</a><a href="#locked">🔒 Private</a>
+  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a><a href="#physio">💓 Physiology &amp; biochemistry</a><a href="#micro">🔬 Histology, embryology &amp; parasites</a><a href="#locked">🔒 Private</a>
 </nav>
 
 ${section('clip', '⏱️', 'Anatomy · Clip test practice', 'Name structures in Latin – the way the practical exam asks.', clipTest)}
 ${section('systems', '🫀', 'Anatomy · Vessels &amp; nerves', 'Build each system step by step until you can draw it from memory.', systems)}
 <div id="exams"></div>
 ${section('physio', '💓', 'Physiology & biochemistry', 'The heart lectures as games, a coach for the midterm, and every biochemistry cycle to learn by heart.', physio)}
-${section('micro', '🔬', 'Histology &amp; Parasitology', 'Slides, parasites and colloquium training.', micro)}
+${section('micro', '🔬', 'Histology, Embryology &amp; Parasitology', 'Slides, embryo, parasites and colloquium training.', micro)}
 ${section('locked', '🔒', 'Private · password needed', 'Class material that I cannot share publicly. Without the password these stay locked.', locked)}
 
 <p class="empty game-note">More games are coming with every region.</p>
@@ -1512,4 +1514,57 @@ export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [
   return `${body}
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u('cytology/')}">All chapters</a> ${link(next, 'next')}</nav>
 <p class="px-credit">Look up the real micrographs in the book on the pages given at the top.</p>`;
+}
+
+// ---- Embryology: step-by-step chapters + the game "Embryo Journey" (same pictures, same colours) ----
+const emSvg = (id, o) => globalThis.EMBRYO.svg(id, o);
+const emWeeks = ([a, b]) => `<div class="em-weeks" role="img" aria-label="${b ? (a === b ? `Week ${a}` : `Weeks ${a} to ${b}`) : 'Before fertilization'}"><span class="em-w0${b ? '' : ' on'}">before</span>${[1, 2, 3, 4, 5, 6, 7, 8].map((w) => `<span class="${w >= a && w <= b ? 'on' : ''}">${w === 1 ? 'week 1' : w}</span>`).join('')}</div>`;
+const emLegend = `<div class="em-legend"><span><i style="background:#5b9be0"></i>ectoderm / epiblast</span><span><i style="background:#ea7a68"></i>mesoderm</span><span><i style="background:#f5cd4b"></i>endoderm / hypoblast</span><span><i style="background:#4faa74"></i>trophoblast</span><span><i style="background:#8a4fc0"></i>notochord</span><span><i style="background:#1fb5a3"></i>neural crest</span></div>`;
+export function embryologyIndexPage({ site, chapters }) {
+  const u = (p = '') => site.base + p;
+  const parts = [...new Set(chapters.map((c) => c.part))];
+  return `
+<div class="eyebrow">General embryology</div>
+<h1>Embryology, step by step.</h1>
+<p class="lede">From one cell to a human form in ${chapters.length} short chapters. Each one starts with pictures that you move through one by one. Easy words, one idea at a time, and the same colours everywhere. It covers every embryology question of the MU Varna syllabus (questions 93–114).</p>
+<div class="bc-how"><b>How to use it:</b> 1 start with chapter 1, it is the whole film in ten pictures → 2 in every chapter, go through the pictures first → 3 hide the names and say them yourself → 4 read the short text → 5 play <a href="${u('games/embryo-journey/')}">Embryo Journey</a> until you can tell the film from memory.</div>
+<a class="em-promo" href="${u('games/embryo-journey/')}"><span class="em-strip" aria-hidden="true">${['pronuclei', 'morula', 'blastocyst', 'day13', 'groove', 'wk4', 'wk8'].map((id) => emSvg(id, { labels: false })).join('')}</span><span class="em-ptxt"><b>🎮 Play Embryo Journey</b><small>Grow an embryo yourself: what happens next?</small></span></a>
+${emLegend}
+${readProgress(chapters.map((c) => `embryology/${c.slug}/#must-know`))}
+${parts.map((p) => `<section class="block" id="${slugify(p)}">
+  <div class="section-head"><h2>${esc(p)}</h2></div>
+  <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row em-topic" href="${u(`embryology/${c.slug}/`)}" data-key="embryology/${c.slug}" data-read="${esc(`embryology/${c.slug}/#must-know`)}"><span class="em-thumb" aria-hidden="true">${emSvg(c.steps[c.steps.length > 2 ? 1 : 0][0], { labels: false })}</span><span><span class="t">${c.no} · ${esc(c.title)}</span><span class="s">Syllabus Q${c.syl.join(', ')} · ${esc(c.book.split(' · ')[0])}</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
+</section>`).join('\n')}`;
+}
+export function embryologyChapterPage({ site, ch, prev, next, total, station = '' }) {
+  const u = (p = '') => site.base + p;
+  const fill = (h) => h.replace(/\{\{scene:(\w+)\|([^}]*)\}\}/g, (_, id, cap) => `<figure class="cyr-fig em-fig">${emSvg(id)}<figcaption>${esc(cap)}</figcaption></figure>`).replace(/__SITE__/g, site.base);
+  const steps = `<div class="em-steps">${ch.steps.map(([id, h, t], i) => `<div class="em-frame"><div class="em-pic">${emSvg(id)}</div><div class="em-cap" aria-live="polite"><span class="em-n">Step ${i + 1} of ${ch.steps.length}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></div>`).join('')}</div>`;
+  const sections = [{ id: 'step-by-step', title: 'Look first: step by step', html: steps }, ...ch.sections.map(([title, html]) => ({ id: slugify(title), title, html: fill(html) })),
+    { id: 'must-know', title: 'Must know before the exam', html: `<ul class="cyr-keys">${ch.keys.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
+<h3>Say it out loud</h3>${ch.ask.map(([q, a]) => `<details class="cyr-ask"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+<a class="em-play" href="${u(`games/embryo-journey/${station ? '#' + station : ''}`)}">🎮 ${station ? 'Play this phase in Embryo Journey' : 'Play Embryo Journey'} ›</a>` }];
+  const body = topicPage({
+    site, topic: { name: ch.title, slug: ch.slug }, hrefOverride: `embryology/${ch.slug}/`, feelKey: `embryology/${ch.slug}`,
+    crumbs: [{ href: 'embryology/', label: 'Embryology' }, { href: `embryology/#${slugify(ch.part)}`, label: ch.part }],
+    chips: [`Chapter ${ch.no} of ${total}`, `Syllabus Q${ch.syl.join(', ')}`],
+    intro: `${emWeeks(ch.weeks)}<p class="cyr-lead">${esc(ch.lead)}</p><p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Langman /, 'Langman’s Medical Embryology, 14th ed., '))}</p>`,
+    sections,
+  });
+  const link = (c, dir) => c ? `<a class="btn" href="${u(`embryology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';
+  return `<div class="em-read">${body}
+<nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u('embryology/')}">All chapters</a> ${link(next, 'next')}</nav></div>
+<script src="${u('assets/embryo-read.js')}?v=${site.v || ''}" defer></script>`;
+}
+export function embryoGamePage({ site, chapters, stations }) {
+  const story = Object.fromEntries(chapters.filter((c) => stations.some((s) => s.read === c.slug)).map((c) => [c.slug, c.steps]));
+  const v = site.v || '';
+  return `
+${gameShellTop('Embryo Journey', 'Games · embryology · weeks 1–8', 'One egg, 26 steps, one human form. Learn what happens in each phase in nine short stations. Then grow the embryo yourself, until you can tell the whole film from memory.')}
+<div class="emg" id="em" data-base="${site.base}"><div id="emApp"></div></div>
+${emLegend}
+<script type="application/json" id="emStory">${JSON.stringify(story).replace(/</g, '\\u003c')}</script>
+<script src="${site.base}assets/embryo-scenes.js?v=${v}" defer></script>
+<script src="${site.base}assets/embryo-data.js?v=${v}" defer></script>
+<script src="${site.base}assets/embryo.js?v=${v}" defer></script>`;
 }
