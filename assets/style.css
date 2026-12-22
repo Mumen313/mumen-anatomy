@@ -2357,3 +2357,12 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .sp-end{margin-top:18px}
 .sp-end summary{cursor:pointer;color:var(--muted)}
 .sp-end textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);margin-top:6px}
+/* Cyto Exam Arena – real micrographs in the written part (22 Dec 2026) */
+.cy-scheme{margin:0}.cy-scheme figcaption{font-size:.9rem;margin-top:8px}.cy-cred{font-size:.72rem;opacity:.75;margin:4px 0 0}.cy-cred a{color:inherit}
+.cy-scard svg{aspect-ratio:4/3;height:auto}.cy-scard .cy-kind{font-weight:500;opacity:.8}
+.cy-pin circle.cy-num{fill:#1d1226;stroke:#fff;stroke-width:1.6}.cy-pin circle.cy-tip{fill:#ffd400;stroke:#1d1226;stroke-width:1}
+.cy-lead0{stroke:#1d1226;stroke-width:3.4;fill:none}.cy-lead{stroke:#ffd400;stroke-width:1.6;fill:none}
+.cy-pin{cursor:pointer}.cy-pin.on circle.cy-num{fill:#e8336e;r:12}.cy-pin.good circle.cy-num{fill:#1f9d6a}.cy-pin.bad circle.cy-num{fill:#d9363e}
+.cy-scheme .cy-pin text{font-size:12px}
+.cy-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.cy-two[hidden]{display:none}
+@media (max-width:700px){.cy-two{grid-template-columns:1fr}.cy-two .cy-scheme{position:static}.cy-scheme svg{max-height:42vh}.cy-scheme figcaption,.cy-cred{background:var(--surface)}}
