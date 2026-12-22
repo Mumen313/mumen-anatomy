@@ -61,7 +61,7 @@
     (D.DEFS || []).forEach((d, i) => add({ id: 'd' + i, deck: 'defs', f: `What is <b>${esc(d[0])}</b>?`, b: esc(d[1]), topic: d[3] === 'Intro' ? 'Methods' : d[3], part: partOf(d[3]), prio: 1 }));
     (D.SHORT || []).forEach((s, i) => {
       const items = s[1].map((g) => cap1(g.split('|')[0]));
-      add({ id: 's' + i, deck: 'short', f: esc(s[0]), b: (s[2] ? `<span class="ak-need">Any ${s[2]} of:</span> ` : '') + esc(items.join(' · ')), topic: s[3], part: partOf(s[3]), prio: 3 });
+      add({ id: 's' + i, deck: 'short', f: esc(s[0]), b: s[5] ? esc(s[5]) : (s[2] ? `<span class="ak-need">Any ${s[2]} of:</span> ` : '') + esc(items.join(' · ')), topic: s[3], part: partOf(s[3]), prio: 3 });
     });
     (D.MCQ_TEXT || []).forEach((m, i) => {
       const showOpts = NEG.test(m[0]);

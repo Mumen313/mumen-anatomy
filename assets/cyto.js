@@ -35,7 +35,7 @@
 function cyBoot() {
   const BASE = root.dataset.base || '/';
   const G = window.MAGame || { sfx: new Proxy({}, { get: () => () => {} }), saveBest() {}, confetti() {} };
-  const $ = (s) => root.querySelector(s);
+  const $ = (s) => { const v = root.querySelector('section:not([hidden])'); return (v && v.querySelector(s)) || root.querySelector(s); }; // visible tab first – never write into a hidden tab
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('ma-cyto-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('ma-cyto-' + k, JSON.stringify(v)); } catch {} } };
@@ -219,11 +219,36 @@ function cyBoot() {
   const nrm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/α/g, 'alpha').replace(/β/g, 'beta').replace(/γ/g, 'gamma').replace(/[µμ]/g, 'u').replace(/\+/g, ' plus ').replace(/[^a-z0-9]+/g, ' ').trim();
   function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; }
   const NEG = { without: 'no', not: 'no', non: 'no', none: 'no', lacks: 'no', lack: 'no', absent: 'no' };
-  const sig = (s) => nrm(s).split(' ').map((w) => NEG[w] || w).filter((w) => w && !STOP.has(w));
+  const sig = (s) => nrm(String(s ?? '').replace(/\ba[\s-]+(band|cell|disc)/gi, 'aletter $1')).replace(/(\d)x(\d)/g, '$1 x $2').replace(/(^| )(\d+)(?=[a-z])/g, '$1$2 ').split(' ').map((w) => NEG[w] || w).filter((w) => w && !STOP.has(w));
+  // every word the course uses: a real term is never treated as a typo of another one (osteoblast ≠ osteoclast)
+  const VOC = new Set();
+  const learn = (g) => String(g).split('|').forEach((x) => sig(x).forEach((w) => VOC.add(w)));
+  SHORT.forEach((q) => q[1].forEach(learn)); SCHEMES.forEach((x) => { x.p.forEach((p) => learn(p[2])); (x.dp || []).forEach((p) => learn(p[2])); }); DEFS.forEach((d) => { learn(d[0]); d[2].forEach(learn); });
+  const typo = (w, t) => !VOC.has(t) && !VOC.has(t.replace(/s$/, '')) && w.length >= 5 && t.length >= 4 && Math.min(lev(t, w), lev(t.replace(/s$/, ''), w)) <= (w.length >= 9 ? 2 : 1);
+  const ENDS = new Set(['', 's', 'es', 'e', 'ed', 'd', 'ae', 'a', 'um', 'us', 'i', 'is', 'ia', 'ium', 'on', 'y', 'ies', 'al', 'ic', 'ous', 'ion', 'ation', 'ing', 'osis']);
+  function sameWord(w, t) {
+    if (w === t) return true; if (/^\d/.test(w) || w.length < 4 || t.length < 4) return w.length > 1 && t === w + 's';
+    let k = 0; while (k < w.length && k < t.length && w[k] === t[k]) k++;
+    return (k >= 4 && ENDS.has(w.slice(k)) && ENDS.has(t.slice(k))) || typo(w, t);
+  }
+  // positions of the words of one alternative in the answer, or null
+  function altAt(ws, toks) {
+    const at = []; for (const w of ws) { const i = toks.findIndex((t, k) => sameWord(w, t) && !at.includes(k)); if (i < 0) { at.length = 0; break; } at.push(i); }
+    if (at.length) return at;
+    if (ws.length > 1) { const j = ws.join(''), i = toks.findIndex((t) => sameWord(j, t)); if (i >= 0) return [i]; }
+    if (ws.length === 1 && ws[0].length > 4) { const i = toks.findIndex((t, k) => k + 1 < toks.length && t + toks[k + 1] === ws[0]); if (i >= 0) return [i, i + 1]; }
+    return null;
+  }
+  // which of the expected terms are in the answer? "macula adherens" must not also count as "(zonula) adherens"
+  function hitsOf(groups, toks) {
+    const m = groups.map((g) => g.split('|').map((alt) => { const ws = sig(alt); return ws.length ? altAt(ws, toks) : null; }).filter(Boolean));
+    return m.map((alts, i) => alts.some((A) => !m.some((other, j) => j !== i && other.some((B) => B.length > A.length && A.every((x) => B.includes(x))) && !alts.some((C) => C.length > A.length))));
+  }
+  // looser check for free text (definitions, written questions) – the student confirms it
   function wordIn(w, toks) {
     if (/^\d/.test(w) || w.length < 3) return toks.includes(w);
-    const k = w.slice(0, Math.min(w.length, 5));
-    return toks.some((t) => t === w || (w.length >= 4 && t.startsWith(k)) || (w.length >= 5 && t.length >= 4 && lev(t.slice(0, w.length + 1), w) <= (w.length >= 8 ? 2 : 1)));
+    const k = w.slice(0, Math.max(5, Math.ceil(w.length * 0.6)));
+    return toks.some((t) => t === w || (w.length >= 5 && t.startsWith(k)) || (w.length === 4 && t.startsWith(w)) || sameWord(w, t));
   }
   const groupIn = (g, toks) => g.split('|').some((alt) => { const ws = sig(alt); return ws.length > 0 && (ws.every((w) => wordIn(w, toks)) || (ws.length > 1 && wordIn(ws.join(''), toks)) || (ws.length === 1 && toks.some((a, k) => k + 1 < toks.length && (a + toks[k + 1]) === ws[0]))); });
   // spaced repetition (Leitner): box 0–5, due day number
@@ -241,7 +266,7 @@ function cyBoot() {
     return r.slice(0, size);
   }
   const W = { mode: 'def', cat: 'All', deck: [], i: 0, score: 0, xp0: 0, sch: null, ess: null };
-  const WMODES = () => [['def', `📖 Definitions · ${mastered('d', DEFS.length)}/${DEFS.length}`], ['short', `✏️ Short answers · ${mastered('s', SHORT.length)}/${SHORT.length}`], ['essay', `📝 Written questions · ${Object.keys(store.get('essay', {})).length}/${ORAL.length}`], ['scheme', `🖍️ Schemes · ${Object.keys(store.get('schemes', {})).length}/${SCHEMES.length}`]];
+  const WMODES = () => [['def', `📖 Definitions · ${mastered('d', DEFS.length)}/${DEFS.length}`], ['short', `✏️ Short answers · ${mastered('s', SHORT.length)}/${SHORT.length}`], ['essay', `📝 Written questions · ${Object.keys(store.get('essay', {})).length}/${ORAL.length}`], ['scheme', `🔬 Label & draw · ${Object.keys(store.get('schemes', {})).length}/${SCHEMES.length}`]];
   function wStart() {
     chips($('#wMode'), WMODES(), W.mode, (v) => { W.mode = v; W.cat = 'All'; wStart(); });
     const box = $('#wBox'); box.onclick = null; $('#wCat').innerHTML = ''; $('#wCat').hidden = true;
@@ -283,16 +308,20 @@ function cyBoot() {
     const q = SHORT[i];
     box.innerHTML = wHead('Question') + `<div class="cy-card cy-wcard"><p class="cy-term cy-small-term">${esc(q[0])}</p><textarea id="wt" rows="3" placeholder="Your answer (a list can be separated by commas)" aria-label="Your answer"></textarea><div class="cy-row"><button id="chk">Check</button><button class="ghost" id="idk">Show answer</button></div><div id="fb"></div></div>`;
     const check = (blank) => {
-      const toks = sig($('#wt').value), res = q[1].map((g) => ({ g: g.split('|')[0], ok: !blank && groupIn(g, toks) }));
+      const hit = hitsOf(q[1], sig($('#wt').value)), res = q[1].map((g, k) => ({ g: g.split('|')[0], ok: !blank && hit[k] }));
       const found = res.filter((r) => r.ok).length, need = q[2] || q[1].length, ok = found >= need;
       $('#chk').hidden = $('#idk').hidden = true; $('#wt').readOnly = true;
-      $('#fb').innerHTML = `<div class="cy-expl ${ok ? 'good' : 'bad'}"><b>${ok ? pick(PRAISE) : blank ? 'Here is the answer:' : `Found ${found} of ${need} needed`}</b><p>${res.map((r) => `<span class="cy-kw${r.ok ? ' ok' : ''}">${r.ok ? '✓ ' : ''}${esc(r.g)}</span>`).join('')}</p>${q[2] && q[2] < q[1].length ? `<p class="cy-hint">Any ${q[2]} of these count.</p>` : ''}</div>
-        <div class="cy-row">${ok || blank ? '' : '<button class="ghost" id="mine">My answer was right</button>'}<button id="next">Next →</button></div>`;
+      const model = q[5] || q[1].map((g) => g.split('|')[0]).join(' · ');
+      $('#fb').innerHTML = `<div class="cy-expl ${ok ? 'good' : 'bad'}"><b>${ok ? pick(PRAISE) : blank ? 'No problem – read the answer once and say it out loud.' : found ? `Almost – ${found} of ${need} found.` : 'Not yet – compare with the answer below.'}</b></div>
+        <div class="cy-model"><p class="cy-label">Correct answer</p><p>${esc(model)}</p></div>
+        ${blank || q[1].length < 2 ? '' : `<p class="cy-label">What was in your answer${q[2] && q[2] < q[1].length ? ` (${q[2]} are enough)` : ''}</p><p>${res.map((r) => `<span class="cy-kw${r.ok ? ' ok' : ''}">${r.ok ? '✓' : '–'} ${esc(r.g)}</span>`).join('')}</p>`}
+        <div class="cy-row"><button id="next">Next →</button>${ok || blank ? '' : '<button class="ghost" id="mine">My answer was right</button>'}</div>`;
       const fin = (good) => { rate('s' + i, good ? 2 : 0); if (good) W.score++; W.res.push(good); tally(good, 's' + i, good ? 10 : 2, $('#next')); W.i++; wDraw(); };
-      $('#next').onclick = () => fin(ok); if ($('#mine')) $('#mine').onclick = () => fin(true); $('#next').focus();
+      $('#next').onclick = () => fin(ok); if ($('#mine')) $('#mine').onclick = () => fin(true); $('#next').focus({ preventScroll: true }); $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     };
     $('#chk').onclick = () => check(!$('#wt').value.trim()); $('#idk').onclick = () => check(true);
-    $('#wt').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#chk').click(); } };
+    $('#wt').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!e.repeat && !e.isComposing && !$('#chk').hidden) $('#chk').click(); } };
+    if (matchMedia('(hover:hover)').matches) $('#wt').focus({ preventScroll: true });
   }
   // ---- written questions (essay) on the 114 syllabus questions
   function essayList() {
@@ -328,41 +357,52 @@ function cyBoot() {
       };
     };
   }
-  // ---- schemes: label, or draw from memory
+  // ---- label & draw: real micrographs with numbered pins; the line drawing only appears as a drawing guide
+  // scheme = { id, t, s, svg, vb, p: [[badgeX, badgeY, names, targetX, targetY]], k: 'micro'|'section'|'draw', cap, cr: [[text, url]], dsvg, dp }
+  const vbOf = (s) => s.vb || '0 0 400 300';
+  const pinsOf = (ps) => ps.map((p, j) => `<g class="cy-pin" data-j="${j}">${p.length > 3 ? `<path class="cy-lead0" d="M${p[0]} ${p[1]}L${p[3]} ${p[4]}"/><path class="cy-lead" d="M${p[0]} ${p[1]}L${p[3]} ${p[4]}"/><circle class="cy-tip" cx="${p[3]}" cy="${p[4]}" r="3"/>` : ''}<circle class="cy-num" cx="${p[0]}" cy="${p[1]}" r="10"/><text x="${p[0]}" y="${p[1] + 4}">${j + 1}</text></g>`).join('');
+  const KIND = { micro: '🔬 Real micrograph', section: '🔬 Traced from a real section', draw: '✏️ Drawing' };
   function schemeList() {
     const best = store.get('schemes', {}), box = $('#wBox');
-    box.innerHTML = `<p class="cy-hint">The exam asks you to draw and label. Practise both: label the numbers, or draw from memory and compare.</p><div class="cy-sgrid">${SCHEMES.map((s, k) => { const v = best[s.id]; return `<button class="cy-scard" data-k="${k}"><svg viewBox="0 0 400 300" aria-hidden="true">${s.svg}</svg><span>${esc(s.t)}</span><small class="cy-score ${v == null ? '' : v >= 80 ? 'ok' : 'low'}">${v == null ? 'not done' : v + ' %'}</small></button>`; }).join('')}</div>`;
-    box.onclick = (e) => { const b = e.target.closest('.cy-scard'); if (b) scheme(SCHEMES[+b.dataset.k]); };
+    const card = (s) => { const v = best[s.id]; return `<button class="cy-scard" data-id="${s.id}"><svg viewBox="${vbOf(s)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s.svg.replace(/\/1280px-/g, '/500px-')}</svg><span>${esc(s.t)}</span><small class="cy-kind">${KIND[s.k] || ''}</small><small class="cy-score ${v == null ? '' : v >= 80 ? 'ok' : 'low'}">${v == null ? 'not done' : v + ' %'}</small></button>`; };
+    box.innerHTML = `<p class="cy-hint">Learn the structures on real microscope pictures: name every number, then draw the structure from memory as in the exam.</p>` +
+      [...new Set(SCHEMES.map((s) => s.s))].map((g) => `<h3>${esc(g)}</h3><div class="cy-sgrid">${SCHEMES.filter((s) => s.s === g).map(card).join('')}</div>`).join('');
+    box.onclick = (e) => { const b = e.target.closest('.cy-scard'); if (b) scheme(SCHEMES.find((s) => s.id === b.dataset.id)); };
   }
   function scheme(s, draw) {
     const box = $('#wBox'); box.onclick = null;
-    const pins = s.p.map((p, j) => `<g class="cy-pin" data-j="${j}"><circle cx="${p[0]}" cy="${p[1]}" r="12"/><text x="${p[0]}" y="${p[1] + 4}">${j + 1}</text></g>`).join('');
-    box.innerHTML = `<div class="cy-card cy-wcard"><div class="cy-meta"><span>${esc(s.s)}</span><span><button class="ghost cy-mini" id="sback">‹ All schemes</button></span></div><p class="cy-term cy-small-term">${esc(s.t)}</p>
+    const dp = s.dp || s.p, two = draw && s.dsvg, k = SCHEMES.indexOf(s), nextS = SCHEMES[(k + 1) % SCHEMES.length];
+    const credit = s.cr ? `<p class="cy-cred">${s.cr.map((c) => `<a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a>`).join(' · ')} · cropped, numbers added</p>` : '';
+    box.innerHTML = `<div class="cy-card cy-wcard"><div class="cy-meta"><span>${esc(s.s)} · ${KIND[s.k] || ''}</span><span><button class="ghost cy-mini" id="sback">‹ All pictures</button></span></div><p class="cy-term cy-small-term">${esc(s.t)}</p>
       <div class="cy-row cy-tabs2"><button class="${draw ? 'ghost' : ''}" id="slab">Label the numbers</button><button class="${draw ? '' : 'ghost'}" id="sdraw">Draw from memory</button></div>
-      ${draw ? `<div class="cy-drawbox" id="dbox"><p class="cy-q">✏️ Draw “${esc(s.t)}” on paper and label at least ${s.p.length} structures.</p><p class="cy-hint">When you are done, open the scheme and tick what you drew correctly.</p><button id="dshow">Show the scheme</button></div>` : ''}
-      <div class="cy-scheme"${draw ? ' hidden' : ''} id="sbox"><svg viewBox="0 0 400 300" role="img" aria-label="${esc(s.t)}">${s.svg}${pins}</svg></div>
-      <div id="sfb">${draw ? '' : `<div class="cy-slist">${s.p.map((p, j) => `<label class="cy-sl"><span class="n">${j + 1}</span><input id="si${j}" autocomplete="off" placeholder="name of structure ${j + 1}"><em id="sa${j}"></em></label>`).join('')}</div><div class="cy-row"><button id="scheck">Check</button><button class="ghost" id="sshow">Show all names</button></div><div id="sres"></div>`}</div></div>`;
+      ${draw ? `<div class="cy-drawbox" id="dbox"><p class="cy-q">✏️ Draw “${esc(s.t)}” on paper and label at least ${dp.length} structures.</p><p class="cy-hint">When you are done, open the picture and tick what you drew correctly.</p><button id="dshow">Compare my drawing</button></div>` : ''}
+      <div class="${two ? 'cy-two' : ''}"${draw ? ' hidden' : ''} id="sbox"><figure class="cy-scheme"><svg viewBox="${vbOf(s)}" role="img" aria-label="${esc(s.t)}">${s.svg}${two ? '' : pinsOf(draw ? dp : s.p)}</svg><button type="button" class="ghost cy-mini cy-big-btn" id="szoom">🔍 Enlarge</button>${s.cap ? `<figcaption>${esc(s.cap)}</figcaption>` : ''}${credit}</figure>${two ? `<figure class="cy-scheme"><svg viewBox="0 0 400 300" role="img" aria-label="Exam drawing">${s.dsvg}${pinsOf(dp)}</svg><figcaption>The simple line drawing you can put on the exam paper.</figcaption></figure>` : ''}</div>
+      <p class="cy-hint cy-neterr" id="snet" hidden>The picture could not be loaded – check your internet connection and open it again.</p>
+      <div id="sfb">${draw ? '' : `<div class="cy-slist">${s.p.map((p, j) => `<label class="cy-sl"><span class="n">${j + 1}</span><input id="si${j}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name of structure ${j + 1}"><em id="sa${j}"></em></label>`).join('')}</div><div class="cy-row"><button id="scheck">Check</button><button class="ghost" id="sshow">Show all names</button></div><div id="sres"></div>`}</div></div>`;
+    box.querySelectorAll('.cy-scheme image').forEach((im) => im.addEventListener('error', () => { const n = $('#snet'); if (n && box.contains(im)) n.hidden = false; }));
+    $('#szoom').onclick = () => { const f = $('#szoom').closest('figure'), on = f.classList.toggle('cy-full'); $('#szoom').textContent = on ? '✕ Close' : '🔍 Enlarge'; };
     $('#sback').onclick = schemeList; $('#slab').onclick = () => scheme(s, false); $('#sdraw').onclick = () => scheme(s, true);
     const save = (pct) => { const b = store.get('schemes', {}); b[s.id] = Math.max(b[s.id] ?? 0, pct); store.set('schemes', b); chips($('#wMode'), WMODES(), W.mode, (v) => { W.mode = v; W.cat = 'All'; wStart(); }); };
+    const more = () => { $('#sres').insertAdjacentHTML('beforeend', `<div class="cy-row"><button id="snext">Next picture →</button><button class="ghost" id="sagain">${draw ? 'Label the numbers' : 'Try again'}</button></div>`); $('#snext').onclick = () => { scheme(nextS); root.querySelector('#wMode').scrollIntoView({ block: 'start' }); }; $('#sagain').onclick = () => scheme(s, false); };
     const done = (pct, got) => { addXP(got * 3, $('#sres') || $('#sfb')); if (pct >= 80) G.confetti(); save(pct); };
     if (draw) {
       $('#dshow').onclick = () => {
         $('#sbox').hidden = false; $('#dbox').hidden = true;
-        $('#sfb').innerHTML = `<p class="cy-label">Tick what you drew and labelled correctly</p>${s.p.map((p, j) => `<label class="cy-ck"><input type="checkbox" id="dc${j}"><span><b>${j + 1}</b> · ${esc(p[2].split('|')[0])}</span></label>`).join('')}<div class="cy-row"><button id="dsave">Save</button></div><div id="sres"></div>`;
-        $('#dsave').onclick = () => { const got = s.p.filter((_, j) => $('#dc' + j).checked).length, pct = Math.round(got / s.p.length * 100); $('#sres').innerHTML = `<div class="cy-expl ${pct >= 80 ? 'good' : 'bad'}"><b>${pct} % – ${got} of ${s.p.length} structures</b></div>`; done(pct, got); $('#dsave').hidden = true; };
+        $('#sfb').innerHTML = `<p class="cy-label">Tick what you drew and labelled correctly</p>${dp.map((p, j) => `<label class="cy-ck"><input type="checkbox" id="dc${j}"><span><b>${j + 1}</b> · ${esc(p[2].split('|')[0])}</span></label>`).join('')}<div class="cy-row"><button id="dsave">Save</button></div><div id="sres"></div>`;
+        $('#dsave').onclick = () => { const got = dp.filter((_, j) => $('#dc' + j).checked).length, pct = Math.round(got / dp.length * 100); $('#sres').innerHTML = `<div class="cy-expl ${pct >= 80 ? 'good' : 'bad'}"><b>${pct} % – ${got} of ${dp.length} structures</b></div>`; done(pct, got); $('#dsave').hidden = true; more(); };
       };
       return;
     }
-    const svg = $('#sbox svg');
-    root.querySelectorAll('.cy-sl input').forEach((inp, j) => { inp.onfocus = () => svg.querySelectorAll('.cy-pin').forEach((g) => g.classList.toggle('on', +g.dataset.j === j)); inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); const nx = $('#si' + (j + 1)); nx ? nx.focus() : $('#scheck').click(); } }; });
-    svg.onclick = (e) => { const g = e.target.closest('.cy-pin'); if (g) $('#si' + g.dataset.j).focus(); };
+    const svg = $('#sbox svg'), groups = s.p.map((p) => p[2]);
+    root.querySelectorAll('.cy-sl input').forEach((inp, j) => { inp.onfocus = () => svg.querySelectorAll('.cy-pin').forEach((g) => g.classList.toggle('on', +g.dataset.j === j)); inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; const nx = $('#si' + (j + 1)); nx ? nx.focus() : $('#scheck').click(); } }; });
+    svg.onclick = (e) => { const g = e.target.closest('.cy-pin'); if (g && !svg.closest('.cy-full')) $('#si' + g.dataset.j).focus(); };
     const mark = (show) => {
       let got = 0;
-      s.p.forEach((p, j) => { const inp = $('#si' + j), ok = !show && groupIn(p[2], sig(inp.value)); if (ok) got++; inp.classList.toggle('ok', ok); inp.classList.toggle('no', !ok && !show); $('#sa' + j).textContent = ok ? '✓' : p[2].split('|')[0]; svg.querySelector(`.cy-pin[data-j="${j}"]`).classList.toggle(ok ? 'good' : 'bad', true); });
+      s.p.forEach((p, j) => { const inp = $('#si' + j), ok = !show && hitsOf(groups, sig(inp.value))[j]; if (ok) got++; inp.readOnly = true; inp.classList.toggle('ok', ok); inp.classList.toggle('no', !ok && !show); $('#sa' + j).textContent = (ok ? '✓ ' : '→ ') + p[2].split('|')[0]; const g = svg.querySelector(`.cy-pin[data-j="${j}"]`); if (!show) g.classList.add(ok ? 'good' : 'bad'); g.classList.remove('on'); });
       return got;
     };
-    $('#scheck').onclick = () => { const got = mark(false), pct = Math.round(got / s.p.length * 100); $('#sres').innerHTML = `<div class="cy-expl ${pct >= 80 ? 'good' : 'bad'}"><b>${pct >= 80 ? pick(PRAISE) : 'Keep going'} – ${got} of ${s.p.length} correct</b><br>Red numbers show the right name next to the box. Then try “Draw from memory”.</div>`; done(pct, got); $('#scheck').hidden = true; tally(pct >= 80, 'sch-' + s.id, 0); };
-    $('#sshow').onclick = () => { mark(true); $('#scheck').hidden = true; };
+    $('#scheck').onclick = () => { const got = mark(false), pct = Math.round(got / s.p.length * 100); $('#sres').innerHTML = `<div class="cy-expl ${pct >= 80 ? 'good' : 'bad'}"><b>${pct >= 80 ? pick(PRAISE) : 'Keep going'} – ${got} of ${s.p.length} correct</b><br>The right name stands under every box. Then try “Draw from memory”.</div>`; done(pct, got); $('#scheck').hidden = $('#sshow').hidden = true; more(); tally(pct >= 80, 'sch-' + s.id, 0); };
+    $('#sshow').onclick = () => { mark(true); $('#scheck').hidden = $('#sshow').hidden = true; more(); };
   }
 
   /* ---------- 4. Oral (official questionary: 114 questions, 40 tickets) ---------- */
@@ -449,7 +489,9 @@ function cyBoot() {
     if (!started[v]) { started[v] = 1; views[v](); }
   }
   addEventListener('hashchange', route);
+  root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat && e.target.closest('button')) e.preventDefault(); });
   document.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
     if (e.target.matches('textarea,input,select')) return;
     if (e.key === 'Enter' && e.target.closest('button,a,summary')) return;
     const v = root.querySelector('section:not([hidden])'); if (!v) return;
