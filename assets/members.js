@@ -230,6 +230,7 @@
           <div class="lx-steps"><p><b>1.</b> Pay <b>€${d.amount}</b> and write this reference in the payment note:</p>
           <p style="text-align:center"><span class="lx-ref">${esc(d.ref)}</span></p>
           <div class="btns"><a class="btn primary" href="${first[0]}" target="_blank" rel="noopener">${first[1]}</a> <a class="btn" href="${second[0]}" target="_blank" rel="noopener">${second[1]}</a></div>
+          ${d.pay === 'Revolut' ? '' : `<figure class="pay-qr"><img src="${BASE}assets/paypal-qr.png" width="200" height="200" alt="PayPal QR code to pay Mumen Uthman"><figcaption>On a computer? Scan this with your phone to pay with PayPal. Enter <b>€${d.amount}</b> and the reference <b>${esc(d.ref)}</b> yourself.</figcaption></figure>`}
           <p class="lx-small">Revolut: enter €${d.amount} yourself (or in the app: <b>Mumen Uthman</b>). PayPal: <b>@mumenU</b>.</p>
           <p><b>2.</b> I activate your pass as soon as I see the payment and send you an email.</p>
           <p><b>3.</b> Then <a href="${BASE}account/">log in with your email</a> – you get a 6-digit code.</p></div>`;

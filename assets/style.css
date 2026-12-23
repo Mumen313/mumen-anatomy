@@ -2466,3 +2466,8 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .em-read .topic>*{min-width:0}
 .em-read .em-tbl table{min-width:0;overflow-wrap:break-word}
 @media (max-width:820px){.em-read .topic{grid-template-columns:minmax(0,1fr)}.em-topic{flex-direction:row;align-items:center}.em-topic .t{font-size:1.3rem;line-height:1.2}}
+
+/* PayPal QR code on the payment steps (passes + lessons) */
+.pay-qr{margin:16px auto;max-width:280px;text-align:center}
+.pay-qr img{display:block;margin:0 auto 8px;width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.pay-qr figcaption{font-size:.85rem;color:var(--muted)}

@@ -96,6 +96,8 @@
     }
   });
 
+  // site root, taken from this script's own address (…/assets/booking.js)
+  const BASE = (document.querySelector('script[src*="assets/booking.js"]')?.getAttribute('src') || '/').replace(/assets\/booking\.js.*$/, '');
   function showDone(d, email) {
     const amt = d.amount;
     const paypal = `https://paypal.me/mumenU/${amt}EUR`;
@@ -114,6 +116,7 @@
         <p><b>1. Pay €${amt}</b> and write this reference in the payment note:</p>
         <p class="lx-ref">${esc(d.ref)}</p>
         <div class="btns">${d.pay === 'Revolut' ? rv + pp : pp + rv}</div>
+        ${d.pay === 'Revolut' ? '' : `<figure class="pay-qr"><img src="${BASE}assets/paypal-qr.png" width="200" height="200" alt="PayPal QR code to pay Mumen Uthman"><figcaption>On a computer? Scan this with your phone to pay with PayPal. Enter <b>€${amt}</b> and the reference <b>${esc(d.ref)}</b> yourself.</figcaption></figure>`}
         <p class="lx-small">Revolut: enter €${amt} yourself (or in the Revolut app send to <b>Mumen Uthman</b>). PayPal: <b>@mumenU</b>.</p>
         ${box.dataset.group ? `<p><b>Join the WhatsApp group</b> for news about the lessons: <a href="${esc(box.dataset.group)}" target="_blank" rel="noopener">open the group</a></p>` : ''}
         <p><b>2. Wait for my confirmation email.</b> I sent the payment details to <b>${esc(email)}</b>. As soon as I see your payment, you get a confirmation with the details for the lesson.</p>
