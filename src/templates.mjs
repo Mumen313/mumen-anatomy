@@ -1532,7 +1532,14 @@ export function embryologyIndexPage({ site, chapters, locked = false }) {
   return `
 <div class="eyebrow">General embryology</div>
 <h1>Embryology, step by step.</h1>
-<p class="lede">From one cell to a human form in ${chapters.length} short chapters. Each one starts with pictures that you move through one by one. Easy words, one idea at a time, and the same colours everywhere. It covers every embryology question of the MU Varna syllabus (questions 93–114).</p>
+<div class="em-intro">
+  <figure class="em-video"><video controls preload="none" playsinline width="1080" height="1920" poster="${u('assets/promo/embryology-how-to.jpg')}" src="${u('assets/promo/embryology-how-to.mp4')}" aria-label="Video with voice and subtitles: how to study the embryology chapters and play the embryology games"></video></figure>
+  <div>
+    <h2>New here? Watch this first.</h2>
+    <p>In two and a half minutes you see how to study a chapter, which games there are and how to play them.</p>
+    <p class="lede">From one cell to a human form in ${chapters.length} short chapters. Each one starts with pictures that you move through one by one. Easy words, one idea at a time, and the same colours everywhere. It covers every embryology question of the MU Varna syllabus (questions 93–114).</p>
+  </div>
+</div>
 <div class="bc-how"><b>How to use it:</b> 1 start with chapter 1, it is the whole film in ten pictures → 2 in every chapter, go through the pictures first → 3 hide the names and say them yourself → 4 read the short text → 5 play <a href="${u('games/embryo-journey/')}">Embryo Journey</a> until you can tell the film from memory.</div>
 <a class="em-promo" href="${u('games/embryo-journey/')}"><span class="em-strip" aria-hidden="true">${['pronuclei', 'morula', 'blastocyst', 'day13', 'groove', 'wk4', 'wk8'].map((id) => emSvg(id, { labels: false })).join('')}</span><span class="em-ptxt"><b>🎮 Play Embryo Journey</b><small>Grow an embryo yourself: what happens next?</small></span></a>
 ${emLegend}

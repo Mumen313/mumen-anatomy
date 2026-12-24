@@ -2475,3 +2475,9 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 /* Cytology + Embryology chapters: one full lock card, the following locked sections only show a short line */
 .chapter-lock section:has(.ma-locked)~section .ma-lock-txt span,.chapter-lock section:has(.ma-locked)~section .ma-lock-btns{display:none}
 .chapter-lock section:has(.ma-locked) .read-mark{display:none}
+
+/* Embryology: how-to video at the top of the section */
+.em-intro{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:center;margin:18px 0 24px}
+.em-video{margin:0}.em-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#141c27}
+.em-intro h2{margin:0 0 6px}
+@media (max-width:700px){.em-intro{grid-template-columns:minmax(0,1fr);gap:16px}.em-video{width:min(78vw,300px);margin:0 auto}.em-intro>div{order:0}}
