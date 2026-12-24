@@ -151,6 +151,11 @@ export function homePage({ site, regions, topics, phys = [], bioc = [], explorer
 </section>
 
 ${explorer ? explorePromo(site, explorer) : ''}
+<section class="block" id="how-to-study-anatomy" aria-labelledby="h-howto">
+  <div class="section-head"><h2 id="h-howto">How to study anatomy here</h2><span class="eyebrow">Video · 2 minutes</span></div>
+  ${introVideo(site, 'anatomy', 'How to study anatomy', 'In less than two minutes you see how to read a topic, find it in the 3D body, and prepare for the clip test with the games.', `<p class="btns"><a class="btn primary" href="#h-regions">Choose a region</a> <a class="btn" href="${u('games/')}">All games</a></p>`)}
+</section>
+
 <section class="block" aria-labelledby="h-regions">
   <div class="section-head"><h2 id="h-regions">Anatomy regions</h2><span class="eyebrow">${regions.length} regions · ${live} topic${live === 1 ? '' : 's'} live</span></div>
   <div class="regions">
@@ -365,6 +370,15 @@ ${readBtn(`${subj.key}/${lec.slug}/${s.id}`, next ? u(base + next.id + '/') : u(
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u(base)}">Summary</a> ${link(next, 'next')}</nav>`;
 }
 
+// how-to video at the top of a section: picture + video from assets/promo/<file>.jpg/.mp4, next to it the intro text of the page
+export function introVideo(site, file, title, text, rest = '') {
+  const v = `${site.base}assets/promo/${file}-how-to`;
+  return `<div class="em-intro">
+  <figure class="em-video"><video controls preload="none" playsinline width="1080" height="1920" poster="${v}.jpg" src="${v}.mp4" aria-label="${esc(title)} – video with voice and subtitles"></video></figure>
+  <div><h2>New here? Watch this first.</h2><p>${text}</p>${rest}</div>
+</div>`;
+}
+
 export function physiologyIndexPage({ site, lectures }) {
   const u = (p = '') => site.base + p;
   const blocks = [...new Set(lectures.map((l) => l.block))];
@@ -382,7 +396,7 @@ export function physiologyIndexPage({ site, lectures }) {
   return `
 <div class="eyebrow">Physiology</div>
 <h1>Physiology, one mechanism at a time.</h1>
-<p class="lede">Every lecture starts with a short summary you can read in a few minutes. When you want more, each topic has its own page with the full cause-and-effect story, everyday comparisons, exam questions and flashcards.</p>
+${introVideo(site, 'physiology', 'How to study physiology', 'In two minutes you see how one lecture works, how to prepare for the colloquium and Midterm II, and which games to play.', `<p class="lede">Every lecture starts with a short summary you can read in a few minutes. When you want more, each topic has its own page with the full cause-and-effect story, everyday comparisons, exam questions and flashcards.</p>`)}
 ${lectures.some((l) => /cardio/i.test(l.block || '')) ? cvCoachBanner(site) : ''}
 ${groups || '<p class="empty">The first lectures are being prepared.</p>'}`;
 }
@@ -1136,7 +1150,7 @@ export function explorePage({ site, stats }) {
     <div>
       <div class="eyebrow">3D Body Explorer</div>
       <h1>Explore the human body in 3D</h1>
-      <p class="bx-sub">Search a structure in Latin (or English), click anything on the model, turn it, take it apart. Every structure has its Latin name; many have the main facts and the clinical pearls to know. <span id="bxCount" class="muted"></span></p>
+      <p class="bx-sub">Search a structure in Latin (or English), click anything on the model, turn it, take it apart. Every structure has its Latin name; many have the main facts and the clinical pearls to know. <a href="__BASE__#how-to-study-anatomy">▶ How to use it (video)</a> <span id="bxCount" class="muted"></span></p>
     </div>
   </div>
   <div class="bx-stage">
@@ -1241,7 +1255,7 @@ export function histologyPage({ site, data }) {
   const sl = data.ch.reduce((a, c) => a + c.sp.reduce((b, s) => b + s.sl.length, 0), 0);
   return `
 <div class="g-head"><div class="eyebrow">Histology · Splanchnology microscopy</div><h1>Histology atlas</h1>
-<p class="lede">${sl} original seminar slides of the internal organs – ${data.ch.length} chapters, ${sp} specimens. Tap a label on the slide to learn what the structure is and how you recognise it under the microscope; then hide the labels and test yourself.</p></div>
+${introVideo(site, 'histology', 'How to study histology', 'In a minute and a half you see how to explore a slide, how to quiz yourself, and how to prepare for the practical.', `<p class="lede">${sl} original seminar slides of the internal organs – ${data.ch.length} chapters, ${sp} specimens. Tap a label on the slide to learn what the structure is and how you recognise it under the microscope; then hide the labels and test yourself.</p>`)}</div>
 <div class="hx" id="histo" data-base="__BASE__"><p class="mute">Loading the atlas…</p></div>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/histology.js" defer></script>`;
@@ -1275,7 +1289,7 @@ export function biochemIndexPage({ site, lectures }) {
   return `
 <div class="eyebrow">Biochemistry</div>
 <h1>Biochemistry, one story that builds on itself.</h1>
-<p class="lede">Proteins → enzymes → energy → the metabolic map → carbohydrates → lipids. Every lecture starts with a short summary of what you must know, a 2-page PDF class sheet for printing or GoodNotes, then the full explanation, exam questions and flashcards.</p>
+${introVideo(site, 'biochemistry', 'How to study biochemistry', 'In less than two minutes you see how to read a lecture, how to learn a pathway with the game, and how to review it before the exam.', `<p class="lede">Proteins → enzymes → energy → the metabolic map → carbohydrates → lipids. Every lecture starts with a short summary of what you must know, a 2-page PDF class sheet for printing or GoodNotes, then the full explanation, exam questions and flashcards.</p>`)}
 <a class="hg-promo" href="${u('games/biochem-cycles/')}"><span class="hg-pi" aria-hidden="true">🔄</span><span><b>Biochemistry Cycles – learn every pathway by heart</b><span>Glycolysis, PDH, Krebs cycle, respiratory chain, shuttles, gluconeogenesis, glycogen, pentose phosphate pathway, fructose &amp; galactose, β-oxidation, ketone bodies, fatty acid synthesis, urea cycle and the Cori cycle – explore, order, label, count ATP and rebuild from memory.</span></span><span class="hg-pgo">Play ›</span></a>
 <div class="bc-how"><b>How to study one lecture:</b> 1 read the summary (5–10 min) → 2 open <b>Read more</b> for the parts you could not explain → 3 answer the exam questions out loud → 4 flashcards → 5 play the matching cycle in the game → 6 review with the PDF after 1 day, 1 week and 3 weeks.</div>
 ${groups || '<p class="empty">The first lectures are being prepared.</p>'}`;
@@ -1483,7 +1497,7 @@ export function cytologyIndexPage({ site, chapters, locked = false }) {
   return `
 <div class="eyebrow">Cytology &amp; general histology</div>
 <h1>Cytology, one short chapter at a time.</h1>
-<p class="lede">The cell and the basic tissues in the order of <i>Junqueira’s Basic Histology</i>, covering every cytology and general-histology question of the MU Varna syllabus (questions 1–92). Each chapter takes about 5–10 minutes: easy sentences, a scheme that shows the idea, the must-know points and two questions to answer out loud.</p>
+${introVideo(site, 'cytology', 'How to study cytology', 'In two minutes you see how to read a chapter, how to prepare for the test, the written part and the oral, and which games to play.', `<p class="lede">The cell and the basic tissues in the order of <i>Junqueira’s Basic Histology</i>, covering every cytology and general-histology question of the MU Varna syllabus (questions 1–92). Each chapter takes about 5–10 minutes: easy sentences, a scheme that shows the idea, the must-know points and two questions to answer out loud.</p>`)}
 <div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at its scheme → 2 say the must-know points out loud → 3 answer the two exam questions before opening them → 4 mark each part as read (the chapter turns green here when you mark its last part, “Must know”) and rate how well you know it → 5 train the topic in the <a href="${u('games/cyto-exam/')}">Cyto Exam Arena</a> 🔒. The reference book is Junqueira (13th ed.); page numbers are given on every chapter so you can look at the real micrographs there.</div>
 ${chapterFreeNote(locked, site.base)}
 ${readProgress(keys)}

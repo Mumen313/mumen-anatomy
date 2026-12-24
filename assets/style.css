@@ -2481,3 +2481,10 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .em-video{margin:0}.em-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#141c27}
 .em-intro h2{margin:0 0 6px}
 @media (max-width:700px){.em-intro{grid-template-columns:minmax(0,1fr);gap:16px}.em-video{width:min(78vw,300px);margin:0 auto}.em-intro>div{order:0}}
+
+/* lecture cards: keep the inner spacing (the general section rule removed it) */
+.topic article > .sum-card{padding:18px 20px 16px;border-top:1px solid var(--line)}
+.topic article > .sum-card.is-read{border-top-color:#2a9d6f}
+.topic article > .sum-pdf{padding:18px 20px;border-top:2px solid var(--ink)}
+.topic article > .sum-lab{padding:14px 16px;border-top:2px solid #2a9d6f}
+.em-intro .lede{margin-bottom:0}
