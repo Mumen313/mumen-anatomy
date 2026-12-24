@@ -148,6 +148,7 @@
     w.innerHTML = `<div class="ma-wall-card"><div class="ma-lock-ico" aria-hidden="true">🎮</div>${head}
       <div class="ma-wall-best"><b>⭐ Full pass – €30 for a whole year</b><span>Every game, all read-more pages, the PDF summary sheets, exam questions and flashcards – about <b>€2.50 a month</b>, less than one coffee.</span></div>
       <div class="btns"><a class="btn primary" href="${BASE}membership/">Get the Full pass – €30 / year</a><a class="btn" href="${BASE}membership/?plan=games">Only the games – €10 / 3 months</a><a class="btn" href="${BASE}account/">I have a pass – log in</a></div>
+      ${/\/histology\//.test(location.pathname) ? `<p class="ma-small">📄 Still free: <a href="${BASE}assets/guides/histology-guide.pdf" target="_blank" rel="noopener">the Histology guide (PDF)</a></p>` : ''}
       <p class="ma-small"><a href="${BASE}games/">‹ All games</a> · <a href="${BASE}">Free summaries</a></p></div>`;
     document.body.appendChild(w);
     document.body.classList.add('ma-walled');

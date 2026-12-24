@@ -2491,3 +2491,4 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .em-guide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:16px 20px;margin:0 0 20px;background:#fff}
 .em-guide>span{font-size:2rem}.em-guide p{margin:2px 0 0}.em-guide .btns{margin:0}
 @media (max-width:760px){.em-guide{grid-template-columns:auto minmax(0,1fr)}.em-guide .btns{grid-column:1/-1}}
+.hx-deep .em-guide{display:none}
