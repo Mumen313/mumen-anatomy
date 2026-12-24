@@ -430,18 +430,18 @@ ${qs}
 
   // ---- Cytology reading section (own text + own schemes, in Junqueira's order) ----
   const cytoSch = JSON.parse(await readFile(path.join(ROOT, 'cytology', 'schemes.json'), 'utf8'));
-  await write('cytology/index.html', layout({ site, title: 'Cytology & general histology – short chapters', active: 'cytology', description: 'Cytology and general histology in short, clear chapters following Junqueira’s Basic Histology and the MU Varna syllabus: the cell, nucleus, epithelium, connective tissue, cartilage, bone, nerve, muscle, blood and hemopoiesis – with schemes, must-know points and exam questions.', body: cytologyIndexPage({ site, chapters: CYTO_CHAPTERS }) }));
+  await write('cytology/index.html', layout({ site, title: 'Cytology & general histology – short chapters', active: 'cytology', description: 'Cytology and general histology in short, clear chapters following Junqueira’s Basic Histology and the MU Varna syllabus: the cell, nucleus, epithelium, connective tissue, cartilage, bone, nerve, muscle, blood and hemopoiesis – with schemes, must-know points and exam questions.', body: cytologyIndexPage({ site, chapters: CYTO_CHAPTERS, locked: locker.on }) }));
   for (const [i, ch] of CYTO_CHAPTERS.entries()) {
-    await write(`cytology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Cytology`, active: 'cytology', description: ch.lead, body: cytologyChapterPage({ site, ch, prev: CYTO_CHAPTERS[i - 1], next: CYTO_CHAPTERS[i + 1], FIGS: CYTO_FIGS, SCH: cytoSch, leeds: CYTO_LEEDS[ch.slug] || [], photos: CYTO_PHOTOS[ch.slug] || [] }) }));
+    await write(`cytology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Cytology`, active: 'cytology', description: ch.lead, body: cytologyChapterPage({ site, ch, prev: CYTO_CHAPTERS[i - 1], next: CYTO_CHAPTERS[i + 1], FIGS: CYTO_FIGS, SCH: cytoSch, leeds: CYTO_LEEDS[ch.slug] || [], photos: CYTO_PHOTOS[ch.slug] || [], locker }) }));
   }
   log(`  ✓ Cytology: ${CYTO_CHAPTERS.length} chapters`);
 
   // ---- Embryology: step-by-step chapters (own text, own drawings) + the game Embryo Journey ----
   {
     const ST = globalThis.EMBRYO_DATA.ST, N = EMBRYO_CHAPTERS.length;
-    await write('embryology/index.html', layout({ site, title: 'Embryology step by step – weeks 1 to 8 made simple', active: 'embryology', description: 'General embryology in short, simple chapters with step-by-step pictures: fertilization, blastocyst, implantation, gastrulation, neural tube, somites, folding, germ layers, placenta, twins and birth defects.', body: embryologyIndexPage({ site, chapters: EMBRYO_CHAPTERS }) }));
+    await write('embryology/index.html', layout({ site, title: 'Embryology step by step – weeks 1 to 8 made simple', active: 'embryology', description: 'General embryology in short, simple chapters with step-by-step pictures: fertilization, blastocyst, implantation, gastrulation, neural tube, somites, folding, germ layers, placenta, twins and birth defects.', body: embryologyIndexPage({ site, chapters: EMBRYO_CHAPTERS, locked: locker.on }) }));
     for (const [i, ch] of EMBRYO_CHAPTERS.entries()) {
-      await write(`embryology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Embryology`, active: 'embryology', description: ch.lead, body: embryologyChapterPage({ site, ch, total: N, prev: EMBRYO_CHAPTERS[i - 1], next: EMBRYO_CHAPTERS[i + 1], station: (ST.find((s) => s.read === ch.slug) || {}).id }) }));
+      await write(`embryology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Embryology`, active: 'embryology', description: ch.lead, body: embryologyChapterPage({ site, ch, total: N, prev: EMBRYO_CHAPTERS[i - 1], next: EMBRYO_CHAPTERS[i + 1], station: (ST.find((s) => s.read === ch.slug) || {}).id, locker }) }));
     }
     await write('games/embryo-journey/index.html', layout({ site, title: 'Embryo Journey – embryology game', active: 'games', description: 'Embryology game: grow an embryo from fertilization to week 8, learn what happens in each phase and rebuild the whole film from memory.', body: embryoGamePage({ site, chapters: EMBRYO_CHAPTERS, stations: ST }) }));
     log(`  ✓ Embryology: ${N} chapters + Embryo Journey`);

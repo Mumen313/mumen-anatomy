@@ -2471,3 +2471,7 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 .pay-qr{margin:16px auto;max-width:280px;text-align:center}
 .pay-qr img{display:block;margin:0 auto 8px;width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .pay-qr figcaption{font-size:.85rem;color:var(--muted)}
+
+/* Cytology + Embryology chapters: one full lock card, the following locked sections only show a short line */
+.chapter-lock section:has(.ma-locked)~section .ma-lock-txt span,.chapter-lock section:has(.ma-locked)~section .ma-lock-btns{display:none}
+.chapter-lock section:has(.ma-locked) .read-mark{display:none}

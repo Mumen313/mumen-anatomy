@@ -506,6 +506,7 @@ export function membershipPage({ site, endpoint = '' }) {
     <ul>
       <li><b>Everything in the Games pass</b>, for 12 months</li>
       <li>All “Read more” pages of physiology and biochemistry, the practicals and every anatomy section</li>
+      <li>All cytology and embryology chapters, complete</li>
       <li>The 2-page PDF summary sheet of every lecture (for printing and GoodNotes)</li>
       <li>All exam questions and flashcards</li>
       <li>Everything new I publish during your year</li>
@@ -515,7 +516,7 @@ export function membershipPage({ site, endpoint = '' }) {
 </div>
 <section class="ma-free">
   <h2>Free for everyone</h2>
-  <p>The summary page of every lecture and topic, the first “Read more” page of each lecture and the first questions and flashcards – and <b>${site.trialMinutes || 20} minutes to try all games</b>, so you can feel how much they help before you pay.</p>
+  <p>The summary page of every lecture and topic, the first “Read more” page of each lecture, the first two sections of every cytology and embryology chapter, and the first questions and flashcards – and <b>${site.trialMinutes || 20} minutes to try all games</b>, so you can feel how much they help before you pay.</p>
 </section>
 <section class="ma-join" id="maJoin" data-endpoint="${esc(endpoint)}">
   <form id="maForm" class="lx-form" novalidate>
@@ -1475,7 +1476,7 @@ function cyFigure(kind, id, cap, FIGS, SCH) {
 export function cytologyChapterHtml(html, FIGS, SCH) {
   return html.replace(/\{\{(fig|sch):([\w-]+)\|([^}]*)\}\}/g, (_, k, id, cap) => cyFigure(k, id, cap, FIGS, SCH));
 }
-export function cytologyIndexPage({ site, chapters }) {
+export function cytologyIndexPage({ site, chapters, locked = false }) {
   const u = (p = '') => site.base + p;
   const parts = [...new Set(chapters.map((c) => c.part))];
   const keys = chapters.map((c) => `cytology/${c.slug}/#must-know`);
@@ -1484,12 +1485,17 @@ export function cytologyIndexPage({ site, chapters }) {
 <h1>Cytology, one short chapter at a time.</h1>
 <p class="lede">The cell and the basic tissues in the order of <i>Junqueira’s Basic Histology</i>, covering every cytology and general-histology question of the MU Varna syllabus (questions 1–92). Each chapter takes about 5–10 minutes: easy sentences, a scheme that shows the idea, the must-know points and two questions to answer out loud.</p>
 <div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at its scheme → 2 say the must-know points out loud → 3 answer the two exam questions before opening them → 4 mark each part as read (the chapter turns green here when you mark its last part, “Must know”) and rate how well you know it → 5 train the topic in the <a href="${u('games/cyto-exam/')}">Cyto Exam Arena</a> 🔒. The reference book is Junqueira (13th ed.); page numbers are given on every chapter so you can look at the real micrographs there.</div>
+${chapterFreeNote(locked, site.base)}
 ${readProgress(keys)}
 ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="section-head"><h2>${esc(p)}</h2><span class="eyebrow">${chapters.filter((c) => c.part === p).length} chapter(s)</span></div>
   <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row" href="${u(`cytology/${c.slug}/`)}" data-key="cytology/${c.slug}" data-read="${esc(`cytology/${c.slug}/#must-know`)}"><span><span class="t">${c.no} · ${esc(c.title)}</span><span class="s">Syllabus Q${c.syl.join(', ')} · ${esc(c.book.split(' · ')[0])}</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
 </section>`).join('\n')}`;
 }
+// Cytology + Embryology chapters: the first sections are free, the rest is encrypted for Full-pass members
+export const FREE_CHAPTER_SECTIONS = 2;
+const lockChapter = (sections, locker) => locker && locker.on ? sections.map((s, i) => i < FREE_CHAPTER_SECTIONS ? s : { ...s, html: locker.block(s.html, 'This section') }) : sections;
+const chapterFreeNote = (locked, base) => locked ? `<p class="ma-free-note">🔓 The first ${FREE_CHAPTER_SECTIONS} sections of every chapter are free. The rest is part of the <a href="${base}membership/">Full pass</a>.</p>` : '';
 function cyPhoto(file, cap) {
   const n = file.replace(/ /g, '_');
   const enc = encodeURIComponent(n).replace(/'/g, '%27');
@@ -1497,7 +1503,7 @@ function cyPhoto(file, cap) {
   const src = (w) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enc}/${w}px-${enc}`;
   return `<figure class="cyr-fig cyr-photo"><img src="${src(960)}" srcset="${src(500)} 500w, ${src(960)} 960w, ${src(1920)} 1920w" sizes="(max-width: 760px) 100vw, 720px" alt="${esc(cap)}" loading="lazy" decoding="async"><figcaption>${esc(cap)}<span class="cyr-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:${enc}" target="_blank" rel="noopener">Berkshire Community College Bioscience Image Library</a> · CC0 (public domain)</span></figcaption></figure>`;
 }
-export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [], photos = [] }) {
+export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [], photos = [], locker = null }) {
   const u = (p = '') => site.base + p;
   const href = `cytology/${ch.slug}/`;
   const sections = ch.sections.map(([title, html]) => ({ id: slugify(title), title, html: cytologyChapterHtml(html, FIGS, SCH) + photos.filter((p) => p[0] === title).map((p) => cyPhoto(p[1], p[2])).join('') }));
@@ -1508,10 +1514,10 @@ export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [
     crumbs: [{ href: 'cytology/', label: 'Cytology' }, { href: `cytology/#${slugify(ch.part)}`, label: ch.part }],
     chips: [`Chapter ${ch.no} of 25`, `Syllabus Q${ch.syl.join(', ')}`, `📖 ${ch.book.split(' · ')[0]}`],
     intro: `<p class="cyr-lead">${esc(ch.lead)}</p><p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Junqueira /, 'Junqueira’s Basic Histology, 13th ed., '))}</p>${leeds.length ? `<div class="cyr-leeds"><b>🔬 See the real micrographs</b> – The Histology Guide, University of Leeds (opens in a new tab):<div class="cyr-leeds-links">${leeds.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>` : ''}`,
-    sections,
+    sections: lockChapter(sections, locker),
   });
   const link = (c, dir) => c ? `<a class="btn" href="${u(`cytology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';
-  return `${body}
+  return `<div class="chapter-lock">${body}</div>
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u('cytology/')}">All chapters</a> ${link(next, 'next')}</nav>
 <p class="px-credit">Look up the real micrographs in the book on the pages given at the top.</p>`;
 }
@@ -1520,7 +1526,7 @@ export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [
 const emSvg = (id, o) => globalThis.EMBRYO.svg(id, o);
 const emWeeks = ([a, b]) => `<div class="em-weeks" role="img" aria-label="${b ? (a === b ? `Week ${a}` : `Weeks ${a} to ${b}`) : 'Before fertilization'}"><span class="em-w0${b ? '' : ' on'}">before</span>${[1, 2, 3, 4, 5, 6, 7, 8].map((w) => `<span class="${w >= a && w <= b ? 'on' : ''}">${w === 1 ? 'week 1' : w}</span>`).join('')}</div>`;
 const emLegend = `<div class="em-legend"><span><i style="background:#5b9be0"></i>ectoderm / epiblast</span><span><i style="background:#ea7a68"></i>mesoderm</span><span><i style="background:#f5cd4b"></i>endoderm / hypoblast</span><span><i style="background:#4faa74"></i>trophoblast</span><span><i style="background:#8a4fc0"></i>notochord</span><span><i style="background:#1fb5a3"></i>neural crest</span></div>`;
-export function embryologyIndexPage({ site, chapters }) {
+export function embryologyIndexPage({ site, chapters, locked = false }) {
   const u = (p = '') => site.base + p;
   const parts = [...new Set(chapters.map((c) => c.part))];
   return `
@@ -1530,13 +1536,14 @@ export function embryologyIndexPage({ site, chapters }) {
 <div class="bc-how"><b>How to use it:</b> 1 start with chapter 1, it is the whole film in ten pictures → 2 in every chapter, go through the pictures first → 3 hide the names and say them yourself → 4 read the short text → 5 play <a href="${u('games/embryo-journey/')}">Embryo Journey</a> until you can tell the film from memory.</div>
 <a class="em-promo" href="${u('games/embryo-journey/')}"><span class="em-strip" aria-hidden="true">${['pronuclei', 'morula', 'blastocyst', 'day13', 'groove', 'wk4', 'wk8'].map((id) => emSvg(id, { labels: false })).join('')}</span><span class="em-ptxt"><b>🎮 Play Embryo Journey</b><small>Grow an embryo yourself: what happens next?</small></span></a>
 ${emLegend}
+${chapterFreeNote(locked, site.base)}
 ${readProgress(chapters.map((c) => `embryology/${c.slug}/#must-know`))}
 ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="section-head"><h2>${esc(p)}</h2></div>
   <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row em-topic" href="${u(`embryology/${c.slug}/`)}" data-key="embryology/${c.slug}" data-read="${esc(`embryology/${c.slug}/#must-know`)}"><span class="em-thumb" aria-hidden="true">${emSvg(c.steps[c.steps.length > 2 ? 1 : 0][0], { labels: false })}</span><span><span class="t">${c.no} · ${esc(c.title)}</span><span class="s">Syllabus Q${c.syl.join(', ')} · ${esc(c.book.split(' · ')[0])}</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
 </section>`).join('\n')}`;
 }
-export function embryologyChapterPage({ site, ch, prev, next, total, station = '' }) {
+export function embryologyChapterPage({ site, ch, prev, next, total, station = '', locker = null }) {
   const u = (p = '') => site.base + p;
   const fill = (h) => h.replace(/\{\{scene:(\w+)\|([^}]*)\}\}/g, (_, id, cap) => `<figure class="cyr-fig em-fig">${emSvg(id)}<figcaption>${esc(cap)}</figcaption></figure>`).replace(/__SITE__/g, site.base);
   const steps = `<div class="em-steps">${ch.steps.map(([id, h, t], i) => `<div class="em-frame"><div class="em-pic">${emSvg(id)}</div><div class="em-cap" aria-live="polite"><span class="em-n">Step ${i + 1} of ${ch.steps.length}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></div>`).join('')}</div>`;
@@ -1549,10 +1556,10 @@ export function embryologyChapterPage({ site, ch, prev, next, total, station = '
     crumbs: [{ href: 'embryology/', label: 'Embryology' }, { href: `embryology/#${slugify(ch.part)}`, label: ch.part }],
     chips: [`Chapter ${ch.no} of ${total}`, `Syllabus Q${ch.syl.join(', ')}`],
     intro: `${emWeeks(ch.weeks)}<p class="cyr-lead">${esc(ch.lead)}</p><p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Langman /, 'Langman’s Medical Embryology, 14th ed., '))}</p>`,
-    sections,
+    sections: lockChapter(sections, locker),
   });
   const link = (c, dir) => c ? `<a class="btn" href="${u(`embryology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';
-  return `<div class="em-read">${body}
+  return `<div class="em-read chapter-lock">${body}
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u('embryology/')}">All chapters</a> ${link(next, 'next')}</nav></div>
 <script src="${u('assets/embryo-read.js')}?v=${site.v || ''}" defer></script>`;
 }
