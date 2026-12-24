@@ -12,6 +12,7 @@ import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify
 import './assets/embryo-scenes.js'; // sets globalThis.EMBRYO (pictures, shared with the game)
 import './assets/embryo-data.js';
 import { CHAPTERS as EMBRYO_CHAPTERS } from './embryology/chapters.mjs';
+import { FILES as EMBRYO_FILES } from './embryology/real.mjs';
 import { embryologyIndexPage, embryologyChapterPage, embryoGamePage } from './src/templates.mjs';
 import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, partnerPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage, physioAnkiPage } from './src/templates.mjs';
 import { CHAPTERS as CYTO_CHAPTERS } from './cytology/index.mjs';
@@ -439,9 +440,18 @@ ${qs}
   // ---- Embryology: step-by-step chapters (own text, own drawings) + the game Embryo Journey ----
   {
     const ST = globalThis.EMBRYO_DATA.ST, N = EMBRYO_CHAPTERS.length;
-    await write('embryology/index.html', layout({ site, title: 'Embryology step by step – weeks 1 to 8 made simple', active: 'embryology', description: 'General embryology in short, simple chapters with step-by-step pictures: fertilization, blastocyst, implantation, gastrulation, neural tube, somites, folding, germ layers, placenta, twins and birth defects.', body: embryologyIndexPage({ site, chapters: EMBRYO_CHAPTERS, locked: locker.on }) }));
+    // real pictures: the copy in assets/embryology always works; photos get a sharper copy from Wikimedia Commons when the build can fetch it
+    const src = {};
+    for (const [k, f] of Object.entries(EMBRYO_FILES)) {
+      src[k] = `${base}assets/embryology/${k}.webp`;
+      if (!f.big) continue;
+      const nm = f.c.replace(/ /g, '_'), m = createHash('md5').update(nm).digest('hex'), enc = encodeURIComponent(nm);
+      const got = await saveMedia(`https://upload.wikimedia.org/wikipedia/commons/thumb/${m[0]}/${m.slice(0, 2)}/${enc}/${f.big}px-${enc}`, { notionFile: false });
+      if (got.startsWith(base)) src[k] = got;
+    }
+    await write('embryology/index.html', layout({ site, title: 'Embryology step by step – weeks 1 to 8 made simple', active: 'embryology', description: 'General embryology in short, simple chapters with step-by-step pictures: fertilization, blastocyst, implantation, gastrulation, neural tube, somites, folding, germ layers, placenta, twins and birth defects.', body: embryologyIndexPage({ src, site, chapters: EMBRYO_CHAPTERS, locked: locker.on }) }));
     for (const [i, ch] of EMBRYO_CHAPTERS.entries()) {
-      await write(`embryology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Embryology`, active: 'embryology', description: ch.lead, body: embryologyChapterPage({ site, ch, total: N, prev: EMBRYO_CHAPTERS[i - 1], next: EMBRYO_CHAPTERS[i + 1], station: (ST.find((s) => s.read === ch.slug) || {}).id, locker }) }));
+      await write(`embryology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Embryology`, active: 'embryology', description: ch.lead, body: embryologyChapterPage({ src, site, ch, total: N, prev: EMBRYO_CHAPTERS[i - 1], next: EMBRYO_CHAPTERS[i + 1], station: (ST.find((s) => s.read === ch.slug) || {}).id, locker }) }));
     }
     await write('games/embryo-journey/index.html', layout({ site, title: 'Embryo Journey – embryology game', active: 'games', description: 'Embryology game: grow an embryo from fertilization to week 8, learn what happens in each phase and rebuild the whole film from memory.', body: embryoGamePage({ site, chapters: EMBRYO_CHAPTERS, stations: ST }) }));
     log(`  ✓ Embryology: ${N} chapters + Embryo Journey`);

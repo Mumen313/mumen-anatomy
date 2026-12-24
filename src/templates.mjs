@@ -1,3 +1,4 @@
+import { FILES as EM_FILES, VIEWS as EM_VIEWS, viewsOf as emViews, kindOf as emKind, commonsPage as emCommons } from '../embryology/real.mjs';
 import { createHash } from 'node:crypto';
 import { esc, formatDate, slugify } from './render.mjs';
 
@@ -1539,9 +1540,10 @@ export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [
 
 // ---- Embryology: step-by-step chapters + the game "Embryo Journey" (same pictures, same colours) ----
 const emSvg = (id, o) => globalThis.EMBRYO.svg(id, o);
+const emThumb = { 'the-whole-story': 'p5', 'sperm-and-egg': 'egg', 'ovarian-cycle-and-ovulation': 'gr', 'fertilization': 'zygote', 'cleavage-and-blastocyst': 'bla', 'implantation': 'w2', 'the-two-layered-disc': 'sac3', 'gastrulation': 'tri', 'notochord-and-neural-tube': 'n2', 'mesoderm-and-somites': 'n4', 'folding': 'b4', 'what-each-layer-becomes': 'tl', 'weeks-four-to-eight': 'p7', 'fetal-membranes': 'ys', 'placenta': 'plp', 'umbilical-cord-and-fetal-circulation': 'crd', 'twins': 'tw', 'birth-defects': 'dow' };
 const emWeeks = ([a, b]) => `<div class="em-weeks" role="img" aria-label="${b ? (a === b ? `Week ${a}` : `Weeks ${a} to ${b}`) : 'Before fertilization'}"><span class="em-w0${b ? '' : ' on'}">before</span>${[1, 2, 3, 4, 5, 6, 7, 8].map((w) => `<span class="${w >= a && w <= b ? 'on' : ''}">${w === 1 ? 'week 1' : w}</span>`).join('')}</div>`;
 const emLegend = `<div class="em-legend"><span><i style="background:#5b9be0"></i>ectoderm / epiblast</span><span><i style="background:#ea7a68"></i>mesoderm</span><span><i style="background:#f5cd4b"></i>endoderm / hypoblast</span><span><i style="background:#4faa74"></i>trophoblast</span><span><i style="background:#8a4fc0"></i>notochord</span><span><i style="background:#1fb5a3"></i>neural crest</span></div>`;
-export function embryologyIndexPage({ site, chapters, locked = false }) {
+export function embryologyIndexPage({ site, chapters, locked = false, src = {} }) {
   const u = (p = '') => site.base + p;
   const parts = [...new Set(chapters.map((c) => c.part))];
   return `
@@ -1552,10 +1554,10 @@ export function embryologyIndexPage({ site, chapters, locked = false }) {
   <div>
     <h2>New here? Watch this first.</h2>
     <p>In two and a half minutes you see how to study a chapter, which games there are and how to play them.</p>
-    <p class="lede">From one cell to a human form in ${chapters.length} short chapters. Each one starts with pictures that you move through one by one. Easy words, one idea at a time, and the same colours everywhere. It covers every embryology question of the MU Varna syllabus (questions 93–114).</p>
+    <p class="lede">From one cell to a human form in ${chapters.length} short chapters. Each one starts with real photos, models and medical figures that you move through one by one. A simple scheme is one tap away. Easy words, one idea at a time. It covers every embryology question of the MU Varna syllabus (questions 93–114).</p>
   </div>
 </div>
-<div class="em-guide"><span aria-hidden="true">📄</span><div><b>Free PDF guide: Embryology, step by step</b><p>30 pages with the pictures of all chapters, a plan to tick off, exam questions and a picture test. Good for printing or GoodNotes.</p></div><p class="btns"><a class="btn primary" href="${u('assets/guides/embryology-guide.pdf')}?v=${site.v || ''}" target="_blank" rel="noopener">Open the PDF</a> <a class="btn" href="${u('assets/guides/embryology-guide.pdf')}?v=${site.v || ''}" download="Embryology step by step - Mumen Anatomy.pdf">Download</a></p></div>
+<div class="em-guide"><span aria-hidden="true">📄</span><div><b>Free PDF guide: Embryology, step by step</b><p>31 pages with the real pictures of all chapters, a plan to tick off, exam questions and a picture test. Good for printing or GoodNotes.</p></div><p class="btns"><a class="btn primary" href="${u('assets/guides/embryology-guide.pdf')}?v=${site.v || ''}" target="_blank" rel="noopener">Open the PDF</a> <a class="btn" href="${u('assets/guides/embryology-guide.pdf')}?v=${site.v || ''}" download="Embryology step by step - Mumen Anatomy.pdf">Download</a></p></div>
 <div class="bc-how"><b>How to use it:</b> 1 start with chapter 1, it is the whole film in ten pictures → 2 in every chapter, go through the pictures first → 3 hide the names and say them yourself → 4 read the short text → 5 play <a href="${u('games/embryo-journey/')}">Embryo Journey</a> until you can tell the film from memory.</div>
 <a class="em-promo" href="${u('games/embryo-journey/')}"><span class="em-strip" aria-hidden="true">${['pronuclei', 'morula', 'blastocyst', 'day13', 'groove', 'wk4', 'wk8'].map((id) => emSvg(id, { labels: false })).join('')}</span><span class="em-ptxt"><b>🎮 Play Embryo Journey</b><small>Grow an embryo yourself: what happens next?</small></span></a>
 ${emLegend}
@@ -1563,13 +1565,34 @@ ${chapterFreeNote(locked, site.base)}
 ${readProgress(chapters.map((c) => `embryology/${c.slug}/#must-know`))}
 ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="section-head"><h2>${esc(p)}</h2></div>
-  <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row em-topic" href="${u(`embryology/${c.slug}/`)}" data-key="embryology/${c.slug}" data-read="${esc(`embryology/${c.slug}/#must-know`)}"><span class="em-thumb" aria-hidden="true">${emSvg(c.steps[c.steps.length > 2 ? 1 : 0][0], { labels: false })}</span><span><span class="t">${c.no} · ${esc(c.title)}</span><span class="s">Syllabus Q${c.syl.join(', ')} · ${esc(c.book.split(' · ')[0])}</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
+  <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row em-topic" href="${u(`embryology/${c.slug}/`)}" data-key="embryology/${c.slug}" data-read="${esc(`embryology/${c.slug}/#must-know`)}"><span class="em-thumb" aria-hidden="true">${emThumb[c.slug] ? emReal({ ...EM_VIEWS[emThumb[c.slug]], lab: [] }, src, { labels: false }) : emSvg(c.steps[c.steps.length > 2 ? 1 : 0][0], { labels: false })}</span><span><span class="t">${c.no} · ${esc(c.title)}</span><span class="s">Syllabus Q${c.syl.join(', ')} · ${esc(c.book.split(' · ')[0])}</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
 </section>`).join('\n')}`;
 }
-export function embryologyChapterPage({ site, ch, prev, next, total, station = '', locker = null }) {
+// One real picture: photo (cropped with CSS) + names with lines on top. src: { fileKey: url }
+export function emReal(v, src, { labels = true } = {}) {
+  const f = EM_FILES[v.k], [x, y, w, h] = v.crop || [0, 0, f.w, f.h], n = (a) => +a.toFixed(2);
+  const fs = w * 0.043, tw = (t) => t.length * fs * 0.5;
+  const lab = (labels ? v.lab || [] : []).map(([t, tx, ty, ...pts]) => {
+    const end = tx > x + w / 2, x0 = end ? tx - tw(t) : tx, x1 = x0 + tw(t), my = ty - fs * 0.33;
+    const lines = []; for (let i = 0; i < pts.length; i += 2) {
+      const px = pts[i], py = pts[i + 1], inX = px > x0 && px < x1;
+      const sx = inX ? px : px >= x1 ? x1 + fs * 0.25 : x0 - fs * 0.25, sy = inX ? (py > ty ? ty + fs * 0.35 : ty - fs * 0.95) : my;
+      const d = `M${n(sx)} ${n(sy)}L${px} ${py}`;
+      lines.push(`<path d="${d}" stroke="#000" stroke-opacity=".65" stroke-width="${n(fs * 0.2)}"/><path d="${d}" stroke="#fff" stroke-width="${n(fs * 0.09)}"/><circle cx="${px}" cy="${py}" r="${n(fs * 0.2)}" fill="#fff" stroke="#000" stroke-width="${n(fs * 0.07)}"/>`);
+    }
+    return `${lines.join('')}<text x="${tx}" y="${ty}" text-anchor="${end ? 'end' : 'start'}">${esc(t)}</text>`;
+  }).join('');
+  const pc = (a, b) => n(a / b * 100) + '%';
+  return `<div class="em-photo${v.crop ? ' em-cut' : ''}" style="aspect-ratio:${w}/${h};max-width:${Math.round(Math.min(640, 560 * w / h))}px"><img src="${esc(src[v.k])}" alt="${labels ? esc(v.cap) : ''}" loading="lazy" decoding="async" style="left:${pc(-x, w)};top:${pc(-y, h)};width:${pc(f.w, w)};height:${pc(f.h, h)}">${lab ? `<svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"><g class="em-lab" font-size="${n(fs)}" font-weight="700" fill="#fff" stroke-linecap="round" style="paint-order:stroke">${lab}</g></svg>` : ''}</div>`;
+}
+function emRealFig(v, src) {
+  const f = EM_FILES[v.k], [who, lic, licUrl] = f.by, changed = [(v.crop || f.cut) && 'cropped', v.lab && v.lab.length && 'names added by Mumen Anatomy'].filter(Boolean).join(', ');
+  return `<div class="em-pane" data-kind="${emKind(v.k)}">${emReal(v, src)}<p class="em-note">${esc(v.cap)}</p><p class="em-credit">Picture: <a href="${emCommons(f.c)}" target="_blank" rel="noopener">${esc(who)}</a>, ${licUrl ? `<a href="${licUrl}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic)}, Wikimedia Commons${changed ? ` (${changed})` : ''}</p></div>`;
+}
+export function embryologyChapterPage({ site, ch, prev, next, total, station = '', locker = null, src = {} }) {
   const u = (p = '') => site.base + p;
   const fill = (h) => h.replace(/\{\{scene:(\w+)\|([^}]*)\}\}/g, (_, id, cap) => `<figure class="cyr-fig em-fig">${emSvg(id)}<figcaption>${esc(cap)}</figcaption></figure>`).replace(/__SITE__/g, site.base);
-  const steps = `<div class="em-steps">${ch.steps.map(([id, h, t], i) => `<div class="em-frame"><div class="em-pic">${emSvg(id)}</div><div class="em-cap" aria-live="polite"><span class="em-n">Step ${i + 1} of ${ch.steps.length}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></div>`).join('')}</div>`;
+  const steps = `<div class="em-steps">${ch.steps.map(([id, h, t], i) => `<div class="em-frame"><div class="em-pic">${emViews(ch.slug, i).map((v) => emRealFig(v, src)).join('')}<div class="em-pane" data-kind="Simple scheme">${emSvg(id)}</div></div><div class="em-cap" aria-live="polite"><span class="em-n">Step ${i + 1} of ${ch.steps.length}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></div>`).join('')}</div>`;
   const sections = [{ id: 'step-by-step', title: 'Look first: step by step', html: steps }, ...ch.sections.map(([title, html]) => ({ id: slugify(title), title, html: fill(html) })),
     { id: 'must-know', title: 'Must know before the exam', html: `<ul class="cyr-keys">${ch.keys.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
 <h3>Say it out loud</h3>${ch.ask.map(([q, a]) => `<details class="cyr-ask"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
