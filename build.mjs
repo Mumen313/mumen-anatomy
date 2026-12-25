@@ -423,7 +423,7 @@ ${qs}
     const hx = JSON.parse(await readFile(path.join(ROOT, 'histology', 'data.json'), 'utf8'));
     await cp(path.join(ROOT, 'histology', 'img'), path.join(outDir, 'histology', 'img'), { recursive: true });
     await write('histology/data.json', JSON.stringify(hx));
-    await write('histology/index.html', layout({ site, title: 'Histology atlas – splanchnology microscopy', active: 'histology', description: 'Interactive histology atlas of the internal organs: tap the labels on the original MU Varna seminar slides, learn every structure and quiz yourself.', body: histologyPage({ site, data: hx }) }));
+    await write('histology/index.html', layout({ site, title: 'Splanchnohistology – histology atlas of the internal organs', active: 'histology', description: 'Interactive histology atlas of the internal organs: tap the labels on the original MU Varna seminar slides, learn every structure and quiz yourself.', body: histologyPage({ site, data: hx }) }));
     log(`  ✓ Histology atlas: ${hx.ch.length} chapters`);
   } catch (e) { stats.warnings.push('histology skipped: ' + e.message); }
   await write('physiology/index.html', layout({ site, title: 'Physiology', active: 'physiology', body: physiologyIndexPage({ site, lectures: phys }) }));

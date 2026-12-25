@@ -15,10 +15,10 @@
     if (!window.MAReport || !D || !D.ch) return;
     const sc = (c) => { const p = chProgress(c); return 0.5 * (p.total ? p.seen / p.total : 0) + 0.5 * (p.maxStars ? p.stars / p.maxStars : 0); };
     const all = D.ch.flatMap((c) => c.sp.flatMap((s) => s.sl));
-    window.MAReport('histology', { name: 'Histology atlas', href: 'histology/', subject: 'histology', year: 2,
+    window.MAReport('histology', { name: 'Splanchnohistology', href: 'histology/', subject: 'histology', year: 2,
       total: all.length, done: all.filter((x) => st.seen[x.p]).length, mastered: D.ch.reduce((a, c) => a + chProgress(c).stars, 0) / 3 | 0, due: 0,
       score: D.ch.reduce((a, c) => a + sc(c), 0) / (D.ch.length || 1),
-      areas: D.ch.map((c) => ({ name: 'Histology · ' + (c.t || c.title || c.name || c.id), score: sc(c), n: c.sp.length, href: 'histology/' })) }, active);
+      areas: D.ch.map((c) => ({ name: 'Splanchnohistology · ' + (c.t || c.title || c.name || c.id), score: sc(c), n: c.sp.length, href: 'histology/' })) }, active);
   }
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -75,7 +75,7 @@
   function chapter(c) {
     const p = chProgress(c);
     ROOT.innerHTML = `
-<nav class="hx-crumbs"><a href="#">Histology</a> › ${esc(c.t)}</nav>
+<nav class="hx-crumbs"><a href="#">Splanchnohistology</a> › ${esc(c.t)}</nav>
 <div class="hx-intro"><span class="hx-chi big">${c.i}</span><div><h2>${esc(c.t)}</h2><p>${esc(c.intro)}</p>
 <p class="mute">${p.seen}/${p.total} slides studied · ${p.stars}/${p.maxStars} ★ · <a href="#q/${c.id}">🎯 Chapter quiz – 12 mixed questions</a></p></div></div>
 <div class="hx-specs">${c.sp.map((s, i) => { const k = c.id + '/' + s.id; const lab = s.sl.reduce((a, x) => a + named(x).length, 0); const th = s.sl.find((x) => x.hs.length >= 2) || s.sl[0]; const qz = s.sl.some((x) => named(x).length >= 2); return `
@@ -100,7 +100,7 @@
     const allSp = c.sp; const si = allSp.indexOf(s);
     const nextSp = allSp[si + 1];
     ROOT.innerHTML = `
-<nav class="hx-crumbs"><a href="#">Histology</a> › <a href="#c/${c.id}">${esc(c.t)}</a> › ${esc(s.t)}</nav>
+<nav class="hx-crumbs"><a href="#">Splanchnohistology</a> › <a href="#c/${c.id}">${esc(c.t)}</a> › ${esc(s.t)}</nav>
 <div class="hx-vhead"><h2>${esc(s.t)}</h2>
 <div class="hx-mode" role="tablist"><a role="tab" aria-selected="${!quiz}" href="#s/${k}/${i}">🔍 Explore</a><a role="tab" aria-selected="${quiz}" ${canQuiz ? `href="#s/${k}/${i}/quiz"` : 'aria-disabled="true" title="Too few labels on this slide for a quiz"'}>🎯 Quiz</a></div></div>
 <div class="hx-dots">${s.sl.map((x, j) => `<a href="#s/${k}/${j}${quiz && named(x).length >= 2 ? '/quiz' : ''}" class="${j === i ? 'on' : ''} ${st.seen[x.p] ? 'seen' : ''}" aria-label="Slide ${j + 1}"></a>`).join('')}<span class="mute">Slide ${i + 1} of ${s.sl.length}</span></div>
@@ -230,7 +230,7 @@ ${nextQ > 0 ? `<a class="btn" href="#s/${k}/${nextQ}/quiz">Next quiz slide ›</
       if (k >= qs.length) {
         const pct = Math.round(ok / qs.length * 100); st.best['ch:' + c.id] = Math.max(st.best['ch:' + c.id] || 0, pct); save();
         if (pct >= 80) { G.sfx.win(); G.confetti && G.confetti(); }
-        ROOT.innerHTML = `<nav class="hx-crumbs"><a href="#">Histology</a> › <a href="#c/${c.id}">${esc(c.t)}</a> › Chapter quiz</nav>
+        ROOT.innerHTML = `<nav class="hx-crumbs"><a href="#">Splanchnohistology</a> › <a href="#c/${c.id}">${esc(c.t)}</a> › Chapter quiz</nav>
 <div class="hx-card quiz center"><h2>${ok} / ${qs.length}</h2><p>${pct >= 80 ? 'Alhamdulillah – you are ready for this part of the practical.' : 'Go back to the specimens you mixed up, explore their slides once more and try again.'}</p>
 <p class="mute">Best: ${st.best['ch:' + c.id]}%</p><p class="btns"><a class="btn" href="#q/${c.id}" onclick="setTimeout(()=>dispatchEvent(new HashChangeEvent('hashchange')),0)">↻ New round</a> <a class="btn ghost" href="#c/${c.id}">‹ Chapter</a></p></div>`;
         return;
@@ -239,7 +239,7 @@ ${nextQ > 0 ? `<a class="btn" href="#s/${k}/${nextQ}/quiz">Next quiz slide ›</
       const j = sl.hs.indexOf(h);
       const opts = type === 'spec' ? shuffle([s.t, ...shuffle(specNames.filter((n) => n !== s.t)).slice(0, 3)]) : distractors(right, named(sl).map(nameOf).concat(c.sp.flatMap((x) => x.sl.flatMap((y) => named(y).map(nameOf)))));
       const ans = type === 'spec' ? s.t : right;
-      ROOT.innerHTML = `<nav class="hx-crumbs"><a href="#">Histology</a> › <a href="#c/${c.id}">${esc(c.t)}</a> › Chapter quiz</nav>
+      ROOT.innerHTML = `<nav class="hx-crumbs"><a href="#">Splanchnohistology</a> › <a href="#c/${c.id}">${esc(c.t)}</a> › Chapter quiz</nav>
 <div class="hx-qhead"><b>Question ${k + 1} / ${qs.length}</b><span class="hx-bar sm"><i style="width:${k / qs.length * 100}%"></i></span><span>${ok} ✓</span></div>
 <div class="hx-view"><div class="hx-left"><div class="hx-stage quiz" style="aspect-ratio:${sl.w}/${sl.h}"><img src="${img(sl.p)}" alt="Histology slide" width="${sl.w}" height="${sl.h}">
 <div class="hx-layer">${sl.lm.map((m) => box(m, 'hx-lmask')).join('')}${sl.hs.map((x, i) => marker(x, i)).join('')}</div></div></div>

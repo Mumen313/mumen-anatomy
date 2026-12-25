@@ -69,7 +69,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['biochemistry/', 'Biochemistry', 'biochemistry'],
     ['cytology/', 'Cytology', 'cytology'],
     ['embryology/', 'Embryology', 'embryology'],
-    ['histology/', 'Histology', 'histology'],
+    ['histology/', 'Splanchnohistology', 'histology'],
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
     ...(site.members ? [['study-partner/', 'Study partner 🤝', 'partner'], ['membership/', 'Membership ⭐', 'membership']] : []),
@@ -421,7 +421,7 @@ export function progressPage({ site, allTopics, reading = {}, quick = [] }) {
       { id: 'veins', name: 'Venous tree', href: 'games/venous-tree/', subject: 'anatomy', year: 2 },
       { id: 'cyto-anki', name: 'Cyto Anki', href: 'games/cyto-anki/', subject: 'histology', year: 1 },
       { id: 'cyto-exam', name: 'Cyto Exam Arena', href: 'games/cyto-exam/', subject: 'histology', year: 1 },
-      { id: 'histology', name: 'Histology atlas', href: 'histology/', subject: 'histology', year: 2 },
+      { id: 'histology', name: 'Splanchnohistology', href: 'histology/', subject: 'histology', year: 2 },
       { id: 'heart', name: 'Heart Physiology Games', href: 'games/heart-games/', subject: 'physiology', year: 2 },
       { id: 'physio-anki', name: 'Physio Anki', href: 'games/physio-anki/', subject: 'physiology', year: 2 },
       { id: 'cv-midterm', name: 'Cardiovascular Midterm Coach', href: 'games/cv-midterm/', subject: 'physiology', year: 2 },
@@ -507,7 +507,7 @@ export function membershipPage({ site, endpoint = '' }) {
     <p class="ma-price"><b>€10</b> <span>for 3 months</span></p>
     <ul>
       <li>Every game without limits: Clip Test Coach, 3D muscles, Learn the Plexus, Cranial Nerve Metro, Arterial &amp; Venous Tree, Nerve Master, heart and biochemistry games, Cyto Exam Arena …</li>
-      <li>The 3D Body Explorer and the Histology atlas</li>
+      <li>The 3D Body Explorer and the Splanchnohistology</li>
       <li>A <a href="${u('study-partner/')}">study partner</a>, matched 1:1 with you</li>
       <li>All new games I add during your 3 months</li>
     </ul>
@@ -659,7 +659,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
   physio.push(card({ id: 'biochem-cycles', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" class="ln"/><path d="M44 14 L50 19 L43 22" class="ln"/><circle cx="32" cy="14" r="4" class="hl"/><circle cx="50" cy="32" r="4" class="hl"/><circle cx="32" cy="50" r="4" class="hl"/><circle cx="14" cy="32" r="4" class="hl"/></svg>`, badge: 'New', title: 'Biochemistry Cycles', text: 'Every pathway of the course as a cycle you can explore, put in order, label and rebuild from memory – enzymes, cofactors, ATP and regulation.', meta: `${BIOCHEM_PATHWAYS} pathways · spaced reviews`, ids: ['biochem-cycles'] }));
   const micro = [
     card({ id: 'embryo-journey', badge: 'New', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" class="ln"/><path d="M40 18c-14-4-22 6-20 18s16 14 23 5c-7 1-12-2-11-8 8 2 14-7 8-15z" class="hl"/></svg>`, title: 'Embryo Journey', text: 'Grow an embryo from one egg to week 8. Nine short stations teach what happens in each phase, then you rebuild the whole film from memory.', meta: '9 stations · 26 steps · 16 cases', ids: [] }),
-    card({ href: '__BASE__histology/', icon: HISTO, title: 'Histology atlas', text: 'Tap every label on the original seminar slides to learn it – then hide the labels and quiz yourself.', meta: '215 slides · 52 specimens' }),
+    card({ href: '__BASE__histology/', icon: HISTO, title: 'Splanchnohistology', text: 'Tap every label on the original seminar slides to learn it – then hide the labels and quiz yourself.', meta: '215 slides · 52 specimens' }),
     card({ id: 'cyto-anki', badge: 'Exam', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="34" height="40" rx="5" class="ln"/><rect x="20" y="8" width="34" height="40" rx="5" class="hl"/><path d="M37 20l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" class="ln"/></svg>`, title: 'Cyto Anki', text: 'Spaced-repetition flashcards for the cytology exam – the Anki method: one fact per card, Again/Hard/Good/Easy, and a plan built from your exam date.', meta: '190 core cards · 236 definitions · 200 old exam questions · 125 short answers · 145 exam pictures', ids: [] }),
     card({ id: 'cyto-exam', badge: 'Exam', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" class="ln"/><circle cx="30" cy="30" r="8" class="hl"/><circle cx="46" cy="20" r="3" class="hl"/><circle cx="18" cy="44" r="3" class="hl"/></svg>`, title: 'Cyto Exam Arena', text: 'Cytology, general histology and embryology: MCQ test, real exam pictures, written definitions, an oral exam draw and a must-know study guide.', meta: '200 questions · 124 exam pictures · 236 definitions · 125 short questions · 15 schemes · oral exam draw · 114 must-know summaries', ids: ['cyto-exam'] }),
     card({ id: 'parasite-hunter', title: 'Parasite Hunter', badge: 'Colloquium', text: 'All parasites of the course: cards, classification, life cycles, the practical exam and a 45-question simulation.', meta: '52 parasites · 390 questions', ids: ['parasito-colloq', 'parasito-tree'] }),
@@ -1255,8 +1255,8 @@ export function histologyPage({ site, data }) {
   const sp = data.ch.reduce((a, c) => a + c.sp.length, 0);
   const sl = data.ch.reduce((a, c) => a + c.sp.reduce((b, s) => b + s.sl.length, 0), 0);
   return `
-<div class="g-head"><div class="eyebrow">Histology · Splanchnology microscopy</div><h1>Histology atlas</h1>
-${introVideo(site, 'histology', 'How to study histology', 'In a minute and a half you see how to explore a slide, how to quiz yourself, and how to prepare for the practical.', `<p class="lede">${sl} original seminar slides of the internal organs – ${data.ch.length} chapters, ${sp} specimens. Tap a label on the slide to learn what the structure is and how you recognise it under the microscope; then hide the labels and test yourself.</p>`)}</div>
+<div class="g-head"><div class="eyebrow">Histology of the internal organs</div><h1>Splanchnohistology</h1>
+${introVideo(site, 'histology', 'How to study splanchnohistology', 'In a minute and a half you see how to explore a slide, how to quiz yourself, and how to prepare for the practical.', `<p class="lede">${sl} original seminar slides of the internal organs – ${data.ch.length} chapters, ${sp} specimens. Tap a label on the slide to learn what the structure is and how you recognise it under the microscope; then hide the labels and test yourself.</p>`)}</div>
 <div class="em-guide"><span aria-hidden="true">📄</span><div><b>Free PDF guide: Histology, slide by slide</b><p>27 pages: 49 specimens with labelled pictures, the one sign that gives each organ away, a "don't mix these up" box for every chapter and a slide test. Good for printing or GoodNotes.</p></div><p class="btns"><a class="btn primary" href="${site.base}assets/guides/histology-guide.pdf?v=${site.v || ''}" target="_blank" rel="noopener">Open the PDF</a> <a class="btn" href="${site.base}assets/guides/histology-guide.pdf?v=${site.v || ''}" download="Histology slide by slide - Mumen Anatomy.pdf">Download</a></p></div>
 <div class="hx" id="histo" data-base="__BASE__"><p class="mute">Loading the atlas…</p></div>
 <script src="__BASE__assets/game-sound.js" defer></script>
