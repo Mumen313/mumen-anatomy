@@ -1,0 +1,221 @@
+{
+ "title": "Hip joint",
+ "frame": [
+  "Hip bone",
+  "Iliofemoral ligament",
+  "Ischiofemoral ligament"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The hip joint joins the head of the femur to the acetabulum of the hip bone. It is a deep ball and socket, built for stability.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Hip bone",
+     "Femur",
+     "Iliofemoral ligament"
+    ]
+   },
+   "labels": [
+    [
+     "Hip joint",
+     "Iliofemoral ligament",
+     "hip joint"
+    ]
+   ]
+  },
+  {
+   "id": "feel",
+   "title": "Ball and socket",
+   "say": "The head of the femur sits deep in the acetabulum. A rim of fibrocartilage, the acetabular labrum, deepens the socket. The transverse acetabular ligament bridges the notch at the bottom. Inside, the ligament of the head carries a small artery.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Hip bone",
+     "Femur",
+     "Acetabular labrum",
+     "Transverse acetabular ligament",
+     "Ligament of head of femur"
+    ]
+   },
+   "labels": [
+    [
+     "Head of the femur",
+     "Femur",
+     "head of the femur",
+     "top"
+    ],
+    [
+     "Acetabulum",
+     "Hip bone",
+     "acetabulum",
+     [
+      0,
+      40
+     ]
+    ],
+    [
+     "Acetabular labrum",
+     "Acetabular labrum",
+     "labrum"
+    ],
+    [
+     "Transverse acetabular ligament",
+     "Transverse acetabular ligament",
+     "transverse"
+    ],
+    [
+     "Ligament of the head",
+     "Ligament of head of femur",
+     "ligament of the head"
+    ]
+   ]
+  },
+  {
+   "id": "layers",
+   "title": "Three spiral ligaments",
+   "say": "Three ligaments spiral around the neck. In front, the Y-shaped iliofemoral ligament is the strongest ligament of the body. It prevents hyperextension, so you can stand upright without effort. The pubofemoral ligament lies below, and the ischiofemoral ligament behind.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Hip bone",
+     "Femur",
+     "Iliofemoral ligament",
+     "Pubofemoral ligament",
+     "Ischiofemoral ligament"
+    ]
+   },
+   "labels": [
+    [
+     "Iliofemoral (Y) \u2013 strongest",
+     "Iliofemoral ligament",
+     "iliofemoral"
+    ],
+    [
+     "Prevents hyperextension",
+     null,
+     "hyperextension"
+    ],
+    [
+     "Pubofemoral",
+     "Pubofemoral ligament",
+     "pubofemoral"
+    ],
+    [
+     "Ischiofemoral \u2013 behind",
+     "Ischiofemoral ligament",
+     "ischiofemoral"
+    ]
+   ]
+  },
+  {
+   "id": "vessels",
+   "title": "Blood to the head",
+   "say": "The head gets its blood mainly from the medial circumflex femoral artery. Its branches run up the neck under the capsule.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Hip bone",
+     "Femur",
+     "Medial circumflex femoral artery",
+     "Lateral circumflex femoral artery"
+    ]
+   },
+   "labels": [
+    [
+     "Medial circumflex femoral artery",
+     "Medial circumflex femoral artery",
+     "medial circumflex"
+    ],
+    [
+     "Lateral circumflex femoral artery",
+     "Lateral circumflex femoral artery",
+     "medial circumflex"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "say": "In the dissection room, open the joint. You see the horseshoe-shaped lunate surface covered with cartilage, the fat in the acetabular fossa, the labrum on the rim, and the ligament of the head running to the fovea.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray342",
+    "zoom": 1.15
+   },
+   "labels": [
+    [
+     "Lunate surface \u2013 cartilage",
+     null,
+     "lunate"
+    ],
+    [
+     "Acetabular fossa \u2013 fat",
+     null,
+     "fat"
+    ],
+    [
+     "Labrum on the rim",
+     null,
+     "labrum"
+    ],
+    [
+     "Ligament of the head \u2192 fovea",
+     null,
+     "ligament of the head"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "After a dashboard injury, the hip can dislocate backwards. The leg is shortened, flexed, adducted and internally rotated, and the sciatic nerve is at risk.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Hip bone",
+     "Femur"
+    ]
+   },
+   "labels": [
+    [
+     "Posterior dislocation",
+     "Femur",
+     "dislocate",
+     "top"
+    ],
+    [
+     "Shortened, flexed, adducted, IR",
+     null,
+     "shortened"
+    ],
+    [
+     "Sciatic nerve at risk",
+     null,
+     "sciatic"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which movement does the iliofemoral ligament prevent?",
+   "v": {
+    "t": "quiz",
+    "q": "Which movement does the iliofemoral ligament prevent?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Hyperextension of the hip.",
+   "v": {
+    "t": "card",
+    "text": "Hyperextension of the hip."
+   }
+  }
+ ],
+ "view": [
+  -0.35,
+  0.05,
+  1
+ ]
+}

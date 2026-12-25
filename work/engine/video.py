@@ -96,7 +96,7 @@ def _render(slugs, S, m, T, sync_playwright):
                 v = sc['v']
                 if v['t'] != '3d': continue
                 ids = sorted({i for n in v['show'] for i in ids_of(m, n)})
-                pg.evaluate('f => window.__frame = f', fids)
+                pg.evaluate('f => window.__frame = f', sorted({i for n in v['frame'] for i in ids_of(m, n)}) if v.get('frame') else fids)
                 minR = v.get('minR', 0.6 if v.get('wide') else 0.08)
                 ok = pg.evaluate('([ids,v,r,p,o]) => window.__bxR.show(ids, v, r, p, o)', [ids, v.get('view', view), minR, v.get('pad', 1.25), sp.get('oneSide', True)])
                 pg.wait_for_timeout(900)

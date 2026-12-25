@@ -1,0 +1,22 @@
+{"title": "Knee joint", "frame": ["Patella", "Medial meniscus", "Lateral meniscus", "Tibial collateral ligament"],
+ "scenes": [
+ {"id": "where", "say": "The knee joins the femur, the tibia and the patella. The fibula is not part of the joint.",
+  "v": {"t": "3d", "wide": true, "show": ["Femur", "Tibia", "Fibula", "Patella"]}, "labels": [["Knee joint", "Patella", "knee"], ["Fibula – not in the joint", "Fibula", "fibula"]]},
+ {"id": "feel", "say": "Find it on yourself. Feel your kneecap, the patella. Below it, the patellar ligament runs down to the tibia. On each side you can feel the joint line between femur and tibia.",
+  "v": {"t": "3d", "show": ["Femur", "Tibia", "Fibula", "Patella"]},
+  "labels": [["Patella", "Patella", "patella"], ["Tibia", "Tibia", "to the tibia"], ["Joint line", "Tibia", "joint line", "top"], ["Femur", "Femur", "between femur"]]},
+ {"id": "layers", "title": "Menisci and collaterals", "say": "On the tibia sit two menisci. The medial meniscus is C-shaped and fixed to the tibial collateral ligament, so it tears more often. The lateral meniscus is almost round and more mobile. The tibial collateral ligament resists valgus force, the fibular collateral ligament resists varus force.",
+  "v": {"t": "3d", "show": ["Tibia", "Fibula", "Femur", "Medial meniscus", "Lateral meniscus", "Tibial collateral ligament", "Fibular collateral ligament"]},
+  "labels": [["Medial meniscus – C-shaped", "Medial meniscus", "medial meniscus"], ["Lateral meniscus – mobile", "Lateral meniscus", "lateral meniscus"], ["Tibial collateral – valgus", "Tibial collateral ligament", "tibial collateral ligament resists"], ["Fibular collateral – varus", "Fibular collateral ligament", "fibular collateral"]]},
+ {"id": "cruciates", "title": "Cruciate ligaments", "say": "Inside the joint, the cruciates cross. The anterior cruciate stops the tibia sliding forwards. The posterior cruciate stops it sliding backwards. Remember LAMP: lateral condyle, anterior cruciate. Medial condyle, posterior cruciate.",
+  "v": {"t": "3d", "show": ["Tibia", "Fibula", "Medial meniscus", "Lateral meniscus", "Anterior cruciate ligament", "Posterior cruciate ligament"]},
+  "labels": [["ACL – stops forward slide", "Anterior cruciate ligament", "anterior cruciate"], ["PCL – stops backward slide", "Posterior cruciate ligament", "posterior cruciate"], ["LAMP", null, "LAMP"]]},
+ {"id": "dissect", "say": "In the dissection room, remove the capsule from behind. You see the cruciate ligaments crossing between the condyles, and the two menisci on the tibial plateau.",
+  "v": {"t": "plate", "plate": "Gray348", "zoom": 1.15},
+  "labels": [["Cruciates crossing", null, "cruciate"], ["Menisci on the tibial plateau", null, "menisci"]]},
+ {"id": "clinic", "say": "Twisting with the foot planted can tear the ACL, the tibial collateral ligament and the medial meniscus together. This is the unhappy triad.",
+  "v": {"t": "3d", "show": ["Tibia", "Fibula", "Femur", "Medial meniscus", "Tibial collateral ligament", "Anterior cruciate ligament"]},
+  "labels": [["ACL", "Anterior cruciate ligament", "ACL"], ["Tibial collateral ligament", "Tibial collateral ligament", "tibial collateral"], ["Medial meniscus", "Medial meniscus", "medial meniscus"]]},
+ {"id": "quiz", "say": "Quick check. Which ligament stops the tibia sliding forwards on the femur?", "v": {"t": "quiz", "q": "Which ligament stops the tibia sliding forwards on the femur?"}},
+ {"id": "answer", "say": "The anterior cruciate ligament.", "v": {"t": "card", "text": "The anterior cruciate ligament (ACL)."}}
+]}

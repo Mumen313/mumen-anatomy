@@ -1,0 +1,22 @@
+{"title": "Ankle and foot joints", "plural": true, "frame": ["Talus", "Calcaneus", "Navicular bone", "Anterior talofibular ligament"],
+ "scenes": [
+ {"id": "where", "say": "The ankle joint is a hinge between the leg and the talus. It moves the foot up and down.",
+  "v": {"t": "3d", "wide": true, "show": ["Tibia", "Fibula", "Talus", "Calcaneus"]}, "labels": [["Ankle joint", "Talus", "ankle"]]},
+ {"id": "feel", "say": "Find it on yourself. Feel the medial malleolus of the tibia on the inside, and the lateral malleolus of the fibula on the outside. Together they form the mortise that grips the talus.",
+  "v": {"t": "3d", "view": [0, 0.05, 1], "show": ["Tibia", "Fibula", "Talus", "Calcaneus", "Navicular bone", "Cuboid bone"]},
+  "labels": [["Medial malleolus", "Tibia", "medial malleolus", "bottom"], ["Lateral malleolus", "Fibula", "lateral malleolus", "bottom"], ["Talus in the mortise", "Talus", "mortise"]]},
+ {"id": "lateral", "title": "Lateral ligament", "say": "On the outside, three bands run from the lateral malleolus. The anterior talofibular ligament is the weakest and tears most often. Then come the calcaneofibular and the posterior talofibular ligaments.",
+  "v": {"t": "3d", "view": [-1, 0.05, 0.15], "show": ["Tibia", "Fibula", "Talus", "Calcaneus", "Navicular bone", "Cuboid bone", "Anterior talofibular ligament", "Calcaneofibular ligament", "Posterior talofibular ligament"]},
+  "labels": [["Anterior talofibular – tears most", "Anterior talofibular ligament", "anterior talofibular"], ["Calcaneofibular", "Calcaneofibular ligament", "calcaneofibular"], ["Posterior talofibular", "Posterior talofibular ligament", "posterior talofibular"]]},
+ {"id": "medial", "title": "Deltoid ligament", "say": "On the inside, the deltoid ligament fans out to the navicular, talus and calcaneus. It is so strong that it often pulls off the malleolus instead of tearing. Below it, the spring ligament supports the head of the talus.",
+  "v": {"t": "3d", "view": [1, 0.05, 0.2], "show": ["Tibia", "Talus", "Calcaneus", "Navicular bone", "Tibionavicular ligament", "Posterior tibiotalar ligament", "Tibiocalcaneal ligament", "Plantar calcaneonavicular ligament"]},
+  "labels": [["Deltoid: tibionavicular", "Tibionavicular ligament", "navicular"], ["Deltoid: tibiocalcaneal", "Tibiocalcaneal ligament", "calcaneus"], ["Deltoid: posterior tibiotalar", "Posterior tibiotalar ligament", "talus"], ["Spring ligament", "Plantar calcaneonavicular ligament", "spring"]]},
+ {"id": "dissect", "say": "In this section, the talus sits in the mortise above, and the subtalar joint lies below it, between talus and calcaneus. Inversion and eversion happen at the subtalar and transverse tarsal joints.",
+  "title": "Section through the ankle", "v": {"t": "plate", "plate": "Gray357", "zoom": 1.15},
+  "labels": [["Ankle joint: talus in the mortise", null, "mortise"], ["Subtalar joint: talus–calcaneus", null, "subtalar"], ["Inversion + eversion", null, "inversion"]]},
+ {"id": "clinic", "say": "Most sprains happen with the foot plantarflexed and inverted. The anterior talofibular ligament tears, with swelling in front of the lateral malleolus.",
+  "v": {"t": "3d", "view": [-1, 0.05, 0.15], "show": ["Tibia", "Fibula", "Talus", "Calcaneus", "Navicular bone", "Cuboid bone", "Anterior talofibular ligament"]},
+  "labels": [["Inversion sprain", null, "sprains"], ["Anterior talofibular ligament", "Anterior talofibular ligament", "anterior talofibular"]]},
+ {"id": "quiz", "say": "Quick check. Which ankle ligament is most often torn?", "v": {"t": "quiz", "q": "Which ankle ligament is most often torn?"}},
+ {"id": "answer", "say": "The anterior talofibular ligament.", "v": {"t": "card", "text": "The anterior talofibular ligament."}}
+]}

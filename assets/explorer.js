@@ -585,12 +585,12 @@ if (new URLSearchParams(location.search).get('render') === '1') {
       // thin nerves and vessels: draw them a little thicker and brighter, so they stay visible in a small picture
       const grow = r * 0.007;
       for (const o of objs) {
-        if (!['nerve', 'artery', 'vein'].includes(STRUCTS[o.userData.si]?.kind)) continue;
+        const kd = STRUCTS[o.userData.si]?.kind; if (!['nerve', 'artery', 'vein', ...(window.__frame ? ['ligament'] : [])].includes(kd)) continue;
         if (!o.userData.g0) o.userData.g0 = o.geometry;
         const g = o.userData.g0.clone(), P = g.attributes.position, Nn = g.attributes.normal;
         for (let k = 0; k < P.count; k++) P.setXYZ(k, P.getX(k) + Nn.getX(k) * grow, P.getY(k) + Nn.getY(k) * grow, P.getZ(k) + Nn.getZ(k) * grow);
         o.geometry = g;
-        const m = o.material.clone(); m.emissive = m.color.clone().multiplyScalar(0.5); m.depthTest = false; m.depthWrite = false; m.transparent = true; m.opacity = 1; o.material = m; o.renderOrder = 10; // drawn on top of the faint body
+        const m = o.material.clone(); if (kd === 'ligament') m.color.set(0x8fc4ff); m.emissive = m.color.clone().multiplyScalar(0.5); m.depthTest = false; m.depthWrite = false; m.transparent = true; m.opacity = 1; o.material = m; o.renderOrder = 10; // drawn on top of the faint body
       }
       const fov = (camera.fov * Math.PI) / 180, dist = (r * pad) / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
       fly = null; camera.clearViewOffset();

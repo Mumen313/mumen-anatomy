@@ -1,0 +1,211 @@
+{
+ "title": "Femur and patella",
+ "plural": true,
+ "frame": [
+  "Femur"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The femur is the longest and strongest bone of the body. It joins the hip to the knee.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Femur",
+     "Patella"
+    ]
+   },
+   "labels": [
+    [
+     "Femur",
+     "Femur",
+     "femur"
+    ]
+   ]
+  },
+  {
+   "id": "feel",
+   "say": "Find it on yourself. On the side of your hip you can feel the greater trochanter. At the knee, feel the patella, a sesamoid bone in the quadriceps tendon.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Femur",
+     "Patella",
+     "Hip bone",
+     "Tibia"
+    ]
+   },
+   "labels": [
+    [
+     "Greater trochanter",
+     "Femur",
+     "greater trochanter",
+     "left"
+    ],
+    [
+     "Patella \u2013 sesamoid bone",
+     "Patella",
+     "patella"
+    ]
+   ]
+  },
+  {
+   "id": "upper",
+   "title": "Upper end",
+   "say": "The head is about two thirds of a sphere. The neck meets the shaft at about 125 degrees. The greater trochanter takes the gluteal muscles. The lesser trochanter, on the back and inner side, takes iliopsoas.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Hip bone"
+    ],
+    "show": [
+     "Femur"
+    ]
+   },
+   "labels": [
+    [
+     "Head",
+     "Femur",
+     "head",
+     "top"
+    ],
+    [
+     "Neck\u2013shaft angle \u2248 125\u00b0",
+     null,
+     "125"
+    ],
+    [
+     "Greater trochanter \u2192 gluteals",
+     "Femur",
+     "greater",
+     "left"
+    ],
+    [
+     "Lesser trochanter \u2192 iliopsoas",
+     null,
+     "lesser"
+    ]
+   ]
+  },
+  {
+   "id": "lower",
+   "title": "Shaft and lower end",
+   "say": "On the back of the shaft runs the linea aspera, for the adductors and the vasti. Below are two large condyles, with the intercondylar fossa for the cruciate ligaments between them.",
+   "v": {
+    "t": "3d",
+    "view": [
+     0.2,
+     0.05,
+     -1
+    ],
+    "show": [
+     "Femur"
+    ]
+   },
+   "labels": [
+    [
+     "Linea aspera",
+     "Femur",
+     "linea aspera"
+    ],
+    [
+     "Condyles",
+     "Femur",
+     "condyles",
+     "bottom"
+    ],
+    [
+     "Intercondylar fossa \u2192 cruciates",
+     null,
+     "intercondylar"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "On the dry bone",
+   "say": "On the dry bone, find the intertrochanteric line in front for the capsule, and the intertrochanteric crest behind. Then the gluteal tuberosity for gluteus maximus, and the adductor tubercle for adductor magnus.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray245",
+    "focus": [
+     238,
+     230
+    ],
+    "zoom": 2.2
+   },
+   "labels": [
+    [
+     "Intertrochanteric line \u2013 capsule",
+     null,
+     "line"
+    ],
+    [
+     "Intertrochanteric crest",
+     null,
+     "crest"
+    ],
+    [
+     "Gluteal tuberosity \u2013 gluteus maximus",
+     null,
+     "gluteal"
+    ],
+    [
+     "Adductor tubercle \u2013 adductor magnus",
+     null,
+     "adductor"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "An intracapsular neck fracture tears the vessels from the medial circumflex femoral artery. The head can die from avascular necrosis. The leg lies shortened and externally rotated.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Hip bone"
+    ],
+    "show": [
+     "Femur",
+     "Hip bone",
+     "Medial circumflex femoral artery"
+    ]
+   },
+   "labels": [
+    [
+     "Medial circumflex femoral artery",
+     "Medial circumflex femoral artery",
+     "medial circumflex"
+    ],
+    [
+     "Avascular necrosis of the head",
+     "Femur",
+     "avascular",
+     "top"
+    ],
+    [
+     "Shortened + externally rotated",
+     null,
+     "shortened"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which muscle inserts on the lesser trochanter?",
+   "v": {
+    "t": "quiz",
+    "q": "Which muscle inserts on the lesser trochanter?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Iliopsoas.",
+   "v": {
+    "t": "card",
+    "text": "Iliopsoas."
+   }
+  }
+ ]
+}
