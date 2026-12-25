@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The major duodenal papilla is in the…",
+  "options": [
+   "1st part",
+   "2nd part",
+   "3rd part",
+   "4th part"
+  ],
+  "answer": 1,
+  "why": "Descending part."
+ },
+ {
+  "q": "The 3rd part of the duodenum lies between…",
+  "options": [
+   "Liver and kidney",
+   "SMA (front) and aorta (back)",
+   "Stomach and pancreas",
+   "Colon and jejunum"
+  ],
+  "answer": 1,
+  "why": "Can be compressed – SMA syndrome."
+ },
+ {
+  "q": "The portal vein forms behind the…",
+  "options": [
+   "Head of pancreas",
+   "Neck of pancreas",
+   "Tail",
+   "First part of duodenum"
+  ],
+  "answer": 1,
+  "why": "Neck."
+ },
+ {
+  "q": "Painless jaundice with a palpable gallbladder suggests…",
+  "options": [
+   "Gallstones",
+   "Cancer of pancreatic head",
+   "Hepatitis",
+   "Cholecystitis"
+  ],
+  "answer": 1,
+  "why": "Courvoisier's law."
+ },
+ {
+  "q": "Which part of the pancreas is intraperitoneal?",
+  "options": [
+   "Head",
+   "Uncinate process",
+   "Body",
+   "Tail"
+  ],
+  "answer": 3,
+  "why": "Tail in the splenorenal ligament."
+ }
+]

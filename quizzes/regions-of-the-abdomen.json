@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The transpyloric plane lies at…",
+  "options": [
+   "T10",
+   "T12",
+   "L1",
+   "L3"
+  ],
+  "answer": 2,
+  "why": "L1 – pylorus, pancreatic neck, renal hila."
+ },
+ {
+  "q": "The SMA arises at…",
+  "options": [
+   "T12",
+   "L1",
+   "L3",
+   "L4"
+  ],
+  "answer": 1,
+  "why": "Coeliac T12, SMA L1, IMA L3."
+ },
+ {
+  "q": "The aorta bifurcates at…",
+  "options": [
+   "L2",
+   "L3",
+   "L4",
+   "S1"
+  ],
+  "answer": 2,
+  "why": "L4 at the supracristal line."
+ },
+ {
+  "q": "Pain from the midgut is felt in the…",
+  "options": [
+   "Epigastrium",
+   "Umbilical region",
+   "Hypogastrium",
+   "Right groin"
+  ],
+  "answer": 1,
+  "why": "Midgut → periumbilical."
+ },
+ {
+  "q": "The umbilicus lies in which dermatome?",
+  "options": [
+   "T6",
+   "T8",
+   "T10",
+   "L1"
+  ],
+  "answer": 2,
+  "why": "T10."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The deep inguinal ring is a hole in the…",
+  "options": [
+   "External oblique aponeurosis",
+   "Transversalis fascia",
+   "Internal oblique",
+   "Peritoneum"
+  ],
+  "answer": 1,
+  "why": "Transversalis fascia."
+ },
+ {
+  "q": "An indirect inguinal hernia passes… the inferior epigastric vessels",
+  "options": [
+   "Medial to",
+   "Lateral to",
+   "Behind",
+   "Below"
+  ],
+  "answer": 1,
+  "why": "Lateral – through the deep ring."
+ },
+ {
+  "q": "The posterior wall of the inguinal canal is formed by…",
+  "options": [
+   "External oblique",
+   "Transversalis fascia and conjoint tendon",
+   "Inguinal ligament",
+   "Internal oblique only"
+  ],
+  "answer": 1,
+  "why": "MALT – T for transversalis and tendon."
+ },
+ {
+  "q": "Which nerve runs in the inguinal canal but outside the spermatic cord?",
+  "options": [
+   "Genitofemoral",
+   "Ilioinguinal",
+   "Iliohypogastric",
+   "Obturator"
+  ],
+  "answer": 1,
+  "why": "Ilioinguinal."
+ },
+ {
+  "q": "Which hernia is most likely to strangulate?",
+  "options": [
+   "Direct inguinal",
+   "Indirect inguinal",
+   "Femoral",
+   "Umbilical in infants"
+  ],
+  "answer": 2,
+  "why": "Narrow rigid femoral ring."
+ }
+]

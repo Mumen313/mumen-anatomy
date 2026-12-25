@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which feature is NOT found on the colon?",
+  "options": [
+   "Taeniae coli",
+   "Haustra",
+   "Appendices epiploicae",
+   "Plicae circulares"
+  ],
+  "answer": 3,
+  "why": "Circular folds are in the small intestine."
+ },
+ {
+  "q": "The appendicular artery arises from the…",
+  "options": [
+   "Right colic",
+   "Ileocolic",
+   "Middle colic",
+   "IMA"
+  ],
+  "answer": 1,
+  "why": "Ileocolic branch of SMA."
+ },
+ {
+  "q": "McBurney's point lies…",
+  "options": [
+   "Midway ASIS–umbilicus",
+   "1/3 from ASIS to umbilicus",
+   "At the pubic tubercle",
+   "2 cm below umbilicus"
+  ],
+  "answer": 1,
+  "why": "Lateral third of the line."
+ },
+ {
+  "q": "The watershed area of the colon is near the…",
+  "options": [
+   "Hepatic flexure",
+   "Splenic flexure",
+   "Caecum",
+   "Rectum"
+  ],
+  "answer": 1,
+  "why": "Griffiths' point."
+ },
+ {
+  "q": "Which part of the colon is retroperitoneal?",
+  "options": [
+   "Transverse",
+   "Sigmoid",
+   "Descending",
+   "Caecum"
+  ],
+  "answer": 2,
+  "why": "Ascending and descending."
+ }
+]

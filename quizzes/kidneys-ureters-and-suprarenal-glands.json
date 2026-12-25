@@ -1,0 +1,57 @@
+[
+ {
+  "q": "At the renal hilum the most anterior structure is the…",
+  "options": [
+   "Renal artery",
+   "Renal vein",
+   "Renal pelvis",
+   "Ureter"
+  ],
+  "answer": 1,
+  "why": "Vein, artery, pelvis front to back."
+ },
+ {
+  "q": "The left gonadal vein drains into the…",
+  "options": [
+   "IVC",
+   "Left renal vein",
+   "Left common iliac vein",
+   "Splenic vein"
+  ],
+  "answer": 1,
+  "why": "Left renal vein."
+ },
+ {
+  "q": "The ureter crosses into the pelvis over the…",
+  "options": [
+   "External iliac artery",
+   "Bifurcation of the common iliac artery",
+   "Internal iliac vein",
+   "Sacral promontory"
+  ],
+  "answer": 1,
+  "why": "Common iliac bifurcation."
+ },
+ {
+  "q": "In women, which artery crosses over the ureter?",
+  "options": [
+   "Ovarian",
+   "Uterine",
+   "Internal pudendal",
+   "Obturator"
+  ],
+  "answer": 1,
+  "why": "Water under the bridge."
+ },
+ {
+  "q": "Which kidney is usually lower?",
+  "options": [
+   "Left",
+   "Right",
+   "Both equal",
+   "Varies by sex"
+  ],
+  "answer": 1,
+  "why": "Right – liver above."
+ }
+]

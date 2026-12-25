@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The spleen lies under ribs…",
+  "options": [
+   "5–7",
+   "7–9",
+   "9–11",
+   "11–12"
+  ],
+  "answer": 2,
+  "why": "Ribs 9–11 on the left."
+ },
+ {
+  "q": "The splenorenal ligament contains…",
+  "options": [
+   "Short gastric arteries",
+   "Splenic vessels and pancreatic tail",
+   "Left gastric artery",
+   "IMV"
+  ],
+  "answer": 1,
+  "why": "Splenic vessels and tail of pancreas."
+ },
+ {
+  "q": "The splenic artery arises from the…",
+  "options": [
+   "SMA",
+   "Coeliac trunk",
+   "Aorta directly at L1",
+   "Left gastric"
+  ],
+  "answer": 1,
+  "why": "Largest coeliac branch."
+ },
+ {
+  "q": "Left shoulder tip pain after splenic rupture is called…",
+  "options": [
+   "Murphy's sign",
+   "Kehr's sign",
+   "Rovsing's sign",
+   "Cullen's sign"
+  ],
+  "answer": 1,
+  "why": "Kehr's sign."
+ },
+ {
+  "q": "An enlarged spleen grows towards the…",
+  "options": [
+   "Left axilla",
+   "Right iliac fossa",
+   "Pelvis only",
+   "Back"
+  ],
+  "answer": 1,
+  "why": "Down and medially."
+ }
+]

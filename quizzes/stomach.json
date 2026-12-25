@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The pylorus lies at…",
+  "options": [
+   "T10",
+   "T12",
+   "L1",
+   "L3"
+  ],
+  "answer": 2,
+  "why": "Transpyloric plane."
+ },
+ {
+  "q": "The left gastro-omental artery arises from the…",
+  "options": [
+   "Gastroduodenal",
+   "Splenic",
+   "Left gastric",
+   "Common hepatic"
+  ],
+  "answer": 1,
+  "why": "Splenic artery."
+ },
+ {
+  "q": "The right gastro-omental artery arises from the…",
+  "options": [
+   "Gastroduodenal",
+   "Splenic",
+   "SMA",
+   "Left gastric"
+  ],
+  "answer": 0,
+  "why": "Gastroduodenal artery."
+ },
+ {
+  "q": "Which is NOT in the stomach bed?",
+  "options": [
+   "Pancreas",
+   "Left kidney",
+   "Spleen",
+   "Right kidney"
+  ],
+  "answer": 3,
+  "why": "Right kidney is not behind the stomach."
+ },
+ {
+  "q": "A posterior duodenal ulcer bleeding heavily involves the…",
+  "options": [
+   "Splenic artery",
+   "Gastroduodenal artery",
+   "Left gastric artery",
+   "SMA"
+  ],
+  "answer": 1,
+  "why": "Gastroduodenal artery behind D1."
+ }
+]

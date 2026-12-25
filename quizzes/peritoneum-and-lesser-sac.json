@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which organ is intraperitoneal?",
+  "options": [
+   "Kidney",
+   "Ascending colon",
+   "Transverse colon",
+   "Pancreatic head"
+  ],
+  "answer": 2,
+  "why": "Transverse colon has a mesocolon."
+ },
+ {
+  "q": "The posterior boundary of the epiploic foramen is the…",
+  "options": [
+   "Portal vein",
+   "Aorta",
+   "IVC",
+   "Caudate lobe"
+  ],
+  "answer": 2,
+  "why": "Inferior vena cava."
+ },
+ {
+  "q": "The free edge of the lesser omentum contains the…",
+  "options": [
+   "Splenic vessels",
+   "Portal triad",
+   "SMA",
+   "Gastro-omental vessels"
+  ],
+  "answer": 1,
+  "why": "Bile duct, hepatic artery, portal vein."
+ },
+ {
+  "q": "The lowest point of the peritoneal cavity in a woman is the…",
+  "options": [
+   "Rectovesical pouch",
+   "Vesicouterine pouch",
+   "Rectouterine pouch",
+   "Paracolic gutter"
+  ],
+  "answer": 2,
+  "why": "Pouch of Douglas."
+ },
+ {
+  "q": "Which is a secondary retroperitoneal organ?",
+  "options": [
+   "Kidney",
+   "Suprarenal",
+   "Descending colon",
+   "Ureter"
+  ],
+  "answer": 2,
+  "why": "Became fixed to the back wall during development."
+ }
+]

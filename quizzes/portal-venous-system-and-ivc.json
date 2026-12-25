@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The portal vein is formed by the SMV and the…",
+  "options": [
+   "IMV",
+   "Splenic vein",
+   "Left gastric vein",
+   "Left renal vein"
+  ],
+  "answer": 1,
+  "why": "Splenic vein."
+ },
+ {
+  "q": "Oesophageal varices connect the left gastric vein with the…",
+  "options": [
+   "Azygos system",
+   "Superior rectal vein",
+   "Paraumbilical veins",
+   "Renal veins"
+  ],
+  "answer": 0,
+  "why": "Via oesophageal veins."
+ },
+ {
+  "q": "Caput medusae involves the…",
+  "options": [
+   "Rectal veins",
+   "Paraumbilical veins",
+   "Lumbar veins",
+   "Gastric veins"
+  ],
+  "answer": 1,
+  "why": "Paraumbilical ↔ epigastric veins."
+ },
+ {
+  "q": "The IVC begins at…",
+  "options": [
+   "L1",
+   "L3",
+   "L5",
+   "S2"
+  ],
+  "answer": 2,
+  "why": "L5 from common iliac veins."
+ },
+ {
+  "q": "The IVC passes the diaphragm at…",
+  "options": [
+   "T8",
+   "T10",
+   "T12",
+   "L1"
+  ],
+  "answer": 0,
+  "why": "Caval opening T8."
+ }
+]

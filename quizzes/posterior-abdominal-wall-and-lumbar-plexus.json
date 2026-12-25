@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which nerve emerges from the anterior surface of psoas?",
+  "options": [
+   "Femoral",
+   "Obturator",
+   "Genitofemoral",
+   "Ilioinguinal"
+  ],
+  "answer": 2,
+  "why": "Genitofemoral."
+ },
+ {
+  "q": "The obturator nerve emerges from psoas…",
+  "options": [
+   "Laterally",
+   "Anteriorly",
+   "Medially",
+   "It does not pass psoas"
+  ],
+  "answer": 2,
+  "why": "Medial border."
+ },
+ {
+  "q": "The femoral nerve supplies…",
+  "options": [
+   "Adductors",
+   "Quadriceps",
+   "Hamstrings",
+   "Gluteus maximus"
+  ],
+  "answer": 1,
+  "why": "Quadriceps (L2–L4)."
+ },
+ {
+  "q": "Burning numbness of the lateral thigh after weight gain suggests…",
+  "options": [
+   "Femoral neuropathy",
+   "Meralgia paraesthetica",
+   "Sciatica",
+   "Obturator palsy"
+  ],
+  "answer": 1,
+  "why": "Lateral femoral cutaneous nerve."
+ },
+ {
+  "q": "Psoas major inserts on the…",
+  "options": [
+   "Greater trochanter",
+   "Lesser trochanter",
+   "Iliac crest",
+   "Pubic tubercle"
+  ],
+  "answer": 1,
+  "why": "Lesser trochanter."
+ }
+]

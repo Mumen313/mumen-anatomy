@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The coeliac trunk arises at…",
+  "options": [
+   "T10",
+   "T12",
+   "L1",
+   "L3"
+  ],
+  "answer": 1,
+  "why": "T12."
+ },
+ {
+  "q": "Which is NOT a branch of the coeliac trunk?",
+  "options": [
+   "Left gastric",
+   "Splenic",
+   "Common hepatic",
+   "Middle colic"
+  ],
+  "answer": 3,
+  "why": "Middle colic is from the SMA."
+ },
+ {
+  "q": "The IMA supplies the…",
+  "options": [
+   "Foregut",
+   "Midgut",
+   "Hindgut",
+   "Kidneys"
+  ],
+  "answer": 2,
+  "why": "Hindgut."
+ },
+ {
+  "q": "The sigmoid arteries come from the…",
+  "options": [
+   "SMA",
+   "IMA",
+   "Internal iliac",
+   "External iliac"
+  ],
+  "answer": 1,
+  "why": "IMA."
+ },
+ {
+  "q": "Emboli most often lodge in the…",
+  "options": [
+   "Coeliac trunk",
+   "SMA",
+   "IMA",
+   "Renal artery"
+  ],
+  "answer": 1,
+  "why": "SMA leaves at a narrow angle."
+ }
+]

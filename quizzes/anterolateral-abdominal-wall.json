@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The inguinal ligament is formed by the…",
+  "options": [
+   "Internal oblique",
+   "External oblique aponeurosis",
+   "Transversus abdominis",
+   "Transversalis fascia"
+  ],
+  "answer": 1,
+  "why": "Lower free edge of external oblique."
+ },
+ {
+  "q": "Below the arcuate line the posterior rectus sheath is…",
+  "options": [
+   "All three aponeuroses",
+   "Internal oblique only",
+   "Transversalis fascia only",
+   "Absent rectus"
+  ],
+  "answer": 2,
+  "why": "All aponeuroses pass in front."
+ },
+ {
+  "q": "The cremaster muscle derives from the…",
+  "options": [
+   "External oblique",
+   "Internal oblique",
+   "Transversus",
+   "Rectus"
+  ],
+  "answer": 1,
+  "why": "Lowest fibres of internal oblique."
+ },
+ {
+  "q": "The inferior epigastric artery arises from the…",
+  "options": [
+   "Internal thoracic",
+   "External iliac",
+   "Femoral",
+   "Internal iliac"
+  ],
+  "answer": 1,
+  "why": "External iliac."
+ },
+ {
+  "q": "The nerves of the abdominal wall run between…",
+  "options": [
+   "Skin and external oblique",
+   "External and internal oblique",
+   "Internal oblique and transversus",
+   "Transversus and peritoneum"
+  ],
+  "answer": 2,
+  "why": "Neurovascular plane."
+ }
+]

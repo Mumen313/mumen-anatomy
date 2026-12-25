@@ -1,0 +1,57 @@
+[
+ {
+  "q": "About how much of the liver's blood comes from the portal vein?",
+  "options": [
+   "25%",
+   "50%",
+   "75%",
+   "95%"
+  ],
+  "answer": 2,
+  "why": "~75%."
+ },
+ {
+  "q": "The ligamentum teres hepatis is the remnant of the…",
+  "options": [
+   "Ductus venosus",
+   "Umbilical vein",
+   "Umbilical artery",
+   "Vitelline vein"
+  ],
+  "answer": 1,
+  "why": "Umbilical vein."
+ },
+ {
+  "q": "Calot's triangle is bounded by the cystic duct, the liver and the…",
+  "options": [
+   "Bile duct",
+   "Common hepatic duct",
+   "Portal vein",
+   "Cystic artery"
+  ],
+  "answer": 1,
+  "why": "Common hepatic duct."
+ },
+ {
+  "q": "The cystic artery usually arises from the…",
+  "options": [
+   "Left hepatic",
+   "Right hepatic",
+   "Gastroduodenal",
+   "Splenic"
+  ],
+  "answer": 1,
+  "why": "Right hepatic artery."
+ },
+ {
+  "q": "The hepatic veins drain into the…",
+  "options": [
+   "Portal vein",
+   "IVC",
+   "Right atrium directly",
+   "Azygos"
+  ],
+  "answer": 1,
+  "why": "IVC behind the liver."
+ }
+]

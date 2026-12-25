@@ -2257,5 +2257,555 @@
    "Opening of the coronary sinus"
   ],
   "noFrame": []
+ },
+ "regions-of-the-abdomen": {
+  "title": "Regions and planes of the abdomen",
+  "view": [
+   0.1,
+   0.05,
+   1
+  ],
+  "en": [
+   "Liver",
+   "Stomach",
+   "Spleen",
+   "Gallbladder",
+   "Transverse colon",
+   "Ascending colon",
+   "Descending colon",
+   "Sigmoid colon",
+   "Caecum",
+   "Vermiform appendix",
+   "Jejunum",
+   "Ileum",
+   "Greater omentum",
+   "Rectus abdominis muscle",
+   "Linea alba",
+   "Inguinal ligament",
+   "Twelfth rib",
+   "Hip bone"
+  ],
+  "noFrame": []
+ },
+ "anterolateral-abdominal-wall": {
+  "title": "Anterolateral abdominal wall and rectus sheath",
+  "view": [
+   0.6,
+   0.05,
+   1
+  ],
+  "en": [
+   "External abdominal oblique muscle",
+   "Internal abdominal oblique muscle",
+   "Transversus abdominis muscle",
+   "Rectus abdominis muscle",
+   "Pyramidalis muscle",
+   "Rectus sheath",
+   "Linea alba",
+   "Tendinous intersections",
+   "Arcuate line",
+   "Inferior epigastric artery",
+   "Inferior epigastric vein",
+   "Inguinal ligament",
+   "Iliohypogastric nerve",
+   "Ilio-inguinal nerve",
+   "Subcostal nerve",
+   "Hip bone"
+  ],
+  "noFrame": []
+ },
+ "inguinal-canal": {
+  "title": "Inguinal canal and hernias",
+  "view": [
+   0.4,
+   -0.2,
+   1
+  ],
+  "en": [
+   "Inguinal canal",
+   "Deep inguinal ring",
+   "Superficial inguinal ring",
+   "Spermatic cord",
+   "Cremaster",
+   "Inguinal ligament",
+   "External abdominal oblique muscle",
+   "Internal abdominal oblique muscle",
+   "Transversus abdominis muscle",
+   "Inferior epigastric artery",
+   "Ilio-inguinal nerve",
+   "Genital branch of genitofemoral nerve",
+   "Rectus abdominis muscle",
+   "Hip bone",
+   "Pubic symphysis"
+  ],
+  "noFrame": []
+ },
+ "peritoneum-and-lesser-sac": {
+  "title": "Peritoneum, omenta and lesser sac",
+  "view": [
+   0.4,
+   0.1,
+   1
+  ],
+  "en": [
+   "Greater omentum",
+   "Lesser omentum",
+   "Hepatogastric ligament",
+   "Hepatoduodenal ligament",
+   "Gastrocolic ligament",
+   "Gastrosplenic ligament",
+   "Lesser sac",
+   "Epiploic foramen",
+   "Falciform ligament",
+   "Mesentery",
+   "Transverse mesocolon",
+   "Sigmoid mesocolon",
+   "Liver",
+   "Stomach",
+   "Transverse colon",
+   "Spleen"
+  ],
+  "noFrame": []
+ },
+ "stomach": {
+  "title": "Stomach",
+  "view": [
+   0.3,
+   0.1,
+   1
+  ],
+  "en": [
+   "Stomach",
+   "Cardia",
+   "Fundus of the stomach",
+   "Body of the stomach",
+   "Pyloric part",
+   "Pylorus",
+   "Lesser curvature",
+   "Greater curvature",
+   "Left gastric artery",
+   "Right gastric artery",
+   "Left gastro-omental artery",
+   "Right gastro-omental artery",
+   "Short gastric arteries",
+   "Anterior vagal trunk",
+   "Posterior vagal trunk",
+   "Oesophagus",
+   "Duodenum",
+   "Spleen",
+   "Lesser omentum",
+   "Greater omentum"
+  ],
+  "noFrame": []
+ },
+ "duodenum-and-pancreas": {
+  "title": "Duodenum and pancreas",
+  "view": [
+   0.2,
+   0.1,
+   1
+  ],
+  "en": [
+   "Duodenum",
+   "Duodenojejunal flexure",
+   "Pancreas",
+   "Head of the pancreas",
+   "Tail of the pancreas",
+   "Pancreatic duct",
+   "Accessory pancreatic duct",
+   "Bile duct",
+   "Superior pancreaticoduodenal artery",
+   "Superior mesenteric artery",
+   "Superior mesenteric vein",
+   "Splenic artery",
+   "Splenic vein",
+   "Hepatic portal vein",
+   "Kidney",
+   "Spleen",
+   "Vertebra L1",
+   "Vertebra L2",
+   "Vertebra L3",
+   "Vertebra L4",
+   "Vertebra L5"
+  ],
+  "noFrame": []
+ },
+ "jejunum-and-ileum": {
+  "title": "Jejunum and ileum",
+  "view": [
+   0.2,
+   0.05,
+   1
+  ],
+  "en": [
+   "Jejunum",
+   "Ileum",
+   "Mesentery",
+   "Jejunal arteries",
+   "Ileal arteries",
+   "Superior mesenteric artery",
+   "Superior mesenteric vein",
+   "Duodenojejunal flexure",
+   "Caecum",
+   "Central superior mesenteric nodes"
+  ],
+  "noFrame": []
+ },
+ "large-intestine-and-appendix": {
+  "title": "Large intestine and appendix",
+  "view": [
+   0.1,
+   0.05,
+   1
+  ],
+  "en": [
+   "Caecum",
+   "Vermiform appendix",
+   "Meso-appendix",
+   "Ascending colon",
+   "Right colic (hepatic) flexure",
+   "Transverse colon",
+   "Left colic (splenic) flexure",
+   "Descending colon",
+   "Sigmoid colon",
+   "Rectum",
+   "Taenia coli",
+   "Epiploic appendages",
+   "Ileum",
+   "Ileocolic artery",
+   "Right colic artery",
+   "Middle colic artery",
+   "Left colic artery",
+   "Sigmoid arteries",
+   "Transverse mesocolon",
+   "Sigmoid mesocolon"
+  ],
+  "noFrame": []
+ },
+ "liver-and-biliary-system": {
+  "title": "Liver, gallbladder and bile ducts",
+  "view": [
+   0.4,
+   0.15,
+   1
+  ],
+  "en": [
+   "Liver",
+   "Right lobe of the liver",
+   "Left lobe of the liver",
+   "Quadrate lobe",
+   "Falciform ligament",
+   "Round ligament of the liver",
+   "Porta hepatis",
+   "Gallbladder",
+   "Cystic duct",
+   "Common hepatic duct",
+   "Bile duct",
+   "Cystic artery",
+   "Common hepatic artery",
+   "Right hepatic artery",
+   "Left hepatic artery",
+   "Hepatic portal vein",
+   "Duodenum",
+   "Inferior vena cava (abdominal part)"
+  ],
+  "noFrame": []
+ },
+ "spleen": {
+  "title": "Spleen",
+  "view": [
+   -0.9,
+   0.1,
+   0.4
+  ],
+  "en": [
+   "Spleen",
+   "Splenic artery",
+   "Splenic vein",
+   "Gastrosplenic ligament",
+   "Splenic nodes",
+   "Tail of the pancreas",
+   "Stomach",
+   "Kidney",
+   "Left colic (splenic) flexure",
+   "Ninth rib",
+   "Tenth rib",
+   "Eleventh rib",
+   "Diaphragm"
+  ],
+  "noFrame": []
+ },
+ "kidneys-ureters-and-suprarenal-glands": {
+  "title": "Kidneys, ureters and suprarenal glands",
+  "view": [
+   0.2,
+   0.05,
+   1
+  ],
+  "en": [
+   "Kidney",
+   "Renal hilum",
+   "Renal pelvis",
+   "Ureter",
+   "Suprarenal gland",
+   "Suprarenal vein",
+   "Perirenal fat",
+   "Renal (Gerota) fascia",
+   "Left renal artery",
+   "Right renal artery",
+   "Left renal vein",
+   "Right renal vein",
+   "Abdominal aorta",
+   "Inferior vena cava (abdominal part)",
+   "Psoas major",
+   "Quadratus lumborum muscle",
+   "Twelfth rib",
+   "Vertebra L1",
+   "Vertebra L2",
+   "Vertebra L3",
+   "Vertebra L4",
+   "Vertebra L5"
+  ],
+  "noFrame": []
+ },
+ "abdominal-aorta-and-its-branches": {
+  "title": "Abdominal aorta and its branches",
+  "view": [
+   0.2,
+   0.05,
+   1
+  ],
+  "en": [
+   "Abdominal aorta",
+   "Coeliac trunk",
+   "Left gastric artery",
+   "Common hepatic artery",
+   "Splenic artery",
+   "Superior mesenteric artery",
+   "Inferior mesenteric artery",
+   "Left renal artery",
+   "Right renal artery",
+   "Middle suprarenal artery",
+   "Left testicular artery",
+   "Right testicular artery",
+   "Lumbar arteries",
+   "Common iliac artery",
+   "Kidney",
+   "Vertebra L1",
+   "Vertebra L2",
+   "Vertebra L3",
+   "Vertebra L4",
+   "Vertebra L5"
+  ],
+  "noFrame": []
+ },
+ "portal-venous-system-and-ivc": {
+  "title": "Portal venous system and inferior vena cava",
+  "view": [
+   0.3,
+   0.05,
+   1
+  ],
+  "en": [
+   "Hepatic portal vein",
+   "Splenic vein",
+   "Superior mesenteric vein",
+   "Inferior mesenteric vein",
+   "Left gastric vein",
+   "Paraumbilical veins",
+   "Inferior vena cava (abdominal part)",
+   "Left renal vein",
+   "Right renal vein",
+   "Left testicular vein",
+   "Right testicular vein",
+   "Common iliac vein",
+   "Lumbar veins",
+   "Liver",
+   "Spleen",
+   "Kidney"
+  ],
+  "noFrame": []
+ },
+ "posterior-abdominal-wall-and-lumbar-plexus": {
+  "title": "Posterior abdominal wall and lumbar plexus",
+  "view": [
+   0.2,
+   0.05,
+   1
+  ],
+  "en": [
+   "Psoas major",
+   "Psoas minor",
+   "Quadratus lumborum muscle",
+   "Iliopsoas",
+   "Lumbar plexus",
+   "Iliohypogastric nerve",
+   "Ilio-inguinal nerve",
+   "Genitofemoral nerve",
+   "Lateral femoral cutaneous nerve",
+   "Femoral nerve",
+   "Obturator nerve",
+   "Lumbosacral trunk",
+   "Subcostal nerve",
+   "Lumbar sympathetic trunk",
+   "Medial arcuate ligament",
+   "Lateral arcuate ligament",
+   "Twelfth rib",
+   "Hip bone",
+   "Vertebra L1",
+   "Vertebra L2",
+   "Vertebra L3",
+   "Vertebra L4",
+   "Vertebra L5"
+  ],
+  "noFrame": []
+ },
+ "abdomen-areas": {
+  "title": "Regions and planes of the abdomen",
+  "view": [
+   0.1,
+   0.05,
+   1
+  ],
+  "en": [
+   "Liver",
+   "Stomach",
+   "Spleen",
+   "Gallbladder",
+   "Transverse colon",
+   "Ascending colon",
+   "Descending colon",
+   "Sigmoid colon",
+   "Caecum",
+   "Vermiform appendix",
+   "Jejunum",
+   "Ileum",
+   "Greater omentum",
+   "Rectus abdominis muscle",
+   "Linea alba",
+   "Inguinal ligament",
+   "Twelfth rib",
+   "Hip bone"
+  ],
+  "noFrame": []
+ },
+ "abdomen-muscles": {
+  "title": "Anterolateral abdominal wall and rectus sheath",
+  "view": [
+   0.6,
+   0.05,
+   1
+  ],
+  "en": [
+   "External abdominal oblique muscle",
+   "Internal abdominal oblique muscle",
+   "Transversus abdominis muscle",
+   "Rectus abdominis muscle",
+   "Pyramidalis muscle",
+   "Rectus sheath",
+   "Linea alba",
+   "Tendinous intersections",
+   "Arcuate line",
+   "Inferior epigastric artery",
+   "Inferior epigastric vein",
+   "Inguinal ligament",
+   "Iliohypogastric nerve",
+   "Ilio-inguinal nerve",
+   "Subcostal nerve",
+   "Hip bone"
+  ],
+  "noFrame": []
+ },
+ "abdomen-nerves": {
+  "title": "Posterior abdominal wall and lumbar plexus",
+  "view": [
+   0.2,
+   0.05,
+   1
+  ],
+  "en": [
+   "Psoas major",
+   "Psoas minor",
+   "Quadratus lumborum muscle",
+   "Iliopsoas",
+   "Lumbar plexus",
+   "Iliohypogastric nerve",
+   "Ilio-inguinal nerve",
+   "Genitofemoral nerve",
+   "Lateral femoral cutaneous nerve",
+   "Femoral nerve",
+   "Obturator nerve",
+   "Lumbosacral trunk",
+   "Subcostal nerve",
+   "Lumbar sympathetic trunk",
+   "Medial arcuate ligament",
+   "Lateral arcuate ligament",
+   "Twelfth rib",
+   "Hip bone",
+   "Vertebra L1",
+   "Vertebra L2",
+   "Vertebra L3",
+   "Vertebra L4",
+   "Vertebra L5"
+  ],
+  "noFrame": []
+ },
+ "abdomen-vessels": {
+  "title": "Abdominal aorta and its branches",
+  "view": [
+   0.2,
+   0.05,
+   1
+  ],
+  "en": [
+   "Abdominal aorta",
+   "Coeliac trunk",
+   "Left gastric artery",
+   "Common hepatic artery",
+   "Splenic artery",
+   "Superior mesenteric artery",
+   "Inferior mesenteric artery",
+   "Left renal artery",
+   "Right renal artery",
+   "Middle suprarenal artery",
+   "Left testicular artery",
+   "Right testicular artery",
+   "Lumbar arteries",
+   "Common iliac artery",
+   "Kidney",
+   "Vertebra L1",
+   "Vertebra L2",
+   "Vertebra L3",
+   "Vertebra L4",
+   "Vertebra L5"
+  ],
+  "noFrame": []
+ },
+ "abdomen-organs": {
+  "title": "Peritoneum, omenta and lesser sac",
+  "view": [
+   0.4,
+   0.1,
+   1
+  ],
+  "en": [
+   "Greater omentum",
+   "Lesser omentum",
+   "Hepatogastric ligament",
+   "Hepatoduodenal ligament",
+   "Gastrocolic ligament",
+   "Gastrosplenic ligament",
+   "Lesser sac",
+   "Epiploic foramen",
+   "Falciform ligament",
+   "Mesentery",
+   "Transverse mesocolon",
+   "Sigmoid mesocolon",
+   "Liver",
+   "Stomach",
+   "Transverse colon",
+   "Spleen"
+  ],
+  "noFrame": []
  }
 }

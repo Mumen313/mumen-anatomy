@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Long vasa recta and few arcades are typical of the…",
+  "options": [
+   "Ileum",
+   "Jejunum",
+   "Colon",
+   "Duodenum"
+  ],
+  "answer": 1,
+  "why": "Jejunum."
+ },
+ {
+  "q": "Peyer's patches are found mainly in the…",
+  "options": [
+   "Jejunum",
+   "Ileum",
+   "Duodenum",
+   "Caecum"
+  ],
+  "answer": 1,
+  "why": "Ileum."
+ },
+ {
+  "q": "Meckel's diverticulum is a remnant of the…",
+  "options": [
+   "Urachus",
+   "Vitelline duct",
+   "Allantois",
+   "Ductus venosus"
+  ],
+  "answer": 1,
+  "why": "Vitelline duct."
+ },
+ {
+  "q": "The root of the mesentery runs from left of L2 to the…",
+  "options": [
+   "Left iliac fossa",
+   "Right sacroiliac joint",
+   "Pubic symphysis",
+   "Right kidney"
+  ],
+  "answer": 1,
+  "why": "Right sacroiliac joint."
+ },
+ {
+  "q": "Vitamin B12 is absorbed in the…",
+  "options": [
+   "Duodenum",
+   "Jejunum",
+   "Terminal ileum",
+   "Colon"
+  ],
+  "answer": 2,
+  "why": "Terminal ileum."
+ }
+]
