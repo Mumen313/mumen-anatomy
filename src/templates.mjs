@@ -69,11 +69,11 @@ export function layout({ site, title, description, body, active = '', depthBase,
     { label: '1st year', items: [
       ['cytology/', 'Cytology', 'cytology'],
       ['embryology/', 'Embryology', 'embryology'],
+      ['histology/', 'Splanchnohistology', 'histology'],
     ] },
     { label: '2nd year', items: [
       ['physiology/', 'Physiology', 'physiology'],
       ['biochemistry/', 'Biochemistry', 'biochemistry'],
-      ['histology/', 'Splanchnohistology', 'histology'],
     ] },
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
@@ -415,7 +415,7 @@ export function progressPage({ site, allTopics, reading = {}, quick = [] }) {
   const manifest = {
     subjects: [
       { id: 'anatomy', name: 'Anatomy', icon: '🦴', w: 35, years: [1, 2], href: '' },
-      { id: 'histology', name: 'Histology, cytology & embryology', icon: '🔬', w: 15, years: [1, 2], href: 'histology/' },
+      { id: 'histology', name: 'Histology, cytology & embryology', icon: '🔬', w: 15, years: [1], href: 'histology/' },
       { id: 'physiology', name: 'Physiology', icon: '❤️', w: 25, years: [2], href: 'physiology/' },
       { id: 'biochemistry', name: 'Biochemistry', icon: '⚗️', w: 20, years: [2], href: 'biochemistry/' },
       { id: 'biology', name: 'Medical biology & parasitology', icon: '🧬', w: 5, years: [1], href: 'games/parasite-hunter/' },
@@ -430,7 +430,7 @@ export function progressPage({ site, allTopics, reading = {}, quick = [] }) {
       { id: 'veins', name: 'Venous tree', href: 'games/venous-tree/', subject: 'anatomy', year: 2 },
       { id: 'cyto-anki', name: 'Cyto Anki', href: 'games/cyto-anki/', subject: 'histology', year: 1 },
       { id: 'cyto-exam', name: 'Cyto Exam Arena', href: 'games/cyto-exam/', subject: 'histology', year: 1 },
-      { id: 'histology', name: 'Splanchnohistology', href: 'histology/', subject: 'histology', year: 2 },
+      { id: 'histology', name: 'Splanchnohistology', href: 'histology/', subject: 'histology', year: 1 },
       { id: 'heart', name: 'Heart Physiology Games', href: 'games/heart-games/', subject: 'physiology', year: 2 },
       { id: 'physio-anki', name: 'Physio Anki', href: 'games/physio-anki/', subject: 'physiology', year: 2 },
       { id: 'cv-midterm', name: 'Cardiovascular Midterm Coach', href: 'games/cv-midterm/', subject: 'physiology', year: 2 },
