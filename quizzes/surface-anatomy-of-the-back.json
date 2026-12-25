@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which vertebra is the 'vertebra prominens'?",
+  "options": [
+   "C2",
+   "C7",
+   "T1",
+   "T3"
+  ],
+  "answer": 1,
+  "why": "C7 has the first clearly visible spinous process at the base of the neck."
+ },
+ {
+  "q": "The line joining the highest points of the iliac crests crosses…",
+  "options": [
+   "T12",
+   "L1",
+   "L4",
+   "S2"
+  ],
+  "answer": 2,
+  "why": "Tuffier's line at L4 or the L4–L5 gap – used for lumbar puncture."
+ },
+ {
+  "q": "The inferior angle of the scapula lies at about…",
+  "options": [
+   "T3",
+   "T5",
+   "T7",
+   "T10"
+  ],
+  "answer": 2,
+  "why": "With the arm at the side it is at T7."
+ },
+ {
+  "q": "Which muscle does NOT form a border of the triangle of auscultation?",
+  "options": [
+   "Trapezius",
+   "Latissimus dorsi",
+   "Rhomboid major",
+   "Medial border of scapula"
+  ],
+  "answer": 2,
+  "why": "Borders: trapezius, latissimus dorsi, scapula; rhomboid major lies in its floor."
+ },
+ {
+  "q": "The lumbar triangle (Petit) is bounded by latissimus dorsi, the iliac crest and…",
+  "options": [
+   "Quadratus lumborum",
+   "External oblique",
+   "Erector spinae",
+   "Gluteus medius"
+  ],
+  "answer": 1,
+  "why": "Its floor is the internal oblique."
+ }
+]

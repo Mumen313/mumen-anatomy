@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The nucleus pulposus is a remnant of the…",
+  "options": [
+   "Neural tube",
+   "Notochord",
+   "Sclerotome",
+   "Neural crest"
+  ],
+  "answer": 1,
+  "why": "Notochord remnant."
+ },
+ {
+  "q": "Which ligament joins the laminae and is elastic?",
+  "options": [
+   "Supraspinous",
+   "Ligamenta flava",
+   "Posterior longitudinal",
+   "Interspinous"
+  ],
+  "answer": 1,
+  "why": "Yellow elastic ligamenta flava."
+ },
+ {
+  "q": "Discs usually herniate posterolaterally because…",
+  "options": [
+   "The anulus is thickest there",
+   "The posterior longitudinal ligament is narrow",
+   "The facet joints push them",
+   "The anterior ligament is weak"
+  ],
+  "answer": 1,
+  "why": "The PLL covers only the middle of the disc."
+ },
+ {
+  "q": "A posterolateral L4–L5 disc herniation usually compresses which root?",
+  "options": [
+   "L3",
+   "L4",
+   "L5",
+   "S1"
+  ],
+  "answer": 2,
+  "why": "The root exiting one level below."
+ },
+ {
+  "q": "Saddle anaesthesia and urinary retention after a disc prolapse suggests…",
+  "options": [
+   "Facet arthritis",
+   "Cauda equina syndrome",
+   "Spondylolysis",
+   "Scoliosis"
+  ],
+  "answer": 1,
+  "why": "A surgical emergency."
+ }
+]

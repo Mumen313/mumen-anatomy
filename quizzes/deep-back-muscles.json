@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Intrinsic back muscles are supplied by…",
+  "options": [
+   "Ventral rami",
+   "Dorsal rami",
+   "Accessory nerve",
+   "Intercostal nerves"
+  ],
+  "answer": 1,
+  "why": "All by dorsal rami."
+ },
+ {
+  "q": "The most lateral column of erector spinae is…",
+  "options": [
+   "Spinalis",
+   "Longissimus",
+   "Iliocostalis",
+   "Multifidus"
+  ],
+  "answer": 2,
+  "why": "I Love Spine – iliocostalis lateral."
+ },
+ {
+  "q": "Transversospinal muscles rotate the trunk to the…",
+  "options": [
+   "Same side",
+   "Opposite side",
+   "They do not rotate",
+   "Both sides equally"
+  ],
+  "answer": 1,
+  "why": "Opposite side."
+ },
+ {
+  "q": "Which deep muscle is thickest in the lumbar region and key for stability?",
+  "options": [
+   "Rotatores",
+   "Multifidus",
+   "Semispinalis",
+   "Spinalis"
+  ],
+  "answer": 1,
+  "why": "Multifidus."
+ },
+ {
+  "q": "The thoracolumbar fascia encloses erector spinae and…",
+  "options": [
+   "Psoas major",
+   "Quadratus lumborum",
+   "Latissimus dorsi",
+   "Transversus abdominis"
+  ],
+  "answer": 1,
+  "why": "Quadratus lumborum between middle and anterior layers."
+ }
+]

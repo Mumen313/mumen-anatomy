@@ -1,0 +1,57 @@
+[
+ {
+  "q": "In adults the spinal cord ends at…",
+  "options": [
+   "T12",
+   "L1–L2",
+   "L4",
+   "S2"
+  ],
+  "answer": 1,
+  "why": "Conus medullaris at L1–L2."
+ },
+ {
+  "q": "CSF is found in the…",
+  "options": [
+   "Epidural space",
+   "Subdural space",
+   "Subarachnoid space",
+   "Within the dura"
+  ],
+  "answer": 2,
+  "why": "Subarachnoid space."
+ },
+ {
+  "q": "The denticulate ligaments are formed by the…",
+  "options": [
+   "Dura",
+   "Arachnoid",
+   "Pia",
+   "Ligamenta flava"
+  ],
+  "answer": 2,
+  "why": "Pia anchors the cord laterally."
+ },
+ {
+  "q": "The dorsal root ganglion contains…",
+  "options": [
+   "Motor neurons",
+   "Sensory neuron cell bodies",
+   "Sympathetic neurons",
+   "Interneurons only"
+  ],
+  "answer": 1,
+  "why": "Pseudounipolar sensory neurons."
+ },
+ {
+  "q": "Lateral horns (sympathetic) are present from…",
+  "options": [
+   "C1–C8",
+   "T1–L2",
+   "L2–S4",
+   "S2–S4"
+  ],
+  "answer": 1,
+  "why": "T1–L2; S2–S4 is parasympathetic."
+ }
+]

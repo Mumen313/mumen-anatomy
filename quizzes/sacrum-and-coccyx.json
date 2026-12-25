@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The sacral promontory is the front edge of…",
+  "options": [
+   "L5",
+   "S1",
+   "S2",
+   "The coccyx"
+  ],
+  "answer": 1,
+  "why": "It projects into the pelvic inlet."
+ },
+ {
+  "q": "What leaves through the posterior sacral foramina?",
+  "options": [
+   "Ventral rami",
+   "Dorsal rami",
+   "Sympathetic trunk",
+   "Median sacral artery"
+  ],
+  "answer": 1,
+  "why": "Dorsal rami go backwards; ventral rami through the anterior foramina."
+ },
+ {
+  "q": "A caudal epidural is given through the…",
+  "options": [
+   "Promontory",
+   "Sacral hiatus",
+   "Auricular surface",
+   "Anterior foramina"
+  ],
+  "answer": 1,
+  "why": "The hiatus between the sacral cornua."
+ },
+ {
+  "q": "The auricular surface of the sacrum forms the…",
+  "options": [
+   "Lumbosacral joint",
+   "Sacroiliac joint",
+   "Sacrococcygeal joint",
+   "Hip joint"
+  ],
+  "answer": 1,
+  "why": "Joint with the ilium."
+ },
+ {
+  "q": "The dural sac ends at the level of…",
+  "options": [
+   "L1",
+   "L3",
+   "S2",
+   "Coccyx"
+  ],
+  "answer": 2,
+  "why": "S2, at the posterior superior iliac spines."
+ }
+]

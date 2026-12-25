@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The anterior spinal artery supplies…",
+  "options": [
+   "Posterior third of the cord",
+   "Anterior two thirds",
+   "Only the grey matter",
+   "Only the meninges"
+  ],
+  "answer": 1,
+  "why": "Front 2/3."
+ },
+ {
+  "q": "The artery of Adamkiewicz usually arises on the…",
+  "options": [
+   "Right, T1–T4",
+   "Left, T9–L2",
+   "Right, L4–L5",
+   "Left, C5–C7"
+  ],
+  "answer": 1,
+  "why": "Left side, T9–L2."
+ },
+ {
+  "q": "The anterior spinal artery is formed by branches of the…",
+  "options": [
+   "Posterior intercostal arteries",
+   "Vertebral arteries",
+   "Basilar artery",
+   "Lumbar arteries"
+  ],
+  "answer": 1,
+  "why": "Two branches of the vertebral arteries."
+ },
+ {
+  "q": "After aortic aneurysm repair a patient has paraplegia. Most likely cause?",
+  "options": [
+   "Vertebral artery injury",
+   "Loss of the artery of Adamkiewicz",
+   "Azygos tear",
+   "Epidural abscess"
+  ],
+  "answer": 1,
+  "why": "Clamping cut off the great medullary artery."
+ },
+ {
+  "q": "Anterior spinal artery syndrome spares…",
+  "options": [
+   "Motor function",
+   "Pain and temperature",
+   "Proprioception and fine touch",
+   "Bladder control"
+  ],
+  "answer": 2,
+  "why": "Dorsal columns are supplied by the posterior spinal arteries."
+ }
+]

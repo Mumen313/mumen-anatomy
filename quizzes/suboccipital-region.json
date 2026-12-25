@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The suboccipital nerve is the…",
+  "options": [
+   "Ventral ramus of C1",
+   "Dorsal ramus of C1",
+   "Dorsal ramus of C2",
+   "Dorsal ramus of C3"
+  ],
+  "answer": 1,
+  "why": "Motor only, dorsal ramus of C1."
+ },
+ {
+  "q": "Which muscle is NOT a border of the suboccipital triangle?",
+  "options": [
+   "Rectus capitis posterior major",
+   "Obliquus capitis superior",
+   "Obliquus capitis inferior",
+   "Rectus capitis posterior minor"
+  ],
+  "answer": 3,
+  "why": "Rectus minor lies medial to the triangle."
+ },
+ {
+  "q": "Which artery lies in the suboccipital triangle?",
+  "options": [
+   "Occipital",
+   "Vertebral",
+   "Deep cervical",
+   "Ascending pharyngeal"
+  ],
+  "answer": 1,
+  "why": "On the posterior arch of the atlas."
+ },
+ {
+  "q": "The greater occipital nerve is the dorsal ramus of…",
+  "options": [
+   "C1",
+   "C2",
+   "C3",
+   "C4"
+  ],
+  "answer": 1,
+  "why": "C2; skin of the back of the scalp."
+ },
+ {
+  "q": "Obliquus capitis inferior runs from C2 spine to…",
+  "options": [
+   "Occipital bone",
+   "Transverse process of C1",
+   "Mastoid",
+   "Spine of C1"
+  ],
+  "answer": 1,
+  "why": "It does not reach the skull."
+ }
+]

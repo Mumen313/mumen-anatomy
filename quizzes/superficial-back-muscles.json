@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The trapezius is supplied by the…",
+  "options": [
+   "Dorsal scapular nerve",
+   "Accessory nerve",
+   "Thoracodorsal nerve",
+   "Long thoracic nerve"
+  ],
+  "answer": 1,
+  "why": "CN XI (motor), C3–C4 sensory."
+ },
+ {
+  "q": "Latissimus dorsi inserts on the…",
+  "options": [
+   "Greater tubercle",
+   "Floor of intertubercular groove",
+   "Deltoid tuberosity",
+   "Coracoid process"
+  ],
+  "answer": 1,
+  "why": "Floor of the intertubercular groove."
+ },
+ {
+  "q": "Which action is NOT performed by latissimus dorsi?",
+  "options": [
+   "Extension of arm",
+   "Adduction of arm",
+   "Lateral rotation of arm",
+   "Medial rotation of arm"
+  ],
+  "answer": 2,
+  "why": "It rotates medially."
+ },
+ {
+  "q": "The rhomboids are supplied by the…",
+  "options": [
+   "Accessory nerve",
+   "Dorsal scapular nerve",
+   "Suprascapular nerve",
+   "Thoracodorsal nerve"
+  ],
+  "answer": 1,
+  "why": "Dorsal scapular nerve (C5)."
+ },
+ {
+  "q": "A patient cannot shrug after a neck lymph node biopsy. Which muscle is weak?",
+  "options": [
+   "Levator scapulae",
+   "Trapezius",
+   "Rhomboid major",
+   "Serratus anterior"
+  ],
+  "answer": 1,
+  "why": "Accessory nerve injury → trapezius."
+ }
+]

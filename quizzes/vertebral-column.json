@@ -1,0 +1,57 @@
+[
+ {
+  "q": "How many thoracic vertebrae are there?",
+  "options": [
+   "7",
+   "10",
+   "12",
+   "5"
+  ],
+  "answer": 2,
+  "why": "7 cervical, 12 thoracic, 5 lumbar."
+ },
+ {
+  "q": "Which parts form the vertebral arch?",
+  "options": [
+   "Body and pedicles",
+   "Pedicles and laminae",
+   "Laminae and spinous process only",
+   "Transverse processes and body"
+  ],
+  "answer": 1,
+  "why": "Two pedicles and two laminae."
+ },
+ {
+  "q": "Which curve is a primary curve?",
+  "options": [
+   "Cervical lordosis",
+   "Lumbar lordosis",
+   "Thoracic kyphosis",
+   "None"
+  ],
+  "answer": 2,
+  "why": "Thoracic and sacral kyphoses are present before birth."
+ },
+ {
+  "q": "What passes through the intervertebral foramen?",
+  "options": [
+   "Vertebral artery",
+   "Spinal nerve",
+   "Spinal cord",
+   "Azygos vein"
+  ],
+  "answer": 1,
+  "why": "The spinal nerve leaves through it."
+ },
+ {
+  "q": "Transverse foramina are found in…",
+  "options": [
+   "Thoracic vertebrae",
+   "Lumbar vertebrae",
+   "Cervical vertebrae",
+   "Sacral vertebrae"
+  ],
+  "answer": 2,
+  "why": "They carry the vertebral artery in the neck."
+ }
+]

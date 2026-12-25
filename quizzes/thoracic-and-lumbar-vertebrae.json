@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The head of the 6th rib articulates with…",
+  "options": [
+   "T6 only",
+   "T5 and T6",
+   "T6 and T7",
+   "T4 and T5"
+  ],
+  "answer": 1,
+  "why": "Lower demifacet of T5 and upper demifacet of T6."
+ },
+ {
+  "q": "Which movement is blocked by the sagittal lumbar facets?",
+  "options": [
+   "Flexion",
+   "Extension",
+   "Rotation",
+   "Lateral bending"
+  ],
+  "answer": 2,
+  "why": "Lumbar facets face medially/laterally and lock rotation."
+ },
+ {
+  "q": "Which thoracic vertebrae lack facets on the transverse processes?",
+  "options": [
+   "T1 and T2",
+   "T9 and T10",
+   "T11 and T12",
+   "T5 and T6"
+  ],
+  "answer": 2,
+  "why": "Ribs 11 and 12 have no tubercle joint."
+ },
+ {
+  "q": "Mammillary processes are a feature of…",
+  "options": [
+   "Cervical",
+   "Thoracic",
+   "Lumbar",
+   "Sacral"
+  ],
+  "answer": 2,
+  "why": "Lumbar superior articular processes carry them."
+ },
+ {
+  "q": "Most spinal fractures occur at…",
+  "options": [
+   "C1–C2",
+   "T6–T7",
+   "T12–L1",
+   "L5–S1"
+  ],
+  "answer": 2,
+  "why": "Where the stiff thorax meets the mobile lumbar spine."
+ }
+]
