@@ -3716,5 +3716,577 @@
    "Humerus"
   ],
   "noFrame": []
+ },
+ "gluteal-region": {
+  "title": "Gluteal region",
+  "view": [
+   0.4,
+   0.05,
+   -1
+  ],
+  "en": [
+   "Gluteus maximus muscle",
+   "Gluteus medius muscle",
+   "Gluteus minimus muscle",
+   "Tensor fasciae latae",
+   "Piriformis muscle",
+   "Superior gemellus muscle",
+   "Obturator internus",
+   "Inferior gemellus muscle",
+   "Quadratus femoris muscle",
+   "Sciatic nerve",
+   "Superior gluteal nerve",
+   "Inferior gluteal nerve",
+   "Posterior femoral cutaneous nerve",
+   "Superior gluteal artery",
+   "Inferior gluteal artery",
+   "Sacrotuberous ligament",
+   "Sacrospinous ligament",
+   "Hip bone",
+   "Sacrum",
+   "Femur"
+  ],
+  "noFrame": []
+ },
+ "femoral-triangle-and-adductor-canal": {
+  "title": "Femoral triangle and adductor canal",
+  "view": [
+   0.5,
+   0,
+   1
+  ],
+  "en": [
+   "Inguinal ligament",
+   "Sartorius muscle",
+   "Adductor longus",
+   "Pectineus muscle",
+   "Iliacus muscle",
+   "Psoas major",
+   "Femoral nerve",
+   "Femoral artery",
+   "Femoral vein",
+   "Great saphenous vein",
+   "Deep femoral artery",
+   "Saphenous nerve",
+   "Vastus medialis muscle",
+   "Adductor magnus",
+   "Superomedial superficial inguinal nodes",
+   "Hip bone",
+   "Femur"
+  ],
+  "noFrame": []
+ },
+ "popliteal-fossa": {
+  "title": "Popliteal fossa",
+  "view": [
+   0.2,
+   0.05,
+   -1
+  ],
+  "en": [
+   "Biceps femoris",
+   "Semimembranosus muscle",
+   "Semitendinosus muscle",
+   "Gastrocnemius",
+   "Lateral head of gastrocnemius",
+   "Medial head of gastrocnemius",
+   "Plantaris muscle",
+   "Popliteus muscle",
+   "Popliteal artery",
+   "Popliteal vein",
+   "Small saphenous vein",
+   "Tibial nerve",
+   "Common fibular nerve",
+   "Deep popliteal nodes",
+   "Femur",
+   "Tibia",
+   "Fibula"
+  ],
+  "noFrame": []
+ },
+ "femur-and-patella": {
+  "title": "Femur and patella",
+  "view": [
+   0.5,
+   0,
+   1
+  ],
+  "en": [
+   "Femur",
+   "Patella",
+   "Hip bone",
+   "Tibia"
+  ],
+  "noFrame": []
+ },
+ "tibia-fibula-and-foot-bones": {
+  "title": "Tibia, fibula and bones of the foot",
+  "view": [
+   0.6,
+   0.1,
+   1
+  ],
+  "en": [
+   "Tibia",
+   "Fibula",
+   "Interosseous membrane of leg",
+   "Talus",
+   "Calcaneus",
+   "Navicular bone",
+   "Cuboid bone",
+   "Medial cuneiform bone",
+   "Intermediate cuneiform bone",
+   "Lateral cuneiform bone",
+   "First metatarsal bone",
+   "Second metatarsal bone",
+   "Third metatarsal bone",
+   "Fourth metatarsal bone",
+   "Fifth metatarsal bone"
+  ],
+  "noFrame": []
+ },
+ "muscles-of-the-thigh": {
+  "title": "Muscles of the thigh",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "Sartorius muscle",
+   "Rectus femoris muscle",
+   "Vastus lateralis muscle",
+   "Vastus medialis muscle",
+   "Vastus intermedius muscle",
+   "Iliacus muscle",
+   "Psoas major",
+   "Pectineus muscle",
+   "Adductor longus",
+   "Adductor brevis",
+   "Adductor magnus",
+   "Gracilis muscle",
+   "Obturator externus",
+   "Biceps femoris",
+   "Semitendinosus muscle",
+   "Semimembranosus muscle",
+   "Tensor fasciae latae",
+   "Iliotibial tract",
+   "Femur",
+   "Hip bone",
+   "Patella"
+  ],
+  "noFrame": []
+ },
+ "muscles-of-the-leg": {
+  "title": "Muscles of the leg",
+  "view": [
+   0.7,
+   0,
+   0.7
+  ],
+  "en": [
+   "Tibialis anterior muscle",
+   "Extensor hallucis longus",
+   "Extensor digitorum longus",
+   "Fibularis tertius muscle",
+   "Fibularis longus muscle",
+   "Fibularis brevis muscle",
+   "Gastrocnemius",
+   "Soleus muscle",
+   "Plantaris muscle",
+   "Calcaneal tendon",
+   "Popliteus muscle",
+   "Tibialis posterior muscle",
+   "Flexor digitorum longus",
+   "Flexor hallucis longus",
+   "Tibia",
+   "Fibula",
+   "Calcaneus",
+   "Talus"
+  ],
+  "noFrame": []
+ },
+ "muscles-of-the-foot": {
+  "title": "Muscles of the foot",
+  "view": [
+   0.1,
+   -1,
+   0.2
+  ],
+  "en": [
+   "Plantar aponeurosis",
+   "Abductor hallucis",
+   "Flexor digitorum brevis",
+   "Abductor digiti minimi of foot",
+   "Quadratus plantae muscle",
+   "Lumbrical muscles of foot",
+   "Medial head of flexor hallucis brevis",
+   "Lateral head of flexor hallucis brevis",
+   "Oblique head of adductor hallucis",
+   "Transverse head of adductor hallucis",
+   "Flexor digiti minimi of foot",
+   "Plantar interossei muscles",
+   "Dorsal interossei muscles of foot",
+   "Extensor digitorum brevis",
+   "Extensor hallucis brevis",
+   "Talus",
+   "Calcaneus",
+   "Navicular bone",
+   "Cuboid bone",
+   "Medial cuneiform bone",
+   "Intermediate cuneiform bone",
+   "Lateral cuneiform bone",
+   "First metatarsal bone",
+   "Second metatarsal bone",
+   "Third metatarsal bone",
+   "Fourth metatarsal bone",
+   "Fifth metatarsal bone"
+  ],
+  "noFrame": []
+ },
+ "nerves-of-the-lower-limb": {
+  "title": "Nerves of the lower limb",
+  "view": [
+   0.7,
+   0,
+   0.7
+  ],
+  "en": [
+   "Femoral nerve",
+   "Saphenous nerve",
+   "Obturator nerve",
+   "Lateral femoral cutaneous nerve",
+   "Sciatic nerve",
+   "Tibial nerve",
+   "Common fibular nerve",
+   "Superficial fibular nerve",
+   "Deep fibular nerve",
+   "Sural nerve",
+   "Medial plantar nerve",
+   "Lateral plantar nerve",
+   "Superior gluteal nerve",
+   "Posterior femoral cutaneous nerve",
+   "Femur",
+   "Tibia",
+   "Fibula",
+   "Hip bone"
+  ],
+  "noFrame": [
+   "Sciatic nerve",
+   "Femoral nerve"
+  ]
+ },
+ "arteries-of-the-lower-limb": {
+  "title": "Arteries of the lower limb",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "External iliac artery",
+   "Femoral artery",
+   "Deep femoral artery",
+   "Lateral circumflex femoral artery",
+   "Medial circumflex femoral artery",
+   "Perforating femoral arteries",
+   "Popliteal artery",
+   "Superior medial genicular artery",
+   "Inferior lateral genicular artery",
+   "Anterior tibial artery",
+   "Posterior tibial artery",
+   "Fibular artery",
+   "Dorsalis pedis artery",
+   "Arcuate artery",
+   "Medial plantar artery",
+   "Lateral plantar artery",
+   "Plantar arch",
+   "Femur",
+   "Tibia",
+   "Fibula",
+   "Hip bone"
+  ],
+  "noFrame": []
+ },
+ "veins-and-lymphatics-of-the-lower-limb": {
+  "title": "Veins and lymphatics of the lower limb",
+  "view": [
+   0.5,
+   0,
+   1
+  ],
+  "en": [
+   "Great saphenous vein",
+   "Small saphenous vein",
+   "Dorsal venous arch of foot",
+   "Perforating veins",
+   "Femoral vein",
+   "Deep femoral vein",
+   "Popliteal vein",
+   "Anterior tibial veins",
+   "Posterior tibial veins",
+   "Fibular veins",
+   "Superomedial superficial inguinal nodes",
+   "Superolateral superficial inguinal nodes",
+   "Inferior superficial inguinal nodes",
+   "Superficial popliteal nodes",
+   "Deep popliteal nodes",
+   "Femur",
+   "Tibia",
+   "Fibula"
+  ],
+  "noFrame": []
+ },
+ "hip-joint": {
+  "title": "Hip joint",
+  "view": [
+   0.6,
+   0.1,
+   1
+  ],
+  "en": [
+   "Iliofemoral ligament",
+   "Ischiofemoral ligament",
+   "Pubofemoral ligament",
+   "Ligament of head of femur",
+   "Acetabular labrum",
+   "Transverse acetabular ligament",
+   "Medial circumflex femoral artery",
+   "Lateral circumflex femoral artery",
+   "Hip bone",
+   "Femur"
+  ],
+  "noFrame": []
+ },
+ "knee-joint": {
+  "title": "Knee joint",
+  "view": [
+   0.5,
+   0.1,
+   1
+  ],
+  "en": [
+   "Anterior cruciate ligament",
+   "Posterior cruciate ligament",
+   "Medial meniscus",
+   "Lateral meniscus",
+   "Tibial collateral ligament",
+   "Fibular collateral ligament",
+   "Medial patellar retinaculum",
+   "Lateral patellar retinaculum",
+   "Suprapatellar bursa",
+   "Subcutaneous prepatellar bursa",
+   "Infrapatellar fat pad",
+   "Popliteus muscle",
+   "Femur",
+   "Tibia",
+   "Fibula",
+   "Patella"
+  ],
+  "noFrame": []
+ },
+ "ankle-and-foot-joints": {
+  "title": "Ankle and foot joints",
+  "view": [
+   0.8,
+   0.1,
+   0.5
+  ],
+  "en": [
+   "Anterior talofibular ligament",
+   "Posterior talofibular ligament",
+   "Calcaneofibular ligament",
+   "Tibionavicular ligament",
+   "Posterior tibiotalar ligament",
+   "Tibiocalcaneal ligament",
+   "Anterior tibiofibular ligament",
+   "Posterior tibiofibular ligament",
+   "Plantar calcaneonavicular ligament",
+   "Long plantar ligament",
+   "Plantar calcaneocuboid ligament",
+   "Talonavicular ligament",
+   "Calcaneal tendon",
+   "Tibia",
+   "Fibula",
+   "Talus",
+   "Calcaneus",
+   "Navicular bone",
+   "Cuboid bone",
+   "Medial cuneiform bone",
+   "Intermediate cuneiform bone",
+   "Lateral cuneiform bone",
+   "First metatarsal bone",
+   "Second metatarsal bone",
+   "Third metatarsal bone",
+   "Fourth metatarsal bone",
+   "Fifth metatarsal bone"
+  ],
+  "noFrame": []
+ },
+ "lower-limb-areas": {
+  "title": "Femoral triangle and adductor canal",
+  "view": [
+   0.5,
+   0,
+   1
+  ],
+  "en": [
+   "Inguinal ligament",
+   "Sartorius muscle",
+   "Adductor longus",
+   "Pectineus muscle",
+   "Iliacus muscle",
+   "Psoas major",
+   "Femoral nerve",
+   "Femoral artery",
+   "Femoral vein",
+   "Great saphenous vein",
+   "Deep femoral artery",
+   "Saphenous nerve",
+   "Vastus medialis muscle",
+   "Adductor magnus",
+   "Superomedial superficial inguinal nodes",
+   "Hip bone",
+   "Femur"
+  ],
+  "noFrame": []
+ },
+ "lower-limb-osteology": {
+  "title": "Femur and patella",
+  "view": [
+   0.5,
+   0,
+   1
+  ],
+  "en": [
+   "Femur",
+   "Patella",
+   "Hip bone",
+   "Tibia"
+  ],
+  "noFrame": []
+ },
+ "lower-limb-muscles": {
+  "title": "Muscles of the thigh",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "Sartorius muscle",
+   "Rectus femoris muscle",
+   "Vastus lateralis muscle",
+   "Vastus medialis muscle",
+   "Vastus intermedius muscle",
+   "Iliacus muscle",
+   "Psoas major",
+   "Pectineus muscle",
+   "Adductor longus",
+   "Adductor brevis",
+   "Adductor magnus",
+   "Gracilis muscle",
+   "Obturator externus",
+   "Biceps femoris",
+   "Semitendinosus muscle",
+   "Semimembranosus muscle",
+   "Tensor fasciae latae",
+   "Iliotibial tract",
+   "Femur",
+   "Hip bone",
+   "Patella"
+  ],
+  "noFrame": []
+ },
+ "lower-limb-nerves": {
+  "title": "Nerves of the lower limb",
+  "view": [
+   0.7,
+   0,
+   0.7
+  ],
+  "en": [
+   "Femoral nerve",
+   "Saphenous nerve",
+   "Obturator nerve",
+   "Lateral femoral cutaneous nerve",
+   "Sciatic nerve",
+   "Tibial nerve",
+   "Common fibular nerve",
+   "Superficial fibular nerve",
+   "Deep fibular nerve",
+   "Sural nerve",
+   "Medial plantar nerve",
+   "Lateral plantar nerve",
+   "Superior gluteal nerve",
+   "Posterior femoral cutaneous nerve",
+   "Femur",
+   "Tibia",
+   "Fibula",
+   "Hip bone"
+  ],
+  "noFrame": [
+   "Sciatic nerve",
+   "Femoral nerve"
+  ]
+ },
+ "lower-limb-vessels": {
+  "title": "Arteries of the lower limb",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "External iliac artery",
+   "Femoral artery",
+   "Deep femoral artery",
+   "Lateral circumflex femoral artery",
+   "Medial circumflex femoral artery",
+   "Perforating femoral arteries",
+   "Popliteal artery",
+   "Superior medial genicular artery",
+   "Inferior lateral genicular artery",
+   "Anterior tibial artery",
+   "Posterior tibial artery",
+   "Fibular artery",
+   "Dorsalis pedis artery",
+   "Arcuate artery",
+   "Medial plantar artery",
+   "Lateral plantar artery",
+   "Plantar arch",
+   "Femur",
+   "Tibia",
+   "Fibula",
+   "Hip bone"
+  ],
+  "noFrame": []
+ },
+ "lower-limb-joints": {
+  "title": "Knee joint",
+  "view": [
+   0.5,
+   0.1,
+   1
+  ],
+  "en": [
+   "Anterior cruciate ligament",
+   "Posterior cruciate ligament",
+   "Medial meniscus",
+   "Lateral meniscus",
+   "Tibial collateral ligament",
+   "Fibular collateral ligament",
+   "Medial patellar retinaculum",
+   "Lateral patellar retinaculum",
+   "Suprapatellar bursa",
+   "Subcutaneous prepatellar bursa",
+   "Infrapatellar fat pad",
+   "Popliteus muscle",
+   "Femur",
+   "Tibia",
+   "Fibula",
+   "Patella"
+  ],
+  "noFrame": []
  }
 }

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The great saphenous vein passes…",
+  "options": [
+   "Behind the lateral malleolus",
+   "In front of the medial malleolus",
+   "Behind the medial malleolus",
+   "In front of the lateral malleolus"
+  ],
+  "answer": 1,
+  "why": "In front of the medial malleolus."
+ },
+ {
+  "q": "The small saphenous vein drains into the…",
+  "options": [
+   "Femoral vein",
+   "Popliteal vein",
+   "Great saphenous",
+   "Anterior tibial vein"
+  ],
+  "answer": 1,
+  "why": "Popliteal vein."
+ },
+ {
+  "q": "Superficial inguinal nodes do NOT drain the…",
+  "options": [
+   "Lower anal canal",
+   "Scrotal skin",
+   "Testis",
+   "Buttock"
+  ],
+  "answer": 2,
+  "why": "Testis → para-aortic."
+ },
+ {
+  "q": "Which nerve accompanies the small saphenous vein?",
+  "options": [
+   "Saphenous",
+   "Sural",
+   "Tibial",
+   "Deep fibular"
+  ],
+  "answer": 1,
+  "why": "Sural nerve."
+ },
+ {
+  "q": "Varicose veins are caused by failure of…",
+  "options": [
+   "Arterial walls",
+   "Venous valves",
+   "Lymph nodes",
+   "Calf muscles only"
+  ],
+  "answer": 1,
+  "why": "Valve incompetence."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Foot drop usually results from injury to the…",
+  "options": [
+   "Tibial nerve",
+   "Common fibular nerve",
+   "Femoral nerve",
+   "Obturator nerve"
+  ],
+  "answer": 1,
+  "why": "At the fibular neck."
+ },
+ {
+  "q": "The saphenous nerve is a branch of the…",
+  "options": [
+   "Sciatic",
+   "Femoral",
+   "Obturator",
+   "Tibial"
+  ],
+  "answer": 1,
+  "why": "Femoral."
+ },
+ {
+  "q": "The ankle reflex tests…",
+  "options": [
+   "L4",
+   "L5",
+   "S1",
+   "S3"
+  ],
+  "answer": 2,
+  "why": "S1."
+ },
+ {
+  "q": "Which nerve supplies the skin of the first dorsal web space of the foot?",
+  "options": [
+   "Superficial fibular",
+   "Deep fibular",
+   "Sural",
+   "Saphenous"
+  ],
+  "answer": 1,
+  "why": "Deep fibular."
+ },
+ {
+  "q": "The sole is supplied by branches of the…",
+  "options": [
+   "Common fibular",
+   "Tibial nerve",
+   "Femoral",
+   "Obturator"
+  ],
+  "answer": 1,
+  "why": "Medial and lateral plantar nerves."
+ }
+]

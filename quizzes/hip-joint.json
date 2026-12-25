@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The strongest ligament of the body is the…",
+  "options": [
+   "Pubofemoral",
+   "Iliofemoral",
+   "Ischiofemoral",
+   "Ligamentum teres"
+  ],
+  "answer": 1,
+  "why": "Iliofemoral (Y)."
+ },
+ {
+  "q": "The iliofemoral ligament prevents…",
+  "options": [
+   "Flexion",
+   "Hyperextension",
+   "Abduction",
+   "Lateral rotation"
+  ],
+  "answer": 1,
+  "why": "Hyperextension."
+ },
+ {
+  "q": "The acetabulum is deepened by the…",
+  "options": [
+   "Transverse ligament",
+   "Labrum",
+   "Capsule",
+   "Fovea"
+  ],
+  "answer": 1,
+  "why": "Labrum."
+ },
+ {
+  "q": "Posterior hip dislocation endangers the…",
+  "options": [
+   "Femoral nerve",
+   "Sciatic nerve",
+   "Obturator nerve",
+   "Superior gluteal nerve"
+  ],
+  "answer": 1,
+  "why": "Sciatic."
+ },
+ {
+  "q": "The main hip flexor is…",
+  "options": [
+   "Gluteus maximus",
+   "Iliopsoas",
+   "Sartorius",
+   "Adductor longus"
+  ],
+  "answer": 1,
+  "why": "Iliopsoas."
+ }
+]

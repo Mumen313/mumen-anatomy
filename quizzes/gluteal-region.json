@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Gluteus maximus is supplied by the…",
+  "options": [
+   "Superior gluteal nerve",
+   "Inferior gluteal nerve",
+   "Sciatic nerve",
+   "Femoral nerve"
+  ],
+  "answer": 1,
+  "why": "Inferior gluteal (L5–S2)."
+ },
+ {
+  "q": "A positive Trendelenburg sign indicates weakness of…",
+  "options": [
+   "Gluteus maximus",
+   "Gluteus medius and minimus",
+   "Adductors",
+   "Quadriceps"
+  ],
+  "answer": 1,
+  "why": "Superior gluteal nerve."
+ },
+ {
+  "q": "Which structure passes ABOVE piriformis?",
+  "options": [
+   "Sciatic nerve",
+   "Superior gluteal nerve",
+   "Pudendal nerve",
+   "Inferior gluteal artery"
+  ],
+  "answer": 1,
+  "why": "Only superior gluteal vessels/nerve."
+ },
+ {
+  "q": "Which is NOT a deep lateral rotator?",
+  "options": [
+   "Piriformis",
+   "Quadratus femoris",
+   "Obturator internus",
+   "Gluteus minimus"
+  ],
+  "answer": 3,
+  "why": "Gluteus minimus abducts/medially rotates."
+ },
+ {
+  "q": "Intramuscular injections are given in the…",
+  "options": [
+   "Lower inner quadrant",
+   "Upper outer quadrant",
+   "Lower outer quadrant",
+   "Midline"
+  ],
+  "answer": 1,
+  "why": "Avoids the sciatic nerve."
+ }
+]

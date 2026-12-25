@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The ACL prevents… of the tibia",
+  "options": [
+   "Posterior translation",
+   "Anterior translation",
+   "Lateral rotation only",
+   "Valgus"
+  ],
+  "answer": 1,
+  "why": "Anterior."
+ },
+ {
+  "q": "Which meniscus tears more often?",
+  "options": [
+   "Lateral",
+   "Medial",
+   "Both equally",
+   "Neither"
+  ],
+  "answer": 1,
+  "why": "Medial – fixed to the TCL."
+ },
+ {
+  "q": "The 'unhappy triad' includes the ACL, medial meniscus and…",
+  "options": [
+   "PCL",
+   "Tibial collateral ligament",
+   "Fibular collateral ligament",
+   "Lateral meniscus"
+  ],
+  "answer": 1,
+  "why": "Tibial collateral."
+ },
+ {
+  "q": "Which bursa communicates with the knee joint?",
+  "options": [
+   "Prepatellar",
+   "Suprapatellar",
+   "Superficial infrapatellar",
+   "Pes anserinus"
+  ],
+  "answer": 1,
+  "why": "Suprapatellar."
+ },
+ {
+  "q": "Which bone is NOT part of the knee joint?",
+  "options": [
+   "Femur",
+   "Tibia",
+   "Patella",
+   "Fibula"
+  ],
+  "answer": 3,
+  "why": "Fibula."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The main artery of the thigh is the…",
+  "options": [
+   "Femoral",
+   "Deep femoral",
+   "Popliteal",
+   "Obturator"
+  ],
+  "answer": 1,
+  "why": "Profunda femoris."
+ },
+ {
+  "q": "The dorsalis pedis is the continuation of the…",
+  "options": [
+   "Posterior tibial",
+   "Fibular",
+   "Anterior tibial",
+   "Popliteal"
+  ],
+  "answer": 2,
+  "why": "Anterior tibial."
+ },
+ {
+  "q": "The largest branch of the posterior tibial artery is the…",
+  "options": [
+   "Medial plantar",
+   "Fibular",
+   "Dorsalis pedis",
+   "Arcuate"
+  ],
+  "answer": 1,
+  "why": "Fibular (peroneal)."
+ },
+ {
+  "q": "The posterior tibial pulse is felt…",
+  "options": [
+   "In front of the medial malleolus",
+   "Behind the medial malleolus",
+   "On the dorsum of the foot",
+   "Behind the knee"
+  ],
+  "answer": 1,
+  "why": "Behind the medial malleolus."
+ },
+ {
+  "q": "Calf pain on walking relieved by rest is called…",
+  "options": [
+   "Sciatica",
+   "Intermittent claudication",
+   "Shin splints",
+   "DVT"
+  ],
+  "answer": 1,
+  "why": "Arterial disease."
+ }
+]

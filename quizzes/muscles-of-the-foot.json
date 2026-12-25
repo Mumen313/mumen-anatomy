@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which muscle is in the first layer of the sole?",
+  "options": [
+   "Quadratus plantae",
+   "Flexor digitorum brevis",
+   "Adductor hallucis",
+   "Plantar interossei"
+  ],
+  "answer": 1,
+  "why": "FDB."
+ },
+ {
+  "q": "The axis for toe abduction is the…",
+  "options": [
+   "Big toe",
+   "2nd toe",
+   "3rd toe",
+   "5th toe"
+  ],
+  "answer": 1,
+  "why": "2nd toe."
+ },
+ {
+  "q": "Which muscle is supplied by the medial plantar nerve?",
+  "options": [
+   "Adductor hallucis",
+   "Abductor hallucis",
+   "Abductor digiti minimi",
+   "Quadratus plantae"
+  ],
+  "answer": 1,
+  "why": "LAFF."
+ },
+ {
+  "q": "Extensor digitorum brevis is supplied by the…",
+  "options": [
+   "Superficial fibular",
+   "Deep fibular",
+   "Tibial",
+   "Sural"
+  ],
+  "answer": 1,
+  "why": "Deep fibular."
+ },
+ {
+  "q": "Heel pain with the first steps in the morning suggests…",
+  "options": [
+   "Achilles rupture",
+   "Plantar fasciitis",
+   "Morton's neuroma",
+   "Gout"
+  ],
+  "answer": 1,
+  "why": "Plantar fasciitis."
+ }
+]

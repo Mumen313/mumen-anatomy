@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The ligament most often torn in an inversion sprain is the…",
+  "options": [
+   "Deltoid",
+   "Anterior talofibular",
+   "Posterior talofibular",
+   "Calcaneofibular"
+  ],
+  "answer": 1,
+  "why": "ATFL."
+ },
+ {
+  "q": "Inversion and eversion occur mainly at the…",
+  "options": [
+   "Ankle joint",
+   "Subtalar and transverse tarsal joints",
+   "MTP joints",
+   "Tibiofibular joint"
+  ],
+  "answer": 1,
+  "why": "Subtalar/midtarsal."
+ },
+ {
+  "q": "The ankle is most stable in…",
+  "options": [
+   "Plantarflexion",
+   "Dorsiflexion",
+   "Inversion",
+   "Eversion"
+  ],
+  "answer": 1,
+  "why": "Wide front of trochlea in mortise."
+ },
+ {
+  "q": "The spring ligament supports the head of the…",
+  "options": [
+   "Calcaneus",
+   "Talus",
+   "Navicular",
+   "Cuboid"
+  ],
+  "answer": 1,
+  "why": "Talus."
+ },
+ {
+  "q": "The main dynamic support of the medial arch is…",
+  "options": [
+   "Fibularis longus",
+   "Tibialis posterior",
+   "Gastrocnemius",
+   "Extensor hallucis longus"
+  ],
+  "answer": 1,
+  "why": "Tibialis posterior."
+ }
+]

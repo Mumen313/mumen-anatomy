@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which quadriceps head crosses the hip?",
+  "options": [
+   "Vastus lateralis",
+   "Vastus medialis",
+   "Rectus femoris",
+   "Vastus intermedius"
+  ],
+  "answer": 2,
+  "why": "Rectus femoris from the AIIS."
+ },
+ {
+  "q": "The adductors are supplied by the…",
+  "options": [
+   "Femoral nerve",
+   "Obturator nerve",
+   "Sciatic nerve",
+   "Superior gluteal nerve"
+  ],
+  "answer": 1,
+  "why": "Obturator."
+ },
+ {
+  "q": "Which hamstring is supplied by the common fibular part of the sciatic nerve?",
+  "options": [
+   "Semitendinosus",
+   "Semimembranosus",
+   "Long head of biceps",
+   "Short head of biceps"
+  ],
+  "answer": 3,
+  "why": "Short head of biceps femoris."
+ },
+ {
+  "q": "The pes anserinus is formed by sartorius, gracilis and…",
+  "options": [
+   "Semimembranosus",
+   "Semitendinosus",
+   "Biceps femoris",
+   "Vastus medialis"
+  ],
+  "answer": 1,
+  "why": "Semitendinosus."
+ },
+ {
+  "q": "The knee reflex tests…",
+  "options": [
+   "L1–L2",
+   "L3–L4",
+   "L5",
+   "S1"
+  ],
+  "answer": 1,
+  "why": "L3–L4."
+ }
+]

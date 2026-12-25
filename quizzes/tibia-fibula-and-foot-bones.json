@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The weight-bearing bone of the leg is the…",
+  "options": [
+   "Fibula",
+   "Tibia",
+   "Both equally",
+   "Talus only"
+  ],
+  "answer": 1,
+  "why": "Tibia."
+ },
+ {
+  "q": "Which nerve winds around the neck of the fibula?",
+  "options": [
+   "Tibial",
+   "Common fibular",
+   "Sural",
+   "Saphenous"
+  ],
+  "answer": 1,
+  "why": "Common fibular."
+ },
+ {
+  "q": "Which tarsal bone has no muscle attachments?",
+  "options": [
+   "Calcaneus",
+   "Navicular",
+   "Talus",
+   "Cuboid"
+  ],
+  "answer": 2,
+  "why": "Talus."
+ },
+ {
+  "q": "Fibularis brevis inserts on the…",
+  "options": [
+   "1st metatarsal",
+   "Medial cuneiform",
+   "5th metatarsal tuberosity",
+   "Cuboid"
+  ],
+  "answer": 2,
+  "why": "5th metatarsal tuberosity."
+ },
+ {
+  "q": "Which malleolus reaches further down?",
+  "options": [
+   "Medial",
+   "Lateral",
+   "Equal",
+   "Depends on age"
+  ],
+  "answer": 1,
+  "why": "Lateral malleolus."
+ }
+]

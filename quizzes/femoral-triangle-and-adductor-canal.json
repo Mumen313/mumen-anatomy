@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The lateral border of the femoral triangle is…",
+  "options": [
+   "Adductor longus",
+   "Sartorius",
+   "Iliopsoas",
+   "Inguinal ligament"
+  ],
+  "answer": 1,
+  "why": "Sartorius."
+ },
+ {
+  "q": "Which content of the femoral triangle lies outside the femoral sheath?",
+  "options": [
+   "Femoral artery",
+   "Femoral vein",
+   "Femoral nerve",
+   "Lymphatics"
+  ],
+  "answer": 2,
+  "why": "Femoral nerve."
+ },
+ {
+  "q": "The order of femoral triangle contents from lateral to medial is…",
+  "options": [
+   "Vein, artery, nerve",
+   "Nerve, artery, vein",
+   "Artery, nerve, vein",
+   "Nerve, vein, artery"
+  ],
+  "answer": 1,
+  "why": "NAVEL."
+ },
+ {
+  "q": "Which nerve runs through the adductor canal?",
+  "options": [
+   "Obturator",
+   "Saphenous",
+   "Sciatic",
+   "Genitofemoral"
+  ],
+  "answer": 1,
+  "why": "Saphenous nerve."
+ },
+ {
+  "q": "The femoral artery becomes the popliteal at the…",
+  "options": [
+   "Inguinal ligament",
+   "Adductor hiatus",
+   "Lower border of popliteus",
+   "Knee joint line"
+  ],
+  "answer": 1,
+  "why": "Adductor hiatus."
+ }
+]

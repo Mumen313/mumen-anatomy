@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Iliopsoas inserts on the…",
+  "options": [
+   "Greater trochanter",
+   "Lesser trochanter",
+   "Gluteal tuberosity",
+   "Linea aspera"
+  ],
+  "answer": 1,
+  "why": "Lesser trochanter."
+ },
+ {
+  "q": "The main blood supply of the femoral head is the…",
+  "options": [
+   "Lateral circumflex femoral",
+   "Medial circumflex femoral",
+   "Obturator artery",
+   "Perforating arteries"
+  ],
+  "answer": 1,
+  "why": "Medial circumflex."
+ },
+ {
+  "q": "The normal neck-shaft angle in adults is about…",
+  "options": [
+   "90°",
+   "110°",
+   "125°",
+   "150°"
+  ],
+  "answer": 2,
+  "why": "~125°."
+ },
+ {
+  "q": "The patella is a…",
+  "options": [
+   "Long bone",
+   "Sesamoid bone",
+   "Flat bone",
+   "Irregular bone"
+  ],
+  "answer": 1,
+  "why": "Sesamoid in the quadriceps tendon."
+ },
+ {
+  "q": "After a femoral neck fracture the leg is typically…",
+  "options": [
+   "Lengthened and internally rotated",
+   "Shortened and externally rotated",
+   "Normal",
+   "Abducted only"
+  ],
+  "answer": 1,
+  "why": "Shortened, externally rotated."
+ }
+]

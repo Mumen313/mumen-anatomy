@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The anterior compartment of the leg is supplied by the…",
+  "options": [
+   "Superficial fibular nerve",
+   "Deep fibular nerve",
+   "Tibial nerve",
+   "Sural nerve"
+  ],
+  "answer": 1,
+  "why": "Deep fibular."
+ },
+ {
+  "q": "The evertors of the foot are…",
+  "options": [
+   "Tibialis anterior and posterior",
+   "Fibularis longus and brevis",
+   "Gastrocnemius and soleus",
+   "FDL and FHL"
+  ],
+  "answer": 1,
+  "why": "Lateral compartment."
+ },
+ {
+  "q": "Which muscle unlocks the knee?",
+  "options": [
+   "Plantaris",
+   "Popliteus",
+   "Soleus",
+   "Gastrocnemius"
+  ],
+  "answer": 1,
+  "why": "Popliteus."
+ },
+ {
+  "q": "The most anterior structure behind the medial malleolus is the tendon of…",
+  "options": [
+   "Flexor hallucis longus",
+   "Tibialis posterior",
+   "Flexor digitorum longus",
+   "Tibialis anterior"
+  ],
+  "answer": 1,
+  "why": "Tom first."
+ },
+ {
+  "q": "A positive Thompson test indicates rupture of the…",
+  "options": [
+   "Patellar tendon",
+   "Achilles tendon",
+   "Tibialis posterior",
+   "Plantar fascia"
+  ],
+  "answer": 1,
+  "why": "Achilles tendon."
+ }
+]

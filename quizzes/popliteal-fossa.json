@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The superolateral border of the popliteal fossa is…",
+  "options": [
+   "Semimembranosus",
+   "Biceps femoris",
+   "Gastrocnemius lateral head",
+   "Popliteus"
+  ],
+  "answer": 1,
+  "why": "Biceps femoris."
+ },
+ {
+  "q": "The deepest structure in the popliteal fossa is the…",
+  "options": [
+   "Tibial nerve",
+   "Popliteal vein",
+   "Popliteal artery",
+   "Common fibular nerve"
+  ],
+  "answer": 2,
+  "why": "Artery lies on the floor."
+ },
+ {
+  "q": "Which vein pierces the roof of the popliteal fossa?",
+  "options": [
+   "Great saphenous",
+   "Small saphenous",
+   "Femoral",
+   "Anterior tibial"
+  ],
+  "answer": 1,
+  "why": "Small saphenous."
+ },
+ {
+  "q": "The commonest peripheral aneurysm is in the… artery",
+  "options": [
+   "Femoral",
+   "Popliteal",
+   "Radial",
+   "Subclavian"
+  ],
+  "answer": 1,
+  "why": "Popliteal."
+ },
+ {
+  "q": "A fluid-filled swelling behind the knee in arthritis is a…",
+  "options": [
+   "Popliteal aneurysm",
+   "Baker's cyst",
+   "Lipoma",
+   "Prepatellar bursitis"
+  ],
+  "answer": 1,
+  "why": "Baker's cyst."
+ }
+]
