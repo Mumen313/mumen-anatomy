@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The sacral plexus is formed by…",
+  "options": [
+   "L1–L4",
+   "L4–S4",
+   "S2–S4 only",
+   "T12–L3"
+  ],
+  "answer": 1,
+  "why": "Lumbosacral trunk + S1–S4."
+ },
+ {
+  "q": "Gluteus maximus is supplied by the…",
+  "options": [
+   "Superior gluteal nerve",
+   "Inferior gluteal nerve",
+   "Sciatic nerve",
+   "Pudendal nerve"
+  ],
+  "answer": 1,
+  "why": "Inferior gluteal (L5–S2)."
+ },
+ {
+  "q": "Parasympathetic supply of the bladder comes from…",
+  "options": [
+   "Hypogastric nerves",
+   "Pelvic splanchnic nerves",
+   "Lumbar splanchnics",
+   "Pudendal"
+  ],
+  "answer": 1,
+  "why": "S2–S4."
+ },
+ {
+  "q": "Gluteal injections are given in the upper outer quadrant to avoid the…",
+  "options": [
+   "Femoral nerve",
+   "Sciatic nerve",
+   "Obturator nerve",
+   "Pudendal nerve"
+  ],
+  "answer": 1,
+  "why": "Sciatic nerve."
+ },
+ {
+  "q": "The pudendal nerve arises from…",
+  "options": [
+   "L4–L5",
+   "S1–S2",
+   "S2–S4",
+   "S4–Co"
+  ],
+  "answer": 2,
+  "why": "S2–S4."
+ }
+]

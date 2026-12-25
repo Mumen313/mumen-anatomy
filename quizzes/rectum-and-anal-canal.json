@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The rectum begins at…",
+  "options": [
+   "L5",
+   "S1",
+   "S3",
+   "Coccyx"
+  ],
+  "answer": 2,
+  "why": "S3."
+ },
+ {
+  "q": "Below the pectinate line, venous blood drains to the…",
+  "options": [
+   "Portal system",
+   "Systemic system",
+   "Azygos",
+   "Splenic vein"
+  ],
+  "answer": 1,
+  "why": "Inferior rectal veins → systemic."
+ },
+ {
+  "q": "Lymph from below the pectinate line drains to the…",
+  "options": [
+   "Internal iliac nodes",
+   "Superficial inguinal nodes",
+   "Para-aortic nodes",
+   "Sacral nodes"
+  ],
+  "answer": 1,
+  "why": "Superficial inguinal."
+ },
+ {
+  "q": "Internal haemorrhoids are painless because they are supplied by…",
+  "options": [
+   "Somatic nerves",
+   "Autonomic nerves",
+   "No nerves",
+   "The obturator nerve"
+  ],
+  "answer": 1,
+  "why": "Above the line."
+ },
+ {
+  "q": "The external anal sphincter is supplied by the…",
+  "options": [
+   "Pelvic splanchnic",
+   "Inferior rectal nerve",
+   "Hypogastric nerve",
+   "Obturator"
+  ],
+  "answer": 1,
+  "why": "Branch of pudendal."
+ }
+]

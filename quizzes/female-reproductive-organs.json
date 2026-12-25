@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Fertilisation usually occurs in the…",
+  "options": [
+   "Isthmus",
+   "Ampulla",
+   "Infundibulum",
+   "Uterine cavity"
+  ],
+  "answer": 1,
+  "why": "Ampulla."
+ },
+ {
+  "q": "The ovarian vessels run in the…",
+  "options": [
+   "Ovarian ligament",
+   "Round ligament",
+   "Suspensory ligament of the ovary",
+   "Cardinal ligament"
+  ],
+  "answer": 2,
+  "why": "Infundibulopelvic ligament."
+ },
+ {
+  "q": "The normal uterus is…",
+  "options": [
+   "Retroverted, retroflexed",
+   "Anteverted, anteflexed",
+   "Anteverted, retroflexed",
+   "Vertical"
+  ],
+  "answer": 1,
+  "why": "AV-AF."
+ },
+ {
+  "q": "Which crosses over the ureter near the cervix?",
+  "options": [
+   "Ovarian artery",
+   "Uterine artery",
+   "Vaginal artery",
+   "Obturator artery"
+  ],
+  "answer": 1,
+  "why": "Water under the bridge."
+ },
+ {
+  "q": "The pouch of Douglas can be reached through the…",
+  "options": [
+   "Anterior fornix",
+   "Lateral fornix",
+   "Posterior fornix",
+   "Cervical canal"
+  ],
+  "answer": 2,
+  "why": "Posterior fornix."
+ }
+]

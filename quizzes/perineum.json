@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The perineum is divided into triangles by a line between the…",
+  "options": [
+   "ASIS",
+   "Ischial spines",
+   "Ischial tuberosities",
+   "Pubic tubercles"
+  ],
+  "answer": 2,
+  "why": "Inter-tuberous line."
+ },
+ {
+  "q": "The pudendal canal lies in the fascia of…",
+  "options": [
+   "Levator ani",
+   "Obturator internus",
+   "Piriformis",
+   "Gluteus maximus"
+  ],
+  "answer": 1,
+  "why": "Lateral wall of ischioanal fossa."
+ },
+ {
+  "q": "Which muscle lies in the deep perineal pouch?",
+  "options": [
+   "Bulbospongiosus",
+   "Ischiocavernosus",
+   "External urethral sphincter",
+   "Superficial transverse perineal"
+  ],
+  "answer": 2,
+  "why": "Deep pouch above the membrane."
+ },
+ {
+  "q": "Urine from a ruptured spongy urethra does NOT enter the thigh because Colles' fascia is attached to the…",
+  "options": [
+   "Inguinal ligament",
+   "Fascia lata",
+   "Pubic symphysis",
+   "Perineal body"
+  ],
+  "answer": 1,
+  "why": "Fascia lata."
+ },
+ {
+  "q": "Bartholin's glands are in the…",
+  "options": [
+   "Deep pouch",
+   "Superficial pouch",
+   "Ischioanal fossa",
+   "Pudendal canal"
+  ],
+  "answer": 1,
+  "why": "Superficial pouch."
+ }
+]

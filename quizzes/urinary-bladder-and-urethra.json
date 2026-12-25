@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The trigone lies between the ureteric openings and the…",
+  "options": [
+   "Apex",
+   "Internal urethral orifice",
+   "Urachus",
+   "Seminal vesicles"
+  ],
+  "answer": 1,
+  "why": "Internal urethral opening."
+ },
+ {
+  "q": "Detrusor contraction is caused by…",
+  "options": [
+   "Sympathetic T11–L2",
+   "Pelvic splanchnic S2–S4",
+   "Pudendal nerve",
+   "Obturator nerve"
+  ],
+  "answer": 1,
+  "why": "Parasympathetic."
+ },
+ {
+  "q": "The narrowest part of the male urethra is the…",
+  "options": [
+   "Prostatic",
+   "Membranous",
+   "Spongy",
+   "Preprostatic"
+  ],
+  "answer": 1,
+  "why": "Membranous."
+ },
+ {
+  "q": "The median umbilical ligament is the remnant of the…",
+  "options": [
+   "Umbilical artery",
+   "Urachus",
+   "Umbilical vein",
+   "Vitelline duct"
+  ],
+  "answer": 1,
+  "why": "Urachus."
+ },
+ {
+  "q": "Blood at the meatus after a pelvic fracture suggests…",
+  "options": [
+   "Bladder stone",
+   "Urethral injury",
+   "Kidney injury",
+   "Prostatitis"
+  ],
+  "answer": 1,
+  "why": "Do not catheterise blindly."
+ }
+]

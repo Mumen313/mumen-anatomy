@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Testicular lymph drains to the…",
+  "options": [
+   "Superficial inguinal nodes",
+   "Para-aortic nodes",
+   "Internal iliac nodes",
+   "Deep inguinal nodes"
+  ],
+  "answer": 1,
+  "why": "Para-aortic (testis developed there)."
+ },
+ {
+  "q": "The testicular artery arises from the…",
+  "options": [
+   "Internal iliac",
+   "External iliac",
+   "Abdominal aorta",
+   "Inferior epigastric"
+  ],
+  "answer": 2,
+  "why": "At L2."
+ },
+ {
+  "q": "The ejaculatory duct is formed by the ductus deferens and the…",
+  "options": [
+   "Prostatic duct",
+   "Seminal vesicle duct",
+   "Bulbourethral duct",
+   "Epididymis"
+  ],
+  "answer": 1,
+  "why": "Duct of seminal vesicle."
+ },
+ {
+  "q": "Benign prostatic hyperplasia mainly affects the…",
+  "options": [
+   "Peripheral zone",
+   "Transition zone",
+   "Central zone",
+   "Anterior stroma"
+  ],
+  "answer": 1,
+  "why": "Transition zone around urethra."
+ },
+ {
+  "q": "Sudden testicular pain with absent cremasteric reflex suggests…",
+  "options": [
+   "Epididymitis",
+   "Torsion",
+   "Hydrocele",
+   "Varicocele"
+  ],
+  "answer": 1,
+  "why": "Emergency."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which is a branch of the posterior division of the internal iliac artery?",
+  "options": [
+   "Obturator",
+   "Superior gluteal",
+   "Uterine",
+   "Internal pudendal"
+  ],
+  "answer": 1,
+  "why": "Iliolumbar, lateral sacral, superior gluteal."
+ },
+ {
+  "q": "The superior vesical arteries arise from the…",
+  "options": [
+   "Obturator artery",
+   "Patent part of the umbilical artery",
+   "External iliac",
+   "Inferior epigastric"
+  ],
+  "answer": 1,
+  "why": "Umbilical artery."
+ },
+ {
+  "q": "The inferior gluteal artery leaves the pelvis…",
+  "options": [
+   "Above piriformis",
+   "Below piriformis",
+   "Through the obturator canal",
+   "Through the lesser sciatic foramen"
+  ],
+  "answer": 1,
+  "why": "Below piriformis."
+ },
+ {
+  "q": "An abnormal obturator artery from the inferior epigastric is called…",
+  "options": [
+   "Arc of Riolan",
+   "Corona mortis",
+   "Circle of Willis",
+   "Marginal artery"
+  ],
+  "answer": 1,
+  "why": "Risk in hernia surgery."
+ },
+ {
+  "q": "The common iliac artery divides in front of the…",
+  "options": [
+   "L4 vertebra",
+   "Sacroiliac joint",
+   "Pubic symphysis",
+   "Ischial spine"
+  ],
+  "answer": 1,
+  "why": "Sacroiliac joint."
+ }
+]

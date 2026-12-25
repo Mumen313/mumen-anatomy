@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which part of levator ani maintains the anorectal angle?",
+  "options": [
+   "Iliococcygeus",
+   "Pubococcygeus",
+   "Puborectalis",
+   "Coccygeus"
+  ],
+  "answer": 2,
+  "why": "Puborectalis sling."
+ },
+ {
+  "q": "The pelvic diaphragm consists of levator ani and…",
+  "options": [
+   "Obturator internus",
+   "Piriformis",
+   "Coccygeus",
+   "External anal sphincter"
+  ],
+  "answer": 2,
+  "why": "Coccygeus."
+ },
+ {
+  "q": "Obturator internus leaves the pelvis through the…",
+  "options": [
+   "Greater sciatic foramen",
+   "Lesser sciatic foramen",
+   "Obturator canal",
+   "Inguinal canal"
+  ],
+  "answer": 1,
+  "why": "Its tendon turns around the lesser sciatic notch."
+ },
+ {
+  "q": "Levator ani is supplied by S4 and the…",
+  "options": [
+   "Obturator nerve",
+   "Pudendal nerve",
+   "Femoral nerve",
+   "Inferior gluteal"
+  ],
+  "answer": 1,
+  "why": "Pudendal (S2–S4)."
+ },
+ {
+  "q": "Stress incontinence after childbirth is mainly due to…",
+  "options": [
+   "Detrusor overactivity",
+   "Weak pelvic floor",
+   "Urethral stricture",
+   "Bladder stones"
+  ],
+  "answer": 1,
+  "why": "Pelvic floor damage."
+ }
+]

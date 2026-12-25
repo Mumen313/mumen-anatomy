@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which three bones fuse in the acetabulum?",
+  "options": [
+   "Ilium, ischium, sacrum",
+   "Ilium, ischium, pubis",
+   "Pubis, sacrum, coccyx",
+   "Ilium, pubis, femur"
+  ],
+  "answer": 1,
+  "why": "Hip bone = ilium + ischium + pubis."
+ },
+ {
+  "q": "The sacrospinous ligament attaches to the…",
+  "options": [
+   "Ischial tuberosity",
+   "Ischial spine",
+   "Pubic tubercle",
+   "ASIS"
+  ],
+  "answer": 1,
+  "why": "Ischial spine."
+ },
+ {
+  "q": "Which structure passes ABOVE piriformis in the greater sciatic foramen?",
+  "options": [
+   "Sciatic nerve",
+   "Superior gluteal nerve",
+   "Pudendal nerve",
+   "Inferior gluteal artery"
+  ],
+  "answer": 1,
+  "why": "Only superior gluteal vessels and nerve."
+ },
+ {
+  "q": "A wide subpubic angle (~90°) suggests a… pelvis",
+  "options": [
+   "Male",
+   "Female",
+   "Child's",
+   "Android"
+  ],
+  "answer": 1,
+  "why": "Female."
+ },
+ {
+  "q": "The pudendal nerve re-enters the perineum through the…",
+  "options": [
+   "Obturator canal",
+   "Greater sciatic foramen",
+   "Lesser sciatic foramen",
+   "Inguinal canal"
+  ],
+  "answer": 2,
+  "why": "Lesser sciatic foramen."
+ }
+]

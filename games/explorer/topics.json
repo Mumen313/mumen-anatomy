@@ -2807,5 +2807,374 @@
    "Spleen"
   ],
   "noFrame": []
+ },
+ "bony-pelvis": {
+  "title": "Bony pelvis and its ligaments",
+  "view": [
+   0.2,
+   0.1,
+   1
+  ],
+  "en": [
+   "Hip bone",
+   "Sacrum",
+   "Coccyx",
+   "Vertebra L5",
+   "Pubic symphysis",
+   "Anterior sacro-iliac ligament",
+   "Posterior sacro-iliac ligament",
+   "Interosseous sacro-iliac ligament",
+   "Sacrospinous ligament",
+   "Sacrotuberous ligament",
+   "Iliolumbar ligament",
+   "Inguinal ligament",
+   "Acetabular labrum"
+  ],
+  "noFrame": []
+ },
+ "pelvic-floor-and-walls": {
+  "title": "Pelvic floor and pelvic walls",
+  "view": [
+   0.3,
+   0.6,
+   0.7
+  ],
+  "en": [
+   "Levator ani",
+   "Pubococcygeus muscle",
+   "Iliococcygeus muscle",
+   "Pubo-analis muscle",
+   "Coccygeus muscle",
+   "Tendinous arch of levator ani",
+   "Obturator internus",
+   "Piriformis muscle",
+   "Hip bone",
+   "Sacrum",
+   "Coccyx",
+   "Rectum",
+   "Urinary bladder"
+  ],
+  "noFrame": []
+ },
+ "perineum": {
+  "title": "Perineum – urogenital and anal triangles",
+  "view": [
+   0,
+   -1,
+   0.15
+  ],
+  "en": [
+   "Ischioanal fossa",
+   "Pudendal (Alcock) canal",
+   "Pudendal nerve",
+   "Internal pudendal artery",
+   "External anal sphincter",
+   "Levator ani",
+   "Corpus cavernosum of penis",
+   "Corpus spongiosum of penis",
+   "Sacrotuberous ligament",
+   "Hip bone",
+   "Coccyx",
+   "Rectum"
+  ],
+  "noFrame": []
+ },
+ "rectum-and-anal-canal": {
+  "title": "Rectum and anal canal",
+  "view": [
+   0.9,
+   0.1,
+   0.3
+  ],
+  "en": [
+   "Rectum",
+   "External anal sphincter",
+   "Pubo-analis muscle",
+   "Levator ani",
+   "Superior rectal artery",
+   "Middle rectal artery",
+   "Pararectal nodes",
+   "Rectouterine pouch (Douglas)",
+   "Rectovesical pouch",
+   "Sacrum",
+   "Coccyx",
+   "Hip bone"
+  ],
+  "noFrame": []
+ },
+ "urinary-bladder-and-urethra": {
+  "title": "Urinary bladder and urethra",
+  "view": [
+   0.6,
+   0.2,
+   1
+  ],
+  "en": [
+   "Urinary bladder",
+   "Urethra",
+   "Ureter",
+   "Prostate",
+   "Superior vesical artery",
+   "Inferior vesical artery",
+   "Vesical venous plexus",
+   "Umbilical artery",
+   "Pubic symphysis",
+   "Hip bone",
+   "Rectum"
+  ],
+  "noFrame": []
+ },
+ "male-reproductive-organs": {
+  "title": "Male reproductive organs",
+  "view": [
+   0.7,
+   0,
+   1
+  ],
+  "en": [
+   "Testis",
+   "Epididymis",
+   "Ductus deferens",
+   "Seminal gland",
+   "Ejaculatory duct",
+   "Prostate",
+   "Urethra",
+   "Penis",
+   "Corpus cavernosum of penis",
+   "Corpus spongiosum of penis",
+   "Glans penis",
+   "Artery of the ductus deferens",
+   "Spermatic cord",
+   "Urinary bladder",
+   "Hip bone"
+  ],
+  "noFrame": []
+ },
+ "female-reproductive-organs": {
+  "title": "Female reproductive organs",
+  "view": [
+   0.4,
+   0.3,
+   1
+  ],
+  "en": [
+   "Uterus",
+   "Uterine tube",
+   "Ovary",
+   "Vagina",
+   "Broad ligament",
+   "Round ligament of the uterus",
+   "Ovarian ligament",
+   "Suspensory ligament of the ovary",
+   "Uterine artery",
+   "Vesicouterine pouch",
+   "Rectouterine pouch (Douglas)",
+   "Urinary bladder",
+   "Rectum",
+   "Hip bone",
+   "Sacrum"
+  ],
+  "noFrame": []
+ },
+ "vessels-of-the-pelvis": {
+  "title": "Vessels of the pelvis",
+  "view": [
+   0.8,
+   0.2,
+   0.6
+  ],
+  "en": [
+   "Common iliac artery",
+   "Internal iliac artery",
+   "External iliac artery",
+   "Anterior division of internal iliac artery",
+   "Posterior division of internal iliac artery",
+   "Umbilical artery",
+   "Superior vesical artery",
+   "Inferior vesical artery",
+   "Uterine artery",
+   "Middle rectal artery",
+   "Internal pudendal artery",
+   "Lateral sacral arteries",
+   "Iliolumbar artery",
+   "Internal iliac vein",
+   "External iliac vein",
+   "Hip bone",
+   "Sacrum",
+   "Obturator artery",
+   "Superior gluteal artery",
+   "Inferior gluteal artery"
+  ],
+  "noFrame": []
+ },
+ "nerves-of-the-pelvis": {
+  "title": "Nerves of the pelvis and perineum",
+  "view": [
+   0.7,
+   0.2,
+   0.7
+  ],
+  "en": [
+   "Sacral plexus",
+   "Lumbosacral trunk",
+   "Sciatic nerve",
+   "Pudendal nerve",
+   "Inferior gluteal nerve",
+   "Nerve to piriformis muscle",
+   "Pelvic splanchnic nerves",
+   "Inferior hypogastric plexus",
+   "Obturator nerve",
+   "Piriformis muscle",
+   "Hip bone",
+   "Sacrum"
+  ],
+  "noFrame": []
+ },
+ "pelvis-and-perineum-areas": {
+  "title": "Perineum – urogenital and anal triangles",
+  "view": [
+   0,
+   -1,
+   0.15
+  ],
+  "en": [
+   "Ischioanal fossa",
+   "Pudendal (Alcock) canal",
+   "Pudendal nerve",
+   "Internal pudendal artery",
+   "External anal sphincter",
+   "Levator ani",
+   "Corpus cavernosum of penis",
+   "Corpus spongiosum of penis",
+   "Sacrotuberous ligament",
+   "Hip bone",
+   "Coccyx",
+   "Rectum"
+  ],
+  "noFrame": []
+ },
+ "pelvis-and-perineum-osteology": {
+  "title": "Bony pelvis and its ligaments",
+  "view": [
+   0.2,
+   0.1,
+   1
+  ],
+  "en": [
+   "Hip bone",
+   "Sacrum",
+   "Coccyx",
+   "Vertebra L5",
+   "Pubic symphysis",
+   "Anterior sacro-iliac ligament",
+   "Posterior sacro-iliac ligament",
+   "Interosseous sacro-iliac ligament",
+   "Sacrospinous ligament",
+   "Sacrotuberous ligament",
+   "Iliolumbar ligament",
+   "Inguinal ligament",
+   "Acetabular labrum"
+  ],
+  "noFrame": []
+ },
+ "pelvis-and-perineum-muscles": {
+  "title": "Pelvic floor and pelvic walls",
+  "view": [
+   0.3,
+   0.6,
+   0.7
+  ],
+  "en": [
+   "Levator ani",
+   "Pubococcygeus muscle",
+   "Iliococcygeus muscle",
+   "Pubo-analis muscle",
+   "Coccygeus muscle",
+   "Tendinous arch of levator ani",
+   "Obturator internus",
+   "Piriformis muscle",
+   "Hip bone",
+   "Sacrum",
+   "Coccyx",
+   "Rectum",
+   "Urinary bladder"
+  ],
+  "noFrame": []
+ },
+ "pelvis-and-perineum-nerves": {
+  "title": "Nerves of the pelvis and perineum",
+  "view": [
+   0.7,
+   0.2,
+   0.7
+  ],
+  "en": [
+   "Sacral plexus",
+   "Lumbosacral trunk",
+   "Sciatic nerve",
+   "Pudendal nerve",
+   "Inferior gluteal nerve",
+   "Nerve to piriformis muscle",
+   "Pelvic splanchnic nerves",
+   "Inferior hypogastric plexus",
+   "Obturator nerve",
+   "Piriformis muscle",
+   "Hip bone",
+   "Sacrum"
+  ],
+  "noFrame": []
+ },
+ "pelvis-and-perineum-vessels": {
+  "title": "Vessels of the pelvis",
+  "view": [
+   0.8,
+   0.2,
+   0.6
+  ],
+  "en": [
+   "Common iliac artery",
+   "Internal iliac artery",
+   "External iliac artery",
+   "Anterior division of internal iliac artery",
+   "Posterior division of internal iliac artery",
+   "Umbilical artery",
+   "Superior vesical artery",
+   "Inferior vesical artery",
+   "Uterine artery",
+   "Middle rectal artery",
+   "Internal pudendal artery",
+   "Lateral sacral arteries",
+   "Iliolumbar artery",
+   "Internal iliac vein",
+   "External iliac vein",
+   "Hip bone",
+   "Sacrum",
+   "Obturator artery",
+   "Superior gluteal artery",
+   "Inferior gluteal artery"
+  ],
+  "noFrame": []
+ },
+ "pelvis-and-perineum-organs": {
+  "title": "Urinary bladder and urethra",
+  "view": [
+   0.6,
+   0.2,
+   1
+  ],
+  "en": [
+   "Urinary bladder",
+   "Urethra",
+   "Ureter",
+   "Prostate",
+   "Superior vesical artery",
+   "Inferior vesical artery",
+   "Vesical venous plexus",
+   "Umbilical artery",
+   "Pubic symphysis",
+   "Hip bone",
+   "Rectum"
+  ],
+  "noFrame": []
  }
 }
