@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The main forearm bone at the wrist is the…",
+  "options": [
+   "Ulna",
+   "Radius",
+   "Both equally",
+   "Humerus"
+  ],
+  "answer": 1,
+  "why": "Radius."
+ },
+ {
+  "q": "Which carpal bone is in the proximal row?",
+  "options": [
+   "Capitate",
+   "Hamate",
+   "Triquetrum",
+   "Trapezoid"
+  ],
+  "answer": 2,
+  "why": "Scaphoid, lunate, triquetrum, pisiform."
+ },
+ {
+  "q": "Tenderness in the anatomical snuffbox after a fall suggests fracture of the…",
+  "options": [
+   "Lunate",
+   "Scaphoid",
+   "Hamate",
+   "Radial head"
+  ],
+  "answer": 1,
+  "why": "Scaphoid."
+ },
+ {
+  "q": "The 'dinner fork' deformity is a… fracture",
+  "options": [
+   "Smith's",
+   "Colles'",
+   "Boxer's",
+   "Monteggia"
+  ],
+  "answer": 1,
+  "why": "Colles' – distal radius tilted dorsally."
+ },
+ {
+  "q": "The tendon that turns around Lister's tubercle is…",
+  "options": [
+   "Extensor pollicis brevis",
+   "Extensor pollicis longus",
+   "Abductor pollicis longus",
+   "Extensor indicis"
+  ],
+  "answer": 1,
+  "why": "EPL."
+ }
+]

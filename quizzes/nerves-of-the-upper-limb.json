@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Wrist drop results from injury to the…",
+  "options": [
+   "Median nerve",
+   "Ulnar nerve",
+   "Radial nerve",
+   "Axillary nerve"
+  ],
+  "answer": 2,
+  "why": "Radial."
+ },
+ {
+  "q": "Which nerve passes behind the medial epicondyle?",
+  "options": [
+   "Median",
+   "Ulnar",
+   "Radial",
+   "Musculocutaneous"
+  ],
+  "answer": 1,
+  "why": "Ulnar."
+ },
+ {
+  "q": "The median nerve supplies skin of the…",
+  "options": [
+   "Medial 1½ fingers",
+   "Lateral 3½ fingers (palm side)",
+   "Dorsum of the first web",
+   "Lateral forearm"
+  ],
+  "answer": 1,
+  "why": "Lateral 3½ fingers."
+ },
+ {
+  "q": "Which nerve supplies deltoid?",
+  "options": [
+   "Radial",
+   "Axillary",
+   "Suprascapular",
+   "Musculocutaneous"
+  ],
+  "answer": 1,
+  "why": "Axillary."
+ },
+ {
+  "q": "A claw hand of the ring and little fingers indicates…",
+  "options": [
+   "Median nerve injury",
+   "Ulnar nerve injury",
+   "Radial nerve injury",
+   "Axillary nerve injury"
+  ],
+  "answer": 1,
+  "why": "Ulnar."
+ }
+]

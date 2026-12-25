@@ -1,0 +1,57 @@
+[
+ {
+  "q": "All anterior arm muscles are supplied by the…",
+  "options": [
+   "Radial nerve",
+   "Median nerve",
+   "Musculocutaneous nerve",
+   "Ulnar nerve"
+  ],
+  "answer": 2,
+  "why": "Musculocutaneous."
+ },
+ {
+  "q": "Biceps inserts on the…",
+  "options": [
+   "Coronoid process",
+   "Radial tuberosity",
+   "Olecranon",
+   "Ulnar tuberosity"
+  ],
+  "answer": 1,
+  "why": "Radial tuberosity."
+ },
+ {
+  "q": "The main pure flexor of the elbow is…",
+  "options": [
+   "Biceps",
+   "Brachialis",
+   "Brachioradialis",
+   "Coracobrachialis"
+  ],
+  "answer": 1,
+  "why": "Brachialis."
+ },
+ {
+  "q": "The musculocutaneous nerve pierces…",
+  "options": [
+   "Biceps",
+   "Brachialis",
+   "Coracobrachialis",
+   "Triceps"
+  ],
+  "answer": 2,
+  "why": "Coracobrachialis."
+ },
+ {
+  "q": "The triceps reflex tests…",
+  "options": [
+   "C5",
+   "C6",
+   "C7",
+   "T1"
+  ],
+  "answer": 2,
+  "why": "C7."
+ }
+]

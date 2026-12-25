@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which muscle initiates abduction (0–15°)?",
+  "options": [
+   "Deltoid",
+   "Supraspinatus",
+   "Infraspinatus",
+   "Trapezius"
+  ],
+  "answer": 1,
+  "why": "Supraspinatus."
+ },
+ {
+  "q": "Which rotator cuff muscle is a medial rotator?",
+  "options": [
+   "Infraspinatus",
+   "Teres minor",
+   "Subscapularis",
+   "Supraspinatus"
+  ],
+  "answer": 2,
+  "why": "Subscapularis."
+ },
+ {
+  "q": "Teres minor is supplied by the…",
+  "options": [
+   "Suprascapular nerve",
+   "Axillary nerve",
+   "Subscapular nerve",
+   "Radial nerve"
+  ],
+  "answer": 1,
+  "why": "Axillary."
+ },
+ {
+  "q": "What passes through the quadrangular space?",
+  "options": [
+   "Radial nerve and deep brachial artery",
+   "Axillary nerve and posterior circumflex humeral artery",
+   "Circumflex scapular artery",
+   "Suprascapular nerve"
+  ],
+  "answer": 1,
+  "why": "Axillary nerve + PCHA."
+ },
+ {
+  "q": "A painful arc between 60° and 120° suggests…",
+  "options": [
+   "Frozen shoulder",
+   "Supraspinatus impingement",
+   "Biceps rupture",
+   "AC dislocation"
+  ],
+  "answer": 1,
+  "why": "Subacromial impingement."
+ }
+]

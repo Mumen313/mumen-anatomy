@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which muscle is NOT supplied by the median nerve?",
+  "options": [
+   "Opponens pollicis",
+   "Abductor pollicis brevis",
+   "Adductor pollicis",
+   "Lateral two lumbricals"
+  ],
+  "answer": 2,
+  "why": "Adductor pollicis – ulnar."
+ },
+ {
+  "q": "Dorsal interossei…",
+  "options": [
+   "Adduct the fingers",
+   "Abduct the fingers",
+   "Flex the IP joints",
+   "Oppose the thumb"
+  ],
+  "answer": 1,
+  "why": "DAB."
+ },
+ {
+  "q": "Lumbricals arise from the tendons of…",
+  "options": [
+   "FDS",
+   "FDP",
+   "Extensor digitorum",
+   "FPL"
+  ],
+  "answer": 1,
+  "why": "FDP tendons."
+ },
+ {
+  "q": "Froment's sign tests…",
+  "options": [
+   "Median nerve",
+   "Ulnar nerve (adductor pollicis)",
+   "Radial nerve",
+   "Musculocutaneous"
+  ],
+  "answer": 1,
+  "why": "Weak adductor pollicis."
+ },
+ {
+  "q": "Thenar wasting is typical of…",
+  "options": [
+   "Ulnar neuropathy",
+   "Carpal tunnel syndrome",
+   "Radial palsy",
+   "C8 lesion only"
+  ],
+  "answer": 1,
+  "why": "Median nerve compression."
+ }
+]

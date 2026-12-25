@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The shoulder most commonly dislocates…",
+  "options": [
+   "Posteriorly",
+   "Superiorly",
+   "Anteriorly/inferiorly",
+   "Laterally"
+  ],
+  "answer": 2,
+  "why": "Weakest below."
+ },
+ {
+  "q": "The coracoclavicular ligament consists of…",
+  "options": [
+   "Conoid and trapezoid",
+   "Superior and inferior parts",
+   "Anterior and posterior bands",
+   "Medial and lateral heads"
+  ],
+  "answer": 0,
+  "why": "Conoid and trapezoid."
+ },
+ {
+  "q": "Which tendon lies inside the shoulder joint capsule?",
+  "options": [
+   "Supraspinatus",
+   "Long head of biceps",
+   "Long head of triceps",
+   "Subscapularis"
+  ],
+  "answer": 1,
+  "why": "Long head of biceps."
+ },
+ {
+  "q": "What deepens the glenoid cavity?",
+  "options": [
+   "Coracohumeral ligament",
+   "Glenoid labrum",
+   "Subacromial bursa",
+   "Transverse humeral ligament"
+  ],
+  "answer": 1,
+  "why": "Labrum."
+ },
+ {
+  "q": "A Bankart lesion is a tear of the…",
+  "options": [
+   "Rotator cuff",
+   "Anterior labrum",
+   "AC ligament",
+   "Biceps tendon"
+  ],
+  "answer": 1,
+  "why": "Anterior glenoid labrum."
+ }
+]

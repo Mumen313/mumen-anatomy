@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which nerve lies in the radial groove of the humerus?",
+  "options": [
+   "Axillary",
+   "Radial",
+   "Ulnar",
+   "Median"
+  ],
+  "answer": 1,
+  "why": "Radial nerve."
+ },
+ {
+  "q": "The long head of triceps arises from the…",
+  "options": [
+   "Supraglenoid tubercle",
+   "Infraglenoid tubercle",
+   "Coracoid",
+   "Greater tubercle"
+  ],
+  "answer": 1,
+  "why": "Infraglenoid tubercle."
+ },
+ {
+  "q": "Subscapularis inserts on the…",
+  "options": [
+   "Greater tubercle",
+   "Lesser tubercle",
+   "Deltoid tuberosity",
+   "Coracoid"
+  ],
+  "answer": 1,
+  "why": "Lesser tubercle."
+ },
+ {
+  "q": "A fracture of the surgical neck endangers the…",
+  "options": [
+   "Radial nerve",
+   "Axillary nerve",
+   "Ulnar nerve",
+   "Musculocutaneous nerve"
+  ],
+  "answer": 1,
+  "why": "Axillary nerve."
+ },
+ {
+  "q": "Which bone is the first to ossify?",
+  "options": [
+   "Humerus",
+   "Clavicle",
+   "Scapula",
+   "Femur"
+  ],
+  "answer": 1,
+  "why": "Clavicle."
+ }
+]

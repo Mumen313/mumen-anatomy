@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The axillary artery becomes the brachial artery at the lower border of…",
+  "options": [
+   "Pectoralis minor",
+   "Teres major",
+   "First rib",
+   "Latissimus dorsi tendon only"
+  ],
+  "answer": 1,
+  "why": "Teres major."
+ },
+ {
+  "q": "The superficial palmar arch is formed mainly by the…",
+  "options": [
+   "Radial artery",
+   "Ulnar artery",
+   "Anterior interosseous",
+   "Brachial"
+  ],
+  "answer": 1,
+  "why": "Ulnar."
+ },
+ {
+  "q": "The cephalic vein drains into the…",
+  "options": [
+   "Basilic vein",
+   "Axillary vein",
+   "Brachial vein",
+   "Subclavian directly"
+  ],
+  "answer": 1,
+  "why": "Through the clavipectoral fascia into the axillary vein."
+ },
+ {
+  "q": "Allen's test assesses…",
+  "options": [
+   "Venous return",
+   "Palmar arch collateral flow",
+   "Median nerve function",
+   "Lymph drainage"
+  ],
+  "answer": 1,
+  "why": "Radial and ulnar patency."
+ },
+ {
+  "q": "The deep brachial artery accompanies the…",
+  "options": [
+   "Median nerve",
+   "Ulnar nerve",
+   "Radial nerve",
+   "Axillary nerve"
+  ],
+  "answer": 2,
+  "why": "Radial nerve in the radial groove."
+ }
+]

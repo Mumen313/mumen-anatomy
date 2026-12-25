@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which anterior forearm muscle is supplied by the ulnar nerve?",
+  "options": [
+   "Flexor carpi radialis",
+   "Flexor carpi ulnaris",
+   "Pronator teres",
+   "Palmaris longus"
+  ],
+  "answer": 1,
+  "why": "FCU (and medial FDP)."
+ },
+ {
+  "q": "Flexor digitorum profundus inserts on the…",
+  "options": [
+   "Proximal phalanges",
+   "Middle phalanges",
+   "Distal phalanges",
+   "Metacarpals"
+  ],
+  "answer": 2,
+  "why": "Distal phalanges."
+ },
+ {
+  "q": "The deep branch of the radial nerve passes through…",
+  "options": [
+   "Pronator teres",
+   "Supinator",
+   "Brachioradialis",
+   "Anconeus"
+  ],
+  "answer": 1,
+  "why": "Supinator."
+ },
+ {
+  "q": "Which extensor-compartment muscle flexes the elbow?",
+  "options": [
+   "Extensor carpi radialis longus",
+   "Brachioradialis",
+   "Anconeus",
+   "Supinator"
+  ],
+  "answer": 1,
+  "why": "Brachioradialis."
+ },
+ {
+  "q": "Tennis elbow mainly involves the origin of…",
+  "options": [
+   "Flexor carpi radialis",
+   "Extensor carpi radialis brevis",
+   "Pronator teres",
+   "Supinator"
+  ],
+  "answer": 1,
+  "why": "ECRB at the lateral epicondyle."
+ }
+]

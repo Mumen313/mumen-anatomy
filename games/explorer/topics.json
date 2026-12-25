@@ -3176,5 +3176,545 @@
    "Rectum"
   ],
   "noFrame": []
+ },
+ "pectoral-region-and-axilla": {
+  "title": "Pectoral region and axilla",
+  "view": [
+   0.8,
+   0,
+   1
+  ],
+  "en": [
+   "Pectoralis major",
+   "Pectoralis minor muscle",
+   "Serratus anterior muscle",
+   "Subscapularis muscle",
+   "Latissimus dorsi muscle",
+   "Teres major muscle",
+   "Axillary artery",
+   "Axillary vein",
+   "Thoraco-acromial artery",
+   "Lateral thoracic artery",
+   "Subscapular artery",
+   "Lateral cord",
+   "Medial cord",
+   "Posterior cord of brachial plexus",
+   "Long thoracic nerve",
+   "Thoracodorsal nerve",
+   "Apical axillary nodes",
+   "Central axillary nodes",
+   "Clavicle",
+   "Humerus",
+   "Scapula"
+  ],
+  "noFrame": []
+ },
+ "bones-of-shoulder-and-arm": {
+  "title": "Clavicle, scapula and humerus",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "Clavicle",
+   "Scapula",
+   "Humerus"
+  ],
+  "noFrame": []
+ },
+ "bones-of-forearm-and-hand": {
+  "title": "Bones of the forearm and hand",
+  "view": [
+   0.3,
+   0,
+   1
+  ],
+  "en": [
+   "Radius",
+   "Ulna",
+   "Interosseous membrane of forearm",
+   "Scaphoid bone",
+   "Lunate bone",
+   "Triquetrum bone",
+   "Pisiform bone",
+   "Trapezium bone",
+   "Trapezoid bone",
+   "Capitate bone",
+   "Hamate bone",
+   "First metacarpal bone",
+   "Second metacarpal bone",
+   "Third metacarpal bone",
+   "Fourth metacarpal bone",
+   "Fifth metacarpal bone",
+   "Proximal phalanx of second finger of hand",
+   "Proximal phalanx of third finger of hand",
+   "Proximal phalanx of fourth finger of hand",
+   "Proximal phalanx of fifth finger of hand",
+   "Middle phalanx of second finger of hand",
+   "Middle phalanx of third finger of hand",
+   "Middle phalanx of fourth finger of hand",
+   "Middle phalanx of fifth finger of hand",
+   "Distal phalanx of second finger of hand",
+   "Distal phalanx of third finger of hand",
+   "Distal phalanx of fourth finger of hand",
+   "Distal phalanx of fifth finger of hand",
+   "Proximal phalanx of first finger of hand",
+   "Distal phalanx of first finger of hand"
+  ],
+  "noFrame": []
+ },
+ "shoulder-muscles-and-rotator-cuff": {
+  "title": "Shoulder muscles and rotator cuff",
+  "view": [
+   0.6,
+   0.1,
+   -0.8
+  ],
+  "en": [
+   "Deltoid",
+   "Supraspinatus muscle",
+   "Infraspinatus muscle",
+   "Teres minor muscle",
+   "Subscapularis muscle",
+   "Teres major muscle",
+   "Axillary nerve",
+   "Suprascapular nerve",
+   "Posterior circumflex humeral artery",
+   "Subacromial bursa",
+   "Scapula",
+   "Humerus",
+   "Clavicle"
+  ],
+  "noFrame": []
+ },
+ "muscles-of-the-arm": {
+  "title": "Muscles of the arm",
+  "view": [
+   0.8,
+   0,
+   0.6
+  ],
+  "en": [
+   "Biceps brachii",
+   "Long head of biceps brachii",
+   "Short head of biceps brachii",
+   "Brachialis muscle",
+   "Coracobrachialis muscle",
+   "Triceps brachii",
+   "Long head of triceps brachii",
+   "Lateral head of triceps brachii",
+   "Medial head of triceps brachii",
+   "Anconeus muscle",
+   "Musculocutaneous nerve",
+   "Radial nerve",
+   "Brachial artery",
+   "Humerus",
+   "Scapula",
+   "Radius",
+   "Ulna"
+  ],
+  "noFrame": []
+ },
+ "muscles-of-the-forearm": {
+  "title": "Muscles of the forearm",
+  "view": [
+   0.3,
+   0,
+   1
+  ],
+  "en": [
+   "Pronator teres",
+   "Flexor carpi radialis",
+   "Palmaris longus muscle",
+   "Flexor carpi ulnaris",
+   "Flexor digitorum superficialis",
+   "Flexor digitorum profundus",
+   "Flexor pollicis longus",
+   "Pronator quadratus",
+   "Brachioradialis muscle",
+   "Extensor carpi radialis longus",
+   "Extensor carpi radialis brevis",
+   "Extensor digitorum",
+   "Extensor digiti minimi",
+   "Extensor carpi ulnaris",
+   "Supinator",
+   "Abductor pollicis longus",
+   "Extensor pollicis brevis",
+   "Extensor pollicis longus",
+   "Extensor indicis",
+   "Radius",
+   "Ulna",
+   "Humerus"
+  ],
+  "noFrame": []
+ },
+ "muscles-of-the-hand": {
+  "title": "Muscles of the hand",
+  "view": [
+   0.1,
+   0.3,
+   1
+  ],
+  "en": [
+   "Abductor pollicis brevis",
+   "Flexor pollicis brevis",
+   "Opponens pollicis muscle",
+   "Adductor pollicis",
+   "Abductor digiti minimi of hand",
+   "Flexor digiti minimi of hand",
+   "Opponens digiti minimi muscle of hand",
+   "Lumbrical muscles of hand",
+   "Dorsal interossei muscles of hand",
+   "Palmar interossei muscles",
+   "Palmar aponeurosis",
+   "Flexor retinaculum of wrist",
+   "First metacarpal bone",
+   "Second metacarpal bone",
+   "Third metacarpal bone",
+   "Fourth metacarpal bone",
+   "Fifth metacarpal bone",
+   "Scaphoid bone",
+   "Lunate bone",
+   "Triquetrum bone",
+   "Pisiform bone",
+   "Trapezium bone",
+   "Trapezoid bone",
+   "Capitate bone",
+   "Hamate bone"
+  ],
+  "noFrame": []
+ },
+ "nerves-of-the-upper-limb": {
+  "title": "Nerves of the upper limb",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "Musculocutaneous nerve",
+   "Axillary nerve",
+   "Radial nerve",
+   "Median nerve",
+   "Ulnar nerve",
+   "Deep branch of radial nerve",
+   "Superficial branch of radial nerve",
+   "Anterior interosseous nerve of forearm",
+   "Posterior interosseous nerve of forearm",
+   "Deep branch of ulnar nerve",
+   "Lateral cord",
+   "Medial cord",
+   "Posterior cord of brachial plexus",
+   "Humerus",
+   "Radius",
+   "Ulna",
+   "Clavicle",
+   "Scapula"
+  ],
+  "noFrame": [
+   "Median nerve",
+   "Ulnar nerve",
+   "Radial nerve"
+  ]
+ },
+ "vessels-of-the-upper-limb": {
+  "title": "Arteries and veins of the upper limb",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "Axillary artery",
+   "Brachial artery",
+   "Deep brachial artery",
+   "Radial artery",
+   "Ulnar artery",
+   "Common interosseous artery",
+   "Superficial palmar arch",
+   "Deep palmar arch",
+   "Anterior circumflex humeral artery",
+   "Posterior circumflex humeral artery",
+   "Cephalic vein",
+   "Basilic vein",
+   "Median cubital vein",
+   "Axillary vein",
+   "Brachial veins",
+   "Humerus",
+   "Radius",
+   "Ulna",
+   "Clavicle"
+  ],
+  "noFrame": []
+ },
+ "shoulder-joint": {
+  "title": "Shoulder joint and girdle joints",
+  "view": [
+   0.7,
+   0.2,
+   1
+  ],
+  "en": [
+   "Articular capsule of glenohumeral joint",
+   "Glenoid labrum",
+   "Coracohumeral ligament",
+   "Superior glenohumeral ligament",
+   "Middle glenohumeral ligament",
+   "Inferior glenohumeral ligament",
+   "Transverse humeral ligament",
+   "Coraco-acromial ligament",
+   "Acromioclavicular ligament",
+   "Conoid ligament",
+   "Trapezoid ligament",
+   "Articular capsule of sternoclavicular joint",
+   "Costoclavicular ligament",
+   "Subacromial bursa",
+   "Long head of biceps brachii",
+   "Clavicle",
+   "Scapula",
+   "Humerus"
+  ],
+  "noFrame": []
+ },
+ "elbow-wrist-and-hand-joints": {
+  "title": "Elbow, wrist and hand joints",
+  "view": [
+   0.4,
+   0,
+   1
+  ],
+  "en": [
+   "Articular capsule of elbow joint",
+   "Ulnar collateral ligament",
+   "Radial collateral ligament",
+   "Annular ligament of radius",
+   "Quadrate ligament",
+   "Interosseous membrane of forearm",
+   "Articular disc of distal radio-ulnar joint",
+   "Articular capsule of radiocarpal joint",
+   "Dorsal radiocarpal ligament",
+   "Radiate carpal ligament",
+   "Ulnar collateral ligament of wrist joint",
+   "Radial collateral ligament of wrist joint",
+   "Articular capsules of metacarpophalangeal joints",
+   "Collateral metacarpophalangeal ligaments",
+   "Humerus",
+   "Radius",
+   "Ulna",
+   "Scaphoid bone",
+   "Lunate bone",
+   "Triquetrum bone",
+   "Pisiform bone",
+   "Trapezium bone",
+   "Trapezoid bone",
+   "Capitate bone",
+   "Hamate bone"
+  ],
+  "noFrame": []
+ },
+ "cubital-fossa-carpal-tunnel-and-snuffbox": {
+  "title": "Cubital fossa, carpal tunnel and anatomical snuffbox",
+  "view": [
+   0.3,
+   0.1,
+   1
+  ],
+  "en": [
+   "Pronator teres",
+   "Brachioradialis muscle",
+   "Biceps brachii",
+   "Brachialis muscle",
+   "Brachial artery",
+   "Median nerve",
+   "Median cubital vein",
+   "Bicipitoradial bursa",
+   "Flexor retinaculum of wrist",
+   "Flexor digitorum superficialis",
+   "Flexor digitorum profundus",
+   "Flexor pollicis longus",
+   "Common flexor tendon sheath",
+   "Abductor pollicis longus",
+   "Extensor pollicis brevis",
+   "Extensor pollicis longus",
+   "Radial artery",
+   "Scaphoid bone",
+   "Trapezium bone",
+   "Radius",
+   "Ulna",
+   "Humerus"
+  ],
+  "noFrame": []
+ },
+ "upper-limb-areas": {
+  "title": "Pectoral region and axilla",
+  "view": [
+   0.8,
+   0,
+   1
+  ],
+  "en": [
+   "Pectoralis major",
+   "Pectoralis minor muscle",
+   "Serratus anterior muscle",
+   "Subscapularis muscle",
+   "Latissimus dorsi muscle",
+   "Teres major muscle",
+   "Axillary artery",
+   "Axillary vein",
+   "Thoraco-acromial artery",
+   "Lateral thoracic artery",
+   "Subscapular artery",
+   "Lateral cord",
+   "Medial cord",
+   "Posterior cord of brachial plexus",
+   "Long thoracic nerve",
+   "Thoracodorsal nerve",
+   "Apical axillary nodes",
+   "Central axillary nodes",
+   "Clavicle",
+   "Humerus",
+   "Scapula"
+  ],
+  "noFrame": []
+ },
+ "upper-limb-osteology": {
+  "title": "Clavicle, scapula and humerus",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "Clavicle",
+   "Scapula",
+   "Humerus"
+  ],
+  "noFrame": []
+ },
+ "upper-limb-muscles": {
+  "title": "Muscles of the forearm",
+  "view": [
+   0.3,
+   0,
+   1
+  ],
+  "en": [
+   "Pronator teres",
+   "Flexor carpi radialis",
+   "Palmaris longus muscle",
+   "Flexor carpi ulnaris",
+   "Flexor digitorum superficialis",
+   "Flexor digitorum profundus",
+   "Flexor pollicis longus",
+   "Pronator quadratus",
+   "Brachioradialis muscle",
+   "Extensor carpi radialis longus",
+   "Extensor carpi radialis brevis",
+   "Extensor digitorum",
+   "Extensor digiti minimi",
+   "Extensor carpi ulnaris",
+   "Supinator",
+   "Abductor pollicis longus",
+   "Extensor pollicis brevis",
+   "Extensor pollicis longus",
+   "Extensor indicis",
+   "Radius",
+   "Ulna",
+   "Humerus"
+  ],
+  "noFrame": []
+ },
+ "upper-limb-nerves": {
+  "title": "Nerves of the upper limb",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "Musculocutaneous nerve",
+   "Axillary nerve",
+   "Radial nerve",
+   "Median nerve",
+   "Ulnar nerve",
+   "Deep branch of radial nerve",
+   "Superficial branch of radial nerve",
+   "Anterior interosseous nerve of forearm",
+   "Posterior interosseous nerve of forearm",
+   "Deep branch of ulnar nerve",
+   "Lateral cord",
+   "Medial cord",
+   "Posterior cord of brachial plexus",
+   "Humerus",
+   "Radius",
+   "Ulna",
+   "Clavicle",
+   "Scapula"
+  ],
+  "noFrame": [
+   "Median nerve",
+   "Ulnar nerve",
+   "Radial nerve"
+  ]
+ },
+ "upper-limb-vessels": {
+  "title": "Arteries and veins of the upper limb",
+  "view": [
+   0.6,
+   0,
+   1
+  ],
+  "en": [
+   "Axillary artery",
+   "Brachial artery",
+   "Deep brachial artery",
+   "Radial artery",
+   "Ulnar artery",
+   "Common interosseous artery",
+   "Superficial palmar arch",
+   "Deep palmar arch",
+   "Anterior circumflex humeral artery",
+   "Posterior circumflex humeral artery",
+   "Cephalic vein",
+   "Basilic vein",
+   "Median cubital vein",
+   "Axillary vein",
+   "Brachial veins",
+   "Humerus",
+   "Radius",
+   "Ulna",
+   "Clavicle"
+  ],
+  "noFrame": []
+ },
+ "upper-limb-joints": {
+  "title": "Shoulder joint and girdle joints",
+  "view": [
+   0.7,
+   0.2,
+   1
+  ],
+  "en": [
+   "Articular capsule of glenohumeral joint",
+   "Glenoid labrum",
+   "Coracohumeral ligament",
+   "Superior glenohumeral ligament",
+   "Middle glenohumeral ligament",
+   "Inferior glenohumeral ligament",
+   "Transverse humeral ligament",
+   "Coraco-acromial ligament",
+   "Acromioclavicular ligament",
+   "Conoid ligament",
+   "Trapezoid ligament",
+   "Articular capsule of sternoclavicular joint",
+   "Costoclavicular ligament",
+   "Subacromial bursa",
+   "Long head of biceps brachii",
+   "Clavicle",
+   "Scapula",
+   "Humerus"
+  ],
+  "noFrame": []
  }
 }

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The elbow is a… joint",
+  "options": [
+   "Pivot",
+   "Hinge",
+   "Saddle",
+   "Ball-and-socket"
+  ],
+  "answer": 1,
+  "why": "Hinge."
+ },
+ {
+  "q": "The annular ligament holds the…",
+  "options": [
+   "Ulnar head",
+   "Radial head",
+   "Olecranon",
+   "Scaphoid"
+  ],
+  "answer": 1,
+  "why": "Radial head."
+ },
+ {
+  "q": "Which carpal bones articulate with the radius?",
+  "options": [
+   "Scaphoid and lunate",
+   "Capitate and hamate",
+   "Pisiform and triquetrum",
+   "Trapezium and trapezoid"
+  ],
+  "answer": 0,
+  "why": "Scaphoid and lunate (triquetrum touches the disc)."
+ },
+ {
+  "q": "The thumb carpometacarpal joint is a… joint",
+  "options": [
+   "Hinge",
+   "Saddle",
+   "Pivot",
+   "Plane"
+  ],
+  "answer": 1,
+  "why": "Saddle."
+ },
+ {
+  "q": "The main pronator of the forearm is…",
+  "options": [
+   "Pronator teres",
+   "Pronator quadratus",
+   "Brachioradialis",
+   "Biceps"
+  ],
+  "answer": 1,
+  "why": "Pronator quadratus."
+ }
+]

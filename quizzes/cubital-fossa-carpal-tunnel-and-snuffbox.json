@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The medial border of the cubital fossa is…",
+  "options": [
+   "Brachioradialis",
+   "Pronator teres",
+   "Biceps",
+   "Brachialis"
+  ],
+  "answer": 1,
+  "why": "Pronator teres."
+ },
+ {
+  "q": "Which structure does NOT pass through the carpal tunnel?",
+  "options": [
+   "Median nerve",
+   "FPL tendon",
+   "Ulnar nerve",
+   "FDP tendons"
+  ],
+  "answer": 2,
+  "why": "Ulnar nerve passes in Guyon's canal."
+ },
+ {
+  "q": "The floor of the anatomical snuffbox is formed by the…",
+  "options": [
+   "Lunate",
+   "Scaphoid",
+   "Capitate",
+   "Pisiform"
+  ],
+  "answer": 1,
+  "why": "Scaphoid (and trapezium)."
+ },
+ {
+  "q": "Which tendon forms the medial border of the snuffbox?",
+  "options": [
+   "Abductor pollicis longus",
+   "Extensor pollicis brevis",
+   "Extensor pollicis longus",
+   "Extensor indicis"
+  ],
+  "answer": 2,
+  "why": "EPL."
+ },
+ {
+  "q": "The order in the cubital fossa from lateral to medial is…",
+  "options": [
+   "Median nerve, artery, biceps tendon",
+   "Biceps tendon, brachial artery, median nerve",
+   "Brachial artery, biceps tendon, median nerve",
+   "Median nerve, biceps tendon, artery"
+  ],
+  "answer": 1,
+  "why": "TAN – tendon, artery, nerve."
+ }
+]

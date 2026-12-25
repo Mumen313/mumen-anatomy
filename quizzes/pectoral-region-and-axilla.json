@@ -1,0 +1,57 @@
+[
+ {
+  "q": "About how much breast lymph drains to the axillary nodes?",
+  "options": [
+   "25%",
+   "50%",
+   "75%",
+   "100%"
+  ],
+  "answer": 2,
+  "why": "~75%."
+ },
+ {
+  "q": "Which muscle divides the axillary artery into three parts?",
+  "options": [
+   "Pectoralis major",
+   "Pectoralis minor",
+   "Subclavius",
+   "Teres major"
+  ],
+  "answer": 1,
+  "why": "Pectoralis minor."
+ },
+ {
+  "q": "Which is a branch of the 2nd part of the axillary artery?",
+  "options": [
+   "Subscapular",
+   "Lateral thoracic",
+   "Superior thoracic",
+   "Posterior circumflex humeral"
+  ],
+  "answer": 1,
+  "why": "Thoraco-acromial and lateral thoracic."
+ },
+ {
+  "q": "The medial wall of the axilla is formed by…",
+  "options": [
+   "Subscapularis",
+   "Serratus anterior",
+   "Pectoralis minor",
+   "Humerus"
+  ],
+  "answer": 1,
+  "why": "Serratus anterior over the ribs."
+ },
+ {
+  "q": "Winged scapula after axillary surgery results from injury to the…",
+  "options": [
+   "Thoracodorsal nerve",
+   "Long thoracic nerve",
+   "Axillary nerve",
+   "Medial pectoral nerve"
+  ],
+  "answer": 1,
+  "why": "Long thoracic."
+ }
+]
