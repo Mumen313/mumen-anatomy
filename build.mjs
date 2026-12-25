@@ -14,9 +14,11 @@ import './assets/embryo-data.js';
 import { CHAPTERS as EMBRYO_CHAPTERS } from './embryology/chapters.mjs';
 import { FILES as EMBRYO_FILES } from './embryology/real.mjs';
 import { embryologyIndexPage, embryologyChapterPage, embryoGamePage } from './src/templates.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, partnerPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage, physioAnkiPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, partnerPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage, physioAnkiPage, physicsIndexPage, physicsChapterPage, physicsAnkiPage } from './src/templates.mjs';
 import { CHAPTERS as CYTO_CHAPTERS } from './cytology/index.mjs';
 import { FIGS as CYTO_FIGS } from './cytology/figs.mjs';
+import { CHAPTERS as PHYSICS_CHAPTERS } from './physics/index.mjs';
+import { FIGS as PHYSICS_FIGS } from './physics/figs.mjs';
 import { LEEDS as CYTO_LEEDS } from './cytology/leeds.mjs';
 import { PHOTOS as CYTO_PHOTOS } from './cytology/photos.mjs';
 import { makeClassSheet } from './src/sheet.mjs';
@@ -457,6 +459,18 @@ ${qs}
     log(`  ✓ Embryology: ${N} chapters + Embryo Journey`);
   }
 
+  // ---- Physics: exam chapters (own text + own drawings) + the game Physics Anki (cards come from the same chapters) ----
+  {
+    const N = PHYSICS_CHAPTERS.length;
+    await write('physics/index.html', layout({ site, title: 'Medical physics for the exam – short chapters', active: 'physics', description: 'Medical physics and biophysics for first-year students: centrifugation, levers, sound, viscosity, surface tension, breathing, ECG, optics, the eye, microscope, X-rays, radioactivity and dosimetry – with drawings, formulas, MCQs and oral questions.', body: physicsIndexPage({ site, chapters: PHYSICS_CHAPTERS, locked: locker.on }) }));
+    for (const [i, ch] of PHYSICS_CHAPTERS.entries()) {
+      await write(`physics/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Physics`, active: 'physics', description: ch.lead, body: physicsChapterPage({ site, ch, total: N, prev: PHYSICS_CHAPTERS[i - 1], next: PHYSICS_CHAPTERS[i + 1], FIGS: PHYSICS_FIGS, locker }) }));
+    }
+    await write('games/physics-anki/index.html', layout({ site, title: 'Physics Anki – flashcards for the medical physics exam', active: 'games', description: 'Spaced-repetition game for the medical physics exam: MCQ part and oral part, mock test, oral draw and a plan built from your exam date.', body: physicsAnkiPage() }));
+    await write('games/physics-anki/cards.json', JSON.stringify(PHYSICS_CHAPTERS.map(({ no, slug, short, icon, mcq, facts, why, keys, oral }) => ({ no, slug, name: short, icon, mcq, facts, why, keys, oral }))));
+    log(`  ✓ Physics: ${N} chapters + Physics Anki`);
+  }
+
   // ---- visitor progress page ----
   const allTopics = [
     ...topics.map((t) => ({ key: `anatomy/${t.slug}`, name: t.name, group: `Anatomy · ${t.region}`, href: `topics/${t.slug}/` })),
@@ -464,6 +478,7 @@ ${qs}
     ...bioc.map((l) => ({ key: `biochemistry/${l.slug}`, name: l.name, group: `Biochemistry · ${l.block}`, href: `biochemistry/${l.slug}/` })),
     ...CYTO_CHAPTERS.map((c) => ({ key: `cytology/${c.slug}`, name: c.title, group: `Cytology · ${c.part}`, href: `cytology/${c.slug}/` })),
     ...EMBRYO_CHAPTERS.map((c) => ({ key: `embryology/${c.slug}`, name: c.title, group: `Embryology · ${c.part}`, href: `embryology/${c.slug}/` })),
+    ...PHYSICS_CHAPTERS.map((c) => ({ key: `physics/${c.slug}`, name: c.title, group: `Physics · ${c.part}`, href: `physics/${c.slug}/` })),
   ];
   // (the progress page itself is written at the end, when every page and game is known)
 
@@ -614,7 +629,7 @@ ${qs}
 
   // ---- My progress: Physikum dashboard (needs the list of all chapters and games) ----
   {
-    const group = (k) => /(^|\/)topics\//.test(k) ? 'anatomy' : /^physiology\//.test(k) ? 'physiology' : /^biochemistry\//.test(k) ? 'biochemistry' : /^(cytology|embryology)\//.test(k) ? 'histology' : '';
+    const group = (k) => /(^|\/)topics\//.test(k) ? 'anatomy' : /^physiology\//.test(k) ? 'physiology' : /^biochemistry\//.test(k) ? 'biochemistry' : /^(cytology|embryology)\//.test(k) ? 'histology' : /^physics\//.test(k) ? 'physics' : '';
     const reading = {};
     for (const k of readKeys) { const g = group(k.replace(site.base, '')); if (g) (reading[g] ||= []).push(k); }
     const quick = quickGames;
@@ -624,7 +639,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', ...(site.members ? ['membership/', 'study-partner/'] : []), 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'impressum/', 'privacy/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', 'cytology/', ...CYTO_CHAPTERS.map((c) => `cytology/${c.slug}/`), 'games/embryo-journey/', 'embryology/', ...EMBRYO_CHAPTERS.map((c) => `embryology/${c.slug}/`), ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
+    const urls = ['', ...(site.members ? ['membership/', 'study-partner/'] : []), 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'impressum/', 'privacy/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', 'cytology/', ...CYTO_CHAPTERS.map((c) => `cytology/${c.slug}/`), 'games/embryo-journey/', 'embryology/', ...EMBRYO_CHAPTERS.map((c) => `embryology/${c.slug}/`), 'games/physics-anki/', 'physics/', ...PHYSICS_CHAPTERS.map((c) => `physics/${c.slug}/`), ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

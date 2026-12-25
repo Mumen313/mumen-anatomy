@@ -2533,3 +2533,42 @@ nav.main .nav-menu a:hover,nav.main .nav-menu a[aria-current="page"]{background:
 .fc.flipped .fc-q{display:none}
 .fc.flipped .fc-a{display:block}
 .fc::after{content:'↻';position:absolute;right:10px;bottom:6px;color:var(--muted);font-size:.85rem}
+
+/* ===== Physics chapters + Physics Anki ===== */
+.phx-f{margin:14px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-align:center}
+.phx-f b{display:block;font:600 1.22rem/1.5 Cambria,Georgia,"Times New Roman",serif}
+.phx-f span{display:block;margin-top:4px;font-size:.88rem;color:var(--muted)}
+.phx-tw{overflow-x:auto;margin:14px 0}
+.phx-t{border-collapse:collapse;width:100%;font-size:.95rem}
+.phx-t th,.phx-t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.45}
+.phx-t thead th{background:var(--surface)}
+.phx-n{font-size:.88rem;color:var(--muted)}
+.phx-fig svg{max-width:680px;margin:0 auto}
+.phx-pts{font-size:.92rem;color:var(--muted)}
+.phx-o{display:grid;gap:3px;margin:6px 0 0;font-weight:400;font-size:.95rem}
+.phx-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.phx-two a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit}
+.phx-two a:hover{border-color:currentColor}
+.phx-two b{display:block;font-size:1.1rem}.phx-two span{font-size:.92rem;color:var(--muted)}
+.phx-scope{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.phx-scope button{appearance:none;cursor:pointer;border:1.5px solid #eadcb4;background:#fffaf0;color:#2a2130;border-radius:999px;padding:8px 14px;font:600 .88rem system-ui}
+.phx-scope button.on{border-color:var(--gold3);background:#f3d98b}
+.phx-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.phx-modes button{appearance:none;cursor:pointer;text-align:left;border:1.5px solid var(--gold);background:#fff;color:#2a2130;border-radius:16px;padding:14px 16px;font:inherit}
+.phx-modes button:hover{background:#fff7df}
+.phx-modes b{display:block}.phx-modes small{color:#6b5d4a}
+.phx-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}.phx-row.c{justify-content:center;align-items:center}
+.pa-opts button.phx-sel{border-color:var(--gold3);background:#fff1c9}
+.phx-res{display:flex;justify-content:space-between;gap:12px;margin:0;padding:7px 0;border-bottom:1px solid #f1e7cc}
+.phx .ok{color:#1f6f3f}.phx .no{color:#b0263a}
+.phx-miss{padding:10px 0;border-bottom:1px solid #f1e7cc}.phx-miss p{margin:3px 0}
+.phx-check{margin:10px 0 0;padding-left:20px;color:#6b5d4a;font-size:.95rem}
+.phx-oral h3{font-size:1.15rem;line-height:1.4}
+.phx-tick{display:flex;gap:10px;align-items:flex-start;padding:7px 0;line-height:1.4;cursor:pointer}.phx-tick input{width:20px;height:20px;accent-color:var(--gold3);flex:none}
+.phx-model{line-height:1.6;background:#fff7df;border-radius:12px;padding:12px 14px}
+@media (max-width:560px){.phx-two,.phx-modes{grid-template-columns:1fr}.phx-f b{font-size:1.08rem}.phx-t{font-size:.88rem}.phx-t th,.phx-t td{padding:6px 7px}}
+.chapter-lock .topic>*{min-width:0}
+.phx-fig figcaption{max-width:none;margin-left:auto;margin-right:auto}
+.phx-t th{text-transform:none;letter-spacing:0;font-size:inherit;color:inherit}
+.phx-t tbody th{width:38%}
+.phx-train{white-space:normal}

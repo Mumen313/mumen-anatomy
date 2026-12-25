@@ -70,6 +70,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
       ['cytology/', 'Cytology', 'cytology'],
       ['embryology/', 'Embryology', 'embryology'],
       ['histology/', 'Splanchnohistology', 'histology'],
+      ['physics/', 'Physics', 'physics'],
     ] },
     { label: '2nd year', items: [
       ['physiology/', 'Physiology', 'physiology'],
@@ -419,6 +420,7 @@ export function progressPage({ site, allTopics, reading = {}, quick = [] }) {
       { id: 'physiology', name: 'Physiology', icon: '❤️', w: 25, years: [2], href: 'physiology/' },
       { id: 'biochemistry', name: 'Biochemistry', icon: '⚗️', w: 20, years: [2], href: 'biochemistry/' },
       { id: 'biology', name: 'Medical biology & parasitology', icon: '🧬', w: 5, years: [1], href: 'games/parasite-hunter/' },
+      { id: 'physics', name: 'Medical physics', icon: '⚛️', w: 5, years: [1], href: 'physics/' },
     ],
     games: [
       { id: 'cliptest', name: 'Clip Test Coach', href: 'games/clip-test-coach/', subject: 'anatomy', year: 2 },
@@ -436,6 +438,7 @@ export function progressPage({ site, allTopics, reading = {}, quick = [] }) {
       { id: 'cv-midterm', name: 'Cardiovascular Midterm Coach', href: 'games/cv-midterm/', subject: 'physiology', year: 2 },
       { id: 'biochem', name: 'Biochemistry Cycles', href: 'games/biochem-cycles/', subject: 'biochemistry', year: 2 },
       { id: 'parasito', name: 'Parasite Hunter', href: 'games/parasite-hunter/', subject: 'biology', year: 1 },
+      { id: 'physics-anki', name: 'Physics Anki', href: 'games/physics-anki/', subject: 'physics', year: 1 },
     ],
     quick, reading,
   };
@@ -530,7 +533,7 @@ export function membershipPage({ site, endpoint = '' }) {
     <ul>
       <li><b>Everything in the Games pass</b>, for 12 months</li>
       <li>All “Read more” pages of physiology and biochemistry, the practicals and every anatomy section</li>
-      <li>All cytology and embryology chapters, complete</li>
+      <li>All cytology, embryology and physics chapters, complete</li>
       <li>The 2-page PDF summary sheet of every lecture (for printing and GoodNotes)</li>
       <li>All exam questions and flashcards</li>
       <li>Everything new I publish during your year</li>
@@ -540,7 +543,7 @@ export function membershipPage({ site, endpoint = '' }) {
 </div>
 <section class="ma-free">
   <h2>Free for everyone</h2>
-  <p>The summary page of every lecture and topic, the first “Read more” page of each lecture, the first two sections of every cytology and embryology chapter, and the first questions and flashcards – and <b>${site.trialMinutes || 20} minutes to try all games</b>, so you can feel how much they help before you pay.</p>
+  <p>The summary page of every lecture and topic, the first “Read more” page of each lecture, the first two sections of every cytology, embryology and physics chapter, and the first questions and flashcards – and <b>${site.trialMinutes || 20} minutes to try all games</b>, so you can feel how much they help before you pay.</p>
 </section>
 <section class="ma-join" id="maJoin" data-endpoint="${esc(endpoint)}">
   <form id="maForm" class="lx-form" novalidate>
@@ -673,6 +676,9 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
     card({ id: 'cyto-exam', badge: 'Exam', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" class="ln"/><circle cx="30" cy="30" r="8" class="hl"/><circle cx="46" cy="20" r="3" class="hl"/><circle cx="18" cy="44" r="3" class="hl"/></svg>`, title: 'Cyto Exam Arena', text: 'Cytology, general histology and embryology: MCQ test, real exam pictures, written definitions, an oral exam draw and a must-know study guide.', meta: '200 questions · 124 exam pictures · 236 definitions · 125 short questions · 15 schemes · oral exam draw · 114 must-know summaries', ids: ['cyto-exam'] }),
     card({ id: 'parasite-hunter', title: 'Parasite Hunter', badge: 'Colloquium', text: 'All parasites of the course: cards, classification, life cycles, the practical exam and a 45-question simulation.', meta: '52 parasites · 390 questions', ids: ['parasito-colloq', 'parasito-tree'] }),
   ];
+  const physics = [
+    card({ id: 'physics-anki', badge: 'New', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="25" ry="10" class="ln"/><ellipse cx="32" cy="32" rx="25" ry="10" class="ln" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="25" ry="10" class="ln" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="5" class="hl"/></svg>`, title: 'Physics Anki', text: 'Flashcards for the medical physics exam. Choose the MCQ part or the oral part, take a mock test or draw two oral topics. Plans itself from your exam date.', meta: '20 chapters · 284 MCQs · 58 oral questions · mock test · oral draw', ids: [] }),
+  ];
   const locked = [
     card({ href: '__BASE__games/arthrology-colloquium/', lock: true, icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22 Q32 6 50 22" class="ln"/><circle cx="32" cy="28" r="9" class="hl"/><path d="M28 37 L25 56 H39 L36 37" class="ln"/></svg>`, title: 'Arthrology Colloquium', text: 'Joints & ligaments: real past questions, a 3D Joint Lab and a timed simulation.', meta: '183 questions' }),
     card({ href: '__BASE__games/practical-cadaver/', lock: true, icon: LOCK, title: 'Practical Cadaver', text: 'Our dissection videos, the must-know board list and a 60-second Latin clip test.', meta: 'Class only' }),
@@ -687,7 +693,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
   return `
 <div class="eyebrow">Games</div>
 <h1>Learn by playing.</h1>
-<p class="lede">Study games for anatomy, physiology, biochemistry, histology and parasitology. ${site.members ? (site.trialMinutes ? `Try every game free for ${site.trialMinutes} minutes – then they are part of the Games pass and the Full pass. Your` : 'All games are part of the Games pass and the Full pass. Your') : 'Your'} progress is saved on this device.</p>
+<p class="lede">Study games for anatomy, physiology, biochemistry, histology, parasitology and physics. ${site.members ? (site.trialMinutes ? `Try every game free for ${site.trialMinutes} minutes – then they are part of the Games pass and the Full pass. Your` : 'All games are part of the Games pass and the Full pass. Your') : 'Your'} progress is saved on this device.</p>
 ${site.members ? `<div class="ma-trybar"><span>🎮 <b>Games pass</b>: every game without limits – €10 for 3 months. ⭐ <b>Full pass</b>: everything on the site – €30 for a year.</span><a href="__BASE__membership/">See the passes ›</a></div>` : ''}
 
 <div class="gh-start">
@@ -697,7 +703,7 @@ ${site.members ? `<div class="ma-trybar"><span>🎮 <b>Games pass</b>: every gam
 </div>
 
 <nav class="gh-jump" aria-label="Game sections">
-  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a><a href="#physio">💓 Physiology &amp; biochemistry</a><a href="#micro">🔬 Histology, embryology &amp; parasites</a><a href="#locked">🔒 Private</a>
+  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a><a href="#physio">💓 Physiology &amp; biochemistry</a><a href="#micro">🔬 Histology, embryology &amp; parasites</a><a href="#physics">⚛️ Physics</a><a href="#locked">🔒 Private</a>
 </nav>
 
 ${section('clip', '⏱️', 'Anatomy · Clip test practice', 'Name structures in Latin – the way the practical exam asks.', clipTest)}
@@ -705,6 +711,7 @@ ${section('systems', '🫀', 'Anatomy · Vessels &amp; nerves', 'Build each syst
 <div id="exams"></div>
 ${section('physio', '💓', 'Physiology & biochemistry', 'The heart lectures as games, a coach for the midterm, and every biochemistry cycle to learn by heart.', physio)}
 ${section('micro', '🔬', 'Histology, Embryology &amp; Parasitology', 'Slides, embryo, parasites and colloquium training.', micro)}
+${section('physics', '⚛️', 'Medical physics', 'For the first-year exam: the MCQ part and the oral part.', physics)}
 ${section('locked', '🔒', 'Private · password needed', 'Class material that I cannot share publicly. Without the password these stay locked.', locked)}
 
 <p class="empty game-note">More games are coming with every region.</p>
@@ -1384,7 +1391,7 @@ export function partnerPage({ site, endpoint = '', discord = '' }) {
   <form id="spForm" class="lx-form" hidden novalidate>
     <h2>Find my partner</h2>
     <label>First name<input name="name" autocomplete="given-name" required maxlength="40"></label>
-    <label>What do you want to study together?<select name="subject">${opt(['Any subject', 'Cytology & Histology', 'Anatomy', 'Physiology', 'Biochemistry'])}</select></label>
+    <label>What do you want to study together?<select name="subject">${opt(['Any subject', 'Cytology & Histology', 'Physics', 'Anatomy', 'Physiology', 'Biochemistry'])}</select></label>
     <div class="sp-two">
       <label>Year of study<select name="year"><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option><option value="5">5th year</option><option value="6">6th year</option></select></label>
       <label>Best time<select name="time">${opt(['Flexible', 'Mornings', 'Afternoons', 'Evenings', 'Weekends'])}</select></label>
@@ -1629,4 +1636,57 @@ ${emLegend}
 <script src="${site.base}assets/embryo-scenes.js?v=${v}" defer></script>
 <script src="${site.base}assets/embryo-data.js?v=${v}" defer></script>
 <script src="${site.base}assets/embryo.js?v=${v}" defer></script>`;
+}
+
+// ---- Physics: exam chapters (own text + own drawings) + the game "Physics Anki" ----
+const phFig = (html, FIGS) => html.replace(/\{\{fig:(\w+)\|([^}]*)\}\}/g, (_, id, cap) => FIGS[id] ? `<figure class="cyr-fig phx-fig">${FIGS[id]}<figcaption>${cap}</figcaption></figure>` : '');
+export function physicsIndexPage({ site, chapters, locked = false }) {
+  const u = (p = '') => site.base + p;
+  const parts = [...new Set(chapters.map((c) => c.part))];
+  return `
+<div class="eyebrow">Medical physics &amp; biophysics · 1st year</div>
+<h1>Physics for the exam, one short chapter at a time.</h1>
+<p class="lede">Every topic of the medical physics course in easy sentences, with drawings, formulas and the points that come up in the exam. Each chapter takes about 5–10 minutes.</p>
+<div class="phx-two">
+  <a href="${u('games/physics-anki/')}"><b>🎯 MCQ part</b><span>${chapters.reduce((n, c) => n + c.mcq.length, 0)} questions with explanations and a mock test</span></a>
+  <a href="${u('games/physics-anki/')}"><b>🗣️ Oral part</b><span>${chapters.reduce((n, c) => n + c.oral.length, 0)} questions with model answers and an oral draw</span></a>
+</div>
+<div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at the drawing → 2 write the formulas from memory → 3 say the oral answers out loud before you open them → 4 train the chapter in <a href="${u('games/physics-anki/')}">Physics Anki</a> → 5 one week before the exam, take the mock test every day.</div>
+${chapterFreeNote(locked, site.base)}
+${readProgress(chapters.map((c) => `physics/${c.slug}/#must-know`))}
+${parts.map((p) => `<section class="block" id="${slugify(p)}">
+  <div class="section-head"><h2>${esc(p)}</h2><span class="eyebrow">${chapters.filter((c) => c.part === p).length} chapters</span></div>
+  <div class="topic-list">${chapters.filter((c) => c.part === p).map((c) => `<a class="topic-row" href="${u(`physics/${c.slug}/`)}" data-key="physics/${c.slug}" data-read="${esc(`physics/${c.slug}/#must-know`)}"><span><span class="t">${c.icon} ${c.no} · ${esc(c.title)}</span><span class="s">${c.mcq.length} MCQs · ${c.oral.length} oral questions</span></span><span class="m feel-badge"></span></a>`).join('\n')}</div>
+</section>`).join('\n')}`;
+}
+export function physicsChapterPage({ site, ch, prev, next, total, FIGS, locker = null }) {
+  const u = (p = '') => site.base + p;
+  const href = `physics/${ch.slug}/`;
+  const formulas = ch.facts.filter(([q]) => /^Formula: /.test(q)).map(([q, a]) => [q.replace(/^Formula: /, ''), a]);
+  const sections = ch.s.map(([title, html]) => ({ id: slugify(title), title, html: phFig(html, FIGS) }));
+  sections.push({ id: 'must-know', title: 'Must know before the exam', html: `<ul class="cyr-keys">${ch.keys.map((k) => `<li>${k}</li>`).join('')}</ul>
+${formulas.length ? `<h3>Formulas to write from memory</h3><div class="phx-tw"><table class="phx-t"><tbody>${formulas.map(([q, a]) => `<tr><th scope="row">${q[0].toUpperCase() + q.slice(1)}</th><td>${a}</td></tr>`).join('')}</tbody></table></div>` : ''}
+<h3>Oral part: say it out loud</h3>${ch.oral.map(([q, a, pts]) => `<details class="cyr-ask"><summary>${esc(q)}</summary><p>${esc(a)}</p><p class="phx-pts"><b>Did you say?</b> ${pts.map(esc).join(' · ')}</p></details>`).join('')}
+<h3>MCQ part: five questions</h3>${ch.mcq.slice(0, 5).map(([q, right, w1, w2, x], i) => { const o = [w1, w2]; o.splice((ch.no + i) % 3, 0, right); return `<details class="cyr-ask"><summary>${esc(q)}<span class="phx-o">${o.map((t, j) => `<span>${'ABC'[j]} · ${esc(t)}</span>`).join('')}</span></summary><p><b>${'ABC'[o.indexOf(right)]} · ${esc(right)}.</b> ${esc(x)}</p></details>`; }).join('')}
+<p><a class="btn primary phx-train" href="${u('games/physics-anki/')}?ch=${ch.no}">Train all ${ch.mcq.length} MCQs and the oral questions ›</a></p>` });
+  const body = topicPage({
+    site, topic: { name: ch.title, slug: ch.slug }, hrefOverride: href, feelKey: `physics/${ch.slug}`,
+    crumbs: [{ href: 'physics/', label: 'Physics' }, { href: `physics/#${slugify(ch.part)}`, label: ch.part }],
+    chips: [`Chapter ${ch.no} of ${total}`, `${ch.mcq.length} MCQs`, `${ch.oral.length} oral questions`],
+    intro: `<p class="cyr-lead">${esc(ch.lead)}</p>`,
+    sections: lockChapter(sections, locker),
+  });
+  const link = (c, dir) => c ? `<a class="btn" href="${u(`physics/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.short)}${dir === 'next' ? ' ›' : ''}</a>` : '';
+  return `<div class="chapter-lock">${body}</div>
+<nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u('physics/')}">All chapters</a> ${link(next, 'next')}</nav>`;
+}
+export function physicsAnkiPage() {
+  return `
+<div class="ak-wrap pa-wrap">
+<div class="pa-head"><div class="eyebrow">Games · Medical physics · MCQ + oral</div><h1>Physics Anki</h1>
+<p class="lede">All 20 physics chapters as smart cards that come back just before you forget them. Choose your exam part, set the date, and study a little every day.</p></div>
+<div class="ak pa phx" id="phx" data-base="__BASE__"><p class="ak-loading">Loading Physics Anki…</p></div>
+</div>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/physics-anki.js" defer></script>`;
 }
