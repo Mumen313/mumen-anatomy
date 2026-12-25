@@ -1,0 +1,21 @@
+{"title": "Popliteal fossa",
+ "frame": ["Popliteal artery", "Popliteus muscle", "Medial head of gastrocnemius"],
+ "scenes": [
+ {"id": "where", "say": "The popliteal fossa is the diamond-shaped hollow behind your knee.",
+  "v": {"t": "3d", "wide": true, "show": ["Biceps femoris", "Semimembranosus muscle", "Gastrocnemius", "Popliteal artery", "Tibial nerve", "Femur", "Tibia", "Fibula"]},
+  "labels": [["Popliteal fossa", "Popliteal artery", "popliteal"]]},
+ {"id": "feel", "title": "The four borders", "say": "Find it on yourself. Bend your knee a little. On the inner side, feel the tendons of semimembranosus and semitendinosus. On the outer side, the biceps femoris tendon. Below, the two heads of gastrocnemius close the diamond.",
+  "v": {"t": "3d", "show": ["Biceps femoris", "Semimembranosus muscle", "Semitendinosus muscle", "Lateral head of gastrocnemius", "Medial head of gastrocnemius", "Femur", "Tibia", "Fibula"]},
+  "labels": [["Semimembranosus", "Semimembranosus muscle", "semimembranosus", "bottom"], ["Semitendinosus", "Semitendinosus muscle", "semitendinosus", "bottom"], ["Biceps femoris", "Biceps femoris", "biceps", "bottom"], ["Medial head of gastrocnemius", "Medial head of gastrocnemius", "two heads", "top"], ["Lateral head of gastrocnemius", "Lateral head of gastrocnemius", "gastrocnemius", "top"]]},
+ {"id": "layers", "title": "Nerve, vein, artery", "say": "Inside, from superficial to deep: nerve, vein, artery. The tibial nerve runs straight down the middle. The common fibular nerve follows biceps and winds around the neck of the fibula. The popliteal vein receives the small saphenous vein. The popliteal artery lies deepest, on the bone.",
+  "v": {"t": "3d", "show": ["Popliteus muscle", "Popliteal artery", "Popliteal vein", "Small saphenous vein", "Tibial nerve", "Common fibular nerve", "Femur", "Tibia", "Fibula"]},
+  "labels": [["Tibial nerve – middle", "Tibial nerve", "tibial nerve"], ["Common fibular nerve", "Common fibular nerve", "common fibular"], ["Neck of the fibula", "Fibula", "neck of the fibula", "top"], ["Popliteal vein", "Popliteal vein", "popliteal vein"], ["Small saphenous vein", "Small saphenous vein", "small saphenous"], ["Popliteal artery – deepest", "Popliteal artery", "popliteal artery"]]},
+ {"id": "dissect", "say": "In the dissection room, the small saphenous vein pierces the roof. Under the fascia you meet the nerves first, then the vein, and the artery last, deep on the floor. That is why the pulse is hard to feel: bend the knee and press deeply.",
+  "v": {"t": "plate", "plate": "Gray609", "zoom": 1.2},
+  "labels": [["Small saphenous vein in the roof", null, "small saphenous"], ["1. Nerves – most superficial", null, "nerves first"], ["2. Popliteal vein", null, "then the vein"], ["3. Popliteal artery – on the floor", null, "artery last"], ["Pulse: bend the knee, press deep", null, "pulse"]]},
+ {"id": "clinic", "say": "A pulsatile mass behind the knee may be a popliteal aneurysm. After a knee dislocation, always check the foot pulses, because the artery is tethered and easily torn.",
+  "v": {"t": "3d", "show": ["Popliteal artery", "Femur", "Tibia", "Fibula"]},
+  "labels": [["Popliteal aneurysm: pulsatile mass", "Popliteal artery", "aneurysm"], ["Knee dislocation: check foot pulses", null, "dislocation"]]},
+ {"id": "quiz", "say": "Quick check. Which is the deepest structure in the popliteal fossa?", "v": {"t": "quiz", "q": "Which is the deepest structure in the popliteal fossa?"}},
+ {"id": "answer", "say": "The popliteal artery.", "v": {"t": "card", "text": "The popliteal artery – it lies on the bone."}}
+]}

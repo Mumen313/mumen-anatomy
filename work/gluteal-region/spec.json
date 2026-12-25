@@ -1,0 +1,250 @@
+{
+ "title": "Gluteal region",
+ "frame": [
+  "Gluteus maximus muscle",
+  "Piriformis muscle",
+  "Quadratus femoris muscle",
+  "Hip bone"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The gluteal region is the buttock. It holds the big hip extensors and the sciatic nerve.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Gluteus maximus muscle",
+     "Gluteus medius muscle",
+     "Sciatic nerve",
+     "Hip bone",
+     "Femur",
+     "Sacrum"
+    ]
+   },
+   "labels": [
+    [
+     "Gluteal region",
+     "Gluteus maximus muscle",
+     "gluteal"
+    ],
+    [
+     "Sciatic nerve",
+     "Sciatic nerve",
+     "sciatic"
+    ]
+   ]
+  },
+  {
+   "id": "feel",
+   "say": "Find it on yourself. Feel the iliac crest at your waist. Below the side of your hip is the greater trochanter of the femur. When you sit, you rest on the ischial tuberosity. The sciatic nerve runs between these two points.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Hip bone",
+     "Femur",
+     "Sacrum",
+     "Sciatic nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Iliac crest",
+     "Hip bone",
+     "iliac crest",
+     "top"
+    ],
+    [
+     "Greater trochanter",
+     "Femur",
+     "greater trochanter",
+     [
+      40,
+      -150
+     ]
+    ],
+    [
+     "Ischial tuberosity",
+     "Hip bone",
+     "ischial",
+     "bottom"
+    ],
+    [
+     "Sciatic nerve",
+     "Sciatic nerve",
+     "sciatic"
+    ]
+   ]
+  },
+  {
+   "id": "layers",
+   "title": "Gluteal muscles",
+   "say": "Gluteus maximus is the largest muscle of the body. It extends the hip when you climb stairs or stand up. Under it, gluteus medius and minimus keep your pelvis level when you stand on one leg.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Hip bone",
+     "Femur",
+     "Sacrum",
+     "Gluteus maximus muscle",
+     "Gluteus medius muscle",
+     "Gluteus minimus muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Gluteus maximus \u2013 extends the hip",
+     "Gluteus maximus muscle",
+     "maximus"
+    ],
+    [
+     "Gluteus medius",
+     "Gluteus medius muscle",
+     "medius"
+    ],
+    [
+     "Gluteus minimus",
+     "Gluteus minimus muscle",
+     "minimus"
+    ],
+    [
+     "Keep the pelvis level",
+     null,
+     "level"
+    ]
+   ]
+  },
+  {
+   "id": "deep",
+   "title": "Above and below piriformis",
+   "say": "Deeper lie the small lateral rotators: piriformis, the gemelli, obturator internus and quadratus femoris. Piriformis is the key. Only the superior gluteal nerve and vessels pass above it. The sciatic nerve, the inferior gluteal nerve and the pudendal nerve pass below it.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Hip bone",
+     "Femur",
+     "Sacrum",
+     "Piriformis muscle",
+     "Superior gemellus muscle",
+     "Obturator internus",
+     "Inferior gemellus muscle",
+     "Quadratus femoris muscle",
+     "Sciatic nerve",
+     "Superior gluteal nerve",
+     "Inferior gluteal nerve",
+     "Superior gluteal artery"
+    ]
+   },
+   "labels": [
+    [
+     "Piriformis",
+     "Piriformis muscle",
+     "piriformis"
+    ],
+    [
+     "Gemelli + obturator internus",
+     "Obturator internus",
+     "gemelli"
+    ],
+    [
+     "Quadratus femoris",
+     "Quadratus femoris muscle",
+     "quadratus"
+    ],
+    [
+     "Above: superior gluteal nerve",
+     "Superior gluteal nerve",
+     "superior gluteal"
+    ],
+    [
+     "Below: sciatic nerve",
+     "Sciatic nerve",
+     "The sciatic nerve"
+    ],
+    [
+     "Below: inferior gluteal, pudendal",
+     "Inferior gluteal nerve",
+     "inferior gluteal"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "say": "In the dissection room, gluteus maximus is the first layer. Under it, find piriformis. Then follow the thick sciatic nerve as it comes out below piriformis and runs down over the deep rotators into the back of the thigh.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray832",
+    "focus": [
+     170,
+     170
+    ],
+    "zoom": 2.2
+   },
+   "labels": [
+    [
+     "1. Gluteus maximus",
+     null,
+     "first layer"
+    ],
+    [
+     "2. Piriformis \u2013 the landmark",
+     null,
+     "find piriformis"
+    ],
+    [
+     "3. Sciatic nerve below it",
+     null,
+     "thick sciatic"
+    ],
+    [
+     "4. Down into the back of the thigh",
+     null,
+     "back of the thigh"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "Give injections in the upper outer quadrant of the buttock. The sciatic nerve lies in the lower inner part.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Gluteus maximus muscle",
+     "Gluteus medius muscle",
+     "Sciatic nerve",
+     "Hip bone",
+     "Femur",
+     "Sacrum"
+    ]
+   },
+   "labels": [
+    [
+     "Safe: upper outer quadrant",
+     "Gluteus medius muscle",
+     "upper outer"
+    ],
+    [
+     "Danger: sciatic nerve",
+     "Sciatic nerve",
+     "sciatic"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which nerve supplies gluteus maximus?",
+   "v": {
+    "t": "quiz",
+    "q": "Which nerve supplies gluteus maximus?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The inferior gluteal nerve.",
+   "v": {
+    "t": "card",
+    "text": "The inferior gluteal nerve (L5\u2013S2)."
+   }
+  }
+ ]
+}
