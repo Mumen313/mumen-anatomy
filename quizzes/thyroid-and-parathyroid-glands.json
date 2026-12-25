@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The thyroid isthmus lies in front of tracheal rings…",
+  "options": [
+   "1–2",
+   "2–4",
+   "5–7",
+   "Cricoid only"
+  ],
+  "answer": 1,
+  "why": "Rings 2–4."
+ },
+ {
+  "q": "Why does the thyroid move up when swallowing?",
+  "options": [
+   "It is attached to the hyoid by muscle",
+   "It is enclosed in pretracheal fascia attached to the larynx",
+   "It sits in the carotid sheath",
+   "It is attached to the mandible"
+  ],
+  "answer": 1,
+  "why": "The pretracheal fascia binds it to the larynx."
+ },
+ {
+  "q": "The inferior parathyroid glands develop from…",
+  "options": [
+   "2nd pharyngeal pouch",
+   "3rd pharyngeal pouch",
+   "4th pharyngeal pouch",
+   "Thyroglossal duct"
+  ],
+  "answer": 1,
+  "why": "3rd pouch with the thymus – so they migrate further."
+ },
+ {
+  "q": "After thyroidectomy the patient has perioral tingling and cramps. Cause?",
+  "options": [
+   "Recurrent laryngeal injury",
+   "Hypocalcaemia from parathyroid damage",
+   "Phrenic nerve injury",
+   "Hyperthyroidism"
+  ],
+  "answer": 1,
+  "why": "Parathyroids removed or devascularised → low calcium."
+ },
+ {
+  "q": "A midline neck lump moves up when the tongue is protruded. Most likely?",
+  "options": [
+   "Branchial cyst",
+   "Thyroglossal duct cyst",
+   "Goitre",
+   "Lymph node"
+  ],
+  "answer": 1,
+  "why": "It is attached to the path of thyroid descent from the foramen caecum."
+ }
+]

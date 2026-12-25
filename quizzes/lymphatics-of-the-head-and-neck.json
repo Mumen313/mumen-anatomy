@@ -1,0 +1,57 @@
+[
+ {
+  "q": "All lymph of the head and neck finally drains through the…",
+  "options": [
+   "Submandibular nodes",
+   "Deep cervical nodes",
+   "Parotid nodes",
+   "Occipital nodes"
+  ],
+  "answer": 1,
+  "why": "The deep chain along the internal jugular vein."
+ },
+ {
+  "q": "Which node enlarges in tonsillitis?",
+  "options": [
+   "Jugulo-omohyoid",
+   "Jugulodigastric",
+   "Submental",
+   "Mastoid"
+  ],
+  "answer": 1,
+  "why": "Jugulodigastric node below the angle of the jaw."
+ },
+ {
+  "q": "The tip of the tongue drains first to the…",
+  "options": [
+   "Submandibular nodes",
+   "Submental nodes",
+   "Parotid nodes",
+   "Retropharyngeal nodes"
+  ],
+  "answer": 1,
+  "why": "Submental nodes."
+ },
+ {
+  "q": "A hard left supraclavicular node (Virchow's) suggests…",
+  "options": [
+   "Tonsillitis",
+   "Abdominal (e.g. stomach) cancer",
+   "Scalp infection",
+   "Thyroid nodule"
+  ],
+  "answer": 1,
+  "why": "Spread via the thoracic duct – Troisier's sign."
+ },
+ {
+  "q": "The forehead and eyelids drain to the…",
+  "options": [
+   "Submental nodes",
+   "Parotid nodes",
+   "Occipital nodes",
+   "Jugulo-omohyoid node"
+  ],
+  "answer": 1,
+  "why": "Parotid (preauricular) nodes."
+ }
+]

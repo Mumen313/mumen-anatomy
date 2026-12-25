@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The auditory tube opens into the…",
+  "options": [
+   "Oropharynx",
+   "Nasopharynx",
+   "Laryngopharynx",
+   "Middle ear only"
+  ],
+  "answer": 1,
+  "why": "Lateral wall of the nasopharynx."
+ },
+ {
+  "q": "Which pharyngeal muscle is supplied by CN IX?",
+  "options": [
+   "Palatopharyngeus",
+   "Stylopharyngeus",
+   "Superior constrictor",
+   "Salpingopharyngeus"
+  ],
+  "answer": 1,
+  "why": "All others are vagus."
+ },
+ {
+  "q": "The pharynx continues as the oesophagus at…",
+  "options": [
+   "C3",
+   "C4",
+   "C6",
+   "T1"
+  ],
+  "answer": 2,
+  "why": "Lower border of the cricoid cartilage, C6."
+ },
+ {
+  "q": "A Zenker's pouch forms…",
+  "options": [
+   "Between superior and middle constrictors",
+   "Between thyropharyngeus and cricopharyngeus",
+   "In the piriform fossa",
+   "At the lower oesophageal sphincter"
+  ],
+  "answer": 1,
+  "why": "Weak area in the inferior constrictor (Killian's dehiscence)."
+ },
+ {
+  "q": "Enlarged adenoids in a child cause repeated ear infections because they…",
+  "options": [
+   "Compress the facial nerve",
+   "Block the auditory tube opening",
+   "Drain into the middle ear",
+   "Press on the jugular vein"
+  ],
+  "answer": 1,
+  "why": "The pharyngeal tonsil sits near the tubal opening."
+ }
+]

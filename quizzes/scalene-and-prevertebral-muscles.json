@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which structures pass through the scalene gap?",
+  "options": [
+   "Subclavian vein and phrenic nerve",
+   "Brachial plexus and subclavian artery",
+   "Vagus nerve and common carotid",
+   "Vertebral artery and sympathetic trunk"
+  ],
+  "answer": 1,
+  "why": "The gap between scalenus anterior, medius and the 1st rib carries the plexus roots/trunks and the subclavian artery; the vein runs in front of scalenus anterior."
+ },
+ {
+  "q": "Scalenus posterior inserts on…",
+  "options": [
+   "1st rib",
+   "2nd rib",
+   "Clavicle",
+   "Transverse process of C7"
+  ],
+  "answer": 1,
+  "why": "Anterior and medius go to rib 1, posterior to rib 2."
+ },
+ {
+  "q": "Which nerve lies on the anterior surface of scalenus anterior?",
+  "options": [
+   "Accessory",
+   "Phrenic",
+   "Vagus",
+   "Long thoracic"
+  ],
+  "answer": 1,
+  "why": "The phrenic nerve (C3–C5) runs down on its front."
+ },
+ {
+  "q": "A patient has ulnar-side hand tingling worse with the arm raised, and a cervical rib. Diagnosis?",
+  "options": [
+   "Carpal tunnel syndrome",
+   "Thoracic outlet syndrome",
+   "Erb's palsy",
+   "Horner syndrome"
+  ],
+  "answer": 1,
+  "why": "A cervical rib narrows the scalene gap and presses the lower trunk (C8–T1) and subclavian artery."
+ },
+ {
+  "q": "Which muscle lies directly on the front of the vertebral bodies and flexes the neck?",
+  "options": [
+   "Longus capitis",
+   "Longus colli",
+   "Rectus capitis lateralis",
+   "Scalenus medius"
+  ],
+  "answer": 1,
+  "why": "Longus colli spans atlas to T3 on the vertebral bodies."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which nerve does NOT leave through the jugular foramen?",
+  "options": [
+   "Glossopharyngeal",
+   "Vagus",
+   "Accessory",
+   "Hypoglossal"
+  ],
+  "answer": 3,
+  "why": "XII leaves through the hypoglossal canal."
+ },
+ {
+  "q": "Cricothyroid is supplied by…",
+  "options": [
+   "Recurrent laryngeal",
+   "External branch of superior laryngeal",
+   "Internal branch of superior laryngeal",
+   "Glossopharyngeal"
+  ],
+  "answer": 1,
+  "why": "The only intrinsic laryngeal muscle not supplied by the recurrent nerve."
+ },
+ {
+  "q": "The left recurrent laryngeal nerve hooks under the…",
+  "options": [
+   "Left subclavian artery",
+   "Arch of the aorta",
+   "Ligamentum arteriosum only",
+   "Left common carotid"
+  ],
+  "answer": 1,
+  "why": "The right one hooks under the right subclavian artery."
+ },
+ {
+  "q": "A patient sticks out the tongue and it deviates to the right. Lesion?",
+  "options": [
+   "Left hypoglossal",
+   "Right hypoglossal",
+   "Right vagus",
+   "Left glossopharyngeal"
+  ],
+  "answer": 1,
+  "why": "The tongue deviates towards the side of the hypoglossal lesion."
+ },
+ {
+  "q": "After a lymph node biopsy in the posterior triangle, a patient cannot shrug. Which nerve?",
+  "options": [
+   "Long thoracic",
+   "Accessory",
+   "Dorsal scapular",
+   "Phrenic"
+  ],
+  "answer": 1,
+  "why": "CN XI runs superficially across the posterior triangle to trapezius."
+ }
+]

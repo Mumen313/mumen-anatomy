@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The cervical plexus is formed by ventral rami of…",
+  "options": [
+   "C1–C4",
+   "C3–C5",
+   "C5–T1",
+   "C2–C7"
+  ],
+  "answer": 0,
+  "why": "C1–C4; the phrenic nerve adds C5."
+ },
+ {
+  "q": "Where do the cutaneous branches of the cervical plexus emerge?",
+  "options": [
+   "Anterior border of SCM",
+   "Middle of posterior border of SCM",
+   "Below the clavicle",
+   "Under the mandible"
+  ],
+  "answer": 1,
+  "why": "The nerve point of the neck (Erb's point)."
+ },
+ {
+  "q": "Which branch supplies skin over the parotid and angle of the jaw?",
+  "options": [
+   "Lesser occipital",
+   "Great auricular",
+   "Transverse cervical",
+   "Supraclavicular"
+  ],
+  "answer": 1,
+  "why": "Great auricular nerve (C2–C3)."
+ },
+ {
+  "q": "The ansa cervicalis supplies…",
+  "options": [
+   "Digastric",
+   "Sternohyoid, sternothyroid, omohyoid",
+   "Mylohyoid",
+   "Sternocleidomastoid"
+  ],
+  "answer": 1,
+  "why": "The infrahyoid strap muscles (thyrohyoid via C1 with XII)."
+ },
+ {
+  "q": "Gallbladder inflammation causes right shoulder tip pain because…",
+  "options": [
+   "Vagus refers pain",
+   "Phrenic and supraclavicular nerves share C3–C4",
+   "The liver touches the shoulder",
+   "Intercostal nerves T6–T9"
+  ],
+  "answer": 1,
+  "why": "Referred pain through shared segments C3–C4."
+ }
+]

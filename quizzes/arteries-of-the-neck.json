@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The common carotid artery divides at the level of…",
+  "options": [
+   "Hyoid bone, C3",
+   "Upper border of thyroid cartilage, C4",
+   "Cricoid cartilage, C6",
+   "Jugular notch"
+  ],
+  "answer": 1,
+  "why": "Bifurcation at the upper border of the thyroid cartilage, about C4."
+ },
+ {
+  "q": "Which nerve carries signals from the carotid sinus?",
+  "options": [
+   "Vagus",
+   "Glossopharyngeal",
+   "Hypoglossal",
+   "Facial"
+  ],
+  "answer": 1,
+  "why": "The sinus nerve is a branch of CN IX."
+ },
+ {
+  "q": "The inferior thyroid artery arises from…",
+  "options": [
+   "External carotid",
+   "Thyrocervical trunk",
+   "Costocervical trunk",
+   "Vertebral artery"
+  ],
+  "answer": 1,
+  "why": "Thyrocervical trunk of the subclavian artery."
+ },
+ {
+  "q": "Which artery gives no branches in the neck?",
+  "options": [
+   "External carotid",
+   "Internal carotid",
+   "Subclavian",
+   "Thyrocervical trunk"
+  ],
+  "answer": 1,
+  "why": "The internal carotid enters the skull without branches in the neck."
+ },
+ {
+  "q": "Tying which artery in thyroid surgery risks the recurrent laryngeal nerve?",
+  "options": [
+   "Superior thyroid",
+   "Inferior thyroid",
+   "Lingual",
+   "Facial"
+  ],
+  "answer": 1,
+  "why": "The inferior thyroid artery crosses the recurrent laryngeal nerve."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The internal jugular vein begins at the…",
+  "options": [
+   "Foramen ovale",
+   "Jugular foramen",
+   "Hypoglossal canal",
+   "Carotid canal"
+  ],
+  "answer": 1,
+  "why": "It continues the sigmoid sinus at the jugular foramen."
+ },
+ {
+  "q": "The external jugular vein is formed by…",
+  "options": [
+   "Facial + lingual veins",
+   "Posterior retromandibular + posterior auricular",
+   "Anterior retromandibular + facial",
+   "Occipital + vertebral"
+  ],
+  "answer": 1,
+  "why": "Posterior division of the retromandibular plus posterior auricular vein."
+ },
+ {
+  "q": "Where does the external jugular vein end?",
+  "options": [
+   "Internal jugular",
+   "Subclavian vein",
+   "Brachiocephalic vein",
+   "Superior vena cava"
+  ],
+  "answer": 1,
+  "why": "It pierces the deep fascia above the clavicle and ends in the subclavian vein."
+ },
+ {
+  "q": "Which vein is used to judge right heart pressure (JVP)?",
+  "options": [
+   "Left external jugular",
+   "Right internal jugular",
+   "Anterior jugular",
+   "Vertebral vein"
+  ],
+  "answer": 1,
+  "why": "The right IJV runs straight to the right atrium without valves."
+ },
+ {
+  "q": "Internal jugular + subclavian vein form the…",
+  "options": [
+   "Superior vena cava",
+   "Brachiocephalic vein",
+   "Azygos vein",
+   "Jugular venous arch"
+  ],
+  "answer": 1,
+  "why": "They join behind the sternoclavicular joint."
+ }
+]

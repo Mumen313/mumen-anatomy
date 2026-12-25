@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The trachea begins at…",
+  "options": [
+   "Thyroid cartilage, C4",
+   "Cricoid cartilage, C6",
+   "Jugular notch, T2",
+   "Hyoid, C3"
+  ],
+  "answer": 1,
+  "why": "Lower border of the cricoid at C6."
+ },
+ {
+  "q": "The back of the tracheal rings is closed by…",
+  "options": [
+   "Cricopharyngeus",
+   "Trachealis",
+   "Longus colli",
+   "Elastic cartilage"
+  ],
+  "answer": 1,
+  "why": "Smooth trachealis muscle."
+ },
+ {
+  "q": "Which nerve runs in the tracheo-oesophageal groove?",
+  "options": [
+   "Vagus trunk",
+   "Recurrent laryngeal",
+   "Phrenic",
+   "Sympathetic trunk"
+  ],
+  "answer": 1,
+  "why": "Recurrent laryngeal nerve."
+ },
+ {
+  "q": "The narrowest part of the oesophagus is at…",
+  "options": [
+   "The aortic arch",
+   "The cricopharyngeus",
+   "The diaphragm",
+   "The left bronchus"
+  ],
+  "answer": 1,
+  "why": "Upper oesophageal sphincter at C6."
+ },
+ {
+  "q": "The cervical oesophagus is approached surgically from the left because…",
+  "options": [
+   "The thyroid is smaller on the left",
+   "It lies slightly left of the midline",
+   "The carotid is absent on the left",
+   "The vagus is only on the right"
+  ],
+  "answer": 1,
+  "why": "It deviates slightly to the left in the neck."
+ }
+]

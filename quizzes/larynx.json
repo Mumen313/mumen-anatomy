@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which laryngeal cartilage forms a complete ring?",
+  "options": [
+   "Thyroid",
+   "Cricoid",
+   "Arytenoid",
+   "Epiglottis"
+  ],
+  "answer": 1,
+  "why": "The signet-ring cricoid at C6."
+ },
+ {
+  "q": "The only abductor of the vocal folds is…",
+  "options": [
+   "Lateral cricoarytenoid",
+   "Posterior cricoarytenoid",
+   "Cricothyroid",
+   "Transverse arytenoid"
+  ],
+  "answer": 1,
+  "why": "Posterior cricoarytenoid opens the glottis."
+ },
+ {
+  "q": "Which muscle tenses the vocal folds for high pitch?",
+  "options": [
+   "Thyroarytenoid",
+   "Cricothyroid",
+   "Oblique arytenoid",
+   "Posterior cricoarytenoid"
+  ],
+  "answer": 1,
+  "why": "Cricothyroid tilts the thyroid cartilage forward."
+ },
+ {
+  "q": "Sensation of the larynx ABOVE the vocal folds is carried by…",
+  "options": [
+   "Recurrent laryngeal",
+   "Internal laryngeal",
+   "External laryngeal",
+   "Glossopharyngeal"
+  ],
+  "answer": 1,
+  "why": "Internal branch of the superior laryngeal nerve (cough reflex)."
+ },
+ {
+  "q": "An emergency airway is made through the…",
+  "options": [
+   "Thyrohyoid membrane",
+   "Cricothyroid membrane",
+   "1st tracheal ring",
+   "Quadrangular membrane"
+  ],
+  "answer": 1,
+  "why": "Cricothyroidotomy."
+ }
+]
