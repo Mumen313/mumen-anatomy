@@ -65,11 +65,16 @@ export function layout({ site, title, description, body, active = '', depthBase,
   const nav = [
     ['', 'Anatomy', 'home'],
     ['explore/', '3D Body', 'explore'],
-    ['physiology/', 'Physiology', 'physiology'],
-    ['biochemistry/', 'Biochemistry', 'biochemistry'],
-    ['cytology/', 'Cytology', 'cytology'],
-    ['embryology/', 'Embryology', 'embryology'],
-    ['histology/', 'Splanchnohistology', 'histology'],
+    // subjects grouped by study year at MU Varna; anatomy runs through both years, so it stays outside
+    { label: '1st year', items: [
+      ['cytology/', 'Cytology', 'cytology'],
+      ['embryology/', 'Embryology', 'embryology'],
+    ] },
+    { label: '2nd year', items: [
+      ['physiology/', 'Physiology', 'physiology'],
+      ['biochemistry/', 'Biochemistry', 'biochemistry'],
+      ['histology/', 'Splanchnohistology', 'histology'],
+    ] },
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
     ...(site.members ? [['study-partner/', 'Study partner 🤝', 'partner'], ['membership/', 'Membership ⭐', 'membership']] : []),
@@ -77,6 +82,10 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['about/', 'About me', 'about'],
     ['donate/', 'Donate ☕', 'donate'],
   ];
+  const navLink = ([p, l, k]) => `<a href="${u(p)}"${k === active ? ' aria-current="page"' : ''}>${l}</a>`;
+  const navItem = (n) => n.items
+    ? `<details class="nav-year${n.items.some((i) => i[2] === active) ? ' on' : ''}" name="nav-year"><summary>${n.label}</summary><div class="nav-menu">${n.items.map(navLink).join('')}</div></details>`
+    : navLink(n);
   const brandMark = true
     ? `<img class="logo" src="${u('assets/logo-64.png?v=2')}" alt="" width="44" height="44">`
     : `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9 L15 15 L22 9 M15 15 L15 24 M15 19 L10 23 M15 19 L20 23" fill="none" stroke="var(--nerve)" stroke-width="2.2" stroke-linecap="round"/></svg>`;
@@ -109,7 +118,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
     <a class="brand" href="${u()}">${brandMark}${esc(site.name)}</a>
     ${site.members ? `<a class="ma-acct" id="maAcct" href="${u('account/')}">Log in</a>` : ''}
     <nav class="main" aria-label="Main">
-      ${nav.map(([p, l, k]) => `<a href="${u(p)}"${k === active ? ' aria-current="page"' : ''}>${l}</a>`).join('\n      ')}
+      ${nav.map(navItem).join('\n      ')}
     </nav>
   </div>
 </header>

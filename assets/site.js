@@ -234,3 +234,14 @@
 })();
 
 });
+
+// Year menus: close on a tap outside, on Escape, and when another one opens
+(() => {
+  const menus = [...document.querySelectorAll('.nav-year')];
+  const close = (keep) => menus.forEach((m) => { if (m !== keep) m.open = false; });
+  document.addEventListener('click', (e) => close(e.target.closest('.nav-year')));
+  document.addEventListener('keydown', (e) => {
+    const open = e.key === 'Escape' && menus.find((m) => m.open);
+    if (open) { close(); open.querySelector('summary').focus(); }
+  });
+})();
