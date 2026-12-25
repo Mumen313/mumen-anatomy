@@ -2519,3 +2519,17 @@ a.ak-back{display:inline-block;margin-top:10px;color:var(--gold2)}
 nav.main .nav-menu a{display:block;padding:11px 12px;border-radius:6px;color:var(--ink);font-size:1rem}
 nav.main .nav-menu a:hover,nav.main .nav-menu a[aria-current="page"]{background:var(--paper);box-shadow:inset 3px 0 0 var(--nerve)}
 @media (max-width:640px){nav.main{position:relative}.nav-year{position:static}.nav-menu{top:auto;left:0;right:0;margin-top:6px}}
+/* flashcards inside topic sections */
+.fc-deck{margin:18px 0 6px}
+.fc-head{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.fc-head span{font-weight:400;color:var(--muted);font-size:.82rem;margin-left:6px}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.fc{position:relative;min-height:118px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;padding:14px 16px;cursor:pointer;transition:transform .35s ease,background .2s,border-color .2s;transform-style:preserve-3d}
+.fc:hover{border-color:var(--nerve-ink)}
+.fc .fc-q{display:block;font-weight:600}
+.fc .fc-a{display:none}
+.fc .fc-a p{margin:0 0 .4em}
+.fc.flipped{background:var(--nerve-soft);border-color:var(--nerve-ink)}
+.fc.flipped .fc-q{display:none}
+.fc.flipped .fc-a{display:block}
+.fc::after{content:'↻';position:absolute;right:10px;bottom:6px;color:var(--muted);font-size:.85rem}

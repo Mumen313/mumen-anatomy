@@ -1,0 +1,68 @@
+[
+  {
+    "q": "Which muscles are enclosed by the investing layer of deep cervical fascia?",
+    "options": [
+      "Scalenes",
+      "Sternocleidomastoid and trapezius",
+      "Infrahyoid muscles",
+      "Longus colli and longus capitis"
+    ],
+    "answer": 1,
+    "why": "The investing layer splits around SCM and trapezius; the strap muscles lie in the pretracheal fascia, the scalenes in the prevertebral fascia."
+  },
+  {
+    "q": "Which structure is NOT inside the carotid sheath?",
+    "options": [
+      "Internal jugular vein",
+      "Vagus nerve",
+      "Sympathetic trunk",
+      "Common carotid artery"
+    ],
+    "answer": 2,
+    "why": "The sympathetic trunk lies behind the sheath, on the prevertebral fascia."
+  },
+  {
+    "q": "The prevertebral fascia continues into the arm as…",
+    "options": [
+      "Clavipectoral fascia",
+      "Axillary sheath",
+      "Carotid sheath",
+      "Brachial fascia"
+    ],
+    "answer": 1,
+    "why": "The brachial plexus and subclavian artery carry it with them, forming the axillary sheath."
+  },
+  {
+    "q": "Which layer wraps the thyroid gland?",
+    "options": [
+      "Investing layer",
+      "Visceral part of the pretracheal layer",
+      "Prevertebral layer",
+      "Superficial fascia"
+    ],
+    "answer": 1,
+    "why": "The visceral pretracheal fascia surrounds thyroid, larynx, trachea, pharynx and oesophagus."
+  },
+  {
+    "q": "Through which space can a throat infection spread down into the posterior mediastinum?",
+    "options": [
+      "Submandibular space",
+      "Retropharyngeal / danger space",
+      "Carotid sheath",
+      "Suprasternal space"
+    ],
+    "answer": 1,
+    "why": "The retropharyngeal space and the danger space behind it run down into the chest."
+  },
+  {
+    "q": "In which layer does the platysma lie?",
+    "options": [
+      "Investing layer",
+      "Superficial fascia",
+      "Pretracheal layer",
+      "Prevertebral layer"
+    ],
+    "answer": 1,
+    "why": "Platysma is a muscle of the superficial fascia, outside the deep cervical fascia."
+  }
+]

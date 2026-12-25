@@ -245,3 +245,11 @@
     if (open) { close(); open.querySelector('summary').focus(); }
   });
 })();
+
+// flashcards: tap to turn a card over
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('.fc');
+  if (!c || e.target.closest('a')) return;
+  const on = c.classList.toggle('flipped');
+  c.setAttribute('aria-pressed', String(on));
+});

@@ -550,5 +550,486 @@
    "Zygomatic bone",
    "Nasal bone"
   ]
+ },
+ "fascia-of-the-neck": {
+  "title": "Fascia of the neck and carotid sheath",
+  "view": [
+   0.7,
+   0.1,
+   1
+  ],
+  "en": [
+   "Superficial investing cervical fascia",
+   "Sternocleidomastoid muscle",
+   "Platysma",
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "Internal jugular vein",
+   "Vagus nerve (X)",
+   "Thyroid gland",
+   "Trachea",
+   "Oesophagus",
+   "Sternohyoid muscle",
+   "Sternothyroid muscle",
+   "Thyrohyoid muscle",
+   "Omohyoid muscle",
+   "Hyoid bone",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Mandible",
+   "Clavicle",
+   "Manubrium of sternum",
+   "First rib",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "Temporal bone",
+   "Occipital bone"
+  ],
+  "noFrame": []
+ },
+ "root-of-the-neck": {
+  "title": "Root of the neck",
+  "view": [
+   0.3,
+   0.2,
+   1
+  ],
+  "en": [
+   "Aortic arch",
+   "Brachiocephalic trunk",
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "Vertebral artery",
+   "Inferior thyroid artery",
+   "Transverse cervical artery",
+   "Deep cervical artery",
+   "Internal jugular vein",
+   "External jugular vein",
+   "Anterior jugular vein",
+   "Vertebral vein",
+   "Phrenic nerve",
+   "Vagus nerve (X)",
+   "Recurrent laryngeal nerve",
+   "Sympathetic trunk",
+   "Ganglia of sympathetic trunk",
+   "Scalenus anterior muscle",
+   "Scalenus medius muscle",
+   "Trachea",
+   "Oesophagus",
+   "Thyroid gland",
+   "Clavicle",
+   "Manubrium of sternum",
+   "First rib"
+  ],
+  "noFrame": [
+   "Aortic arch",
+   "Brachiocephalic trunk",
+   "Sympathetic trunk",
+   "Ganglia of sympathetic trunk",
+   "Phrenic nerve",
+   "Vagus nerve (X)",
+   "Recurrent laryngeal nerve",
+   "Oesophagus",
+   "Trachea"
+  ]
+ },
+ "superficial-neck-muscles": {
+  "title": "Platysma and sternocleidomastoid",
+  "view": [
+   0.9,
+   0.1,
+   0.8
+  ],
+  "en": [
+   "Platysma",
+   "Sternocleidomastoid muscle",
+   "Accessory nerve (XI)",
+   "External jugular vein",
+   "Hyoid bone",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Mandible",
+   "Clavicle",
+   "Manubrium of sternum",
+   "First rib",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "Temporal bone",
+   "Occipital bone"
+  ],
+  "noFrame": []
+ },
+ "suprahyoid-muscles": {
+  "title": "Suprahyoid muscles",
+  "view": [
+   0.6,
+   -0.4,
+   1
+  ],
+  "en": [
+   "Anterior belly of digastric muscle",
+   "Posterior belly of digastric muscle",
+   "Intermediate tendon of digastric muscle",
+   "Stylohyoid muscle",
+   "Mylohyoid muscle",
+   "Geniohyoid muscle",
+   "Hyoid bone",
+   "Mandible",
+   "Temporal bone",
+   "Thyroid cartilage"
+  ],
+  "noFrame": []
+ },
+ "infrahyoid-muscles": {
+  "title": "Infrahyoid (strap) muscles",
+  "view": [
+   0.5,
+   0.1,
+   1
+  ],
+  "en": [
+   "Sternohyoid muscle",
+   "Sternothyroid muscle",
+   "Thyrohyoid muscle",
+   "Omohyoid muscle",
+   "Hyoid bone",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Thyroid gland",
+   "Clavicle",
+   "Manubrium of sternum",
+   "First rib"
+  ],
+  "noFrame": []
+ },
+ "scalene-and-prevertebral-muscles": {
+  "title": "Scalene and prevertebral muscles",
+  "view": [
+   0.5,
+   0.15,
+   1
+  ],
+  "en": [
+   "Scalenus anterior muscle",
+   "Scalenus medius muscle",
+   "Scalenus posterior muscle",
+   "Longus colli muscle",
+   "Longus capitis muscle",
+   "Rectus anterior capitis muscle",
+   "Rectus lateralis capitis muscle",
+   "Phrenic nerve",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "First rib",
+   "Occipital bone",
+   "Clavicle"
+  ],
+  "noFrame": [
+   "Phrenic nerve"
+  ]
+ },
+ "arteries-of-the-neck": {
+  "title": "Arteries of the neck",
+  "view": [
+   0.8,
+   0.1,
+   1
+  ],
+  "en": [
+   "Aortic arch",
+   "Brachiocephalic trunk",
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "External carotid artery",
+   "Internal carotid artery",
+   "Facial artery",
+   "Occipital artery",
+   "Ascending pharyngeal artery",
+   "Superficial temporal artery",
+   "Maxillary artery",
+   "Vertebral artery",
+   "Inferior thyroid artery",
+   "Transverse cervical artery",
+   "Deep cervical artery",
+   "Hyoid bone",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Mandible",
+   "Clavicle",
+   "Manubrium of sternum",
+   "First rib",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "Temporal bone",
+   "Occipital bone"
+  ],
+  "noFrame": [
+   "Aortic arch",
+   "Brachiocephalic trunk",
+   "Superficial temporal artery",
+   "Maxillary artery"
+  ]
+ },
+ "veins-of-the-neck": {
+  "title": "Veins of the neck",
+  "view": [
+   0.8,
+   0.1,
+   1
+  ],
+  "en": [
+   "Internal jugular vein",
+   "External jugular vein",
+   "Anterior jugular vein",
+   "Retromandibular vein",
+   "Facial vein",
+   "Posterior auricular vein",
+   "Superior thyroid vein",
+   "Vertebral vein",
+   "Lingual vein",
+   "Submental vein",
+   "Hyoid bone",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Mandible",
+   "Clavicle",
+   "Manubrium of sternum",
+   "First rib",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "Temporal bone",
+   "Occipital bone"
+  ],
+  "noFrame": []
+ },
+ "cervical-plexus": {
+  "title": "Cervical plexus and phrenic nerve",
+  "view": [
+   0.9,
+   0.1,
+   0.8
+  ],
+  "en": [
+   "Phrenic nerve",
+   "Sternocleidomastoid muscle",
+   "Scalenus anterior muscle",
+   "Scalenus medius muscle",
+   "Omohyoid muscle",
+   "Sternohyoid muscle",
+   "Sternothyroid muscle",
+   "Internal jugular vein",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "Clavicle",
+   "First rib"
+  ],
+  "noFrame": [
+   "Phrenic nerve"
+  ]
+ },
+ "cranial-nerves-in-the-neck": {
+  "title": "Cranial nerves IX\u2013XII and the sympathetic trunk in the neck",
+  "view": [
+   0.9,
+   0.1,
+   0.8
+  ],
+  "en": [
+   "Glossopharyngeal nerve (IX)",
+   "Vagus nerve (X)",
+   "Accessory nerve (XI)",
+   "Hypoglossal nerve (XII)",
+   "Superior laryngeal nerve",
+   "Recurrent laryngeal nerve",
+   "Sympathetic trunk",
+   "Ganglia of sympathetic trunk",
+   "Internal jugular vein",
+   "Internal carotid artery",
+   "Right common carotid artery",
+   "External carotid artery",
+   "Stylopharyngeus muscle",
+   "Sternocleidomastoid muscle",
+   "Hyoid bone",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Mandible",
+   "Clavicle",
+   "Manubrium of sternum",
+   "First rib",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "Temporal bone",
+   "Occipital bone"
+  ],
+  "noFrame": [
+   "Sympathetic trunk",
+   "Ganglia of sympathetic trunk",
+   "Vagus nerve (X)",
+   "Recurrent laryngeal nerve"
+  ]
+ },
+ "thyroid-and-parathyroid-glands": {
+  "title": "Thyroid and parathyroid glands",
+  "view": [
+   0.4,
+   0.1,
+   1
+  ],
+  "en": [
+   "Thyroid gland",
+   "Superior parathyroid gland",
+   "Inferior parathyroid gland",
+   "Inferior thyroid artery",
+   "Superior thyroid vein",
+   "Recurrent laryngeal nerve",
+   "Superior laryngeal nerve",
+   "Trachea",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "Internal jugular vein",
+   "Thyroid nodes",
+   "Pretracheal nodes"
+  ],
+  "noFrame": [
+   "Recurrent laryngeal nerve",
+   "Trachea"
+  ]
+ },
+ "larynx": {
+  "title": "Larynx",
+  "view": [
+   0.6,
+   0.15,
+   1
+  ],
+  "en": [
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Arytenoid cartilage",
+   "Corniculate cartilage",
+   "Epiglottis",
+   "Hyoid bone",
+   "Median cricothyroid ligament",
+   "Median thyrohyoid ligament",
+   "Lateral thyrohyoid ligament",
+   "Quadrangular membrane",
+   "Posterior crico-arytenoid muscle",
+   "Lateral crico-arytenoid muscle",
+   "Transverse arytenoid muscle",
+   "Ary-epiglottic part of oblique arytenoid muscle",
+   "External part of thyro-arytenoid muscle",
+   "Thyro-epiglottic part of thyro-arytenoid muscle",
+   "Straight part of cricothyroid muscle",
+   "Oblique part of cricothyroid muscle",
+   "Superior laryngeal nerve",
+   "Recurrent laryngeal nerve"
+  ],
+  "noFrame": []
+ },
+ "pharynx": {
+  "title": "Pharynx",
+  "view": [
+   1,
+   0.1,
+   -0.4
+  ],
+  "en": [
+   "Nasopharynx",
+   "Oropharynx",
+   "Laryngopharynx",
+   "Superior pharyngeal constrictor",
+   "Middle pharyngeal constrictor",
+   "Inferior pharyngeal constrictor",
+   "Stylopharyngeus muscle",
+   "Palatopharyngeus muscle",
+   "Epiglottis",
+   "Hyoid bone",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Oesophagus",
+   "Glossopharyngeal nerve (IX)",
+   "Vagus nerve (X)",
+   "Retropharyngeal nodes",
+   "Occipital bone",
+   "Mandible"
+  ],
+  "noFrame": [
+   "Oesophagus",
+   "Vagus nerve (X)"
+  ]
+ },
+ "trachea-and-oesophagus-in-the-neck": {
+  "title": "Trachea and oesophagus in the neck",
+  "view": [
+   0.6,
+   0.1,
+   1
+  ],
+  "en": [
+   "Trachea",
+   "Oesophagus",
+   "Thyroid gland",
+   "Cricoid cartilage",
+   "Thyroid cartilage",
+   "Recurrent laryngeal nerve",
+   "Inferior thyroid artery",
+   "Right common carotid artery",
+   "Left common carotid artery",
+   "Paratracheal cervical nodes",
+   "Laryngopharynx"
+  ],
+  "noFrame": [
+   "Trachea",
+   "Oesophagus",
+   "Recurrent laryngeal nerve"
+  ]
+ },
+ "lymphatics-of-the-head-and-neck": {
+  "title": "Lymph nodes of the head and neck",
+  "view": [
+   0.9,
+   0.1,
+   0.8
+  ],
+  "en": [
+   "Anterior inferior jugular nodes",
+   "Bucinator node",
+   "Inferior deep lateral cervical nodes",
+   "Infra-auricular nodes",
+   "Intraglandular parotid nodes",
+   "Jugulodigastric node",
+   "Lateral superior jugular node",
+   "Mandibular node",
+   "Mastoid nodes",
+   "Nasolabial node",
+   "Occipital nodes",
+   "Paratracheal cervical nodes",
+   "Pre-auricular nodes",
+   "Pretracheal nodes",
+   "Retropharyngeal nodes",
+   "Submandibular nodes",
+   "Submental nodes",
+   "Superficial anterior cervical nodes",
+   "Superficial lateral cervical nodes",
+   "Superficial parotid nodes",
+   "Supraclavicular nodes",
+   "Thyroid nodes",
+   "Internal jugular vein",
+   "Sternocleidomastoid muscle",
+   "Hyoid bone",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Mandible",
+   "Clavicle",
+   "Manubrium of sternum",
+   "First rib",
+   "Atlas (C1)",
+   "Axis (C2)",
+   "Temporal bone",
+   "Occipital bone"
+  ],
+  "noFrame": []
  }
 }

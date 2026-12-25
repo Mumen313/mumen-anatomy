@@ -108,6 +108,15 @@ async function renderBlock(b, ctx) {
       const icon = norm(v.icon?.emoji || '');
       if (isPrivateCallout(b) && !(ctx.publicIcons || []).includes(icon)) return '';
       if ((ctx.hideIcons || []).includes(icon)) return '';
+      if (icon === '🃏') {
+        // flashcards: every toggle inside the callout becomes a card – question in front, answer on the back
+        const cards = [];
+        for (const c of b.children || []) {
+          if (c.type !== 'toggle') continue;
+          cards.push(`<button class="fc" type="button" aria-pressed="false"><span class="fc-q">${richText(c.toggle.rich_text)}</span><span class="fc-a">${c.children ? await renderBlocks(c.children, ctx) : ''}</span></button>`);
+        }
+        if (cards.length) return `<div class="fc-deck"><div class="fc-head">🃏 Flashcards <span>tap a card to turn it</span></div><div class="fc-grid">${cards.join('')}</div></div>`;
+      }
       const kind = { '📌': 'takeaway', '❗': 'ask', '🗣': 'teller', '❓': 'question', '🔑': 'answer', '🎯': 'goal', '🌍': 'words', '📘': 'book', '⚠': 'warn' }[icon] || '';
       return `<div class="note${kind ? ' note-' + kind : ''}">${richText(v.rich_text)}${await kids()}</div>`;
     case 'code':
