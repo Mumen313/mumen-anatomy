@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The fossa ovalis is a remnant of the…",
+  "options": [
+   "Ductus arteriosus",
+   "Foramen ovale",
+   "Sinus venosus",
+   "Ductus venosus"
+  ],
+  "answer": 1,
+  "why": "Fetal foramen ovale."
+ },
+ {
+  "q": "The moderator band carries the…",
+  "options": [
+   "Left bundle branch",
+   "Right bundle branch",
+   "SA node",
+   "AV node"
+  ],
+  "answer": 1,
+  "why": "Right bundle branch."
+ },
+ {
+  "q": "The aortic valve is best heard at the…",
+  "options": [
+   "Left 2nd space",
+   "Right 2nd space",
+   "Apex",
+   "Lower left sternal edge"
+  ],
+  "answer": 1,
+  "why": "Right 2nd intercostal space."
+ },
+ {
+  "q": "How many cusps has the mitral valve?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": 1,
+  "why": "Bicuspid."
+ },
+ {
+  "q": "The commonest site of a VSD is the…",
+  "options": [
+   "Muscular apex",
+   "Membranous septum",
+   "Interatrial septum",
+   "Conus arteriosus"
+  ],
+  "answer": 1,
+  "why": "Membranous part."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The oesophagus passes the diaphragm at…",
+  "options": [
+   "T8",
+   "T10",
+   "T12",
+   "L1"
+  ],
+  "answer": 1,
+  "why": "IVC T8, oesophagus T10, aorta T12."
+ },
+ {
+  "q": "Which structure passes through the caval opening with the IVC?",
+  "options": [
+   "Vagal trunks",
+   "Right phrenic nerve",
+   "Thoracic duct",
+   "Azygos vein"
+  ],
+  "answer": 1,
+  "why": "Right phrenic nerve."
+ },
+ {
+  "q": "Winged scapula results from injury to the…",
+  "options": [
+   "Thoracodorsal nerve",
+   "Long thoracic nerve",
+   "Dorsal scapular nerve",
+   "Axillary nerve"
+  ],
+  "answer": 1,
+  "why": "Serratus anterior paralysis."
+ },
+ {
+  "q": "Pectoralis minor inserts on the…",
+  "options": [
+   "Acromion",
+   "Coracoid process",
+   "Greater tubercle",
+   "Clavicle"
+  ],
+  "answer": 1,
+  "why": "Coracoid process."
+ },
+ {
+  "q": "The only motor nerve of the diaphragm is the…",
+  "options": [
+   "Vagus",
+   "Phrenic",
+   "Lower intercostals",
+   "Sympathetic trunk"
+  ],
+  "answer": 1,
+  "why": "Phrenic nerve C3–C5."
+ }
+]

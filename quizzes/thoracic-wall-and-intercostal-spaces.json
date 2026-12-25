@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Order of the intercostal neurovascular bundle from top to bottom?",
+  "options": [
+   "Nerve, artery, vein",
+   "Vein, artery, nerve",
+   "Artery, vein, nerve",
+   "Vein, nerve, artery"
+  ],
+  "answer": 1,
+  "why": "VAN in the costal groove."
+ },
+ {
+  "q": "The neurovascular bundle runs between…",
+  "options": [
+   "External and internal intercostals",
+   "Internal and innermost intercostals",
+   "Innermost intercostal and pleura",
+   "Skin and external intercostal"
+  ],
+  "answer": 1,
+  "why": "Between internal and innermost layers."
+ },
+ {
+  "q": "Which intercostal muscles mainly lift the ribs in inspiration?",
+  "options": [
+   "External",
+   "Internal",
+   "Innermost",
+   "Transversus thoracis"
+  ],
+  "answer": 0,
+  "why": "External intercostals – fibres down and forwards."
+ },
+ {
+  "q": "A chest drain is inserted…",
+  "options": [
+   "Just below a rib",
+   "Just above a rib",
+   "Through the rib",
+   "Anywhere in the space"
+  ],
+  "answer": 1,
+  "why": "Above the rib to avoid the bundle under the rib above."
+ },
+ {
+  "q": "Anterior intercostal arteries come from the…",
+  "options": [
+   "Thoracic aorta",
+   "Internal thoracic artery",
+   "Subclavian directly",
+   "Axillary artery"
+  ],
+  "answer": 1,
+  "why": "Internal thoracic and its musculophrenic branch."
+ }
+]

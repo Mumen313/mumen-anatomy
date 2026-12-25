@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The superior and inferior mediastinum are divided at…",
+  "options": [
+   "T2",
+   "T4/T5",
+   "T8",
+   "T10"
+  ],
+  "answer": 1,
+  "why": "Sternal angle plane."
+ },
+ {
+  "q": "The heart lies in the… mediastinum",
+  "options": [
+   "Superior",
+   "Anterior",
+   "Middle",
+   "Posterior"
+  ],
+  "answer": 2,
+  "why": "Middle mediastinum."
+ },
+ {
+  "q": "Which is NOT in the posterior mediastinum?",
+  "options": [
+   "Descending aorta",
+   "Oesophagus",
+   "Thymus",
+   "Thoracic duct"
+  ],
+  "answer": 2,
+  "why": "Thymus is superior/anterior."
+ },
+ {
+  "q": "Thymoma is associated with…",
+  "options": [
+   "Lupus",
+   "Myasthenia gravis",
+   "Diabetes",
+   "Asthma"
+  ],
+  "answer": 1,
+  "why": "Anterior mediastinal mass + myasthenia."
+ },
+ {
+  "q": "Which vein arches over the right lung root into the SVC?",
+  "options": [
+   "Hemi-azygos",
+   "Azygos",
+   "Left brachiocephalic",
+   "Internal thoracic"
+  ],
+  "answer": 1,
+  "why": "Azygos at T4."
+ }
+]

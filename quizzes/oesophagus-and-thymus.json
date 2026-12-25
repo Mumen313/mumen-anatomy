@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The oesophagus passes the diaphragm at…",
+  "options": [
+   "T8",
+   "T10",
+   "T12",
+   "L1"
+  ],
+  "answer": 1,
+  "why": "Oesophageal hiatus at T10."
+ },
+ {
+  "q": "Which is NOT a narrowing of the oesophagus?",
+  "options": [
+   "Cricopharyngeus",
+   "Aortic arch",
+   "Right main bronchus",
+   "Diaphragm"
+  ],
+  "answer": 2,
+  "why": "It is the LEFT main bronchus."
+ },
+ {
+  "q": "The lower oesophagus is supplied by the…",
+  "options": [
+   "Inferior thyroid artery",
+   "Left gastric artery",
+   "Bronchial arteries",
+   "Splenic artery"
+  ],
+  "answer": 1,
+  "why": "Left gastric artery."
+ },
+ {
+  "q": "Oesophageal varices form because the lower oesophagus is a…",
+  "options": [
+   "Lymphatic watershed",
+   "Portocaval anastomosis",
+   "Arterial end zone",
+   "Sphincter"
+  ],
+  "answer": 1,
+  "why": "Left gastric ↔ azygos veins."
+ },
+ {
+  "q": "T lymphocytes mature in the…",
+  "options": [
+   "Bone marrow only",
+   "Thymus",
+   "Spleen",
+   "Lymph nodes"
+  ],
+  "answer": 1,
+  "why": "Thymus."
+ }
+]

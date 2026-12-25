@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The trachea bifurcates at…",
+  "options": [
+   "C6",
+   "T2",
+   "T4/T5",
+   "T8"
+  ],
+  "answer": 2,
+  "why": "Sternal angle level."
+ },
+ {
+  "q": "Inhaled peanuts usually go into the…",
+  "options": [
+   "Left main bronchus",
+   "Right main bronchus",
+   "Trachea only",
+   "Oesophagus"
+  ],
+  "answer": 1,
+  "why": "Right is shorter, wider, more vertical."
+ },
+ {
+  "q": "Highest structure in the left lung hilum?",
+  "options": [
+   "Bronchus",
+   "Pulmonary artery",
+   "Pulmonary vein",
+   "Bronchial artery"
+  ],
+  "answer": 1,
+  "why": "Left: artery highest."
+ },
+ {
+  "q": "The right lung has how many bronchopulmonary segments?",
+  "options": [
+   "8",
+   "9",
+   "10",
+   "12"
+  ],
+  "answer": 2,
+  "why": "10 segments."
+ },
+ {
+  "q": "Which nerve passes behind the lung root?",
+  "options": [
+   "Phrenic",
+   "Vagus",
+   "Recurrent laryngeal",
+   "Intercostal"
+  ],
+  "answer": 1,
+  "why": "Vagus behind, phrenic in front."
+ }
+]

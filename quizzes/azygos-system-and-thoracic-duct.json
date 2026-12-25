@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The azygos vein ends in the…",
+  "options": [
+   "IVC",
+   "SVC",
+   "Left brachiocephalic vein",
+   "Right atrium directly"
+  ],
+  "answer": 1,
+  "why": "After arching over the right lung root."
+ },
+ {
+  "q": "The thoracic duct begins at the…",
+  "options": [
+   "Venous angle",
+   "Cisterna chyli",
+   "Aortic arch",
+   "Thymus"
+  ],
+  "answer": 1,
+  "why": "Cisterna chyli at L1–L2."
+ },
+ {
+  "q": "The thoracic duct ends at the junction of the…",
+  "options": [
+   "Right IJV and subclavian",
+   "Left IJV and subclavian",
+   "SVC and azygos",
+   "IVC and renal vein"
+  ],
+  "answer": 1,
+  "why": "Left venous angle."
+ },
+ {
+  "q": "Milky pleural fluid after oesophageal surgery suggests…",
+  "options": [
+   "Haemothorax",
+   "Chylothorax",
+   "Empyema",
+   "Pneumothorax"
+  ],
+  "answer": 1,
+  "why": "Thoracic duct injury."
+ },
+ {
+  "q": "The hemi-azygos vein crosses to the azygos at about…",
+  "options": [
+   "T2",
+   "T5",
+   "T8–T9",
+   "L2"
+  ],
+  "answer": 2,
+  "why": "Behind the aorta at T8–T9."
+ }
+]

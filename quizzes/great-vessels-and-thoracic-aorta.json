@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The first branch of the aortic arch is the…",
+  "options": [
+   "Left common carotid",
+   "Brachiocephalic trunk",
+   "Left subclavian",
+   "Right coronary"
+  ],
+  "answer": 1,
+  "why": "Brachiocephalic trunk."
+ },
+ {
+  "q": "The only branches of the ascending aorta are the…",
+  "options": [
+   "Bronchial arteries",
+   "Coronary arteries",
+   "Intercostal arteries",
+   "Pericardial arteries"
+  ],
+  "answer": 1,
+  "why": "Right and left coronary arteries."
+ },
+ {
+  "q": "The ligamentum arteriosum is the remnant of the…",
+  "options": [
+   "Ductus venosus",
+   "Ductus arteriosus",
+   "Umbilical artery",
+   "Foramen ovale"
+  ],
+  "answer": 1,
+  "why": "Ductus arteriosus."
+ },
+ {
+  "q": "Which nerve hooks under the arch of the aorta?",
+  "options": [
+   "Right recurrent laryngeal",
+   "Left recurrent laryngeal",
+   "Left phrenic",
+   "Right vagus"
+  ],
+  "answer": 1,
+  "why": "Left recurrent laryngeal."
+ },
+ {
+  "q": "Weak femoral pulses and rib notching in a young adult suggest…",
+  "options": [
+   "Aortic stenosis",
+   "Coarctation of the aorta",
+   "PDA",
+   "Dissection"
+  ],
+  "answer": 1,
+  "why": "Coarctation."
+ }
+]

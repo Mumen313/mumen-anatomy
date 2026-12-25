@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Most of the anterior surface of the heart is the…",
+  "options": [
+   "Left ventricle",
+   "Right ventricle",
+   "Right atrium",
+   "Left atrium"
+  ],
+  "answer": 1,
+  "why": "Right ventricle."
+ },
+ {
+  "q": "The base of the heart is mainly the…",
+  "options": [
+   "Right atrium",
+   "Left atrium",
+   "Left ventricle",
+   "Aorta"
+  ],
+  "answer": 1,
+  "why": "Left atrium."
+ },
+ {
+  "q": "A clamp passed behind the aorta and pulmonary trunk goes through the…",
+  "options": [
+   "Oblique sinus",
+   "Transverse sinus",
+   "Coronary sinus",
+   "Costomediastinal recess"
+  ],
+  "answer": 1,
+  "why": "Transverse pericardial sinus."
+ },
+ {
+  "q": "Beck's triad indicates…",
+  "options": [
+   "Pericarditis",
+   "Cardiac tamponade",
+   "Aortic dissection",
+   "Pulmonary embolism"
+  ],
+  "answer": 1,
+  "why": "Hypotension, raised JVP, muffled sounds."
+ },
+ {
+  "q": "The apex beat is normally felt in the…",
+  "options": [
+   "Left 3rd space, sternal edge",
+   "Left 5th space, midclavicular line",
+   "Right 5th space",
+   "Left 7th space, midaxillary"
+  ],
+  "answer": 1,
+  "why": "Left 5th intercostal space."
+ }
+]

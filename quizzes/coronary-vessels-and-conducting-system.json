@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The SA nodal artery usually arises from the…",
+  "options": [
+   "LAD",
+   "Right coronary artery",
+   "Circumflex",
+   "Left main"
+  ],
+  "answer": 1,
+  "why": "RCA in ~60%."
+ },
+ {
+  "q": "Coronary dominance is defined by the origin of the…",
+  "options": [
+   "SA nodal artery",
+   "Posterior interventricular artery",
+   "Marginal artery",
+   "LAD"
+  ],
+  "answer": 1,
+  "why": "Usually from RCA (right dominant)."
+ },
+ {
+  "q": "The great cardiac vein accompanies the…",
+  "options": [
+   "Posterior descending",
+   "LAD",
+   "Right marginal",
+   "RCA"
+  ],
+  "answer": 1,
+  "why": "Runs with the LAD."
+ },
+ {
+  "q": "ST elevation in II, III and aVF points to the…",
+  "options": [
+   "LAD",
+   "Circumflex",
+   "RCA",
+   "Left main"
+  ],
+  "answer": 2,
+  "why": "Inferior MI – RCA."
+ },
+ {
+  "q": "The AV node lies…",
+  "options": [
+   "Near the SVC opening",
+   "In the interatrial septum near the coronary sinus",
+   "In the left ventricle",
+   "At the apex"
+  ],
+  "answer": 1,
+  "why": "Near the coronary sinus opening."
+ }
+]

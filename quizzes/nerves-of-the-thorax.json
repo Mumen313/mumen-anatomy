@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which nerve passes in front of the lung root?",
+  "options": [
+   "Vagus",
+   "Phrenic",
+   "Sympathetic trunk",
+   "Greater splanchnic"
+  ],
+  "answer": 1,
+  "why": "Phrenic in front."
+ },
+ {
+  "q": "The greater splanchnic nerve arises from…",
+  "options": [
+   "T1–T4",
+   "T5–T9",
+   "T10–T11",
+   "T12"
+  ],
+  "answer": 1,
+  "why": "T5–T9."
+ },
+ {
+  "q": "White rami communicantes are found at…",
+  "options": [
+   "All levels",
+   "C1–C8",
+   "T1–L2",
+   "S2–S4"
+  ],
+  "answer": 2,
+  "why": "Preganglionic sympathetic outflow T1–L2."
+ },
+ {
+  "q": "The anterior vagal trunk contains mainly fibres from the…",
+  "options": [
+   "Right vagus",
+   "Left vagus",
+   "Phrenic",
+   "Sympathetic chain"
+  ],
+  "answer": 1,
+  "why": "Due to gut rotation."
+ },
+ {
+  "q": "Hoarseness in a patient with a large aortic arch aneurysm is due to…",
+  "options": [
+   "Right recurrent laryngeal",
+   "Left recurrent laryngeal",
+   "Superior laryngeal",
+   "Phrenic"
+  ],
+  "answer": 1,
+  "why": "Left RLN hooks under the arch."
+ }
+]

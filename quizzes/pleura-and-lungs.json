@@ -1,0 +1,57 @@
+[
+ {
+  "q": "Which layer of pleura is pain-sensitive?",
+  "options": [
+   "Visceral",
+   "Parietal",
+   "Both equally",
+   "Neither"
+  ],
+  "answer": 1,
+  "why": "Parietal pleura (intercostal/phrenic)."
+ },
+ {
+  "q": "In the midaxillary line the lower border of the pleura reaches the…",
+  "options": [
+   "6th rib",
+   "8th rib",
+   "10th rib",
+   "12th rib"
+  ],
+  "answer": 2,
+  "why": "Lung 8, pleura 10."
+ },
+ {
+  "q": "Which lung has a horizontal fissure?",
+  "options": [
+   "Left",
+   "Right",
+   "Both",
+   "Neither"
+  ],
+  "answer": 1,
+  "why": "Right lung – separates upper and middle lobes."
+ },
+ {
+  "q": "Pleural fluid first collects in the…",
+  "options": [
+   "Costomediastinal recess",
+   "Costodiaphragmatic recess",
+   "Apex",
+   "Hilum"
+  ],
+  "answer": 1,
+  "why": "Lowest point when upright."
+ },
+ {
+  "q": "A tumour at the lung apex with ptosis and small pupil is a…",
+  "options": [
+   "Hamartoma",
+   "Pancoast tumour",
+   "Mesothelioma",
+   "Carcinoid"
+  ],
+  "answer": 1,
+  "why": "It invades the sympathetic chain."
+ }
+]

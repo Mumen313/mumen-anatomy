@@ -1,0 +1,57 @@
+[
+ {
+  "q": "The sternal angle is the landmark for the…",
+  "options": [
+   "1st rib",
+   "2nd costal cartilage",
+   "4th rib",
+   "Xiphoid"
+  ],
+  "answer": 1,
+  "why": "2nd costal cartilage joins at the angle of Louis."
+ },
+ {
+  "q": "False ribs are…",
+  "options": [
+   "1–7",
+   "8–10",
+   "11–12",
+   "8–12 only"
+  ],
+  "answer": 1,
+  "why": "8–10 join the cartilage above (11–12 are floating, sometimes counted as false too)."
+ },
+ {
+  "q": "On the 1st rib, the subclavian artery groove lies…",
+  "options": [
+   "In front of the scalene tubercle",
+   "Behind the scalene tubercle",
+   "On the lower surface",
+   "On the head"
+  ],
+  "answer": 1,
+  "why": "Vein in front, artery behind."
+ },
+ {
+  "q": "Which ribs lack a neck and tubercle?",
+  "options": [
+   "1 and 2",
+   "10 and 11",
+   "11 and 12",
+   "2 and 3"
+  ],
+  "answer": 2,
+  "why": "Floating ribs 11 and 12."
+ },
+ {
+  "q": "The sternal angle lies at the vertebral level…",
+  "options": [
+   "T2",
+   "T4/T5",
+   "T7",
+   "T10"
+  ],
+  "answer": 1,
+  "why": "T4/T5 disc."
+ }
+]
