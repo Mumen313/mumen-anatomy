@@ -253,3 +253,7 @@ document.addEventListener('click', (e) => {
   const on = c.classList.toggle('flipped');
   c.setAttribute('aria-pressed', String(on));
 });
+document.addEventListener('keydown', (e) => {
+  const c = e.target.closest && e.target.closest('.fc');
+  if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); }
+});

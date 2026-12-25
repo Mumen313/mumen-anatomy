@@ -1,0 +1,68 @@
+[
+  {
+    "q": "Which nerve supplies the platysma?",
+    "options": [
+      "Accessory nerve",
+      "Cervical branch of the facial nerve",
+      "Ansa cervicalis",
+      "Transverse cervical nerve"
+    ],
+    "answer": 1,
+    "why": "Platysma is a second-arch muscle like the facial muscles."
+  },
+  {
+    "q": "Where does the sternocleidomastoid insert?",
+    "options": [
+      "Body of the hyoid",
+      "Mastoid process and superior nuchal line",
+      "Transverse processes of C1–C4",
+      "Angle of the mandible"
+    ],
+    "answer": 1,
+    "why": "From manubrium and medial clavicle up to the mastoid process and lateral superior nuchal line."
+  },
+  {
+    "q": "When the right SCM contracts alone, the face turns…",
+    "options": [
+      "To the right",
+      "To the left",
+      "Upwards only",
+      "It does not turn"
+    ],
+    "answer": 1,
+    "why": "It tilts the head to the right shoulder and turns the face to the left."
+  },
+  {
+    "q": "Which nerve gives the motor supply of SCM?",
+    "options": [
+      "Accessory nerve (XI)",
+      "Hypoglossal nerve (XII)",
+      "Phrenic nerve",
+      "Great auricular nerve"
+    ],
+    "answer": 0,
+    "why": "CN XI; C2–C3 add proprioceptive fibres."
+  },
+  {
+    "q": "A baby keeps its head tilted to the left with the chin turned to the right. Which muscle is shortened?",
+    "options": [
+      "Right SCM",
+      "Left SCM",
+      "Left trapezius",
+      "Right platysma"
+    ],
+    "answer": 1,
+    "why": "Congenital torticollis of the left SCM: tilt to the left, chin to the right."
+  },
+  {
+    "q": "Which landmark divides the neck into anterior and posterior triangles?",
+    "options": [
+      "Omohyoid",
+      "Sternocleidomastoid",
+      "Platysma",
+      "Trapezius"
+    ],
+    "answer": 1,
+    "why": "In front of SCM is the anterior triangle, behind it the posterior triangle."
+  }
+]

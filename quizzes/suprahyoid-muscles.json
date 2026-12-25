@@ -1,0 +1,68 @@
+[
+  {
+    "q": "Which nerve supplies the posterior belly of digastric?",
+    "options": [
+      "Nerve to mylohyoid (V3)",
+      "Facial nerve (VII)",
+      "Hypoglossal nerve",
+      "Ansa cervicalis"
+    ],
+    "answer": 1,
+    "why": "Posterior belly = 2nd arch = VII; anterior belly = 1st arch = V3."
+  },
+  {
+    "q": "Which muscle forms the floor of the mouth?",
+    "options": [
+      "Geniohyoid",
+      "Mylohyoid",
+      "Hyoglossus",
+      "Stylohyoid"
+    ],
+    "answer": 1,
+    "why": "Left and right mylohyoids form a sling from the mylohyoid lines to the midline raphe and hyoid."
+  },
+  {
+    "q": "Geniohyoid is supplied by…",
+    "options": [
+      "V3",
+      "VII",
+      "C1 fibres travelling with CN XII",
+      "Glossopharyngeal nerve"
+    ],
+    "answer": 2,
+    "why": "C1 fibres run with the hypoglossal nerve to geniohyoid and thyrohyoid."
+  },
+  {
+    "q": "Which muscle splits around the intermediate tendon of digastric?",
+    "options": [
+      "Mylohyoid",
+      "Stylohyoid",
+      "Omohyoid",
+      "Thyrohyoid"
+    ],
+    "answer": 1,
+    "why": "Stylohyoid divides near its insertion to let the digastric tendon pass."
+  },
+  {
+    "q": "What do the suprahyoid muscles do when the hyoid is fixed by the infrahyoids?",
+    "options": [
+      "Close the jaw",
+      "Depress the mandible (open the mouth)",
+      "Elevate the larynx",
+      "Retract the tongue only"
+    ],
+    "answer": 1,
+    "why": "With the hyoid fixed, they pull the mandible down."
+  },
+  {
+    "q": "Why does an abscess of a lower third molar spread into the submandibular space?",
+    "options": [
+      "The tooth lies above mylohyoid",
+      "Its roots lie below the mylohyoid line",
+      "The facial artery carries it",
+      "The mylohyoid is missing there"
+    ],
+    "answer": 1,
+    "why": "Roots of molars 2 and 3 lie below the mylohyoid line, so pus collects below the muscle."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "q": "Which muscle divides the subclavian artery into three parts?",
+    "options": [
+      "Scalenus medius",
+      "Scalenus anterior",
+      "Omohyoid",
+      "Sternocleidomastoid"
+    ],
+    "answer": 1,
+    "why": "1st part medial, 2nd behind, 3rd lateral to scalenus anterior."
+  },
+  {
+    "q": "Which branch is NOT from the 1st part of the subclavian artery?",
+    "options": [
+      "Vertebral artery",
+      "Internal thoracic artery",
+      "Thyrocervical trunk",
+      "Costocervical trunk"
+    ],
+    "answer": 3,
+    "why": "The costocervical trunk usually comes from the 2nd part (on the right) – behind scalenus anterior."
+  },
+  {
+    "q": "What passes in FRONT of scalenus anterior?",
+    "options": [
+      "Subclavian artery",
+      "Brachial plexus",
+      "Subclavian vein and phrenic nerve",
+      "Sympathetic trunk"
+    ],
+    "answer": 2,
+    "why": "The subclavian vein and the phrenic nerve lie on the front of scalenus anterior; artery and plexus pass behind it."
+  },
+  {
+    "q": "Which nerve hooks under the right subclavian artery?",
+    "options": [
+      "Phrenic nerve",
+      "Right recurrent laryngeal nerve",
+      "Accessory nerve",
+      "Hypoglossal nerve"
+    ],
+    "answer": 1,
+    "why": "The right recurrent laryngeal nerve loops under the subclavian; the left loops under the arch of the aorta."
+  },
+  {
+    "q": "Which veins join to form the brachiocephalic vein?",
+    "options": [
+      "External jugular and subclavian",
+      "Internal jugular and subclavian",
+      "Internal jugular and external jugular",
+      "Vertebral and subclavian"
+    ],
+    "answer": 1,
+    "why": "They join behind the sternoclavicular joint; the thoracic duct ends at this venous angle on the left."
+  },
+  {
+    "q": "A smoker has Horner syndrome and weak hand muscles. What is the likely cause?",
+    "options": [
+      "Carotid dissection",
+      "Pancoast tumour at the lung apex",
+      "Thyroid enlargement",
+      "Retropharyngeal abscess"
+    ],
+    "answer": 1,
+    "why": "A tumour at the apex invades the sympathetic trunk/stellate ganglion and the T1 root."
+  }
+]

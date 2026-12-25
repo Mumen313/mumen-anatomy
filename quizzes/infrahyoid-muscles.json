@@ -1,0 +1,68 @@
+[
+  {
+    "q": "Which is NOT an infrahyoid muscle?",
+    "options": [
+      "Sternohyoid",
+      "Omohyoid",
+      "Geniohyoid",
+      "Thyrohyoid"
+    ],
+    "answer": 2,
+    "why": "Geniohyoid is suprahyoid."
+  },
+  {
+    "q": "Which nerve supplies sternohyoid?",
+    "options": [
+      "Ansa cervicalis",
+      "Hypoglossal nerve alone",
+      "Facial nerve",
+      "Vagus nerve"
+    ],
+    "answer": 0,
+    "why": "The ansa cervicalis (C1–C3) supplies sternohyoid, sternothyroid and omohyoid."
+  },
+  {
+    "q": "Thyrohyoid is supplied by…",
+    "options": [
+      "Ansa cervicalis",
+      "C1 fibres via the hypoglossal nerve",
+      "Superior laryngeal nerve",
+      "Recurrent laryngeal nerve"
+    ],
+    "answer": 1,
+    "why": "Like geniohyoid, it gets C1 directly from the hypoglossal nerve."
+  },
+  {
+    "q": "Where does the inferior belly of omohyoid arise?",
+    "options": [
+      "Manubrium",
+      "Upper border of the scapula",
+      "Clavicle",
+      "First rib"
+    ],
+    "answer": 1,
+    "why": "Near the suprascapular notch; its tendon is held to the clavicle."
+  },
+  {
+    "q": "Sternothyroid inserts on…",
+    "options": [
+      "Body of the hyoid",
+      "Oblique line of the thyroid cartilage",
+      "Cricoid cartilage",
+      "Greater horn of the hyoid"
+    ],
+    "answer": 1,
+    "why": "Thyrohyoid continues from the same line up to the hyoid."
+  },
+  {
+    "q": "Why are the strap muscles divided high during thyroidectomy?",
+    "options": [
+      "They are thinner there",
+      "The ansa cervicalis enters them from below",
+      "The thyroid lies above them",
+      "To avoid the vagus"
+    ],
+    "answer": 1,
+    "why": "A high cut preserves their nerve supply."
+  }
+]

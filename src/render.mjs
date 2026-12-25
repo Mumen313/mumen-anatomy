@@ -113,7 +113,7 @@ async function renderBlock(b, ctx) {
         const cards = [];
         for (const c of b.children || []) {
           if (c.type !== 'toggle') continue;
-          cards.push(`<button class="fc" type="button" aria-pressed="false"><span class="fc-q">${richText(c.toggle.rich_text)}</span><span class="fc-a">${c.children ? await renderBlocks(c.children, ctx) : ''}</span></button>`);
+          cards.push(`<div class="fc" role="button" tabindex="0" aria-pressed="false"><div class="fc-q">${richText(c.toggle.rich_text)}</div><div class="fc-a">${c.children ? await renderBlocks(c.children, ctx) : ''}</div></div>`);
         }
         if (cards.length) return `<div class="fc-deck"><div class="fc-head">🃏 Flashcards <span>tap a card to turn it</span></div><div class="fc-grid">${cards.join('')}</div></div>`;
       }
