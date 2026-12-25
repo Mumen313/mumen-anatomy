@@ -539,6 +539,14 @@ if (new URLSearchParams(location.search).get('render') === '1') {
   const DIRS = { front: [0, 0.02, 1], back: [0, 0.02, -1], right: [-1, 0.02, 0.12], left: [1, 0.02, 0.12] };
   window.__bxR = {
     count: () => STRUCTS.length,
+    // chapter videos: screen points (leftmost, rightmost, most central vertex) of a structure, for labels
+    ext(i) { const v = new THREE.Vector3(), W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight; let pts = [];
+      for (const o of STRUCTS[i].objs) { if (!o.visible) continue; o.updateMatrixWorld(); const P = o.geometry.attributes.position; const st = Math.max(1, Math.floor(P.count / 400));
+        for (let k = 0; k < P.count; k += st) { v.fromBufferAttribute(P, k).applyMatrix4(o.matrixWorld).project(camera); pts.push([(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]); } }
+      if (!pts.length) return null; pts.sort((a, b) => a[0] - b[0]); const n = pts.length;
+      const cx = pts.reduce((a, p) => a + p[0], 0) / n, cy = pts.reduce((a, p) => a + p[1], 0) / n;
+      let best = pts[0], bd = 1e9; for (const p of pts) { const d = (p[0] - cx) ** 2 + (p[1] - cy) ** 2; if (d < bd) { bd = d; best = p; } }
+      return { minx: pts[0], maxx: pts[n - 1], c: best, n }; },
     async show(ids, view = 'front', minR = 0.1, pad = 1.18, oneSide = true) {
       for (const k of ['bones', 'muscles']) { LAYERS[k].on = true; }
       await Promise.all(Object.keys(LAYERS).filter((k) => LAYERS[k].on || ids.some((i) => STRUCTS[i].layer === k)).filter((k) => !LAYERS[k].loaded).map(loadLayer));
@@ -557,6 +565,7 @@ if (new URLSearchParams(location.search).get('render') === '1') {
         if (hideSide && (o.userData.side === hideSide || (!o.userData.side && far))) { o.visible = false; continue; }
         objs.push(o);
         const bb = o.geometry.boundingBox;
+        if (window.__frame && !window.__frame.includes(i)) continue; // chapter videos: frame the camera on these ids only
         if (hideSide && !o.userData.side && bb.max.x - bb.min.x > 0.18) continue; // one mesh for both limbs: shown, but not used for framing
         box.expandByObject(o);
       }
@@ -574,7 +583,7 @@ if (new URLSearchParams(location.search).get('render') === '1') {
       }
       const fov = (camera.fov * Math.PI) / 180, dist = (r * pad) / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
       fly = null; camera.clearViewOffset();
-      camera.position.copy(c.clone().add(new THREE.Vector3(...DIRS[view]).normalize().multiplyScalar(dist))); controls.target.copy(c); controls.update(); camera.updateProjectionMatrix();
+      camera.position.copy(c.clone().add(new THREE.Vector3(...(Array.isArray(view)?view:DIRS[view])).normalize().multiplyScalar(dist))); controls.target.copy(c); controls.update(); camera.updateProjectionMatrix();
       renderer.render(scene, camera); dirty = true;
       return true;
     },

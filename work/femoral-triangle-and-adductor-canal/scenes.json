@@ -1,0 +1,47 @@
+[
+ {
+  "id": "where",
+  "say": "The femoral triangle is the hollow at the top of the front of your thigh, just below the groin.",
+  "sub": "The femoral triangle is the hollow at the top of the front of your thigh, just below the groin."
+ },
+ {
+  "id": "feel",
+  "say": "Find it on yourself. Put your finger on the bony point at the front of your hip, the anterior superior iliac spine. Then find the pubic tubercle near the midline. The inguinal ligament joins them and forms the top of the triangle. Halfway along it, you feel the femoral pulse.",
+  "sub": "Find it on yourself. Put your finger on the bony point at the front of your hip, the anterior superior iliac spine. Then find the pubic tubercle near the midline. The inguinal ligament joins them and forms the top of the triangle. Halfway along it, you feel the femoral pulse."
+ },
+ {
+  "id": "walls",
+  "say": "Sartorius runs across the thigh. It is the lateral border. Adductor longus is the medial border. The floor is ilio-psoas and pectineus.",
+  "sub": "Sartorius runs across the thigh. It is the lateral border. Adductor longus is the medial border. The floor is iliopsoas and pectineus."
+ },
+ {
+  "id": "navel",
+  "say": "Inside, from lateral to medial: the femoral nerve, artery, vein, and the femoral canal with lymph nodes. Remember NAVEL. At the tip, the vessels enter the adductor canal under sartorius, with the saphenous nerve.",
+  "sub": "Inside, from lateral to medial: the femoral nerve, artery, vein, and the femoral canal with lymph nodes. Remember NAVEL. At the tip, the vessels enter the adductor canal under sartorius, with the saphenous nerve."
+ },
+ {
+  "id": "dissect",
+  "say": "In the dissection room, you meet the great saphenous vein first, passing through the saphenous opening in the fascia lata. Under the fascia, the femoral sheath wraps the artery and the vein, but not the nerve. The artery has a thick wall. The vein is wider, thinner, and medial.",
+  "sub": "In the dissection room, you meet the great saphenous vein first, passing through the saphenous opening in the fascia lata. Under the fascia, the femoral sheath wraps the artery and the vein, but not the nerve. The artery has a thick wall. The vein is wider, thinner, and medial."
+ },
+ {
+  "id": "clinic",
+  "say": "A lump below and lateral to the pubic tubercle is a femoral hernia. It comes through the narrow femoral ring, so it can strangulate.",
+  "sub": "A lump below and lateral to the pubic tubercle is a femoral hernia. It comes through the narrow femoral ring, so it can strangulate."
+ },
+ {
+  "id": "quiz",
+  "say": "Quick check. Which structure in the triangle lies outside the femoral sheath?",
+  "sub": "Quick check: which structure in the triangle lies outside the femoral sheath?"
+ },
+ {
+  "id": "answer",
+  "say": "The femoral nerve.",
+  "sub": "The femoral nerve."
+ },
+ {
+  "id": "end",
+  "say": "More in the chapter, the flashcards and the quiz, on Mumen Anatomy.",
+  "sub": "More in the chapter, the flashcards and the quiz \u2013 on Mumen Anatomy."
+ }
+]
