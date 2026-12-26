@@ -164,9 +164,10 @@
       const bar = document.createElement('div');
       bar.className = 'ma-trybar ma-trial';
       if (main) main.prepend(bar);
+      const list = { 'games/cyto-exam': 'cytology', 'games/cyto-anki': 'cytology', histology: 'cytology', 'games/embryo-journey': 'embryology' }[k];
       const paint = () => {
         const left = TRIAL - T.used;
-        bar.innerHTML = `<span>⏳ <b>Free trial:</b> <b class="ma-clock">${mmss(left)}</b> left to try <b>all games</b>${T.used < 5e3 ? ' – play as much as you like, the clock only runs while a game is open' : ''}.</span><a href="${BASE}membership/">Full pass: everything for €30 a year ›</a>`;
+        bar.innerHTML = `<span>⏳ <b>Free trial:</b> <b class="ma-clock">${mmss(left)}</b> left to try <b>all games</b>${T.used < 5e3 ? ' – play as much as you like, the clock only runs while a game is open' : ''}.</span>${list ? `<a href="${BASE}${list}/#checklist">✓ My free ${list} checklist</a>` : ''}<a href="${BASE}membership/">Full pass: everything for €30 a year ›</a>`;
         bar.classList.toggle('ma-trial-low', left < 3 * 60e3);
       };
       paint();

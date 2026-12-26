@@ -1,5 +1,5 @@
 // Exam checklist page (cytology/exam-plan/): day plan + all 114 syllabus questions with their chapter.
-import { QUESTIONS, GROUPS, LEARN, TRAIN } from './plan.mjs';
+import { QUESTIONS, LEARN, TRAIN } from './plan.mjs';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const chaptersOf = (q, cyto, embryo) => {
   const c = cyto.find((x) => x.syl.includes(q));
@@ -7,6 +7,7 @@ export const chaptersOf = (q, cyto, embryo) => {
 };
 export const tagOf = (c, dir) => dir === 'embryology' ? ['em1', 'Embryology'] : c.syl[0] < 46 ? ['cy1', 'Cytology'] : ['hi1', 'Histology'];
 
+import { questionList, bar, tickScript } from './ticks.mjs';
 export function cytoPlanPage({ site, cyto, embryo }) {
   const u = (p = '') => site.base + p, nCh = cyto.length + embryo.length;
   const box = (attr, label) => `<label><input type="checkbox" ${attr} aria-label="${esc(label)}"><span class="xp-box" aria-hidden="true"></span></label>`;
@@ -24,7 +25,6 @@ export function cytoPlanPage({ site, cyto, embryo }) {
       + (cs.length ? '' : task('weak', 'Repeat the two chapters you know least', 'cytology/', 'Chapters')))),
     ...TRAIN.map(([t, tasks], i) => day(LEARN.length + i + 1, `Day ${LEARN.length + i + 1} · ${t}`, tasks.map((x, j) => task(`t${i}-${j}`, ...x)).join(''), true)),
   ];
-  const question = (q, n) => `<li class="xp-row">${box(`data-q="${n}"`, `Question ${n}`)}<div><b>${n}. ${esc(q)}</b><small>${chaptersOf(n, cyto, embryo).map(([c, d]) => `<a href="${u(`${d}/${c.slug}/`)}">${esc(c.title)}</a>`).join(' · ')}</small></div></li>`;
   const pdf = `${u('assets/guides/cytology-exam-checklist.pdf')}?v=${site.v || ''}`;
   return `
 <div class="xp" id="xp" data-days="${LEARN.length}" data-train="${TRAIN.length}">
@@ -37,7 +37,7 @@ export function cytoPlanPage({ site, cyto, embryo }) {
     <div class="xp-panel">
       <label class="xp-date">My exam is on <input type="date" id="xpDate" value="2027-01-15"></label>
       <p id="xpLeft" class="xp-left"></p>
-      <div class="xp-bars"><div><span>Chapters</span><i><b id="xpB1"></b></i><em id="xpT1">0 of ${nCh}</em></div><div><span>Questions</span><i><b id="xpB2"></b></i><em id="xpT2">0 of ${QUESTIONS.length}</em></div></div>
+      <div class="xp-bars">${bar('Chapters', 'ch', nCh)}${bar('Questions', 'q', QUESTIONS.length, `1-${QUESTIONS.length}`)}</div>
       <p class="xp-note">15 January is only an example. Enter the date of your group and the days below move with it. Your ticks are saved in this browser.</p>
     </div>
     <h2>What you train</h2>
@@ -55,9 +55,8 @@ export function cytoPlanPage({ site, cyto, embryo }) {
 <section class="block" id="plan"><div class="section-head"><h2>The day plan</h2><span class="eyebrow">${LEARN.length} learning days · ${TRAIN.length} training days</span></div>
 <div class="xp-days">${days.join('')}</div></section>
 <section class="block" id="syllabus"><div class="section-head"><h2>All ${QUESTIONS.length} questions</h2><span class="eyebrow">Tick it when you can say it out loud</span></div>
-${GROUPS.map(([g, a, b]) => `<details class="xp-group"${a === 1 ? ' open' : ''}><summary><b>${g}</b><span>Questions ${a}–${b}</span><em data-group="${a}-${b}">0 of ${b - a + 1}</em></summary><ol>${QUESTIONS.slice(a - 1, b).map((q, i) => question(q, a + i)).join('')}</ol></details>`).join('\n')}
+${questionList(site, cyto, embryo, null, true)}
 </section>
 </div>
-<script src="${u('assets/exam-plan.js')}?v=${site.v || ''}" defer></script>`;
+${tickScript(site)}`;
 }
-export const planPromo = (site) => `<div class="em-guide xp-promo"><span aria-hidden="true">✅</span><div><b>Exam in January? Use the checklist</b><p>What to learn each day, and where to find all ${QUESTIONS.length} syllabus questions.</p></div><p class="btns"><a class="btn primary" href="${site.base}cytology/exam-plan/">Open the checklist</a></p></div>\n`;

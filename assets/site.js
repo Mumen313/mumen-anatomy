@@ -224,12 +224,13 @@
     else data[key] = new Date().toISOString().slice(0, 10);
     if (!save(data)) { b.textContent = 'Your browser does not allow saving here.'; return; }
     if (data[key] && window.MAActive) window.MAActive();
-    paint();
+    paint(); window.dispatchEvent(new Event('ma-marked'));
     if (b.dataset.go && b.dataset.next) location.href = b.dataset.next;
   });
   // another tab marked something → update this one too
   window.addEventListener('storage', (e) => { if (e.key === STORE) { data = load(); paint(); } });
   window.addEventListener('pageshow', () => { data = load(); paint(); });
+  window.addEventListener('ma-ticked', () => { data = load(); paint(); });
   paint();
 })();
 
