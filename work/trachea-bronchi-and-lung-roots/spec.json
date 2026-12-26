@@ -1,0 +1,203 @@
+{
+ "title": "Trachea, bronchi and lung roots",
+ "plural": true,
+ "oneSide": false,
+ "view": [
+  0,
+  0.05,
+  1
+ ],
+ "frame": [
+  "Trachea",
+  "Right main bronchus",
+  "Left main bronchus",
+  "Pulmonary trunk"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The trachea runs down into the chest and divides into two main bronchi, which branch like a tree.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Trachea",
+     "Bronchial tree",
+     "Right main bronchus",
+     "Left main bronchus"
+    ]
+   },
+   "labels": [
+    [
+     "Trachea",
+     "Trachea",
+     "trachea"
+    ],
+    [
+     "Bronchial tree",
+     "Bronchial tree",
+     "tree"
+    ]
+   ]
+  },
+  {
+   "id": "carina",
+   "title": "The carina",
+   "say": "It divides at the carina, at the level of the sternal angle, T four to T five.",
+   "sub": "It divides at the carina, at the level of the sternal angle, T4\u2013T5.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Trachea",
+     "Carina",
+     "Tracheal bifurcation",
+     "Right main bronchus",
+     "Left main bronchus"
+    ],
+    "minR": 0.05
+   },
+   "labels": [
+    [
+     "Carina \u2013 T4/T5",
+     "Carina",
+     "carina"
+    ]
+   ]
+  },
+  {
+   "id": "bronchi",
+   "title": "Right vs left",
+   "say": "The right main bronchus is shorter, wider and more vertical, so inhaled objects usually go right. It gives three lobar bronchi. The left main bronchus is longer and more horizontal, and gives two.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Trachea",
+     "Right main bronchus",
+     "Left main bronchus",
+     "Right superior lobar bronchus",
+     "Middle lobar bronchus",
+     "Right inferior lobar bronchus",
+     "Left superior lobar bronchus",
+     "Left inferior lobar bronchus"
+    ],
+    "minR": 0.05
+   },
+   "labels": [
+    [
+     "Right main bronchus \u2013 short, wide, vertical",
+     "Right main bronchus",
+     "right main"
+    ],
+    [
+     "Right: 3 lobar bronchi",
+     "Middle lobar bronchus",
+     "three"
+    ],
+    [
+     "Left main bronchus \u2013 long, horizontal",
+     "Left main bronchus",
+     "left main"
+    ],
+    [
+     "Left: 2 lobar bronchi",
+     "Left inferior lobar bronchus",
+     "gives two"
+    ]
+   ]
+  },
+  {
+   "id": "root",
+   "title": "Lung roots",
+   "say": "Each lung root holds the bronchus, the pulmonary artery and the pulmonary veins. On the right, the bronchus is highest. On the left, the artery is highest. On both sides, the veins are lowest and most anterior.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Right main bronchus",
+     "Left main bronchus",
+     "Pulmonary trunk",
+     "Left pulmonary artery",
+     "Right pulmonary artery",
+     "Pulmonary veins",
+     "Trachea"
+    ],
+    "minR": 0.05
+   },
+   "labels": [
+    [
+     "Right: bronchus highest",
+     "Right main bronchus",
+     "on the right"
+    ],
+    [
+     "Left: artery highest",
+     "Left pulmonary artery",
+     "on the left"
+    ],
+    [
+     "Pulmonary veins \u2013 lowest, anterior",
+     "Pulmonary veins",
+     "veins"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "Gray's view",
+   "say": "Gray's figure shows the trachea and its branching bronchi from the front.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray961",
+    "zoom": 1.1
+   },
+   "labels": [
+    [
+     "Trachea",
+     null,
+     "trachea"
+    ],
+    [
+     "Bronchi",
+     null,
+     "bronchi"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "An inhaled peanut usually lodges in the right main bronchus, because it is wider and straighter.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Trachea",
+     "Right main bronchus",
+     "Left main bronchus",
+     "Bronchial tree"
+    ],
+    "minR": 0.05
+   },
+   "labels": [
+    [
+     "Foreign body \u2192 right main bronchus",
+     "Right main bronchus",
+     "right main"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. What is the highest structure in the left lung root?",
+   "v": {
+    "t": "quiz",
+    "q": "What is the highest structure in the LEFT lung root?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The pulmonary artery.",
+   "v": {
+    "t": "card",
+    "text": "The pulmonary artery."
+   }
+  }
+ ]
+}

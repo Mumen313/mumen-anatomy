@@ -1,0 +1,23 @@
+{"title": "Mediastinum", "oneSide": false, "view": [0.9, 0.1, 0.5], "frame": ["Heart", "Aortic arch", "Thoracic aorta", "Vertebra T4"],
+ "scenes": [
+ {"id": "where", "say": "The mediastinum is the central space of the chest, between the two lungs, from the neck down to the diaphragm.",
+  "v": {"t": "3d", "wide": true, "view": [0, 0.05, 1], "show": ["Heart", "Aortic arch", "Trachea", "Superior vena cava"]}, "labels": [["Mediastinum", "Heart", "mediastinum"]]},
+ {"id": "divide", "title": "Superior and inferior", "say": "A plane from the sternal angle to the disc between T four and T five divides it into a superior and an inferior part. The inferior part is split by the pericardium into anterior, middle and posterior parts.",
+  "sub": "A plane from the sternal angle to the T4/T5 disc divides it into a superior and an inferior part. The inferior part is split by the pericardium into anterior, middle and posterior parts.",
+  "v": {"t": "3d", "show": ["Heart", "Fibrous pericardium", "Manubrium of sternum", "Body of sternum", "Vertebra T4", "Vertebra T5", "Vertebra T8"]},
+  "labels": [["Sternal angle → T4/T5 plane", "Manubrium of sternum", "plane", "bottom"], ["Middle: heart in pericardium", "Fibrous pericardium", "pericardium"]]},
+ {"id": "superior", "title": "Superior mediastinum", "say": "The superior part holds the thymus, the brachiocephalic veins and the superior vena cava, the aortic arch, the trachea and the oesophagus.",
+  "v": {"t": "3d", "view": [0.2, 0.1, 1], "show": ["Thymus", "Left brachiocephalic vein", "Right brachiocephalic vein", "Superior vena cava", "Aortic arch", "Trachea", "Oesophagus"]},
+  "labels": [["Thymus", "Thymus", "thymus"], ["Brachiocephalic veins", "Left brachiocephalic vein", "brachiocephalic"], ["Superior vena cava", "Superior vena cava", "vena cava"], ["Aortic arch", "Aortic arch", "aortic arch"], ["Trachea", "Trachea", "trachea"]]},
+ {"id": "posterior", "title": "Posterior mediastinum", "say": "The posterior part lies in front of the vertebrae. It holds the descending aorta, the oesophagus, the azygos vein, the thoracic duct and the sympathetic trunks.",
+  "v": {"t": "3d", "show": ["Thoracic aorta", "Oesophagus", "Azygos vein", "Thoracic duct", "Sympathetic trunk", "Vertebra T6", "Vertebra T8", "Vertebra T10"]},
+  "labels": [["Descending aorta", "Thoracic aorta", "descending"], ["Oesophagus", "Oesophagus", "oesophagus"], ["Azygos vein", "Azygos vein", "azygos"], ["Thoracic duct", "Thoracic duct", "thoracic duct"], ["Sympathetic trunk", "Sympathetic trunk", "sympathetic"]]},
+ {"id": "dissect", "title": "Left side of the mediastinum", "say": "From the left, you see the pericardium, the aortic arch curving over the lung root, the descending aorta and the sympathetic trunk.",
+  "v": {"t": "plate", "plate": "Gray530", "zoom": 1.1},
+  "labels": [["Pericardium", null, "pericardium"], ["Aortic arch", null, "arch"], ["Descending aorta", null, "descending"], ["Sympathetic trunk", null, "sympathetic"]]},
+ {"id": "clinic", "say": "A tumour pressing on the superior vena cava causes a swollen face and arms, with distended neck veins.",
+  "v": {"t": "3d", "view": [0.2, 0.1, 1], "show": ["Superior vena cava", "Left brachiocephalic vein", "Right brachiocephalic vein", "Heart", "Trachea"]},
+  "labels": [["SVC obstruction", "Superior vena cava", "vena cava"], ["Swollen face + arms", null, "swollen"]]},
+ {"id": "quiz", "say": "Quick check. Which vein arches over the right lung root at T four?", "sub": "Quick check. Which vein arches over the right lung root at T4?", "v": {"t": "quiz", "q": "Which vein arches over the right lung root at T4?"}},
+ {"id": "answer", "say": "The azygos vein.", "v": {"t": "card", "text": "The azygos vein."}}
+]}
