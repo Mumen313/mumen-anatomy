@@ -1,0 +1,245 @@
+{
+ "title": "Cubital fossa, carpal tunnel, snuffbox",
+ "view": [
+  0.3,
+  0.1,
+  1
+ ],
+ "frame": [
+  "Radius",
+  "Ulna"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "Three small passages where nerves, arteries and tendons are packed tightly: the cubital fossa at the elbow, the carpal tunnel at the wrist, and the anatomical snuffbox.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Humerus",
+     "Radius",
+     "Ulna",
+     "Brachial artery",
+     "Median nerve",
+     "Flexor retinaculum of wrist"
+    ]
+   },
+   "labels": [
+    [
+     "Cubital fossa",
+     "Brachial artery",
+     "cubital",
+     "bottom"
+    ],
+    [
+     "Carpal tunnel",
+     "Flexor retinaculum of wrist",
+     "carpal"
+    ]
+   ]
+  },
+  {
+   "id": "fossa",
+   "title": "Cubital fossa",
+   "say": "At the front of the elbow, brachioradialis is the lateral border and pronator teres the medial border. From lateral to medial lie the biceps tendon, the brachial artery and the median nerve. The median cubital vein lies on the roof.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Pronator teres",
+     "Brachioradialis muscle",
+     "Brachial artery"
+    ],
+    "show": [
+     "Humerus",
+     "Radius",
+     "Ulna",
+     "Pronator teres",
+     "Brachioradialis muscle",
+     "Brachialis muscle",
+     "Biceps brachii",
+     "Brachial artery",
+     "Median nerve",
+     "Median cubital vein"
+    ]
+   },
+   "labels": [
+    [
+     "Brachioradialis",
+     "Brachioradialis muscle",
+     "brachioradialis"
+    ],
+    [
+     "Pronator teres",
+     "Pronator teres",
+     "pronator"
+    ],
+    [
+     "Brachial artery",
+     "Brachial artery",
+     "brachial artery"
+    ],
+    [
+     "Median nerve",
+     "Median nerve",
+     "median nerve"
+    ]
+   ]
+  },
+  {
+   "id": "tunnel",
+   "title": "Carpal tunnel",
+   "say": "At the wrist, the carpal bones and the flexor retinaculum make a tunnel. Through it pass the median nerve and nine tendons: four of superficialis, four of profundus, and flexor pollicis longus.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Flexor retinaculum of wrist",
+     "Scaphoid bone"
+    ],
+    "show": [
+     "Radius",
+     "Ulna",
+     "Scaphoid bone",
+     "Trapezium bone",
+     "Flexor retinaculum of wrist",
+     "Flexor digitorum superficialis",
+     "Flexor digitorum profundus",
+     "Flexor pollicis longus",
+     "Median nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Flexor retinaculum",
+     "Flexor retinaculum of wrist",
+     "retinaculum"
+    ],
+    [
+     "Median nerve",
+     "Median nerve",
+     "median nerve"
+    ],
+    [
+     "Flexor tendons",
+     "Flexor digitorum superficialis",
+     "tendons"
+    ]
+   ]
+  },
+  {
+   "id": "section",
+   "title": "In cross section",
+   "say": "Gray's cross section shows the tunnel packed with tendons, and the median nerve just under the retinaculum. The ulnar nerve and artery pass over it, in Guyon's canal.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray421",
+    "zoom": 1.05
+   },
+   "labels": [
+    [
+     "Median nerve",
+     null,
+     "median"
+    ],
+    [
+     "Ulnar nerve \u2013 Guyon's canal",
+     null,
+     "Guyon"
+    ]
+   ]
+  },
+  {
+   "id": "snuffbox",
+   "title": "Anatomical snuffbox",
+   "say": "Stretch your thumb back. The hollow between abductor pollicis longus and extensor pollicis brevis in front, and extensor pollicis longus behind, is the snuffbox. Its floor is the scaphoid. The radial artery crosses it.",
+   "v": {
+    "t": "3d",
+    "view": [
+     0.7,
+     0.15,
+     -0.7
+    ],
+    "frame": [
+     "Scaphoid bone",
+     "First metacarpal bone",
+     "Extensor pollicis longus"
+    ],
+    "show": [
+     "Radius",
+     "Ulna",
+     "Scaphoid bone",
+     "Trapezium bone",
+     "First metacarpal bone",
+     "Abductor pollicis longus",
+     "Extensor pollicis brevis",
+     "Extensor pollicis longus",
+     "Radial artery"
+    ]
+   },
+   "labels": [
+    [
+     "APL + EPB",
+     "Extensor pollicis brevis",
+     "abductor"
+    ],
+    [
+     "EPL",
+     "Extensor pollicis longus",
+     "behind"
+    ],
+    [
+     "Scaphoid \u2013 floor",
+     "Scaphoid bone",
+     "scaphoid"
+    ],
+    [
+     "Radial artery",
+     "Radial artery",
+     "radial artery"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "Carpal tunnel syndrome gives night tingling in the lateral three and a half fingers, but the palm is spared, because its branch passes over the retinaculum.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Flexor retinaculum of wrist",
+     "Scaphoid bone"
+    ],
+    "show": [
+     "Radius",
+     "Ulna",
+     "Scaphoid bone",
+     "Trapezium bone",
+     "Flexor retinaculum of wrist",
+     "Median nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Median nerve compressed",
+     "Median nerve",
+     "tingling"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which bone forms the floor of the anatomical snuffbox?",
+   "v": {
+    "t": "quiz",
+    "q": "Which bone forms the floor of the anatomical snuffbox?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The scaphoid.",
+   "v": {
+    "t": "card",
+    "text": "The scaphoid (and trapezium)."
+   }
+  }
+ ]
+}
