@@ -1,0 +1,22 @@
+{"title": "Thoracic wall and intercostal spaces", "plural": true, "oneSide": false, "view": [0, 0.05, 1], "frame": ["First rib", "Twelfth rib", "Body of sternum", "Seventh rib"],
+ "scenes": [
+ {"id": "where", "say": "The thoracic wall is a cage of ribs, sternum and thoracic vertebrae. The gaps between the ribs are the intercostal spaces.",
+  "v": {"t": "3d", "wide": true, "show": ["First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib", "Manubrium of sternum", "Body of sternum", "Xiphoid process"]}, "labels": [["Thoracic cage", "Body of sternum", "cage"], ["Intercostal space", "Fifth rib", "intercostal"]]},
+ {"id": "muscles", "title": "Three layers", "say": "Each space has three thin layers of muscle. The external intercostals run down and forwards, like hands in your front pockets, and lift the ribs. The internal intercostals run the other way and help forced expiration. The innermost layer is the deepest.",
+  "v": {"t": "3d", "view": [-0.5, 0.05, 1], "show": ["External intercostal muscles", "Internal intercostal muscles", "Innermost intercostal muscles", "First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib", "Manubrium of sternum", "Body of sternum", "Xiphoid process"]},
+  "labels": [["External – hands in pockets", "External intercostal muscles", "external"], ["Internal – forced expiration", "Internal intercostal muscles", "internal intercostals"], ["Innermost – deepest", "Innermost intercostal muscles", "innermost"]]},
+ {"id": "bundle", "title": "Neurovascular bundle: VAN", "say": "Between the internal and innermost layers, in the costal groove under each rib, runs the neurovascular bundle: vein, artery and nerve, from top to bottom. The nerve is the lowest and least protected.",
+  "v": {"t": "3d", "view": [-0.7, 0.05, -0.6], "show": ["Posterior intercostal vein", "Posterior intercostal arteries", "Intercostal nerves", "First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib", "Manubrium of sternum", "Body of sternum", "Xiphoid process"]},
+  "labels": [["V – posterior intercostal vein", "Posterior intercostal vein", "vein"], ["A – posterior intercostal artery", "Posterior intercostal arteries", "artery"], ["N – intercostal nerve (lowest)", "Intercostal nerves", "nerve,"]]},
+ {"id": "supply", "title": "Blood supply", "say": "Posterior intercostal arteries come from the aorta. Anterior ones come from the internal thoracic artery, which runs down behind the costal cartilages.",
+  "v": {"t": "3d", "show": ["Internal thoracic artery", "Internal thoracic vein", "Posterior intercostal arteries", "First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib", "Manubrium of sternum", "Body of sternum", "Xiphoid process"]},
+  "labels": [["Posterior intercostals ← aorta", "Posterior intercostal arteries", "posterior"], ["Internal thoracic artery", "Internal thoracic artery", "internal thoracic"]]},
+ {"id": "dissect", "title": "Inside the front wall", "say": "From inside, you see transversus thoracis and the internal thoracic vessels behind the sternum.",
+  "v": {"t": "plate", "plate": "Gray390", "zoom": 1.1},
+  "labels": [["Transversus thoracis", null, "transversus"], ["Internal thoracic vessels", null, "internal thoracic"]]},
+ {"id": "clinic", "say": "A chest drain goes into the safe triangle at the fifth intercostal space, just above a rib, to avoid the bundle under the rib above.",
+  "v": {"t": "3d", "view": [-1, 0.05, 0.2], "oneSide": true, "show": ["First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib", "Manubrium of sternum", "Body of sternum", "Xiphoid process"]},
+  "labels": [["Safe triangle – 5th space", "Fifth rib", "safe triangle"], ["Just above a rib", "Sixth rib", "above"]]},
+ {"id": "quiz", "say": "Quick check. What is the order of the neurovascular bundle in the costal groove?", "v": {"t": "quiz", "q": "What is the order of the neurovascular bundle in the costal groove?"}},
+ {"id": "answer", "say": "Vein, artery, nerve, from top to bottom.", "v": {"t": "card", "text": "Vein, artery, nerve (VAN) – from top to bottom."}}
+]}

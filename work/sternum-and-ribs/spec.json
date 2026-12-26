@@ -1,0 +1,310 @@
+{
+ "title": "Sternum and ribs",
+ "plural": true,
+ "oneSide": false,
+ "view": [
+  0,
+  0.05,
+  1
+ ],
+ "frame": [
+  "First rib",
+  "Twelfth rib",
+  "Body of sternum",
+  "Seventh rib"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The chest cage is made of twelve pairs of ribs, and the flat sternum in the middle.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "First rib",
+     "Second rib",
+     "Third rib",
+     "Fourth rib",
+     "Fifth rib",
+     "Sixth rib",
+     "Seventh rib",
+     "Eighth rib",
+     "Ninth rib",
+     "Tenth rib",
+     "Eleventh rib",
+     "Twelfth rib",
+     "Manubrium of sternum",
+     "Body of sternum",
+     "Xiphoid process"
+    ]
+   },
+   "labels": [
+    [
+     "Sternum",
+     "Body of sternum",
+     "sternum"
+    ],
+    [
+     "Ribs",
+     "Sixth rib",
+     "ribs"
+    ]
+   ]
+  },
+  {
+   "id": "feel",
+   "say": "Find it on yourself. Feel the jugular notch at the top of the sternum. Slide down to a small ridge, the sternal angle. The second costal cartilage joins here, so you start counting ribs from it. It marks the level of T four to T five.",
+   "sub": "Find it on yourself. Feel the jugular notch at the top of the sternum. Slide down to a small ridge, the sternal angle. The 2nd costal cartilage joins here, so you start counting ribs from it. It marks the level of T4\u2013T5.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Manubrium of sternum",
+     "Body of sternum",
+     "Second rib"
+    ],
+    "show": [
+     "Manubrium of sternum",
+     "Body of sternum",
+     "Xiphoid process",
+     "First rib",
+     "Second rib",
+     "Third rib",
+     "Costal cartilage of second rib"
+    ]
+   },
+   "labels": [
+    [
+     "Jugular notch",
+     "Manubrium of sternum",
+     "jugular",
+     "top"
+    ],
+    [
+     "Sternal angle",
+     "Manubrium of sternum",
+     "sternal angle",
+     "bottom"
+    ],
+    [
+     "2nd costal cartilage",
+     "Costal cartilage of second rib",
+     "second costal"
+    ],
+    [
+     "Level T4\u2013T5",
+     null,
+     "level"
+    ]
+   ]
+  },
+  {
+   "id": "parts",
+   "title": "Three parts",
+   "say": "The sternum has three parts: the manubrium, the body, and the small xiphoid process at the tip.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Manubrium of sternum",
+     "Body of sternum",
+     "Xiphoid process"
+    ],
+    "show": [
+     "Manubrium of sternum",
+     "Body of sternum",
+     "Xiphoid process"
+    ]
+   },
+   "labels": [
+    [
+     "Manubrium",
+     "Manubrium of sternum",
+     "manubrium"
+    ],
+    [
+     "Body",
+     "Body of sternum",
+     "body"
+    ],
+    [
+     "Xiphoid process",
+     "Xiphoid process",
+     "xiphoid"
+    ]
+   ]
+  },
+  {
+   "id": "groups",
+   "title": "True, false, floating",
+   "say": "Ribs one to seven are true ribs, each with its own cartilage to the sternum. Ribs eight to ten are false ribs, and form the costal margin. Ribs eleven and twelve float free. Remember: seven, three, two.",
+   "sub": "Ribs 1\u20137 are true ribs, each with its own cartilage to the sternum. Ribs 8\u201310 are false ribs, and form the costal margin. Ribs 11 and 12 float free. Remember: 7, 3, 2.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "First rib",
+     "Second rib",
+     "Third rib",
+     "Fourth rib",
+     "Fifth rib",
+     "Sixth rib",
+     "Seventh rib",
+     "Eighth rib",
+     "Ninth rib",
+     "Tenth rib",
+     "Eleventh rib",
+     "Twelfth rib",
+     "Manubrium of sternum",
+     "Body of sternum",
+     "Xiphoid process",
+     "Costal cartilage of seventh rib",
+     "Costal cartilage of eighth rib",
+     "Costal cartilage of ninth rib",
+     "Costal cartilage of tenth rib"
+    ]
+   },
+   "labels": [
+    [
+     "True ribs 1\u20137",
+     "Fourth rib",
+     "true ribs"
+    ],
+    [
+     "False ribs 8\u201310 \u2192 costal margin",
+     "Costal cartilage of eighth rib",
+     "false ribs"
+    ],
+    [
+     "Floating ribs 11\u201312",
+     "Eleventh rib",
+     "float"
+    ]
+   ]
+  },
+  {
+   "id": "typical",
+   "title": "A typical rib",
+   "say": "A typical rib has a head, a neck, a tubercle, and a shaft that bends at the angle. Its costal groove, on the inner lower edge, holds the neurovascular bundle.",
+   "v": {
+    "t": "3d",
+    "view": [
+     -0.2,
+     0.6,
+     -1
+    ],
+    "oneSide": true,
+    "frame": [
+     "Sixth rib",
+     "Vertebra T6"
+    ],
+    "show": [
+     "Sixth rib",
+     "Vertebra T6"
+    ],
+    "pad": 1.1
+   },
+   "labels": [
+    [
+     "Head + neck",
+     "Sixth rib",
+     "head",
+     "left"
+    ],
+    [
+     "Tubercle",
+     "Sixth rib",
+     "tubercle",
+     [
+      -125,
+      -55
+     ]
+    ],
+    [
+     "Angle",
+     "Sixth rib",
+     "angle",
+     [
+      -50,
+      -25
+     ]
+    ],
+    [
+     "Costal groove \u2013 lower edge",
+     "Sixth rib",
+     "costal groove",
+     [
+      60,
+      15
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "The sternum",
+   "say": "On the sternum from the side, you see the manubrium, the sternal angle, the body and the xiphoid, with facets for the costal cartilages.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray117",
+    "zoom": 1.1
+   },
+   "labels": [
+    [
+     "Manubrium + sternal angle",
+     null,
+     "manubrium"
+    ],
+    [
+     "Body",
+     null,
+     "body"
+    ],
+    [
+     "Costal facets",
+     null,
+     "facets"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "Fractures of the lowest ribs can injure the kidneys, the liver on the right, or the spleen on the left.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Tenth rib",
+     "Eleventh rib",
+     "Twelfth rib",
+     "Body of sternum",
+     "Xiphoid process"
+    ]
+   },
+   "labels": [
+    [
+     "Lower rib fractures",
+     "Eleventh rib",
+     "fractures"
+    ],
+    [
+     "Kidney, liver, spleen at risk",
+     null,
+     "kidneys"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which costal cartilage joins at the sternal angle?",
+   "v": {
+    "t": "quiz",
+    "q": "Which costal cartilage joins at the sternal angle?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The second.",
+   "v": {
+    "t": "card",
+    "text": "The 2nd costal cartilage."
+   }
+  }
+ ]
+}
