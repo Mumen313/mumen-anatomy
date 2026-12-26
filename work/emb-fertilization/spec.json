@@ -1,0 +1,114 @@
+{
+ "title": "Day 1: Fertilization",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Week 1 · from one cell to a hollow ball",
+    "text": "Day 1: Fertilization",
+    "foot": "Chapter 4 of 19"
+   },
+   "say": "Fertilization is a story of three walls. A sperm must pass a crown of cells, a shell and a membrane. Then the egg closes the door for all others."
+  },
+  {
+   "id": "s1",
+   "title": "The egg waits in the ampulla",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/fertilization-s0.jpg"
+   },
+   "say": "The egg waits in the ampulla, the widest part of the uterine tube, near the ovary. It lives only about 24 hours if no sperm comes."
+  },
+  {
+   "id": "s2",
+   "title": "What the sperm needs first",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Only 300–500 reach the egg",
+      "few hundred"
+     ],
+     [
+      "Capacitation ≈ 7 h in the female tract",
+      "capacitation"
+     ],
+     [
+      "Capacitation → Corona → Zona → Fusion",
+      "Remember"
+     ]
+    ]
+   },
+   "say": "Of 300 million sperm, only a few hundred come near the egg. And a fresh sperm cannot fertilize at once. It first needs capacitation: about 7 hours in the female tract, when a coat is removed from its head. Remember: come closer, zygote forms. Capacitation, corona, zona, fusion."
+  },
+  {
+   "id": "s3",
+   "title": "Three walls",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/fertilization-s1.jpg"
+   },
+   "say": "The three walls. First, the sperm passes the corona radiata. Second, it binds to the zona pellucida, at the protein Z P three. Its acrosome opens, and enzymes like acrosin cut a way through. Third, the membranes of sperm and egg fuse.",
+   "sub": "The three walls. First, the sperm passes the corona radiata. Second, it binds to the zona pellucida, at the protein ZP3. Its acrosome opens, and enzymes like acrosin cut a way through. Third, the membranes of sperm and egg fuse."
+  },
+  {
+   "id": "s4",
+   "title": "The door closes, the egg finishes meiosis",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/fertilization-s2.jpg"
+   },
+   "say": "Now the egg releases its cortical granules. The zona changes, and no other sperm can enter: this prevents polyspermy. The egg finishes meiosis two. There are two pronuclei, with 23 chromosomes each."
+  },
+  {
+   "id": "s5",
+   "title": "The first division",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/fertilization-s3.jpg"
+   },
+   "say": "Both pronuclei copy their D N A, their chromosomes come together, and about 30 hours after fertilization, there are two cells.",
+   "sub": "Both pronuclei copy their DNA, their chromosomes come together, and about 30 hours after fertilization, there are two cells."
+  },
+  {
+   "id": "s6",
+   "title": "The three results",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "46 chromosomes again",
+      "46"
+     ],
+     [
+      "Sex decided: X girl, Y boy",
+      "sex"
+     ],
+     [
+      "Cleavage begins",
+      "cleavage"
+     ]
+    ]
+   },
+   "say": "Fertilization has three results. The number of chromosomes is 46 again. The sex is decided: a sperm with X makes a girl, a sperm with Y makes a boy. And cleavage begins."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "How does the egg stop a second sperm?"
+   },
+   "say": "Quick check. How does the egg stop a second sperm?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Cortical granules → zona reaction; no second sperm can bind or enter."
+   },
+   "say": "It releases its cortical granules. Its membrane can no longer be entered, and the zona pellucida changes so that sperm cannot bind."
+  }
+ ],
+ "caption": "Short video: Day 1: Fertilization – the chapter explained step by step with real pictures and simple schemes. Real pictures: Olga Maliuta (CC BY-SA 4.0); OpenStax College, Anatomy & Physiology (CC BY 3.0); NinaSes (CC BY-SA 4.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

@@ -1,0 +1,101 @@
+{
+ "title": "Weeks 4–8 from outside",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Weeks 4–8 · a body takes shape",
+    "text": "Weeks 4–8 from outside",
+    "foot": "Chapter 13 of 19"
+   },
+   "say": "Now look at the embryo from outside. Each week has one picture to keep in mind. The arms are always a little ahead of the legs, and the head is ahead of the tail."
+  },
+  {
+   "id": "s1",
+   "title": "Week 4: buds",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/weeks-four-to-eight-s0.jpg"
+   },
+   "say": "Week 4: buds. A curved C with a tail. The heart beats. Pharyngeal arches look like small bars on the neck. Arm buds appear, then leg buds."
+  },
+  {
+   "id": "s2",
+   "title": "Week 5: paddles",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/weeks-four-to-eight-s1.jpg"
+   },
+   "say": "Week 5: paddles. The limbs look like paddles. The head grows very fast because of the brain, and the nasal pits appear."
+  },
+  {
+   "id": "s3",
+   "title": "Week 6: rays",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/weeks-four-to-eight-s2.jpg"
+   },
+   "say": "Week 6: rays. Rays for the fingers appear in the hand plate. The outer ear begins. The gut moves into the umbilical cord, because there is no space in the belly."
+  },
+  {
+   "id": "s4",
+   "title": "Week 7: fingers",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/weeks-four-to-eight-s3.jpg"
+   },
+   "say": "Week 7: fingers. The fingers separate, because the cells between them die by apoptosis. Eyelids and the upper lip form."
+  },
+  {
+   "id": "s5",
+   "title": "Week 8: human",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/weeks-four-to-eight-s4.jpg"
+   },
+   "say": "Week 8: human. Elbows and knees bend, fingers and toes are free, and the tail is gone. The embryo is about 30 millimetres long.",
+   "sub": "Week 8: human. Elbows and knees bend, fingers and toes are free, and the tail is gone. The embryo is about 30 mm long."
+  },
+  {
+   "id": "s6",
+   "title": "One word for each week",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "4 buds · 5 paddles · 6 rays · 7 fingers · 8 human",
+      "Say it"
+     ],
+     [
+      "CRL ≈ 5 mm (week 4) → 30 mm (week 8)",
+      "crown rump"
+     ],
+     [
+      "Week 9 to birth: fetal period",
+      "week 9"
+     ]
+    ]
+   },
+   "say": "Say it aloud: four, buds. Five, paddles. Six, rays. Seven, fingers. Eight, human. The crown rump length tells the age by ultrasound: about 5 millimetres at week 4, and 30 millimetres at week 8. From week 9 it is a fetus.",
+   "sub": "Say it aloud: four, buds. Five, paddles. Six, rays. Seven, fingers. Eight, human. The crown rump length tells the age by ultrasound: about 5 mm at week 4, and 30 mm at week 8. From week 9 it is a fetus."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "How do separate fingers form?"
+   },
+   "say": "Quick check. How do separate fingers form?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Week 6: digital rays · week 7: cells between them die (apoptosis). If not: syndactyly."
+   },
+   "say": "Digital rays appear in the hand plate in week 6. In week 7, the cells between the rays die by apoptosis."
+  }
+ ],
+ "caption": "Short video: Weeks 4–8 from outside – the chapter explained step by step with real pictures and simple schemes. Real pictures: David Ludwig (Blechschmidt collection, University of Göttingen) (CC BY-SA 3.0); OpenStax, Anatomy & Physiology (CC BY 4.0); Ed Uthman (CC BY 2.0); A. Zachwieja, J. Walczewski (Life Issues Institute) (CC BY-SA 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

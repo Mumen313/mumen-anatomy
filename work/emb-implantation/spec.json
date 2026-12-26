@@ -1,0 +1,101 @@
+{
+ "title": "Days 6–13: Implantation",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Week 2 · everything comes in twos",
+    "text": "Days 6–13: Implantation",
+    "foot": "Chapter 6 of 19"
+   },
+   "say": "The embryo needs food, so it digs into the wall of the uterus. The trophoblast does this work. It makes a digging layer, opens the mother's small vessels, and sends a hormone that says: do not menstruate."
+  },
+  {
+   "id": "s1",
+   "title": "Day 6: it attaches",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/implantation-s0.jpg"
+   },
+   "say": "Day 6. The side with the embryoblast touches the lining first. Trophoblast cells push in between the cells of the uterus."
+  },
+  {
+   "id": "s2",
+   "title": "Day 8: the trophoblast becomes two layers",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/implantation-s1.jpg"
+   },
+   "say": "Day 8. The trophoblast becomes two layers. Inside is the cytotrophoblast: single cells that divide. Outside is the syncytiotrophoblast: one big mass with many nuclei and no cell borders. It invades. Remember: cyto means cells, syn means together."
+  },
+  {
+   "id": "s3",
+   "title": "Day 9: holes appear",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/implantation-s2.jpg"
+   },
+   "say": "Day 9. Spaces called lacunae open in the syncytiotrophoblast. The hole in the uterine lining is closed by a fibrin plug."
+  },
+  {
+   "id": "s4",
+   "title": "Day 11–12: blood flows in",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/implantation-s3.jpg"
+   },
+   "say": "Days 11 to 12. The syncytiotrophoblast opens the mother's sinusoids, and her blood flows into the lacunae. This is the start of the uteroplacental circulation."
+  },
+  {
+   "id": "s5",
+   "title": "Day 13: healed and rooted",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/implantation-s4.jpg"
+   },
+   "say": "Day 13. The lining is closed again. Columns of cytotrophoblast grow into the syncytium: the primary villi, the first roots of the placenta."
+  },
+  {
+   "id": "s6",
+   "title": "The mother and the hormone",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Decidual reaction: cells full of glycogen and fat",
+      "decidual"
+     ],
+     [
+      "hCG → pregnancy test, end of week 2",
+      "H C G"
+     ],
+     [
+      "Ectopic: 95 % in the tube (ampulla)",
+      "ectopic"
+     ]
+    ]
+   },
+   "say": "Around the embryo, the cells of the lining swell with glycogen and fat: the decidual reaction. The syncytiotrophoblast makes H C G. By the end of week 2 there is enough for a pregnancy test. If the embryo implants in the tube, mostly in the ampulla, it is an ectopic pregnancy, which can burst and bleed.",
+   "sub": "Around the embryo, the cells of the lining swell with glycogen and fat: the decidual reaction. The syncytiotrophoblast makes hCG. By the end of week 2 there is enough for a pregnancy test. If the embryo implants in the tube, mostly in the ampulla, it is an ectopic pregnancy, which can burst and bleed."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Compare cytotrophoblast and syncytiotrophoblast."
+   },
+   "say": "Quick check. Compare cytotrophoblast and syncytiotrophoblast."
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Cyto: inner, single cells, divides. Syncytio: outer, many nuclei, no borders, invades, makes hCG."
+   },
+   "say": "The cytotrophoblast is the inner layer of single dividing cells. The syncytiotrophoblast is the outer mass with many nuclei and no borders. It invades and makes H C G.",
+   "sub": "The cytotrophoblast is the inner layer of single dividing cells. The syncytiotrophoblast is the outer mass with many nuclei and no borders. It invades and makes hCG."
+  }
+ ],
+ "caption": "Short video: Days 6–13: Implantation – the chapter explained step by step with real pictures and simple schemes. Real pictures: Siriwardena & Boroviak (CC BY 4.0); OpenStax College, Anatomy & Physiology (CC BY 3.0); David Ludwig (Blechschmidt collection, University of Göttingen) (CC BY-SA 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

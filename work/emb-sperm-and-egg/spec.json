@@ -1,0 +1,108 @@
+{
+ "title": "How sperm and egg are made",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Start here",
+    "text": "How sperm and egg are made",
+    "foot": "Chapter 2 of 19"
+   },
+   "say": "A new human needs 46 chromosomes: 23 from the mother and 23 from the father. So before anything else, sperm and egg must throw away half of theirs. That is the whole purpose of meiosis."
+  },
+  {
+   "id": "s1",
+   "title": "Same divisions, different result",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/sperm-and-egg-s0.jpg"
+   },
+   "say": "On both sides, one cell with 46 chromosomes goes through meiosis one and meiosis two. In the man this gives four small sperm. In the woman it gives one big egg and small polar bodies, because the egg keeps all the food for itself."
+  },
+  {
+   "id": "s2",
+   "title": "Meiosis in simple words",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "DNA doubled first",
+      "doubled"
+     ],
+     [
+      "Meiosis I: crossing over, partners separate (46 → 23)",
+      "crossing"
+     ],
+     [
+      "Meiosis II: the chromatids separate",
+      "meiosis two"
+     ]
+    ]
+   },
+   "say": "First the D N A is doubled. In meiosis one, the partner chromosomes, one from the mother and one from the father, lie side by side, exchange pieces by crossing over, and separate. This step reduces 46 to 23. In meiosis two, the two halves of each chromosome separate.",
+   "sub": "First the DNA is doubled. In meiosis one, the partner chromosomes, one from the mother and one from the father, lie side by side, exchange pieces by crossing over, and separate. This step reduces 46 to 23. In meiosis two, the two halves of each chromosome separate."
+  },
+  {
+   "id": "s3",
+   "title": "The egg is ovulated in the middle of its work",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/sperm-and-egg-s1.jpg"
+   },
+   "say": "At ovulation the egg has finished meiosis one, and is stopped in metaphase of meiosis two. It will only finish if a sperm comes in. So the egg pauses twice: in prophase one, from before birth until ovulation, and in metaphase two, until fertilization."
+  },
+  {
+   "id": "s4",
+   "title": "Sperm and egg compared",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Man: from puberty, 4 sperm per cell, ≈ 74 days",
+      "puberty"
+     ],
+     [
+      "Woman: from before birth, 1 egg per cell",
+      "before birth"
+     ],
+     [
+      "< 500 eggs ovulated in a lifetime",
+      "500"
+     ],
+     [
+      "Spermiogenesis: acrosome, dense nucleus, tail",
+      "spermiogenesis"
+     ]
+    ]
+   },
+   "say": "The man starts at puberty, and makes about 300 million sperm a day, each in about 74 days. The woman starts before birth: about 7 million egg cells in month 5, but fewer than 500 are ever ovulated. In spermiogenesis the round spermatid gets an acrosome, a dense nucleus and a tail."
+  },
+  {
+   "id": "s5",
+   "title": "When it goes wrong",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/sc-nondis.jpg"
+   },
+   "say": "If a pair of chromosomes does not separate, this is non-disjunction. After fertilization there are three copies, a trisomy, or only one, a monosomy. The egg waits for many years, so this becomes more common with an older mother. Trisomy 21 gives Down syndrome."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "When does the egg stop, and what starts it again?"
+   },
+   "say": "Quick check. When does the egg stop, and what starts it again?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Stop 1: prophase I (until ovulation). Stop 2: metaphase II (until a sperm enters)."
+   },
+   "say": "It stops in prophase one before birth, and continues just before ovulation. It stops again in metaphase two, and finishes only if a sperm enters."
+  }
+ ],
+ "caption": "Short video: How sperm and egg are made – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0); Olga Maliuta (CC BY-SA 4.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

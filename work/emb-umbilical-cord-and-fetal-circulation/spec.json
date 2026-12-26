@@ -1,0 +1,102 @@
+{
+ "title": "Umbilical cord and fetal circulation",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Life support · membranes, placenta, cord",
+    "text": "Umbilical cord and fetal circulation",
+    "foot": "Chapter 16 of 19"
+   },
+   "say": "Before birth the lungs do not work, and the placenta does their job. So the blood uses three short cuts. After the first breath, the short cuts close."
+  },
+  {
+   "id": "s1",
+   "title": "Two arteries, one vein",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/umbilical-cord-and-fetal-circulation-s0.jpg"
+   },
+   "say": "Here is a real cross section of the umbilical cord. Two arteries with thick walls, and one vein, in Wharton's jelly. The vein brings oxygen rich blood from the placenta to the baby. The two arteries carry used blood back. Arteries always carry blood away from the heart."
+  },
+  {
+   "id": "s2",
+   "title": "Three short cuts",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/umbilical-cord-and-fetal-circulation-s1.jpg"
+   },
+   "say": "The three short cuts. One: the ductus venosus goes past the liver. Two: the foramen ovale goes from the right to the left atrium, past the lungs. Three: the ductus arteriosus goes from the pulmonary trunk to the aorta, also past the lungs."
+  },
+  {
+   "id": "s3",
+   "title": "Follow one drop of blood",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Umbilical vein",
+      "umbilical vein"
+     ],
+     [
+      "Ductus venosus → IVC",
+      "ductus venosus"
+     ],
+     [
+      "Right atrium → foramen ovale → left atrium",
+      "foramen ovale"
+     ],
+     [
+      "Aorta → heart and brain first",
+      "aorta"
+     ]
+    ]
+   },
+   "say": "The drop leaves the placenta in the umbilical vein. It takes the ductus venosus past the liver, into the inferior vena cava. In the right atrium it passes through the foramen ovale, to the left side, and goes up the aorta, first to the heart and the brain, which need the best blood."
+  },
+  {
+   "id": "s4",
+   "title": "The first breath",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Foramen ovale → fossa ovalis",
+      "fossa"
+     ],
+     [
+      "Ductus arteriosus → ligamentum arteriosum",
+      "ligamentum arteriosum"
+     ],
+     [
+      "Ductus venosus → ligamentum venosum",
+      "ligamentum venosum"
+     ],
+     [
+      "Umbilical vein → ligamentum teres hepatis",
+      "first breath"
+     ]
+    ]
+   },
+   "say": "With the first breath the lungs open, and the pressure on the right side falls. The foramen ovale is pressed shut, and becomes the fossa ovalis. The ductus arteriosus closes, and becomes the ligamentum arteriosum. The ductus venosus becomes the ligamentum venosum."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Why does the foramen ovale close after birth?"
+   },
+   "say": "Quick check. Why does the foramen ovale close after birth?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Right atrial pressure falls, left rises → septum primum pressed against septum secundum."
+   },
+   "say": "With the first breath the pressure in the right atrium falls, and the pressure in the left atrium rises. So the septum is pressed shut."
+  }
+ ],
+ "caption": "Short video: Umbilical cord and fetal circulation – the chapter explained step by step with real pictures and simple schemes. Real pictures: Johnlancer123 (CC BY-SA 3.0); OpenStax College, Anatomy & Physiology (CC BY 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

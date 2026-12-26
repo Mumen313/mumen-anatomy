@@ -1,0 +1,94 @@
+{
+ "title": "Days 8–14: The disc with two layers",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Week 2 · everything comes in twos",
+    "text": "Days 8–14: The disc with two layers",
+    "foot": "Chapter 7 of 19"
+   },
+   "say": "Week 2 is the week of twos. While the trophoblast digs, the small group of inner cells becomes a flat disc with two layers, between two bubbles."
+  },
+  {
+   "id": "s1",
+   "title": "Day 8: two layers, first bubble",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-two-layered-disc-s0.jpg"
+   },
+   "say": "Day 8. The embryoblast becomes the epiblast, tall blue cells, and the hypoblast, small yellow cells. A small gap opens in the epiblast: the amniotic cavity."
+  },
+  {
+   "id": "s2",
+   "title": "Day 9: second bubble",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-two-layered-disc-s1.jpg"
+   },
+   "say": "Day 9. Flat cells from the hypoblast grow around the inside, and make the exocoelomic membrane. The space inside is now the primitive yolk sac."
+  },
+  {
+   "id": "s3",
+   "title": "Day 11–12: a filling with holes",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-two-layered-disc-s2.jpg"
+   },
+   "say": "Days 11 to 12. Loose new tissue appears between the bubbles and the trophoblast: the extraembryonic mesoderm. Holes open in it. On the left, a model built from real sections of a human embryo in week 2."
+  },
+  {
+   "id": "s4",
+   "title": "Day 13: hanging on a stalk",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-two-layered-disc-s3.jpg"
+   },
+   "say": "Day 13. The holes join into one large space, the chorionic cavity. Only one bridge is left: the connecting stalk, the future umbilical cord. A smaller, secondary yolk sac has formed."
+  },
+  {
+   "id": "s5",
+   "title": "Think of two balloons",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Upper balloon: amniotic cavity, floor = epiblast",
+      "upper"
+     ],
+     [
+      "Lower balloon: yolk sac, roof = hypoblast",
+      "lower"
+     ],
+     [
+      "Bag = chorionic cavity · rope = connecting stalk",
+      "bag"
+     ],
+     [
+      "The whole baby comes from the epiblast",
+      "whole baby"
+     ]
+    ]
+   },
+   "say": "Press two balloons together. Where they touch is the germ disc. The upper balloon is the amniotic cavity, with the epiblast as its floor. The lower balloon is the yolk sac, with the hypoblast as its roof. Put both in a bag, hanging on a rope: the chorionic cavity and the connecting stalk. And the most important sentence: the whole baby comes from the epiblast."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Why is week 2 called the week of twos?"
+   },
+   "say": "Quick check. Why is week 2 called the week of twos?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "2 trophoblast layers · 2 disc layers · 2 layers of extraembryonic mesoderm · 2 cavities."
+   },
+   "say": "Two trophoblast layers, two layers of the embryoblast, two layers of extraembryonic mesoderm, and two cavities form."
+  }
+ ],
+ "caption": "Short video: Days 8–14: The disc with two layers – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0); David Ludwig (Blechschmidt collection, University of Göttingen) (CC BY-SA 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

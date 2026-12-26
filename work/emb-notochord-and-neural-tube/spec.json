@@ -1,0 +1,113 @@
+{
+ "title": "Days 17–28: Notochord and neural tube",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Week 3 · three layers and a nervous system",
+    "text": "Days 17–28: Notochord and neural tube",
+    "foot": "Chapter 9 of 19"
+   },
+   "say": "The notochord is a small rod with a loud voice. It tells the ectoderm above it: become nervous system. The ectoderm thickens, folds, and closes like a zip."
+  },
+  {
+   "id": "s1",
+   "title": "Day 17: the rod grows",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/notochord-and-neural-tube-s0.jpg"
+   },
+   "say": "Day 17. Cells from the primitive node grow forward in the midline until the prechordal plate. They form a solid rod: the notochord."
+  },
+  {
+   "id": "s2",
+   "title": "Day 18–19: neural plate",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/notochord-and-neural-tube-s1.jpg"
+   },
+   "say": "Days 18 to 19. The notochord sends signals, and the ectoderm above it becomes thick. This is the neural plate."
+  },
+  {
+   "id": "s3",
+   "title": "Day 20–21: neural groove",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/notochord-and-neural-tube-s2.jpg"
+   },
+   "say": "Days 20 to 21. The sides rise as neural folds, with the neural groove between them. At the tips sit special cells: the neural crest."
+  },
+  {
+   "id": "s4",
+   "title": "Day 22–23: closing",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/notochord-and-neural-tube-s3.jpg"
+   },
+   "say": "Days 22 to 23. The folds meet and fuse. Closure starts in the neck and runs up and down like a zip. Two openings are left: the neuropores. The front one closes on day 25, the back one on day 28."
+  },
+  {
+   "id": "s5",
+   "title": "The tube sinks under the skin",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/notochord-and-neural-tube-s4.jpg"
+   },
+   "say": "Now the neural tube lies under the surface ectoderm. The neural crest cells leave and travel through the body."
+  },
+  {
+   "id": "s6",
+   "title": "The dose decides",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/sc-bmp.jpg"
+   },
+   "say": "Why skin here, and brain there? The ectoderm bathes in B M P. With much B M P it becomes skin. The notochord sends blockers, so in the middle there is almost none, and it becomes nervous system. At the border, a middle dose makes neural crest.",
+   "sub": "Why skin here, and brain there? The ectoderm bathes in BMP. With much BMP it becomes skin. The notochord sends blockers, so in the middle there is almost none, and it becomes nervous system. At the border, a middle dose makes neural crest."
+  },
+  {
+   "id": "s7",
+   "title": "Neural crest and the notochord",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Neural crest: ganglia, Schwann cells, melanocytes, adrenal medulla, face",
+      "ganglia"
+     ],
+     [
+      "Notochord → nucleus pulposus",
+      "nucleus pulposus"
+     ],
+     [
+      "Open tube: anencephaly, spina bifida",
+      "anencephaly"
+     ],
+     [
+      "Folic acid before pregnancy",
+      "Folic"
+     ]
+    ]
+   },
+   "say": "Neural crest cells form the ganglia, Schwann cells, melanocytes, the adrenal medulla, and much of the face. The notochord is a guide, not a bone: only the nucleus pulposus is left in the adult. If the tube stays open, we get anencephaly or spina bifida. Folic acid, started before pregnancy, prevents many of these."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "When do the two neuropores close?"
+   },
+   "say": "Quick check. When do the two neuropores close?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Cranial neuropore ≈ day 25, caudal ≈ day 28 – head before tail."
+   },
+   "say": "Head before tail. The cranial neuropore closes around day 25, the caudal neuropore around day 28."
+  }
+ ],
+ "caption": "Short video: Days 17–28: Notochord and neural tube – the chapter explained step by step with real pictures and simple schemes. Real pictures: de Bree, de Bakker, Oostra (2018) (CC BY 4.0); OpenStax College, Anatomy & Physiology (CC BY 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

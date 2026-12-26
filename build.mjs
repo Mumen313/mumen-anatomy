@@ -453,7 +453,7 @@ ${qs}
     }
     await write('embryology/index.html', layout({ site, title: 'Embryology step by step – weeks 1 to 8 made simple', active: 'embryology', description: 'General embryology in short, simple chapters with step-by-step pictures: fertilization, blastocyst, implantation, gastrulation, neural tube, somites, folding, germ layers, placenta, twins and birth defects.', body: embryologyIndexPage({ src, site, chapters: EMBRYO_CHAPTERS, locked: locker.on }) }));
     for (const [i, ch] of EMBRYO_CHAPTERS.entries()) {
-      await write(`embryology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Embryology`, active: 'embryology', description: ch.lead, body: embryologyChapterPage({ src, site, ch, total: N, prev: EMBRYO_CHAPTERS[i - 1], next: EMBRYO_CHAPTERS[i + 1], station: (ST.find((s) => s.read === ch.slug) || {}).id, locker }) }));
+      await write(`embryology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Embryology`, active: 'embryology', description: ch.lead, body: embryologyChapterPage({ src, site, ch, total: N, prev: EMBRYO_CHAPTERS[i - 1], next: EMBRYO_CHAPTERS[i + 1], station: (ST.find((s) => s.read === ch.slug) || {}).id, locker, video: await localVideo('emb-' + ch.slug) }) }));
     }
     await write('games/embryo-journey/index.html', layout({ site, title: 'Embryo Journey – embryology game', active: 'games', description: 'Embryology game: grow an embryo from fertilization to week 8, learn what happens in each phase and rebuild the whole film from memory.', body: embryoGamePage({ site, chapters: EMBRYO_CHAPTERS, stations: ST }) }));
     log(`  ✓ Embryology: ${N} chapters + Embryo Journey`);

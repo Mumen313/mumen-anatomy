@@ -1,0 +1,111 @@
+{
+ "title": "Twins",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Twins, signals and birth defects",
+    "text": "Twins",
+    "foot": "Chapter 17 of 19"
+   },
+   "say": "There are two ways to become twins: two eggs, or one egg that splits. For identical twins, one question decides everything: on which day did it split?"
+  },
+  {
+   "id": "s1",
+   "title": "Two eggs or one",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Dizygotic: 2 eggs, 2 sperm",
+      "two eggs"
+     ],
+     [
+      "Always 2 chorions + 2 amnions",
+      "own amnion"
+     ],
+     [
+      "Monozygotic: 1 zygote splits, same genes",
+      "one zygote"
+     ]
+    ]
+   },
+   "say": "Fraternal twins come from two eggs and two sperm. They are as similar as any brother and sister, and each has its own amnion and chorion. About two thirds of twins are like this. Identical twins come from one zygote that splits, so they have the same genes."
+  },
+  {
+   "id": "s2",
+   "title": "The later, the more they share",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/twins-s0.jpg"
+   },
+   "say": "The rule: the later the split, the more they share. The chorion is built first, the amnion second. Here is a real ultrasound of twins with two separate sacs, and a thick wall between them: two chorions."
+  },
+  {
+   "id": "s3",
+   "title": "Which day?",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Days 1–3: 2 chorions, 2 amnions",
+      "days 1"
+     ],
+     [
+      "Days 4–8: 1 chorion, 2 amnions",
+      "4 to 8"
+     ],
+     [
+      "Days 8–12: 1 chorion, 1 amnion",
+      "8 to 12"
+     ],
+     [
+      "After day 13: conjoined twins",
+      "day 13"
+     ]
+    ]
+   },
+   "say": "A split in days 1 to 3 gives two chorions and two amnions. Days 4 to 8, the most common: one chorion, two amnions. Days 8 to 12: one chorion and one amnion. After day 13 the split is not complete: conjoined twins."
+  },
+  {
+   "id": "s4",
+   "title": "When it goes wrong",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Shared placenta → connected vessels",
+      "shared"
+     ],
+     [
+      "Twin–twin transfusion",
+      "transfusion"
+     ],
+     [
+      "One small and pale, one big and overloaded",
+      "pale"
+     ]
+    ]
+   },
+   "say": "With one shared placenta, the vessels can be connected. One twin then gives blood to the other: twin twin transfusion. One is small and pale, the other big and overloaded."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Twins have one chorion and two amnions. When did they split?"
+   },
+   "say": "Quick check. Twins have one chorion and two amnions. When did they split?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Days 4–8 – the inner cell mass split. Identical twins."
+   },
+   "say": "Around days 4 to 8, when the inner cell mass split in the blastocyst. They are identical."
+  }
+ ],
+ "caption": "Short video: Twins – the chapter explained step by step with real pictures and simple schemes. Real pictures: Entropy1963 (CC BY-SA 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

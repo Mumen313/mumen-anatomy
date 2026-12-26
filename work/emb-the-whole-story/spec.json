@@ -1,0 +1,144 @@
+{
+ "title": "The whole story in ten pictures",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Start here",
+    "text": "The whole story in ten pictures",
+    "foot": "Chapter 1 of 19"
+   },
+   "say": "Before any detail, watch the whole film once. If you know the ten main scenes of the first eight weeks, every detail later has a place to sit. In each scene you see a real picture on the left, and our simple scheme on the right."
+  },
+  {
+   "id": "s1",
+   "title": "Day 1 – two cells become one",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s0.jpg"
+   },
+   "say": "Day 1. A sperm enters the egg in the uterine tube. Now there is one new cell with 46 chromosomes: the zygote."
+  },
+  {
+   "id": "s2",
+   "title": "Day 3–4 – one cell becomes many",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s1.jpg"
+   },
+   "say": "Days 3 to 4. The zygote divides again and again, but it does not grow. It becomes a solid ball of cells, the morula."
+  },
+  {
+   "id": "s3",
+   "title": "Day 4–5 – the ball becomes hollow",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s2.jpg"
+   },
+   "say": "Days 4 to 5. Fluid enters, and the ball becomes hollow: the blastocyst. The outer cells will build the placenta. The small group inside will build the baby."
+  },
+  {
+   "id": "s4",
+   "title": "Day 6 – it lands",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s3.jpg"
+   },
+   "say": "Day 6. The blastocyst reaches the wall of the uterus and begins to sink in."
+  },
+  {
+   "id": "s5",
+   "title": "Week 2 – a disc of two layers",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s4.jpg"
+   },
+   "say": "Week 2. The inner cells become a flat disc with two layers, between two bubbles: the amniotic cavity above and the yolk sac below."
+  },
+  {
+   "id": "s6",
+   "title": "Week 3 – two layers become three",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s5.jpg"
+   },
+   "say": "Week 3. Cells from the top layer dive in. Now there are three layers: ectoderm, mesoderm and endoderm. Every organ comes from these three."
+  },
+  {
+   "id": "s7",
+   "title": "End of week 3 – the nervous system starts",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s6.jpg"
+   },
+   "say": "End of week 3. The ectoderm in the middle thickens, folds up and closes into a tube. This tube becomes the brain and spinal cord."
+  },
+  {
+   "id": "s8",
+   "title": "Week 4 – the flat disc becomes a body",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s7.jpg"
+   },
+   "say": "Week 4. The disc bends from head to tail and from side to side. The endoderm is rolled inside and becomes the gut."
+  },
+  {
+   "id": "s9",
+   "title": "Weeks 5–7 – parts are built",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s8.jpg"
+   },
+   "say": "Weeks 5 to 7. Limbs, face, eyes, ears and all the organs appear. This is why this time is so sensitive to harm."
+  },
+  {
+   "id": "s10",
+   "title": "Week 8 – it looks human",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/the-whole-story-s9.jpg"
+   },
+   "say": "Week 8. It looks human. From week 9 it is called a fetus, and it mostly grows and matures."
+  },
+  {
+   "id": "s11",
+   "title": "Three rules for every picture",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Blue ectoderm · red mesoderm · yellow endoderm · green trophoblast",
+      "colours"
+     ],
+     [
+      "Amnion on top, yolk sac below",
+      "amnion"
+     ],
+     [
+      "Who becomes baby, who becomes helper?",
+      "baby"
+     ]
+    ]
+   },
+   "say": "Three rules make every picture easy. The colours never change: blue is ectoderm, red is mesoderm, yellow is endoderm, green is trophoblast. The amnion is always on top, the yolk sac below. And ask who becomes baby, and who becomes helper."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Why do the doctor and the embryologist give a different age?"
+   },
+   "say": "Quick check. Why do the doctor and the embryologist give a different age?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Doctor: from the last menstrual period (40 weeks). Embryologist: from fertilization, ≈ 2 weeks later (38 weeks)."
+   },
+   "say": "The doctor counts from the last menstrual period, the embryologist from fertilization, about two weeks later. So birth is at 40 weeks for the doctor, and 38 weeks for the embryologist."
+  }
+ ],
+ "caption": "Short video: The whole story in ten pictures – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0); NinaSes (CC BY-SA 4.0); Siriwardena & Boroviak (CC BY 4.0); David Ludwig (Blechschmidt collection, University of Göttingen) (CC BY-SA 3.0); Ed Uthman (CC BY 2.0); OpenStax, Anatomy & Physiology (CC BY 4.0); A. Zachwieja, J. Walczewski (Life Issues Institute) (CC BY-SA 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

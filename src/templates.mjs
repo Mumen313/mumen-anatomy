@@ -1605,7 +1605,7 @@ function emRealFig(v, src) {
   const f = EM_FILES[v.k], [who, lic, licUrl] = f.by, changed = [(v.crop || f.cut) && 'cropped', v.lab && v.lab.length && 'names added by Mumen Anatomy'].filter(Boolean).join(', ');
   return `<div class="em-pane" data-kind="${emKind(v.k)}">${emReal(v, src)}<p class="em-note">${esc(v.cap)}</p><p class="em-credit">Picture: <a href="${emCommons(f.c)}" target="_blank" rel="noopener">${esc(who)}</a>, ${licUrl ? `<a href="${licUrl}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic)}, Wikimedia Commons${changed ? ` (${changed})` : ''}</p></div>`;
 }
-export function embryologyChapterPage({ site, ch, prev, next, total, station = '', locker = null, src = {} }) {
+export function embryologyChapterPage({ site, ch, prev, next, total, station = '', locker = null, src = {}, video = '' }) {
   const u = (p = '') => site.base + p;
   const fill = (h) => h.replace(/\{\{scene:(\w+)\|([^}]*)\}\}/g, (_, id, cap) => `<figure class="cyr-fig em-fig">${emSvg(id)}<figcaption>${esc(cap)}</figcaption></figure>`).replace(/__SITE__/g, site.base);
   const steps = `<div class="em-steps">${ch.steps.map(([id, h, t], i) => `<div class="em-frame"><div class="em-pic">${emViews(ch.slug, i).map((v) => emRealFig(v, src)).join('')}<div class="em-pane" data-kind="Simple scheme">${emSvg(id)}</div></div><div class="em-cap" aria-live="polite"><span class="em-n">Step ${i + 1} of ${ch.steps.length}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></div>`).join('')}</div>`;
@@ -1617,7 +1617,7 @@ export function embryologyChapterPage({ site, ch, prev, next, total, station = '
     site, topic: { name: ch.title, slug: ch.slug }, hrefOverride: `embryology/${ch.slug}/`, feelKey: `embryology/${ch.slug}`,
     crumbs: [{ href: 'embryology/', label: 'Embryology' }, { href: `embryology/#${slugify(ch.part)}`, label: ch.part }],
     chips: [`Chapter ${ch.no} of ${total}`, `Syllabus Q${ch.syl.join(', ')}`],
-    intro: `${emWeeks(ch.weeks)}<p class="cyr-lead">${esc(ch.lead)}</p><p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Langman /, 'Langman’s Medical Embryology, 14th ed., '))}</p>`,
+    intro: `${emWeeks(ch.weeks)}<p class="cyr-lead">${esc(ch.lead)}</p>${video ? `<div class="cyr-video"><h2>🎬 The chapter in 2 minutes</h2>${video}</div>` : ''}<p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Langman /, 'Langman’s Medical Embryology, 14th ed., '))}</p>`,
     sections: lockChapter(sections, locker),
   });
   const link = (c, dir) => c ? `<a class="btn" href="${u(`embryology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';

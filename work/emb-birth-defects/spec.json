@@ -1,0 +1,111 @@
+{
+ "title": "Birth defects: when, why and which",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Twins, signals and birth defects",
+    "text": "Birth defects: when, why and which",
+    "foot": "Chapter 19 of 19"
+   },
+   "say": "For a birth defect, the most important question is not what was it, but when was it. If you know the weeks, you can often say which organ was hit."
+  },
+  {
+   "id": "s1",
+   "title": "When is the embryo in danger?",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/sc-period.jpg"
+   },
+   "say": "In weeks 1 to 2, the embryo usually either dies or recovers completely: all or nothing. In weeks 3 to 8 the organs are built, so harm can change their shape. This is the most sensitive time. Later, mostly growth and function are affected."
+  },
+  {
+   "id": "s2",
+   "title": "Example: spina bifida",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/birth-defects-s0.jpg"
+   },
+   "say": "Spina bifida is an example. The neural tube closes in week 4, so this damage happens very early. Here you see the forms from mild to severe, and a real ultrasound of an open spine. Folic acid before pregnancy prevents many of these defects."
+  },
+  {
+   "id": "s3",
+   "title": "Errors in the chromosomes",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/birth-defects-s1.jpg"
+   },
+   "say": "Errors in the chromosomes. A pair does not separate in meiosis, so after fertilization there are three copies or only one. Here are the real chromosomes of a person with Down syndrome: three copies of chromosome 21."
+  },
+  {
+   "id": "s4",
+   "title": "Four words that sound alike",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Malformation – built wrong",
+      "malformation"
+     ],
+     [
+      "Disruption – built, then destroyed",
+      "disruption"
+     ],
+     [
+      "Deformation – built, then pressed",
+      "deformation"
+     ],
+     [
+      "Dysplasia – wrong tissue",
+      "dysplasia"
+     ]
+    ]
+   },
+   "say": "A malformation was never built correctly, like a cleft lip. A disruption was built well, then destroyed, for example by amniotic bands. A deformation was built well, then pressed, like a club foot. And a dysplasia means the tissue itself is wrong."
+  },
+  {
+   "id": "s5",
+   "title": "Teratogens to know",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Alcohol → fetal alcohol syndrome",
+      "Alcohol"
+     ],
+     [
+      "Thalidomide → missing long bones of the limbs",
+      "Thalidomide"
+     ],
+     [
+      "Valproic acid → neural tube defects",
+      "Valproic"
+     ],
+     [
+      "Rubella → eye, ear, heart",
+      "rubella"
+     ]
+    ]
+   },
+   "say": "Alcohol causes fetal alcohol syndrome. Thalidomide removes the long bones of the limbs. Valproic acid causes neural tube defects. And rubella damages the eye, the ear and the heart."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Why are weeks 3 to 8 the most sensitive time?"
+   },
+   "say": "Quick check. Why are weeks 3 to 8 the most sensitive time?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "The organs are formed in weeks 3–8 – damage changes their structure."
+   },
+   "say": "Because in these weeks the organs are formed, so damage changes their structure. Each organ has its own sensitive days."
+  }
+ ],
+ "caption": "Short video: Birth defects: when, why and which – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax, Anatomy & Physiology (CC BY 4.0); U.S. Department of Energy Human Genome Program (public domain), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

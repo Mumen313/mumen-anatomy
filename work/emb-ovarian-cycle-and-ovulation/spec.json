@@ -1,0 +1,101 @@
+{
+ "title": "The ovarian cycle and ovulation",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Start here",
+    "text": "The ovarian cycle and ovulation",
+    "foot": "Chapter 3 of 19"
+   },
+   "say": "Every month a few eggs start a race, one wins, and it is released. The empty follicle then prepares the uterus for a possible baby."
+  },
+  {
+   "id": "s1",
+   "title": "From follicle to corpus luteum",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/ovarian-cycle-and-ovulation-s0.jpg"
+   },
+   "say": "The egg sits in a follicle. Here you see the steps under the microscope, a real Graafian follicle, and our scheme. The follicle grows, fills with fluid, moves to the surface and bursts: this is ovulation. What stays behind turns yellow, and makes progesterone."
+  },
+  {
+   "id": "s2",
+   "title": "What leaves the ovary",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/ovarian-cycle-and-ovulation-s1.jpg"
+   },
+   "say": "What leaves the ovary is not a naked egg. It leaves with its shell, the zona pellucida, and a crown of cells, the corona radiata. The fimbriae of the tube catch it."
+  },
+  {
+   "id": "s3",
+   "title": "The hormones as a conversation",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "FSH: follicles grow",
+      "grow"
+     ],
+     [
+      "Estrogen: lining thickens (proliferative phase)",
+      "estrogen"
+     ],
+     [
+      "LH surge: ovulation ≈ day 14",
+      "wave"
+     ],
+     [
+      "Progesterone: secretory phase",
+      "progesterone"
+     ]
+    ]
+   },
+   "say": "The pituitary says grow, with F S H, and 15 to 20 follicles start to grow. The follicle answers with estrogen, which thickens the lining of the uterus. Then a sudden wave of L H makes the follicle burst, around day 14. The corpus luteum makes progesterone, and the lining becomes ready for the embryo.",
+   "sub": "The pituitary says grow, with FSH, and 15 to 20 follicles start to grow. The follicle answers with estrogen, which thickens the lining of the uterus. Then a sudden wave of LH makes the follicle burst, around day 14. The corpus luteum makes progesterone, and the lining becomes ready for the embryo."
+  },
+  {
+   "id": "s4",
+   "title": "Two possible endings",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "No fertilization → corpus albicans → menstruation",
+      "No fertilization"
+     ],
+     [
+      "Fertilization → hCG keeps the corpus luteum alive",
+      "H C G"
+     ],
+     [
+      "Placenta takes over ≈ month 4",
+      "month four"
+     ]
+    ]
+   },
+   "say": "No fertilization: the corpus luteum shrinks into a white scar, the corpus albicans, progesterone falls, and menstruation begins. Fertilization: the embryo makes H C G, which keeps the corpus luteum alive until the placenta takes over, around month four.",
+   "sub": "No fertilization: the corpus luteum shrinks into a white scar, the corpus albicans, progesterone falls, and menstruation begins. Fertilization: the embryo makes hCG, which keeps the corpus luteum alive until the placenta takes over, around month four."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "What does the LH surge do?"
+   },
+   "say": "Quick check. What does the L H surge do?",
+   "sub": "Quick check. What does the LH surge do?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Oocyte completes meiosis I → enters meiosis II; the follicle bursts = ovulation."
+   },
+   "say": "It makes the egg finish meiosis one and enter meiosis two, and it makes the mature follicle burst: ovulation."
+  }
+ ],
+ "caption": "Short video: The ovarian cycle and ovulation – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0); Ed Uthman (CC BY 2.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

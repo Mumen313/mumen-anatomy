@@ -1,0 +1,125 @@
+{
+ "title": "Week 4: Folding – the disc becomes a body",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Weeks 4–8 · a body takes shape",
+    "text": "Week 4: Folding – the disc becomes a body",
+    "foot": "Chapter 11 of 19"
+   },
+   "say": "Take a flat sheet of paper. Bend the two ends down, then bend the two sides down. You get a closed tube. This is exactly what the embryo does in week 4."
+  },
+  {
+   "id": "s1",
+   "title": "Day 18: flat",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/folding-s0.jpg"
+   },
+   "say": "Day 18. We cut the disc from head to tail. Strange but true: the heart lies in front of the head, and the stalk is behind the tail."
+  },
+  {
+   "id": "s2",
+   "title": "Day 22–24: head and tail bend down",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/folding-s1.jpg"
+   },
+   "say": "Days 22 to 24. The brain grows very fast, but the yolk sac does not. So both ends must bend down, and the heart swings under the head."
+  },
+  {
+   "id": "s3",
+   "title": "Day 28: closed",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/folding-s2.jpg"
+   },
+   "say": "Day 28. The endoderm is now inside, as the gut tube: foregut, midgut and hindgut. The heart is in the chest, and the amnion surrounds everything. On the left, a model of a real embryo at the end of week 4."
+  },
+  {
+   "id": "s4",
+   "title": "Now cut across – day 20",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/folding-s3.jpg"
+   },
+   "say": "Now cut across, on day 20. The sides are still open. The lateral plate has split into two layers."
+  },
+  {
+   "id": "s5",
+   "title": "Day 28: a tube in a tube",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/folding-s4.jpg"
+   },
+   "say": "Day 28: a tube in a tube. The sides have met in front and fused. Outside is the body wall, inside is the gut tube, and between them, the body cavity."
+  },
+  {
+   "id": "s6",
+   "title": "What folding changes",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Gut tube from the yolk sac",
+      "gut"
+     ],
+     [
+      "Midgut – vitelline duct – yolk sac",
+      "vitelline"
+     ],
+     [
+      "Rest of the duct = Meckel's diverticulum",
+      "Meckel"
+     ],
+     [
+      "Mouth opens week 4, cloaca week 7",
+      "week 4"
+     ]
+    ]
+   },
+   "say": "Folding makes the gut, by taking part of the yolk sac inside. The midgut stays connected to the yolk sac by the vitelline duct. If a rest of it stays, it is Meckel's diverticulum. The mouth membrane opens in week 4, the cloacal membrane in week 7."
+  },
+  {
+   "id": "s7",
+   "title": "When it goes wrong",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Gastroschisis: right of the navel, no cover",
+      "gastroschisis"
+     ],
+     [
+      "Omphalocele: in the cord, covered by amnion",
+      "omphalocele is different"
+     ],
+     [
+      "O = cOvered · G = Gut naked",
+      "Remember"
+     ]
+    ]
+   },
+   "say": "If the sides do not close, the gut comes out next to the navel, with no cover: gastroschisis. An omphalocele is different: the gut stays in the umbilical cord, covered by amnion. Remember: omphalocele is covered, gastroschisis is gut naked."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Why does the embryo fold?"
+   },
+   "say": "Quick check. Why does the embryo fold?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "The neural tube and somites grow fast, the yolk sac does not – ends and sides bend down."
+   },
+   "say": "The neural tube and somites grow quickly, while the yolk sac hardly grows. So the ends and sides are pushed down and around."
+  }
+ ],
+ "caption": "Short video: Week 4: Folding – the disc becomes a body – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0); David Ludwig (Blechschmidt collection, University of Göttingen) (CC BY-SA 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

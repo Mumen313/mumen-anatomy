@@ -1,0 +1,108 @@
+{
+ "title": "Amnion, chorion, yolk sac and allantois",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Life support · membranes, placenta, cord",
+    "text": "Amnion, chorion, yolk sac and allantois",
+    "foot": "Chapter 14 of 19"
+   },
+   "say": "Four helpers surround the embryo. They are not part of the baby, but without them the baby cannot live. The trick is to know who lies inside, and who lies outside."
+  },
+  {
+   "id": "s1",
+   "title": "Where they come from",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/fetal-membranes-s0.jpg"
+   },
+   "say": "You know this picture from week 2: the amniotic cavity above, the yolk sac below, the chorionic cavity around them, and the connecting stalk."
+  },
+  {
+   "id": "s2",
+   "title": "Month 2–3: in the uterus",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/fetal-membranes-s1.jpg"
+   },
+   "say": "In months 2 to 3, the embryo swims in the amnion. Around it is the chorion: bushy where the placenta grows, the chorion frondosum, and smooth on the other side, the chorion laeve. Outside is the decidua, which belongs to the mother."
+  },
+  {
+   "id": "s3",
+   "title": "The yolk sac and allantois",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/fetal-membranes-s2.jpg"
+   },
+   "say": "After folding, the yolk sac hangs on the thin vitelline duct, and the allantois lies in the connecting stalk. In the real picture, the small ring is the yolk sac, free in the large chorionic cavity."
+  },
+  {
+   "id": "s4",
+   "title": "Four helpers, four jobs",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Amnion: amniotic fluid",
+      "amnion holds"
+     ],
+     [
+      "Chorion: villi → placenta (frondosum)",
+      "chorion makes"
+     ],
+     [
+      "Yolk sac: first blood, germ cells",
+      "yolk sac makes"
+     ],
+     [
+      "Allantois → urachus → median umbilical ligament",
+      "allantois"
+     ]
+    ]
+   },
+   "say": "The amnion holds the fluid that protects the baby. The chorion makes the villi, and its bushy part becomes the placenta. The yolk sac makes the first blood cells, and is home to the germ cells. The allantois leads the vessels, and becomes the median umbilical ligament."
+  },
+  {
+   "id": "s5",
+   "title": "Amniotic fluid",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "≈ 800–1000 ml near term",
+      "800"
+     ],
+     [
+      "Cannot drink → too much (polyhydramnios)",
+      "cannot drink"
+     ],
+     [
+      "Cannot pee → too little (oligohydramnios)",
+      "cannot pee"
+     ]
+    ]
+   },
+   "say": "Near term there are about 800 to 1000 millilitres. From month 5 the baby drinks the fluid and passes urine into it. If it cannot drink, there is too much fluid. If it cannot pee, there is too little, and the lungs stay small.",
+   "sub": "Near term there are about 800 to 1000 ml. From month 5 the baby drinks the fluid and passes urine into it. If it cannot drink, there is too much fluid. If it cannot pee, there is too little, and the lungs stay small."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Which parts of the decidua do you know?"
+   },
+   "say": "Quick check. Which parts of the decidua do you know?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Basalis (under the embryo) · capsularis (over it) · parietalis (the rest)."
+   },
+   "say": "The decidua basalis under the embryo, the decidua capsularis over it, and the decidua parietalis on the rest of the uterine wall."
+  }
+ ],
+ "caption": "Short video: Amnion, chorion, yolk sac and allantois – the chapter explained step by step with real pictures and simple schemes. Real pictures: David Ludwig (Blechschmidt collection, University of Göttingen) (CC BY-SA 3.0); OpenStax College, Anatomy & Physiology (CC BY 3.0); Ed Uthman (CC BY 2.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

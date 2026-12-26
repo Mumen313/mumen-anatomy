@@ -1,0 +1,116 @@
+{
+ "title": "Days 17–35: Mesoderm and somites",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Week 3 · three layers and a nervous system",
+    "text": "Days 17–35: Mesoderm and somites",
+    "foot": "Chapter 10 of 19"
+   },
+   "say": "The mesoderm lies on both sides of the notochord in three strips. If you know which strip is near the middle and which is far, you know what it becomes."
+  },
+  {
+   "id": "s1",
+   "title": "First a loose sheet",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/mesoderm-and-somites-s0.jpg"
+   },
+   "say": "At the beginning, the mesoderm is only a thin, loose layer between ectoderm and endoderm."
+  },
+  {
+   "id": "s2",
+   "title": "Then three strips",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/mesoderm-and-somites-s1.jpg"
+   },
+   "say": "Then it forms three strips. Near the midline it becomes thick: the paraxial mesoderm. Next to it is the small intermediate mesoderm. Far outside is the thin lateral plate."
+  },
+  {
+   "id": "s3",
+   "title": "The lateral plate splits",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/mesoderm-and-somites-s2.jpg"
+   },
+   "say": "A gap opens in the lateral plate. One layer goes with the ectoderm, to make the body wall. The other goes with the endoderm, to make the gut wall. The gap between them is the body cavity."
+  },
+  {
+   "id": "s4",
+   "title": "Take the PILL",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Paraxial → somites: vertebrae, ribs, muscle",
+      "Paraxial makes"
+     ],
+     [
+      "Intermediate → kidneys, gonads",
+      "Intermediate makes"
+     ],
+     [
+      "Lateral plate → body wall, heart, gut wall",
+      "lateral plate makes"
+     ]
+    ]
+   },
+   "say": "From inside to outside: paraxial, intermediate, lateral. Take the pill. Paraxial makes the somites: vertebrae, ribs and skeletal muscle. Intermediate makes the kidneys and gonads. The lateral plate makes the body wall, the heart and the gut wall. Posture, pee and plumbing."
+  },
+  {
+   "id": "s5",
+   "title": "Each somite has three jobs",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/mesoderm-and-somites-s3.jpg"
+   },
+   "say": "The paraxial mesoderm is cut into blocks, the somites. Each somite has three parts. The sclerotome makes vertebrae and ribs. The myotome makes skeletal muscle. The dermatome makes the dermis of the back."
+  },
+  {
+   "id": "s6",
+   "title": "Somites are a calendar",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "First pair: day 20",
+      "day 20"
+     ],
+     [
+      "≈ 3 pairs a day, head to tail",
+      "three pairs"
+     ],
+     [
+      "42–44 pairs at the end of week 5",
+      "42"
+     ],
+     [
+      "Blood islands in the yolk sac wall",
+      "blood islands"
+     ]
+    ]
+   },
+   "say": "The first pair appears on day 20. Then about three pairs are added each day, from head to tail, until 42 to 44 pairs at the end of week 5. So counting somites tells the age of the embryo. Blood and vessels begin in blood islands, in the wall of the yolk sac."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "What does a somite form?"
+   },
+   "say": "Quick check. What does a somite form?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Sclerotome: vertebrae + ribs · Myotome: skeletal muscle · Dermatome: dermis of the back."
+   },
+   "say": "The sclerotome makes vertebrae and ribs, the myotome makes skeletal muscle, and the dermatome makes the dermis of the back."
+  }
+ ],
+ "caption": "Short video: Days 17–35: Mesoderm and somites – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

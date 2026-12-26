@@ -1,0 +1,95 @@
+{
+ "title": "Days 15–17: Gastrulation – three layers",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Week 3 · three layers and a nervous system",
+    "text": "Days 15–17: Gastrulation – three layers",
+    "foot": "Chapter 8 of 19"
+   },
+   "say": "Gastrulation is one simple idea. Cells from the top layer walk to the middle line, dive down, and spread out. In this way one layer makes all three."
+  },
+  {
+   "id": "s1",
+   "title": "Day 15: a line appears",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/gastrulation-s0.jpg"
+   },
+   "say": "Day 15. Look at the epiblast from above. At the tail end a groove appears, the primitive streak. At its head end is a small hill with a pit: the primitive node."
+  },
+  {
+   "id": "s2",
+   "title": "Day 16: cells dive in",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/gastrulation-s1.jpg"
+   },
+   "say": "Day 16. Epiblast cells move to the streak, let go of their neighbours, and slip under the layer. They can leave because they lose E cadherin, the glue between them. The first ones push the hypoblast away and become endoderm. The next ones stay in the middle and become mesoderm.",
+   "sub": "Day 16. Epiblast cells move to the streak, let go of their neighbours, and slip under the layer. They can leave because they lose E-cadherin, the glue between them. The first ones push the hypoblast away and become endoderm. The next ones stay in the middle and become mesoderm."
+  },
+  {
+   "id": "s3",
+   "title": "Day 17: the midline",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/gastrulation-s2.jpg"
+   },
+   "say": "Day 17. Cells that dive in at the node move straight forward and form the notochord. On the left, real sections of a human embryo of 17 to 19 days."
+  },
+  {
+   "id": "s4",
+   "title": "End of week 3: three layers",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/gastrulation-s3.jpg"
+   },
+   "say": "What stayed on top is the ectoderm. Now the disc has three layers. Look at the real embryo: the disc is tiny compared with the chorionic cavity around it."
+  },
+  {
+   "id": "s5",
+   "title": "Who becomes what",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "1st: endoderm",
+      "ground floor"
+     ],
+     [
+      "2nd: mesoderm",
+      "middle floor"
+     ],
+     [
+      "Stay on top: ectoderm",
+      "roof: ectoderm"
+     ],
+     [
+      "No mesoderm: oropharyngeal + cloacal membrane",
+      "oropharyngeal"
+     ]
+    ]
+   },
+   "say": "Think of people leaving a roof through a door. The first group goes to the ground floor: endoderm. The second stays on the middle floor: mesoderm. Those who never leave stay on the roof: ectoderm. At two spots there is no mesoderm: the oropharyngeal membrane, the future mouth, and the cloacal membrane, the future anus."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Where do all three germ layers come from?"
+   },
+   "say": "Quick check. Where do all three germ layers come from?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "All three come from the epiblast: endoderm first, then mesoderm; what stays = ectoderm."
+   },
+   "say": "From the epiblast. Endoderm first, then mesoderm, and what stays on top is the ectoderm."
+  }
+ ],
+ "caption": "Short video: Days 15–17: Gastrulation – three layers – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0); de Bree, de Bakker, Oostra (2018) (CC BY 4.0); Ed Uthman (CC BY 2.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

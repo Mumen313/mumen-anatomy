@@ -1,0 +1,99 @@
+{
+ "title": "Days 2–5: From two cells to a blastocyst",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Week 1 · from one cell to a hollow ball",
+    "text": "Days 2–5: From two cells to a blastocyst",
+    "foot": "Chapter 5 of 19"
+   },
+   "say": "For five days the embryo divides without growing, like cutting a cake into smaller and smaller pieces. At the end, the pieces have two different jobs."
+  },
+  {
+   "id": "s1",
+   "title": "The way through the tube",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/cleavage-and-blastocyst-s0.jpg"
+   },
+   "say": "While it divides, the embryo is carried to the uterus by tiny hairs, the cilia, and by the muscle of the tube. This takes three to four days."
+  },
+  {
+   "id": "s2",
+   "title": "30 hours: two cells",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/cleavage-and-blastocyst-s1.jpg"
+   },
+   "say": "After about 30 hours there are two cells, called blastomeres. The zona pellucida stays around them, so the ball cannot grow, and cannot stick in the tube."
+  },
+  {
+   "id": "s3",
+   "title": "Day 3: eight cells, then compaction",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/cleavage-and-blastocyst-s2.jpg"
+   },
+   "say": "On day 3 there are eight cells. Until now they lie loosely. Then they press closely together. This is compaction. Now some cells are inside, and some are outside."
+  },
+  {
+   "id": "s4",
+   "title": "Day 3–4: morula",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/cleavage-and-blastocyst-s3.jpg"
+   },
+   "say": "Days 3 to 4: the morula, a solid ball of about 16 cells that looks like a mulberry. It enters the uterus."
+  },
+  {
+   "id": "s5",
+   "title": "Day 4–5: blastocyst",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/cleavage-and-blastocyst-s4.jpg"
+   },
+   "say": "Days 4 to 5: fluid enters, and one cavity forms. This is the blastocyst. Find the dark group of cells at the edge in the real photo: the inner cell mass. The zona pellucida disappears. The embryo hatches."
+  },
+  {
+   "id": "s6",
+   "title": "Two groups, two futures",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Outside → trophoblast → placenta",
+      "Outside cells"
+     ],
+     [
+      "Inside → embryoblast → baby",
+      "Inside cells"
+     ],
+     [
+      "Inner cell mass = pluripotent stem cells",
+      "pluripotent"
+     ]
+    ]
+   },
+   "say": "Place decides future. Outside cells become the trophoblast, which builds the placenta. Inside cells become the embryoblast, which builds the baby. Remember: outside is outside the baby, inside is the infant. Inner cell mass cells are pluripotent: embryonic stem cells come from here."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "Describe a blastocyst."
+   },
+   "say": "Quick check. Describe a blastocyst."
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Trophoblast (outer layer) + embryoblast (inner cell mass at one pole) + blastocyst cavity."
+   },
+   "say": "A hollow ball with an outer layer, the trophoblast, a group of inner cells at one pole, the embryoblast, and a cavity full of fluid."
+  }
+ ],
+ "caption": "Short video: Days 2–5: From two cells to a blastocyst – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0); NinaSes (CC BY-SA 4.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

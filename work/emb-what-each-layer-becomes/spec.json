@@ -1,0 +1,121 @@
+{
+ "title": "What each germ layer becomes",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Weeks 4–8 · a body takes shape",
+    "text": "What each germ layer becomes",
+    "foot": "Chapter 12 of 19"
+   },
+   "say": "This is the most asked list in embryology. Do not learn it as a list. Learn three simple ideas, and most answers follow."
+  },
+  {
+   "id": "s1",
+   "title": "Outside, middle, inside",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/what-each-layer-becomes-s0.jpg"
+   },
+   "say": "Outside, middle, inside. Ectoderm is the contact with the outside world. Mesoderm is what holds and moves you. Endoderm is the inner lining. You see them here in their colours: blue, red and yellow."
+  },
+  {
+   "id": "s2",
+   "title": "Ectoderm – contact with the world",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Skin, hair, nails, glands",
+      "skin"
+     ],
+     [
+      "Enamel, lens, inner ear",
+      "enamel"
+     ],
+     [
+      "Brain, spinal cord, retina, nerves",
+      "brain"
+     ]
+    ]
+   },
+   "say": "Everything that touches or feels the world: the skin with hair, nails and glands, tooth enamel, the lens and the inner ear. And everything that thinks: brain, spinal cord, retina and nerves."
+  },
+  {
+   "id": "s3",
+   "title": "Mesoderm – hold, move, transport",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Hold: bone, cartilage, connective tissue",
+      "holds"
+     ],
+     [
+      "Move: muscle",
+      "muscle"
+     ],
+     [
+      "Transport: heart, vessels, blood",
+      "transports"
+     ],
+     [
+      "Kidneys, gonads, spleen, adrenal cortex",
+      "kidneys"
+     ]
+    ]
+   },
+   "say": "Everything that holds you, bone, cartilage and connective tissue. What moves you, muscle. And what transports: heart, vessels and blood. Also the kidneys and gonads, the spleen and the adrenal cortex."
+  },
+  {
+   "id": "s4",
+   "title": "Endoderm – the inner lining",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Lining of gut, airways, lungs, bladder",
+      "digestive"
+     ],
+     [
+      "Liver, pancreas",
+      "liver"
+     ],
+     [
+      "Thyroid, parathyroids, thymus",
+      "thyroid"
+     ]
+    ]
+   },
+   "say": "The lining of everything that began as the gut tube: the digestive tract, the airways and lungs, the bladder. And the glands that grow out of it: liver, pancreas, thyroid, parathyroids and thymus."
+  },
+  {
+   "id": "s5",
+   "title": "The three columns",
+   "v": {
+    "t": "plate",
+    "img": "work/emb/png/what-each-layer-becomes-s1.jpg",
+    "zoom": 1.0
+   },
+   "say": "Now read the three columns, one at a time. Cover each with your hand, and say it again. Watch the traps: the adrenal cortex is mesoderm, but the medulla is neural crest. The lens is surface ectoderm, but the retina is neuroectoderm."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "From which layers does the wall of the gut come?"
+   },
+   "say": "Quick check. From which layers does the wall of the gut come?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Epithelium: endoderm · muscle + connective tissue: mesoderm · nerve cells: neural crest."
+   },
+   "say": "The lining and glands come from endoderm, the muscle and connective tissue from mesoderm, and the nerve cells from the neural crest."
+  }
+ ],
+ "caption": "Short video: What each germ layer becomes – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

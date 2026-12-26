@@ -1,0 +1,112 @@
+{
+ "title": "Signals: how do cells know what to do?",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Twins, signals and birth defects",
+    "text": "Signals: how do cells know what to do?",
+    "foot": "Chapter 18 of 19"
+   },
+   "say": "All cells have the same genes. They become different because they hear different messages. And the embryo uses the same few messages again and again."
+  },
+  {
+   "id": "s1",
+   "title": "Induction: one tissue tells another",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/signals-and-genes-s0.jpg"
+   },
+   "say": "Induction: one tissue tells another. The notochord speaks: it is the inducer. The ectoderm listens and changes into the neural plate: it is the responder. A tissue that is able to listen is called competent."
+  },
+  {
+   "id": "s2",
+   "title": "The dose decides",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/signals-and-genes-s1.jpg"
+   },
+   "say": "The dose matters. One signal can give different answers. Much B M P makes skin, a middle dose makes neural crest, and no B M P makes nervous system.",
+   "sub": "The dose matters. One signal can give different answers. Much BMP makes skin, a middle dose makes neural crest, and no BMP makes nervous system."
+  },
+  {
+   "id": "s3",
+   "title": "Five things cells can do",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Divide",
+      "divide"
+     ],
+     [
+      "Move",
+      "move"
+     ],
+     [
+      "Specialise",
+      "specialise"
+     ],
+     [
+      "Die on purpose (apoptosis)",
+      "apoptosis"
+     ],
+     [
+      "Build shapes (morphogenesis)",
+      "shapes"
+     ]
+    ]
+   },
+   "say": "All of development is made of five actions. Cells divide, move, specialise, die on purpose by apoptosis, and together build shapes. When you do not understand a step, ask which of these five is happening."
+  },
+  {
+   "id": "s4",
+   "title": "The signals to know",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "SHH – notochord, neural tube, limbs",
+      "hedgehog"
+     ],
+     [
+      "FGF8 – primitive streak",
+      "F G F eight"
+     ],
+     [
+      "Nodal → PITX2 – left side",
+      "pitx two"
+     ],
+     [
+      "Retinoic acid – head to tail",
+      "Retinoic"
+     ],
+     [
+      "HOX genes – address of each segment",
+      "hox"
+     ]
+    ]
+   },
+   "say": "Sonic hedgehog comes from the notochord, and patterns the belly side of the neural tube and the limbs. F G F eight makes cells dive in at the streak. Nodal and pitx two mark the left side. Retinoic acid patterns head to tail. And hox genes give each segment its address, from head to tail.",
+   "sub": "Sonic hedgehog comes from the notochord, and patterns the belly side of the neural tube and the limbs. FGF8 makes cells dive in at the streak. Nodal and PITX2 mark the left side. Retinoic acid patterns head to tail. And HOX genes give each segment its address, from head to tail."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "What is induction? Give an example."
+   },
+   "say": "Quick check. What is induction? Give an example."
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "One tissue changes the fate of its neighbour. Notochord → neural plate."
+   },
+   "say": "One tissue changes the fate of a neighbouring tissue with signals. The notochord induces the ectoderm above it to become the neural plate."
+  }
+ ],
+ "caption": "Short video: Signals: how do cells know what to do? – the chapter explained step by step with real pictures and simple schemes. Real pictures: OpenStax College, Anatomy & Physiology (CC BY 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}

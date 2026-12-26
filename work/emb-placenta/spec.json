@@ -1,0 +1,122 @@
+{
+ "title": "The placenta",
+ "scenes": [
+  {
+   "id": "intro",
+   "v": {
+    "t": "title",
+    "kicker": "Embryology · Life support · membranes, placenta, cord",
+    "text": "The placenta",
+    "foot": "Chapter 15 of 19"
+   },
+   "say": "Imagine trees standing in a lake. The trees are the villi, with the baby's blood inside. The lake is the mother's blood. The two bloods come very close, but they never mix."
+  },
+  {
+   "id": "s1",
+   "title": "A villus grows up",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/placenta-s0.jpg"
+   },
+   "say": "A villus grows up in three steps. Primary: only cytotrophoblast. Secondary: mesoderm grows inside. Tertiary: vessels form in the mesoderm. By the end of week 3 it is ready to work. Here you see real villi, and one villus at the end of pregnancy."
+  },
+  {
+   "id": "s2",
+   "title": "Trees in a lake",
+   "v": {
+    "t": "fig",
+    "img": "work/emb/png/placenta-s1.jpg"
+   },
+   "say": "The mother's spiral arteries bring blood into the intervillous space, and the villi hang in this blood. Septa divide the placenta into 15 to 20 parts, the cotyledons. On the right, a real placenta after birth, with its large vessels."
+  },
+  {
+   "id": "s3",
+   "title": "Two owners",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Baby's part: chorion frondosum",
+      "baby"
+     ],
+     [
+      "Mother's part: decidua basalis",
+      "mother"
+     ],
+     [
+      "≈ 500–600 g at birth",
+      "500"
+     ]
+    ]
+   },
+   "say": "The placenta has a part from the baby, the chorion frondosum, and a part from the mother, the decidua basalis. At birth it is a disc of about 20 cm, and weighs 500 to 600 grams."
+  },
+  {
+   "id": "s4",
+   "title": "The wall between the bloods",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Syncytio- + cytotrophoblast",
+      "syncytiotrophoblast"
+     ],
+     [
+      "Connective tissue + endothelium",
+      "connective"
+     ],
+     [
+      "Thinner from month 4",
+      "month 4"
+     ],
+     [
+      "IgG passes – so do viruses, alcohol, drugs",
+      "I G G"
+     ]
+    ]
+   },
+   "say": "At first, oxygen must pass four layers: syncytiotrophoblast, cytotrophoblast, the connective tissue of the villus, and the wall of the baby's capillary. From month 4 the wall is thin, often only syncytiotrophoblast and endothelium. The mother's I G G antibodies pass. So do many viruses, alcohol and medicines.",
+   "sub": "At first, oxygen must pass four layers: syncytiotrophoblast, cytotrophoblast, the connective tissue of the villus, and the wall of the baby's capillary. From month 4 the wall is thin, often only syncytiotrophoblast and endothelium. The mother's IgG antibodies pass. So do many viruses, alcohol and medicines."
+  },
+  {
+   "id": "s5",
+   "title": "Hormones",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "hCG",
+      "H C G"
+     ],
+     [
+      "Progesterone, estrogens",
+      "progesterone"
+     ],
+     [
+      "Placental lactogen",
+      "lactogen"
+     ]
+    ]
+   },
+   "say": "The placenta also makes hormones: H C G, progesterone, estrogens, and placental lactogen.",
+   "sub": "The placenta also makes hormones: hCG, progesterone, estrogens, and placental lactogen."
+  },
+  {
+   "id": "quiz",
+   "v": {
+    "t": "quiz",
+    "q": "What does haemochorial mean?"
+   },
+   "say": "Quick check. What does haemochorial mean?"
+  },
+  {
+   "id": "answer",
+   "v": {
+    "t": "card",
+    "text": "Maternal blood touches the chorion (syncytiotrophoblast) directly."
+   },
+   "say": "The mother's blood is in direct contact with the chorion, the syncytiotrophoblast of the villi."
+  }
+ ],
+ "caption": "Short video: The placenta – the chapter explained step by step with real pictures and simple schemes. Real pictures: Mikael Häggström (CC0); OpenStax College, Anatomy & Physiology (CC BY 3.0), Wikimedia Commons. Schemes: Mumen Anatomy."
+}
