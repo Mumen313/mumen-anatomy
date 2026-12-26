@@ -1,0 +1,23 @@
+{"title": "Oesophagus and thymus", "plural": true, "oneSide": false, "view": [0.8, 0.1, 0.6], "frame": ["Oesophagus", "Aortic arch", "Diaphragm"],
+ "scenes": [
+ {"id": "where", "say": "The oesophagus runs from the neck, behind the trachea and the heart, down through the diaphragm to the stomach.",
+  "v": {"t": "3d", "wide": true, "show": ["Oesophagus", "Trachea", "Diaphragm", "Aortic arch"]}, "labels": [["Oesophagus", "Oesophagus", "oesophagus"]]},
+ {"id": "course", "title": "Relations", "say": "In the upper chest it lies behind the trachea. At T four, the aortic arch passes on its left, and the left main bronchus crosses in front. Lower down, it lies right behind the left atrium.",
+  "sub": "In the upper chest it lies behind the trachea. At T4, the aortic arch passes on its left, and the left main bronchus crosses in front. Lower down, it lies right behind the left atrium.",
+  "v": {"t": "3d", "show": ["Oesophagus", "Trachea", "Aortic arch", "Left main bronchus", "Left atrium", "Thoracic aorta"]},
+  "labels": [["Trachea – in front", "Trachea", "trachea"], ["Aortic arch – left", "Aortic arch", "arch"], ["Left main bronchus", "Left main bronchus", "bronchus"], ["Left atrium – in front", "Left atrium", "left atrium"]]},
+ {"id": "narrow", "title": "Four narrowings", "say": "It has four narrowings, where objects stick: at its start, where the aortic arch crosses, where the left main bronchus crosses, and at the diaphragm. Remember C A B D.",
+  "v": {"t": "3d", "show": ["Oesophagus", "Aortic arch", "Left main bronchus", "Diaphragm", "Oesophageal hiatus"]},
+  "labels": [["C – cricopharyngeus", "Oesophagus", "start", "top"], ["A – aortic arch", "Aortic arch", "aortic arch crosses"], ["B – left main bronchus", "Left main bronchus", "bronchus"], ["D – diaphragm (T10)", "Oesophageal hiatus", "diaphragm"]]},
+ {"id": "thymus", "title": "Thymus", "say": "The thymus lies behind the manubrium, in front of the great vessels. T lymphocytes mature here. It is large in children and turns into fat after puberty.",
+  "v": {"t": "3d", "view": [0, 0.1, 1], "frame": ["Thymus", "Aortic arch"], "show": ["Thymus", "Left lobe of thymus", "Right lobe of thymus", "Aortic arch", "Trachea"]},
+  "labels": [["Thymus", "Thymus", "thymus"], ["T-cell maturation", null, "lymphocytes"], ["Fat after puberty", null, "puberty"]]},
+ {"id": "dissect", "title": "Thymus of a child", "say": "Gray's figure shows the large thymus of a child in the upper chest, above the pericardium.",
+  "v": {"t": "plate", "plate": "Gray1178", "zoom": 1.1},
+  "labels": [["Thymus", null, "thymus"], ["Above the pericardium", null, "pericardium"]]},
+ {"id": "clinic", "say": "The lower oesophagus is a portocaval anastomosis. In liver cirrhosis, varices form here and can bleed heavily.",
+  "v": {"t": "3d", "show": ["Oesophagus", "Diaphragm", "Oesophageal hiatus"]},
+  "labels": [["Oesophageal varices", "Oesophagus", "varices", "bottom"], ["Portocaval anastomosis", null, "portocaval"]]},
+ {"id": "quiz", "say": "Quick check. Which heart chamber lies directly in front of the oesophagus?", "v": {"t": "quiz", "q": "Which heart chamber lies directly in front of the oesophagus?"}},
+ {"id": "answer", "say": "The left atrium.", "v": {"t": "card", "text": "The left atrium."}}
+]}
