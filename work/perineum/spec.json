@@ -1,0 +1,22 @@
+{"title": "Perineum", "oneSide": false, "view": [0, -1, 0.2], "frame": ["Hip bone", "Coccyx"],
+ "scenes": [
+ {"id": "where", "say": "The perineum is the diamond-shaped region below the pelvic floor, between the thighs.",
+  "v": {"t": "3d", "wide": true, "view": [0, -0.5, 1], "show": ["Hip bone", "Coccyx", "External anal sphincter", "Levator ani"]}, "labels": [["Perineum", "External anal sphincter", "perineum"]]},
+ {"id": "borders", "title": "The diamond", "say": "Its corners are the pubic symphysis in front, the ischial tuberosities at the sides, and the coccyx behind. A line between the ischial tuberosities divides it into the urogenital triangle in front and the anal triangle behind.",
+  "v": {"t": "3d", "show": ["Hip bone", "Coccyx", "Sacrotuberous ligament", "Pubic symphysis"]},
+  "labels": [["Pubic symphysis", "Pubic symphysis", "pubic symphysis"], ["Ischial tuberosities", "Hip bone", "ischial tuberosities at", "bottom"], ["Coccyx", "Coccyx", "coccyx"], ["Urogenital triangle – front", null, "urogenital"], ["Anal triangle – back", null, "anal triangle"]]},
+ {"id": "anal", "title": "Anal triangle", "say": "In the anal triangle, the external anal sphincter surrounds the anal canal. On each side, the ischioanal fossa is filled with fat. In its wall runs the pudendal canal, with the pudendal nerve and the internal pudendal vessels.",
+  "v": {"t": "3d", "show": ["External anal sphincter", "Ischioanal fossa", "Pudendal (Alcock) canal", "Pudendal nerve", "Internal pudendal artery", "Levator ani", "Hip bone", "Coccyx"]},
+  "labels": [["External anal sphincter", "External anal sphincter", "external anal"], ["Ischioanal fossa – fat", "Ischioanal fossa", "ischioanal"], ["Pudendal canal", "Pudendal (Alcock) canal", "pudendal canal"], ["Pudendal nerve", "Pudendal nerve", "pudendal nerve"], ["Internal pudendal artery", "Internal pudendal artery", "internal pudendal"]]},
+ {"id": "uro", "title": "Urogenital triangle", "say": "The urogenital triangle is closed by the perineal membrane. Below it, in the superficial pouch, lie the roots of the penis or clitoris, with bulbospongiosus and ischiocavernosus.",
+  "v": {"t": "3d", "show": ["Corpus cavernosum of penis", "Corpus spongiosum of penis", "Hip bone", "Coccyx", "External anal sphincter"]},
+  "labels": [["Perineal membrane", null, "perineal membrane"], ["Bulb – bulbospongiosus", "Corpus spongiosum of penis", "bulbospongiosus"], ["Crura – ischiocavernosus", "Corpus cavernosum of penis", "ischiocavernosus"]]},
+ {"id": "dissect", "say": "In the dissection room, you see the muscles of the male perineum: bulbospongiosus in the middle, ischiocavernosus on each side, and the external anal sphincter behind.",
+  "v": {"t": "plate", "plate": "Gray405", "zoom": 1.15},
+  "labels": [["Bulbospongiosus – middle", null, "bulbospongiosus"], ["Ischiocavernosus – sides", null, "ischiocavernosus"], ["External anal sphincter – behind", null, "sphincter"]]},
+ {"id": "clinic", "say": "An infection in the ischioanal fat can cross behind the anal canal to the other side. This is a horseshoe abscess.",
+  "v": {"t": "3d", "show": ["Ischioanal fossa", "External anal sphincter", "Hip bone", "Coccyx"]},
+  "labels": [["Ischioanal abscess", "Ischioanal fossa", "infection"], ["Horseshoe: crosses behind the anus", "External anal sphincter", "horseshoe"]]},
+ {"id": "quiz", "say": "Quick check. What runs in the pudendal canal?", "v": {"t": "quiz", "q": "What runs in the pudendal (Alcock's) canal?"}},
+ {"id": "answer", "say": "The pudendal nerve and the internal pudendal vessels.", "v": {"t": "card", "text": "The pudendal nerve and the internal pudendal vessels."}}
+]}

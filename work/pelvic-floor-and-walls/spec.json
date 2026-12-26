@@ -1,0 +1,23 @@
+{"title": "Pelvic floor and walls", "plural": true, "oneSide": false, "view": [0.1, 0.75, 0.65], "frame": ["Hip bone", "Sacrum"],
+ "scenes": [
+ {"id": "where", "say": "The pelvic floor is a muscular hammock. It closes the bottom of the pelvis and holds up the pelvic organs.",
+  "v": {"t": "3d", "wide": true, "show": ["Levator ani", "Hip bone", "Sacrum", "Coccyx"]}, "labels": [["Pelvic floor", "Levator ani", "pelvic floor"]]},
+ {"id": "walls", "title": "The walls", "say": "The walls are lined by obturator internus on the side, and piriformis at the back. Obturator internus leaves through the lesser sciatic foramen, piriformis through the greater.",
+  "v": {"t": "3d", "show": ["Obturator internus", "Piriformis muscle", "Hip bone", "Sacrum", "Coccyx"]},
+  "labels": [["Obturator internus – side wall", "Obturator internus", "obturator internus"], ["Piriformis – back wall", "Piriformis muscle", "piriformis"]]},
+ {"id": "floor", "title": "Pelvic diaphragm", "say": "The floor is the pelvic diaphragm: levator ani and coccygeus. Levator ani arises from the pubis, from the tendinous arch of the obturator fascia, and from the ischial spine.",
+  "v": {"t": "3d", "show": ["Levator ani", "Coccygeus muscle", "Tendinous arch of levator ani", "Obturator internus", "Hip bone", "Sacrum", "Coccyx"]},
+  "labels": [["Levator ani", "Levator ani", "levator ani"], ["Coccygeus", "Coccygeus muscle", "coccygeus"], ["Tendinous arch", "Tendinous arch of levator ani", "tendinous arch"]]},
+ {"id": "parts", "title": "Parts of levator ani", "say": "Levator ani has three parts. Puborectalis slings around the anorectal junction and makes the anorectal angle for continence. Then come pubococcygeus and iliococcygeus. The nerves are S four and the pudendal nerve.",
+  "sub": "Levator ani has three parts. Puborectalis slings around the anorectal junction and makes the anorectal angle for continence. Then come pubococcygeus and iliococcygeus. The nerves are S4 and the pudendal nerve.",
+  "v": {"t": "3d", "show": ["Pubococcygeus muscle", "Iliococcygeus muscle", "Pubo-analis muscle", "Coccygeus muscle", "Hip bone", "Sacrum", "Coccyx", "Rectum"]},
+  "labels": [["Puborectalis – anorectal angle", "Rectum", "puborectalis"], ["Pubococcygeus", "Pubococcygeus muscle", "pubococcygeus"], ["Iliococcygeus", "Iliococcygeus muscle", "iliococcygeus"], ["Nerves: S4 + pudendal", null, "nerves"]]},
+ {"id": "dissect", "say": "Seen from inside, levator ani slopes down and back towards the midline. Coccygeus lies behind it, and piriformis on the back wall.",
+  "title": "Seen from inside", "v": {"t": "plate", "plate": "Gray404", "zoom": 1.15},
+  "labels": [["Levator ani slopes to the midline", null, "levator"], ["Coccygeus behind", null, "coccygeus"], ["Piriformis on the back wall", null, "piriformis"]]},
+ {"id": "clinic", "say": "Childbirth can stretch levator ani and the pudendal nerve. This can lead to prolapse of the pelvic organs and to stress incontinence.",
+  "v": {"t": "3d", "show": ["Levator ani", "Urinary bladder", "Rectum", "Hip bone", "Sacrum", "Coccyx"]},
+  "labels": [["Levator ani stretched in childbirth", "Levator ani", "levator"], ["Prolapse", "Urinary bladder", "prolapse"], ["Stress incontinence", null, "incontinence"]]},
+ {"id": "quiz", "say": "Quick check. Which part of levator ani forms the anorectal angle?", "v": {"t": "quiz", "q": "Which part of levator ani forms the anorectal angle?"}},
+ {"id": "answer", "say": "Puborectalis.", "v": {"t": "card", "text": "Puborectalis."}}
+]}

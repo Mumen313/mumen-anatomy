@@ -1,0 +1,22 @@
+{"title": "Bony pelvis", "oneSide": false, "view": [0, 0.1, 1], "frame": ["Hip bone", "Sacrum"],
+ "scenes": [
+ {"id": "where", "say": "The bony pelvis is a ring made of the two hip bones and the sacrum. It carries the weight of the trunk to the legs.",
+  "v": {"t": "3d", "wide": true, "show": ["Hip bone", "Sacrum", "Coccyx", "Pubic symphysis"]}, "labels": [["Bony pelvis", "Sacrum", "bony pelvis"]]},
+ {"id": "feel", "say": "Find it on yourself. Your iliac crest is at the waist. Follow it forward to the anterior superior iliac spine. In front, feel the pubic symphysis. When you sit, you rest on the ischial tuberosities.",
+  "v": {"t": "3d", "show": ["Hip bone", "Sacrum", "Coccyx", "Pubic symphysis"]},
+  "labels": [["Iliac crest", "Hip bone", "iliac crest", "top"], ["Anterior superior iliac spine", "Hip bone", "anterior superior", "left"], ["Pubic symphysis", "Pubic symphysis", "symphysis"], ["Ischial tuberosity", "Hip bone", "ischial", "bottom"]]},
+ {"id": "parts", "title": "The hip bone", "say": "Each hip bone has three parts that fuse in the acetabulum: the ilium above, the ischium behind and below, and the pubis in front. The pubis and ischium surround the obturator foramen.",
+  "v": {"t": "3d", "view": [-0.8, 0.05, 0.6], "show": ["Hip bone", "Sacrum", "Acetabular labrum"]},
+  "labels": [["Acetabulum", "Acetabular labrum", "acetabulum"], ["Ilium – above", "Hip bone", "ilium", "top"], ["Ischium – behind and below", "Hip bone", "ischium", "bottom"], ["Pubis – in front", null, "pubis in front"], ["Obturator foramen", null, "obturator"]]},
+ {"id": "ligaments", "title": "Sciatic foramina", "say": "Behind, the sacrospinous ligament runs to the ischial spine, and the sacrotuberous ligament to the ischial tuberosity. They make the greater and lesser sciatic foramina. Piriformis and the sciatic nerve leave through the greater one.",
+  "v": {"t": "3d", "view": [0, 0.1, -1], "show": ["Hip bone", "Sacrum", "Coccyx", "Sacrospinous ligament", "Sacrotuberous ligament", "Posterior sacro-iliac ligament"]},
+  "labels": [["Sacrospinous ligament", "Sacrospinous ligament", "sacrospinous"], ["Sacrotuberous ligament", "Sacrotuberous ligament", "sacrotuberous"], ["Greater + lesser sciatic foramina", null, "greater and lesser"], ["Greater: piriformis, sciatic nerve", null, "piriformis"]]},
+ {"id": "dissect", "title": "Male and female pelvis", "say": "Compare the two. The female pelvis is wider and shallower, with a round inlet and a subpubic angle of about ninety degrees. The male pelvis has a heart-shaped inlet and an angle of about sixty degrees.",
+  "v": {"t": "plate", "plate": "Gray241", "zoom": 1.1},
+  "labels": [["Female: round inlet, ~90°", null, "female"], ["Male: heart-shaped inlet, ~60°", null, "male pelvis has"]]},
+ {"id": "clinic", "say": "A pelvic fracture breaks the ring in two places. It can tear large pelvic vessels and cause massive bleeding.",
+  "v": {"t": "3d", "show": ["Hip bone", "Sacrum", "Coccyx", "Pubic symphysis"]},
+  "labels": [["Ring breaks in two places", "Pubic symphysis", "two places"], ["Massive bleeding", null, "bleeding"]]},
+ {"id": "quiz", "say": "Quick check. Which ligament connects the sacrum to the ischial spine?", "v": {"t": "quiz", "q": "Which ligament connects the sacrum to the ischial spine?"}},
+ {"id": "answer", "say": "The sacrospinous ligament.", "v": {"t": "card", "text": "The sacrospinous ligament."}}
+]}
