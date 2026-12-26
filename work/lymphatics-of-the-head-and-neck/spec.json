@@ -1,0 +1,229 @@
+{
+ "title": "Lymphatics of the head and neck",
+ "plural": true,
+ "view": [
+  0.9,
+  0.1,
+  0.8
+ ],
+ "frame": [
+  "Mandible",
+  "Clavicle",
+  "Internal jugular vein",
+  "Occipital bone"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "All lymph from the head and neck ends up in the deep cervical nodes along the internal jugular vein, either directly, or first through a collar of superficial nodes.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Mandible",
+     "Clavicle",
+     "Hyoid bone",
+     "Thyroid cartilage",
+     "Temporal bone",
+     "Occipital bone",
+     "Internal jugular vein",
+     "Jugulodigastric node",
+     "Inferior deep lateral cervical nodes",
+     "Submandibular nodes"
+    ]
+   },
+   "labels": [
+    [
+     "Deep cervical chain",
+     "Inferior deep lateral cervical nodes",
+     "deep"
+    ],
+    [
+     "Internal jugular vein",
+     "Internal jugular vein",
+     "jugular"
+    ]
+   ]
+  },
+  {
+   "id": "collar",
+   "title": "The collar",
+   "say": "From back to front, the collar is: occipital, mastoid, parotid, submandibular and submental nodes. Only my pet snake sleeps.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Mandible",
+     "Clavicle",
+     "Hyoid bone",
+     "Thyroid cartilage",
+     "Temporal bone",
+     "Occipital bone",
+     "Occipital nodes",
+     "Mastoid nodes",
+     "Superficial parotid nodes",
+     "Submandibular nodes",
+     "Submental nodes"
+    ]
+   },
+   "labels": [
+    [
+     "Occipital",
+     "Occipital nodes",
+     "occipital"
+    ],
+    [
+     "Mastoid",
+     "Mastoid nodes",
+     "mastoid"
+    ],
+    [
+     "Parotid",
+     "Superficial parotid nodes",
+     "parotid"
+    ],
+    [
+     "Submandibular",
+     "Submandibular nodes",
+     "submandibular"
+    ],
+    [
+     "Submental",
+     "Submental nodes",
+     "submental"
+    ]
+   ]
+  },
+  {
+   "id": "deep",
+   "title": "The deep chain",
+   "say": "The deep chain lies under sternocleidomastoid. The jugulodigastric node drains the tonsil. Lower down, the jugulo-omohyoid node drains the tongue.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Mandible",
+     "Clavicle",
+     "Hyoid bone",
+     "Thyroid cartilage",
+     "Temporal bone",
+     "Occipital bone",
+     "Internal jugular vein",
+     "Jugulodigastric node",
+     "Lateral superior jugular node",
+     "Inferior deep lateral cervical nodes"
+    ]
+   },
+   "labels": [
+    [
+     "Jugulodigastric \u2013 tonsil",
+     "Jugulodigastric node",
+     "jugulodigastric"
+    ],
+    [
+     "Lower deep nodes",
+     "Inferior deep lateral cervical nodes",
+     "jugulo-omohyoid"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Into the veins",
+   "say": "The deep nodes form the jugular trunk. On the left, it joins the thoracic duct. Deep structures like the larynx and thyroid drain straight into this chain.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Mandible",
+     "Clavicle",
+     "Hyoid bone",
+     "Thyroid cartilage",
+     "Temporal bone",
+     "Occipital bone",
+     "Internal jugular vein",
+     "Inferior deep lateral cervical nodes",
+     "Supraclavicular nodes",
+     "Pretracheal nodes",
+     "Paratracheal cervical nodes"
+    ]
+   },
+   "labels": [
+    [
+     "Supraclavicular",
+     "Supraclavicular nodes",
+     "left"
+    ],
+    [
+     "Pretracheal / paratracheal",
+     "Pretracheal nodes",
+     "larynx"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "In the dissection room",
+   "say": "Gray's figure shows the deep nodes along the internal jugular vein, with the lymph vessels of the tongue running down to them.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray605",
+    "zoom": 1.05
+   },
+   "labels": [
+    [
+     "Deep cervical nodes",
+     null,
+     "deep nodes"
+    ],
+    [
+     "Vessels from the tongue",
+     null,
+     "tongue"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "In tonsillitis, a tender node swells just below the angle of the jaw: the jugulodigastric. A hard left supraclavicular node, Virchow's node, suggests abdominal cancer.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Mandible",
+     "Clavicle",
+     "Hyoid bone",
+     "Thyroid cartilage",
+     "Temporal bone",
+     "Occipital bone",
+     "Jugulodigastric node",
+     "Supraclavicular nodes"
+    ]
+   },
+   "labels": [
+    [
+     "Jugulodigastric \u2013 tonsillitis",
+     "Jugulodigastric node",
+     "tonsillitis"
+    ],
+    [
+     "Virchow's node",
+     "Supraclavicular nodes",
+     "Virchow"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which node swells in tonsillitis?",
+   "v": {
+    "t": "quiz",
+    "q": "Which lymph node swells in tonsillitis?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The jugulodigastric node.",
+   "v": {
+    "t": "card",
+    "text": "The jugulodigastric node."
+   }
+  }
+ ]
+}
