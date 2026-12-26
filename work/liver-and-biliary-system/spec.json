@@ -1,0 +1,22 @@
+{"title": "Liver and biliary system", "oneSide": false, "view": [0.2, 0.15, 1], "frame": ["Liver", "Gallbladder"],
+ "scenes": [
+ {"id": "where", "say": "The liver is the largest gland in the body. It fills the right upper abdomen, under the diaphragm.",
+  "v": {"t": "3d", "wide": true, "show": ["Liver", "Gallbladder"]}, "labels": [["Liver", "Liver", "liver"]]},
+ {"id": "lobes", "title": "Lobes", "say": "The falciform ligament divides a large right lobe from a small left lobe. Underneath lie the quadrate lobe and the caudate lobe.",
+  "v": {"t": "3d", "show": ["Liver", "Right lobe of the liver", "Left lobe of the liver", "Quadrate lobe", "Falciform ligament", "Round ligament of the liver", "Gallbladder"]},
+  "labels": [["Falciform ligament", "Falciform ligament", "falciform"], ["Right lobe", "Right lobe of the liver", "right lobe"], ["Left lobe", "Left lobe of the liver", "left lobe"], ["Quadrate lobe", "Quadrate lobe", "quadrate"], ["Caudate lobe – behind", null, "caudate"]]},
+ {"id": "porta", "title": "Porta hepatis", "say": "At the porta hepatis, the portal vein, the hepatic artery and the common hepatic duct enter or leave. Three quarters of the blood comes from the portal vein.",
+  "v": {"t": "3d", "view": [0.1, -0.6, 1], "show": ["Liver", "Hepatic portal vein", "Common hepatic artery", "Right hepatic artery", "Left hepatic artery", "Common hepatic duct", "Gallbladder", "Inferior vena cava (abdominal part)"]},
+  "labels": [["Portal vein – 75 %", "Hepatic portal vein", "portal vein"], ["Hepatic artery", "Common hepatic artery", "hepatic artery"], ["Common hepatic duct", "Common hepatic duct", "common hepatic duct"], ["IVC", "Inferior vena cava (abdominal part)", "three quarters"]]},
+ {"id": "bile", "title": "Biliary tree", "say": "The common hepatic duct joins the cystic duct from the gallbladder to form the bile duct, which runs down to the duodenum. The cystic artery lies in Calot's triangle.",
+  "v": {"t": "3d", "view": [0.1, -0.6, 1], "show": ["Gallbladder", "Cystic duct", "Common hepatic duct", "Bile duct", "Cystic artery", "Duodenum", "Liver"]},
+  "labels": [["Gallbladder", "Gallbladder", "gallbladder"], ["Cystic duct", "Cystic duct", "cystic duct"], ["Common hepatic duct", "Common hepatic duct", "common hepatic"], ["Bile duct", "Bile duct", "bile duct"], ["Cystic artery – Calot's triangle", "Cystic artery", "Calot"]]},
+ {"id": "dissect", "title": "Liver lifted up", "say": "With the liver lifted, you see the hepatic artery, the cystic artery to the gallbladder, and the bile duct beside them.",
+  "v": {"t": "plate", "plate": "Gray532", "zoom": 1.1},
+  "labels": [["Hepatic artery", null, "hepatic"], ["Cystic artery → gallbladder", null, "cystic"], ["Bile duct", null, "bile"]]},
+ {"id": "clinic", "say": "A stone blocking the cystic duct causes pain in the right upper abdomen after fatty food, and Murphy's sign.",
+  "v": {"t": "3d", "view": [0.1, -0.6, 1], "show": ["Gallbladder", "Cystic duct", "Bile duct", "Liver", "Duodenum"]},
+  "labels": [["Stone in the cystic duct", "Cystic duct", "stone"], ["Murphy's sign", null, "Murphy"]]},
+ {"id": "quiz", "say": "Quick check. What is the round ligament of the liver a remnant of?", "v": {"t": "quiz", "q": "What is the round ligament of the liver a remnant of?"}},
+ {"id": "answer", "say": "The umbilical vein.", "v": {"t": "card", "text": "The umbilical vein."}}
+]}

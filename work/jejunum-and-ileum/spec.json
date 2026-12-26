@@ -1,0 +1,22 @@
+{"title": "Jejunum and ileum", "plural": true, "oneSide": false, "view": [0.1, 0.05, 1], "frame": ["Jejunum", "Ileum", "Caecum"],
+ "scenes": [
+ {"id": "where", "say": "After the duodenum, the small intestine continues for about six metres as the jejunum and the ileum.",
+  "v": {"t": "3d", "wide": true, "show": ["Jejunum", "Ileum", "Caecum"]}, "labels": [["Jejunum", "Jejunum", "jejunum"], ["Ileum", "Ileum", "ileum"]]},
+ {"id": "position", "title": "Where they lie", "say": "The jejunum, the first two fifths, lies mostly in the upper left. The ileum, the last three fifths, lies lower and to the right, and ends at the ileocaecal junction.",
+  "v": {"t": "3d", "show": ["Jejunum", "Ileum", "Caecum", "Duodenojejunal flexure"]},
+  "labels": [["Jejunum – upper left", "Jejunum", "jejunum"], ["Ileum – lower right", "Ileum", "ileum"], ["Ileocaecal junction", "Caecum", "ileocaecal"]]},
+ {"id": "tell", "title": "Telling them apart", "say": "The jejunum is thick, wide and red, with long vasa recta and few arcades. The ileum is thinner and paler, with short vasa recta, many arcades, more fat, and Peyer's patches.",
+  "v": {"t": "3d", "show": ["Jejunum", "Ileum", "Jejunal arteries", "Ileal arteries"]},
+  "labels": [["Jejunum: long vasa recta, few arcades", "Jejunal arteries", "jejunum is"], ["Ileum: many arcades, Peyer's patches", "Ileal arteries", "ileum is"]]},
+ {"id": "mesentery", "title": "Mesentery and SMA", "say": "Both hang on the mesentery, whose root runs from the duodenojejunal flexure to the right sacroiliac joint. Inside it, branches of the superior mesenteric artery reach the gut.",
+  "v": {"t": "3d", "show": ["Mesentery", "Superior mesenteric artery", "Superior mesenteric vein", "Jejunal arteries", "Ileal arteries", "Duodenojejunal flexure"]},
+  "labels": [["Mesentery", "Mesentery", "mesentery"], ["Superior mesenteric artery", "Superior mesenteric artery", "superior mesenteric"], ["Root: DJ flexure → right SI joint", null, "root"]]},
+ {"id": "dissect", "title": "Arcades", "say": "Gray's figure shows a loop of small intestine with its arteries forming arcades in the mesentery, and straight vessels running to the wall.",
+  "v": {"t": "plate", "plate": "Gray535", "zoom": 1.1},
+  "labels": [["Arterial arcades", null, "arcades"], ["Vasa recta to the wall", null, "straight"]]},
+ {"id": "clinic", "say": "Meckel's diverticulum is a pouch on the ileum, a remnant of the vitelline duct. It follows the rule of twos, and can cause painless bleeding in a child.",
+  "v": {"t": "3d", "show": ["Ileum", "Caecum", "Jejunum"]},
+  "labels": [["Meckel's diverticulum – ileum", "Ileum", "Meckel"], ["Rule of 2s", null, "twos"], ["Painless bleeding in a child", null, "bleeding"]]},
+ {"id": "quiz", "say": "Quick check. Where are Peyer's patches found?", "v": {"t": "quiz", "q": "Where are Peyer's patches found?"}},
+ {"id": "answer", "say": "In the ileum.", "v": {"t": "card", "text": "In the ileum."}}
+]}

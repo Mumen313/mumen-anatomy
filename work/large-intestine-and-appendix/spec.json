@@ -1,0 +1,22 @@
+{"title": "Large intestine and appendix", "oneSide": false, "view": [0, 0.05, 1], "frame": ["Transverse colon", "Caecum", "Sigmoid colon", "Descending colon"],
+ "scenes": [
+ {"id": "where", "say": "The large intestine forms a frame around the small intestine. It absorbs water and stores faeces.",
+  "v": {"t": "3d", "wide": true, "show": ["Caecum", "Ascending colon", "Transverse colon", "Descending colon", "Sigmoid colon"]}, "labels": [["Large intestine", "Transverse colon", "large intestine"]]},
+ {"id": "parts", "title": "The frame", "say": "It starts with the caecum in the right iliac fossa. The ascending colon rises to the hepatic flexure. The transverse colon hangs across. The descending colon runs down from the higher splenic flexure, and the sigmoid colon loops to the rectum.",
+  "v": {"t": "3d", "show": ["Caecum", "Vermiform appendix", "Ascending colon", "Right colic (hepatic) flexure", "Transverse colon", "Left colic (splenic) flexure", "Descending colon", "Sigmoid colon", "Rectum"]},
+  "labels": [["Caecum", "Caecum", "caecum"], ["Ascending colon", "Ascending colon", "ascending"], ["Transverse colon", "Transverse colon", "transverse"], ["Splenic flexure – higher", "Left colic (splenic) flexure", "splenic"], ["Descending colon", "Descending colon", "descending"], ["Sigmoid colon", "Sigmoid colon", "sigmoid"]]},
+ {"id": "features", "title": "Colon features", "say": "Three features identify the colon: taeniae coli, haustra, and little fat tags called appendices epiploicae. The three taeniae meet at the base of the appendix.",
+  "v": {"t": "3d", "show": ["Caecum", "Vermiform appendix", "Ascending colon", "Taenia coli", "Epiploic appendages", "Ileum"]},
+  "labels": [["Taeniae coli", "Taenia coli", "taeniae"], ["Haustra", "Ascending colon", "haustra"], ["Appendices epiploicae", "Epiploic appendages", "appendices"], ["Taeniae meet at the appendix", "Vermiform appendix", "base of the appendix"]]},
+ {"id": "arteries", "title": "Two arteries", "say": "The superior mesenteric artery supplies up to two thirds of the transverse colon, through the ileocolic, right colic and middle colic arteries. Beyond that, the inferior mesenteric artery takes over, with the left colic and sigmoid arteries.",
+  "v": {"t": "3d", "show": ["Ileocolic artery", "Right colic artery", "Middle colic artery", "Left colic artery", "Sigmoid arteries", "Caecum", "Ascending colon", "Transverse colon", "Descending colon", "Sigmoid colon"]},
+  "labels": [["Ileocolic", "Ileocolic artery", "ileocolic"], ["Right colic", "Right colic artery", "right colic"], ["Middle colic", "Middle colic artery", "middle colic"], ["Left colic (IMA)", "Left colic artery", "left colic"], ["Sigmoid arteries (IMA)", "Sigmoid arteries", "sigmoid arteries"]]},
+ {"id": "dissect", "title": "Caecum and appendix", "say": "Here are the caecum and the appendix on its own mesentery, the meso-appendix, which carries the appendicular artery.",
+  "v": {"t": "plate", "plate": "Gray1043", "zoom": 1.1},
+  "labels": [["Caecum", null, "caecum"], ["Appendix + meso-appendix", null, "meso"], ["Appendicular artery", null, "appendicular"]]},
+ {"id": "clinic", "say": "The base of the appendix lies under McBurney's point, one third of the way from the right anterior superior iliac spine to the umbilicus. That is where appendicitis pain settles.",
+  "v": {"t": "3d", "show": ["Caecum", "Vermiform appendix", "Meso-appendix", "Ascending colon", "Ileum"]},
+  "labels": [["McBurney's point", "Vermiform appendix", "McBurney"], ["Appendicitis pain", null, "appendicitis"]]},
+ {"id": "quiz", "say": "Quick check. What is the commonest position of the appendix?", "v": {"t": "quiz", "q": "What is the commonest position of the appendix?"}},
+ {"id": "answer", "say": "Retrocaecal.", "v": {"t": "card", "text": "Retrocaecal (behind the caecum)."}}
+]}
