@@ -1,0 +1,22 @@
+{"title": "Female reproductive organs", "plural": true, "oneSide": false, "view": [0.3, 0.35, 1], "frame": ["Uterus", "Ovary", "Urinary bladder"],
+ "scenes": [
+ {"id": "where", "say": "In the female pelvis, the uterus sits between the bladder in front and the rectum behind.",
+  "v": {"t": "3d", "wide": true, "show": ["Uterus", "Uterine tube", "Ovary", "Urinary bladder", "Rectum", "Hip bone", "Sacrum"]}, "labels": [["Uterus", "Uterus", "uterus"], ["Bladder", "Urinary bladder", "bladder"], ["Rectum", "Rectum", "rectum"]]},
+ {"id": "uterus", "title": "The uterus", "say": "The uterus has a fundus, a body, an isthmus and a cervix. It is normally anteverted and anteflexed, so it lies on the bladder. Its main supports are the pelvic floor and the cardinal and uterosacral ligaments.",
+  "v": {"t": "3d", "view": [1, 0.15, 0.2], "show": ["Uterus", "Vagina", "Urinary bladder", "Rectum", "Hip bone", "Sacrum"]},
+  "labels": [["Fundus", "Uterus", "fundus", "top"], ["Cervix", "Vagina", "cervix", "top"], ["Anteverted + anteflexed", null, "anteverted"], ["Lies on the bladder", "Urinary bladder", "on the bladder"], ["Supports: cardinal, uterosacral", null, "cardinal"]]},
+ {"id": "tubes", "title": "Tubes and ovaries", "say": "From its upper corners, the uterine tubes reach out to the ovaries. Fertilisation usually happens in the ampulla. The ovary sits in the ovarian fossa on the side wall. The broad ligament drapes over them all.",
+  "v": {"t": "3d", "show": ["Uterus", "Uterine tube", "Ovary", "Ovarian ligament", "Broad ligament", "Hip bone", "Sacrum"]},
+  "labels": [["Uterine tube", "Uterine tube", "uterine tubes"], ["Ampulla – fertilisation", "Uterine tube", "ampulla", "left"], ["Ovary", "Ovary", "ovary sits"], ["Broad ligament", "Broad ligament", "broad"]]},
+ {"id": "vessels", "title": "Water under the bridge", "say": "The uterine artery crosses above the ureter near the cervix: water under the bridge. The ovarian artery comes from the aorta, inside the suspensory ligament of the ovary.",
+  "v": {"t": "3d", "show": ["Uterus", "Uterine artery", "Ureter", "Ovary", "Suspensory ligament of the ovary", "Hip bone", "Sacrum"]},
+  "labels": [["Uterine artery – the bridge", "Uterine artery", "uterine artery"], ["Ureter – the water", "Ureter", "ureter"], ["Suspensory ligament: ovarian vessels", "Suspensory ligament of the ovary", "suspensory"]]},
+ {"id": "dissect", "title": "Median section", "say": "In a median section, the vagina leads up to the cervix. Behind the cervix, the posterior fornix lies right under the pouch of Douglas.",
+  "v": {"t": "plate", "plate": "Gray1166", "zoom": 1.15},
+  "labels": [["Vagina → cervix", null, "vagina"], ["Posterior fornix", null, "posterior fornix"], ["Pouch of Douglas", null, "Douglas"]]},
+ {"id": "clinic", "say": "An ectopic pregnancy most often implants in the ampulla of the tube. If it ruptures, the patient can go into shock.",
+  "v": {"t": "3d", "show": ["Uterus", "Uterine tube", "Ovary", "Hip bone", "Sacrum"]},
+  "labels": [["Ectopic pregnancy: ampulla", "Uterine tube", "ampulla", "left"], ["Rupture → shock", null, "shock"]]},
+ {"id": "quiz", "say": "Quick check. In which part of the uterine tube does fertilisation usually happen?", "v": {"t": "quiz", "q": "In which part of the uterine tube does fertilisation usually happen?"}},
+ {"id": "answer", "say": "The ampulla.", "v": {"t": "card", "text": "The ampulla."}}
+]}
