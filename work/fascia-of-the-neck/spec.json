@@ -1,0 +1,23 @@
+{"title": "Fascia of the neck", "oneSide": false, "view": [0.7, 0.1, 1], "frame": ["Mandible", "Clavicle", "Thyroid gland"],
+ "scenes": [
+ {"id": "where", "say": "The neck is built like tubes inside a bigger tube. Sheets of fascia wrap the muscles, the organs, the vessels and the spine separately.",
+  "v": {"t": "3d", "wide": true, "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Superficial investing cervical fascia"]},
+  "labels": [["Investing fascia", "Superficial investing cervical fascia", "bigger tube"]]},
+ {"id": "investing", "title": "Investing layer", "say": "Under the skin lies the platysma in the superficial fascia. Deeper, the investing layer wraps the whole neck like a collar, and splits around sternocleidomastoid and trapezius.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Platysma", "Sternocleidomastoid muscle"]},
+  "labels": [["Platysma", "Platysma", "platysma"], ["Sternocleidomastoid", "Sternocleidomastoid muscle", "sternocleidomastoid"]]},
+ {"id": "pretracheal", "title": "Pretracheal layer", "say": "The pretracheal layer wraps the strap muscles, and in its visceral part, the thyroid gland, larynx, trachea and oesophagus.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Hyoid bone", "Thyroid cartilage", "Sternohyoid muscle", "Sternothyroid muscle", "Thyroid gland", "Trachea", "Oesophagus"]},
+  "labels": [["Strap muscles", "Sternohyoid muscle", "strap"], ["Thyroid gland", "Thyroid gland", "thyroid"], ["Trachea", "Trachea", "trachea"]]},
+ {"id": "sheath", "title": "Carotid sheath", "say": "On each side, the carotid sheath holds the carotid artery, the internal jugular vein, and the vagus nerve. Behind everything, the prevertebral layer wraps the spine and its muscles.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Thyroid gland", "Trachea", "Right common carotid artery", "Left common carotid artery", "Internal jugular vein", "Vagus nerve (X)", "Atlas (C1)", "Axis (C2)"]},
+  "labels": [["Common carotid", "Right common carotid artery", "carotid artery"], ["Internal jugular vein", "Internal jugular vein", "jugular"], ["Vagus nerve", "Vagus nerve (X)", "vagus"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "Open the carotid sheath, and Gray's figure shows what you find: the carotid arteries, the internal jugular vein and the vagus nerve.",
+  "v": {"t": "plate", "plate": "Gray507", "zoom": 1.05},
+  "labels": [["Carotid arteries", null, "carotid"], ["Internal jugular", null, "jugular"], ["Vagus", null, "vagus"]]},
+ {"id": "clinic", "say": "Behind the pharynx lies the retropharyngeal space, and behind it a danger space that runs into the chest. An infection there can reach the mediastinum.",
+  "v": {"t": "3d", "view": [1, 0.1, 0.1], "show": ["Mandible", "Trachea", "Oesophagus", "Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7"]},
+  "labels": [["Retropharyngeal space", "Oesophagus", "pharynx"], ["Down to the mediastinum", "Vertebra C7", "chest"]]},
+ {"id": "quiz", "say": "Quick check. What are the contents of the carotid sheath?", "v": {"t": "quiz", "q": "What are the contents of the carotid sheath?"}},
+ {"id": "answer", "say": "The carotid artery, internal jugular vein and vagus nerve.", "v": {"t": "card", "text": "Common/internal carotid artery, internal jugular vein, vagus nerve."}}
+]}

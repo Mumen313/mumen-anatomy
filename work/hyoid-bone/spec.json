@@ -1,0 +1,21 @@
+{"title": "Hyoid bone", "oneSide": false, "view": [0.5, 0.15, 1], "frame": ["Hyoid bone", "Thyroid cartilage", "Mandible"],
+ "scenes": [
+ {"id": "where", "say": "The hyoid is a small U-shaped bone in the front of the neck. It touches no other bone. It hangs in muscles and ligaments, and anchors the tongue and the neck muscles.",
+  "v": {"t": "3d", "wide": true, "show": ["Hyoid bone", "Mandible", "Thyroid cartilage", "Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7"]},
+  "labels": [["Hyoid bone", "Hyoid bone", "U-shaped"], ["Mandible", "Mandible", "tongue"]]},
+ {"id": "feel", "say": "Put your finger just above your Adam's apple and swallow. The bone that moves up is the hyoid, at about the level of C three.",
+  "sub": "Put your finger just above your Adam's apple and swallow. The bone that moves up is the hyoid, at about the level of C3.",
+  "v": {"t": "3d", "show": ["Hyoid bone", "Mandible", "Thyroid cartilage", "Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7"]},
+  "labels": [["Hyoid – C3", "Hyoid bone", "moves up"], ["Thyroid cartilage", "Thyroid cartilage", "Adam's"], ["C3", "Vertebra C3", "C three"]]},
+ {"id": "parts", "title": "Its parts", "say": "It has a body in the middle, two long greater horns going backwards, and two small lesser horns pointing up, where the stylohyoid ligament attaches.",
+  "v": {"t": "plate", "plate": "Gray186", "zoom": 1.05},
+  "labels": [["Body", null, "body"], ["Greater horns", null, "greater"], ["Lesser horns", null, "lesser"]]},
+ {"id": "muscles", "title": "Up and down", "say": "Muscles above it, the suprahyoid group, lift it when you swallow. Muscles below it, the infrahyoid or strap muscles, pull it back down. The thyrohyoid membrane hangs the larynx from it.",
+  "v": {"t": "3d", "show": ["Hyoid bone", "Mandible", "Thyroid cartilage", "Mylohyoid muscle", "Geniohyoid muscle", "Stylohyoid muscle", "Sternohyoid muscle", "Omohyoid muscle", "Thyrohyoid membrane"]},
+  "labels": [["Mylohyoid – suprahyoid", "Mylohyoid muscle", "above"], ["Sternohyoid – infrahyoid", "Sternohyoid muscle", "below"], ["Thyrohyoid membrane", "Thyrohyoid membrane", "membrane"]]},
+ {"id": "clinic", "say": "A broken greater horn of the hyoid is a classic sign of strangulation.",
+  "v": {"t": "3d", "show": ["Hyoid bone", "Thyroid cartilage", "Mandible"]},
+  "labels": [["Greater horn fracture", "Hyoid bone", "broken"]]},
+ {"id": "quiz", "say": "Quick check. At which vertebral level is the hyoid?", "v": {"t": "quiz", "q": "At which vertebral level is the hyoid bone?"}},
+ {"id": "answer", "say": "At C three.", "sub": "At C3.", "v": {"t": "card", "text": "C3."}}
+]}

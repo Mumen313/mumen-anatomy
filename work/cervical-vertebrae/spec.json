@@ -1,0 +1,198 @@
+{
+ "title": "Cervical vertebrae",
+ "plural": true,
+ "oneSide": false,
+ "view": [
+  0.8,
+  0.1,
+  -0.6
+ ],
+ "frame": [
+  "Atlas (C1)",
+  "Vertebra C7"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "Seven small cervical vertebrae carry the head, let it move in every direction, and protect the spinal cord and the vertebral arteries.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "frame": [
+     "Occipital bone",
+     "Vertebra C7"
+    ],
+    "show": [
+     "Occipital bone",
+     "Atlas (C1)",
+     "Axis (C2)",
+     "Vertebra C3",
+     "Vertebra C4",
+     "Vertebra C5",
+     "Vertebra C6",
+     "Vertebra C7",
+     "Vertebral artery"
+    ]
+   },
+   "labels": [
+    [
+     "C1\u2013C7",
+     "Vertebra C4",
+     "Seven"
+    ],
+    [
+     "Vertebral artery",
+     "Vertebral artery",
+     "vertebral arteries"
+    ]
+   ]
+  },
+  {
+   "id": "feel",
+   "say": "Bend your head forward and feel the base of your neck. The big bump is C seven, the vertebra prominens.",
+   "sub": "Bend your head forward and feel the base of your neck. The big bump is C7, the vertebra prominens.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Atlas (C1)",
+     "Axis (C2)",
+     "Vertebra C3",
+     "Vertebra C4",
+     "Vertebra C5",
+     "Vertebra C6",
+     "Vertebra C7"
+    ]
+   },
+   "labels": [
+    [
+     "C7 \u2013 vertebra prominens",
+     "Vertebra C7",
+     "bump"
+    ]
+   ]
+  },
+  {
+   "id": "typical",
+   "title": "Typical cervical vertebra",
+   "say": "A cervical vertebra has a small body, a big triangular hole for the cord, and the key sign: a hole in each transverse process. The vertebral artery climbs through these holes, from C six up to C one.",
+   "sub": "A cervical vertebra has a small body, a big triangular hole for the cord, and the key sign: a hole in each transverse process. The vertebral artery climbs through these holes, from C6 up to C1.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray84",
+    "zoom": 1.0
+   },
+   "labels": [
+    [
+     "Small body",
+     null,
+     "small body"
+    ],
+    [
+     "Big triangular hole",
+     null,
+     "triangular"
+    ],
+    [
+     "Foramen transversarium",
+     null,
+     "hole in each"
+    ]
+   ]
+  },
+  {
+   "id": "atlas",
+   "title": "Atlas and axis",
+   "say": "The atlas is a ring with no body. The skull nods yes on it. The axis has a tooth, the dens, that sticks up into the atlas. The atlas turns around it when you shake your head no.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Atlas (C1)",
+     "Axis (C2)"
+    ],
+    "show": [
+     "Occipital bone",
+     "Atlas (C1)",
+     "Axis (C2)"
+    ]
+   },
+   "labels": [
+    [
+     "Atlas \u2013 yes",
+     "Atlas (C1)",
+     "ring"
+    ],
+    [
+     "Axis \u2013 dens, no",
+     "Axis (C2)",
+     "tooth"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "On the dry bone",
+   "say": "Seen from above, the atlas shows its anterior arch, posterior arch and two lateral masses.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray86",
+    "zoom": 1.05
+   },
+   "labels": [
+    [
+     "Anterior arch",
+     null,
+     "anterior"
+    ],
+    [
+     "Lateral masses",
+     null,
+     "lateral"
+    ],
+    [
+     "Posterior arch",
+     null,
+     "posterior arch"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "The transverse ligament holds the dens in place. If it fails, the dens can press on the spinal cord.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Atlas (C1)",
+     "Axis (C2)"
+    ],
+    "show": [
+     "Atlas (C1)",
+     "Axis (C2)"
+    ]
+   },
+   "labels": [
+    [
+     "Dens held by transverse ligament",
+     "Axis (C2)",
+     "dens",
+     "top"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. What is the key sign of a cervical vertebra?",
+   "v": {
+    "t": "quiz",
+    "q": "What is the key sign of a cervical vertebra?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "A hole in each transverse process.",
+   "v": {
+    "t": "card",
+    "text": "A hole in each transverse process (foramen transversarium)."
+   }
+  }
+ ]
+}
