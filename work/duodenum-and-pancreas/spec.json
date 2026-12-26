@@ -1,0 +1,23 @@
+{"title": "Duodenum and pancreas", "plural": true, "oneSide": false, "view": [0.1, 0.1, 1], "frame": ["Duodenum", "Pancreas", "Spleen"],
+ "scenes": [
+ {"id": "where", "say": "The duodenum is the C-shaped first part of the small intestine. It curves around the head of the pancreas.",
+  "v": {"t": "3d", "wide": true, "show": ["Duodenum", "Pancreas", "Spleen", "Kidney"]}, "labels": [["Duodenum", "Duodenum", "duodenum"], ["Pancreas", "Pancreas", "pancreas"]]},
+ {"id": "parts", "title": "Four parts", "say": "It has four parts. The first runs from the pylorus at L one. The second descends and receives bile and pancreatic juice at the major papilla. The third crosses at L three, behind the superior mesenteric vessels. The fourth rises to the duodenojejunal flexure.",
+  "sub": "It has four parts. The first runs from the pylorus at L1. The second descends and receives bile and pancreatic juice at the major papilla. The third crosses at L3, behind the superior mesenteric vessels. The fourth rises to the duodenojejunal flexure.",
+  "v": {"t": "3d", "show": ["Duodenum", "Duodenojejunal flexure", "Superior mesenteric artery", "Superior mesenteric vein", "Vertebra L1", "Vertebra L2", "Vertebra L3"]},
+  "labels": [["1st part – L1", "Duodenum", "first", "top"], ["2nd part – major papilla", "Duodenum", "second", "left"], ["3rd part – behind SMA/SMV", "Superior mesenteric artery", "third"], ["4th part → DJ flexure", "Duodenojejunal flexure", "fourth"]]},
+ {"id": "pancreas", "title": "The pancreas", "say": "The pancreas lies behind the stomach. Its head sits in the C of the duodenum. The neck lies in front of the portal vein. The body crosses the aorta, and the tail reaches the spleen.",
+  "v": {"t": "3d", "show": ["Pancreas", "Head of the pancreas", "Tail of the pancreas", "Duodenum", "Hepatic portal vein", "Splenic vein", "Spleen"]},
+  "labels": [["Head – in the C", "Head of the pancreas", "head"], ["Neck – portal vein behind", "Hepatic portal vein", "neck"], ["Body", "Pancreas", "body"], ["Tail – to the spleen", "Tail of the pancreas", "tail"]]},
+ {"id": "ducts", "title": "Ducts", "say": "The main pancreatic duct joins the bile duct at the ampulla, which opens at the major papilla in the second part.",
+  "v": {"t": "3d", "show": ["Pancreatic duct", "Accessory pancreatic duct", "Bile duct", "Duodenum", "Pancreas"]},
+  "labels": [["Main pancreatic duct", "Pancreatic duct", "main pancreatic"], ["Bile duct", "Bile duct", "bile duct"], ["Ampulla → major papilla", null, "ampulla"]]},
+ {"id": "dissect", "title": "On the back wall", "say": "On the back wall, the duodenum and pancreas lie together, with the superior mesenteric vessels crossing in front of the third part.",
+  "v": {"t": "plate", "plate": "Gray1056", "zoom": 1.1},
+  "labels": [["Duodenum + pancreas", null, "duodenum"], ["SMA/SMV over the 3rd part", null, "superior mesenteric"]]},
+ {"id": "clinic", "say": "A cancer in the head of the pancreas presses on the bile duct and causes painless jaundice.",
+  "v": {"t": "3d", "show": ["Head of the pancreas", "Bile duct", "Duodenum", "Pancreas"]},
+  "labels": [["Pancreatic head cancer", "Head of the pancreas", "cancer"], ["Bile duct compressed → jaundice", "Bile duct", "jaundice"]]},
+ {"id": "quiz", "say": "Quick check. In which part of the duodenum is the major papilla?", "v": {"t": "quiz", "q": "In which part of the duodenum is the major papilla?"}},
+ {"id": "answer", "say": "The second, descending part.", "v": {"t": "card", "text": "The 2nd (descending) part."}}
+]}
