@@ -1,0 +1,160 @@
+{
+ "title": "Specialised cell surfaces and intercellular junctions",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Epithelial cells hold together like a sheet and seal the lumen. Their top surface is shaped for its job: to absorb, to move fluid, or to sense. Learn the junctions from the top of the cell to the bottom.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Epithelium",
+    "text": "Specialised cell surfaces and intercellular junctions",
+    "foot": "Chapter 14 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Apical specialisations",
+   "say": "Microvilli are short finger like projections with an actin core. They enlarge the surface up to twenty times, and form the brush border of the kidney and the striated border of the gut. Stereocilia are not cilia: they are long, immotile microvilli, in the epididymis and the inner ear. True cilia are motile, with the nine times two plus two pattern.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Microvilli – actin core, ×20 surface",
+      "Microvilli"
+     ],
+     [
+      "Brush border (kidney) · striated border (gut)",
+      "brush"
+     ],
+     [
+      "Stereocilia – long immotile microvilli",
+      "Stereocilia"
+     ],
+     [
+      "Cilia – motile, 9 × 2 + 2",
+      "True cilia"
+     ]
+    ]
+   },
+   "sub": "Microvilli are short finger-like projections with an actin core. They enlarge the surface up to 20 times, and form the brush border of the kidney and the striated border of the gut. Stereocilia are not cilia: they are long, immotile microvilli, in the epididymis and the inner ear. True cilia are motile, with the 9 × 2 + 2 pattern."
+  },
+  {
+   "id": "s2",
+   "title": "The junctional complex",
+   "say": "From the top down. The zonula occludens, or tight junction, seals the space between cells with claudins and occludin. Below it, the zonula adherens, a belt of cadherins linked to actin. Then desmosomes, strong spot welds of cadherins, anchored to keratin filaments. Gap junctions let ions pass from cell to cell. And at the base, hemidesmosomes fix the cell to the basal lamina.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-junctions.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Zonula occludens (tight)",
+     null,
+     "tight junction",
+     [
+      740.0,
+      218.0
+     ]
+    ],
+    [
+     "Zonula adherens",
+     null,
+     "adherens",
+     [
+      740.0,
+      308.0
+     ]
+    ],
+    [
+     "Desmosome",
+     null,
+     "desmosomes",
+     [
+      740.0,
+      462.8
+     ]
+    ],
+    [
+     "Intermediate filaments",
+     null,
+     "keratin",
+     [
+      560.0,
+      462.8
+     ]
+    ],
+    [
+     "Gap junction",
+     null,
+     "Gap",
+     [
+      740.0,
+      675.2
+     ]
+    ],
+    [
+     "Hemidesmosome",
+     null,
+     "hemidesmosomes",
+     [
+      419.6,
+      963.2
+     ]
+    ],
+    [
+     "Basal lamina",
+     null,
+     "basal lamina",
+     [
+      1100.0,
+      1006.4
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Gap junctions and hemidesmosomes",
+   "say": "A gap junction channel is two connexons, each made of six connexins. Ions and small molecules pass straight through, so heart and smooth muscle cells work together. Hemidesmosomes use integrins to bind laminin in the basal lamina, and keratin inside. Focal adhesions use integrins linked to actin.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Gap junction = 2 connexons × 6 connexins",
+      "connexons"
+     ],
+     [
+      "Electrical coupling (heart, smooth muscle)",
+      "heart"
+     ],
+     [
+      "Hemidesmosome: integrin + laminin + keratin",
+      "Hemidesmosomes use"
+     ],
+     [
+      "Focal adhesion: integrin + actin",
+      "Focal"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which junction seals the space between cells, and with which proteins?",
+   "v": {
+    "t": "quiz",
+    "q": "Which junction seals the space between cells, and with which proteins?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The tight junction, the zonula occludens, with claudins and occludin.",
+   "v": {
+    "t": "card",
+    "text": "Zonula occludens (tight junction) – claudins and occludin."
+   }
+  }
+ ],
+ "caption": "Short video: Specialised cell surfaces and intercellular junctions – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

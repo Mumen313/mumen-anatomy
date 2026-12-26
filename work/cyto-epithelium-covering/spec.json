@@ -1,0 +1,120 @@
+{
+ "title": "Tissues and covering epithelia",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "There are only four basic tissues. Epithelium is made of tightly joined cells on a basement membrane. It covers surfaces and lines cavities. You name it by its number of layers, and the shape of its top cells.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Epithelium",
+    "text": "Tissues and covering epithelia",
+    "foot": "Chapter 13 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Four basic tissues",
+   "say": "The whole body is built from four tissues. Epithelium: packed cells, little matrix. Connective tissue: few cells, much matrix. Muscle: long contractile cells. And nerve tissue, with long processes that carry impulses.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Epithelial – packed cells, little matrix",
+      "Epithelium"
+     ],
+     [
+      "Connective – few cells, much matrix",
+      "Connective"
+     ],
+     [
+      "Muscle – long contractile cells",
+      "Muscle"
+     ],
+     [
+      "Nerve – long processes, impulses",
+      "nerve"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Features of epithelium",
+   "say": "Epithelial cells are packed, joined by junctions, and polarised, with an apical, lateral and basal side. They sit on a basement membrane: the basal lamina, with type four collagen and laminin, plus a reticular lamina. Epithelium has no blood vessels. It is fed by diffusion, and renews all the time.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Packed cells, junctions, polarity",
+      "packed"
+     ],
+     [
+      "Basement membrane: basal lamina (collagen IV, laminin) + reticular lamina",
+      "basement"
+     ],
+     [
+      "No blood vessels – fed by diffusion",
+      "no blood"
+     ],
+     [
+      "Renews constantly",
+      "renews"
+     ]
+    ]
+   },
+   "sub": "Epithelial cells are packed, joined by junctions, and polarised, with an apical, lateral and basal side. They sit on a basement membrane: the basal lamina, with type IV collagen and laminin, plus a reticular lamina. Epithelium has no blood vessels. It is fed by diffusion, and renews all the time."
+  },
+  {
+   "id": "s3",
+   "title": "Simple epithelia",
+   "say": "Simple epithelia have one layer. Simple squamous, flat cells, for exchange: endothelium, mesothelium, lung alveoli. Simple cuboidal, as tall as wide: kidney tubules, thyroid follicles. Simple columnar, tall cells, lines the stomach and intestine. Pseudostratified ciliated epithelium looks layered, but every cell touches the basement membrane: it lines the airways.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-epith.jpg"
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Stratified epithelia",
+   "say": "Stratified epithelia have two or more layers, named by the top layer, and resist wear. Non keratinised squamous keeps living cells on top: mouth, oesophagus, vagina, cornea. Keratinised squamous, the epidermis, has dead keratin cells on top. And transitional epithelium, with dome cells, stretches in the urinary bladder.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Named by the top layer – resists wear",
+      "top layer"
+     ],
+     [
+      "Squamous non-keratinised – mouth, oesophagus, vagina",
+      "Non keratinised"
+     ],
+     [
+      "Squamous keratinised – epidermis",
+      "Keratinised"
+     ],
+     [
+      "Transitional – urinary bladder (dome cells)",
+      "transitional"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Why is pseudostratified epithelium not really stratified?",
+   "v": {
+    "t": "quiz",
+    "q": "Why is pseudostratified epithelium not really stratified?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Because every cell rests on the basement membrane. Only the nuclei lie at different heights.",
+   "v": {
+    "t": "card",
+    "text": "Every cell rests on the basement membrane – only the nuclei lie at different heights."
+   }
+  }
+ ],
+ "caption": "Short video: Tissues and covering epithelia – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

@@ -1,0 +1,124 @@
+{
+ "title": "Cell signalling, receptors and growth factors",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Cells talk with chemical messages. What a cell does with a message depends only on whether it has the right receptor, and on what that receptor switches on inside.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The cytoplasm",
+    "text": "Cell signalling, receptors and growth factors",
+    "foot": "Chapter 6 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "How signals travel",
+   "say": "A signal can travel in four ways. Endocrine hormones travel in the blood to distant cells. Paracrine signals act on cells nearby. Autocrine signals act on the same cell that made them. And juxtacrine signals need direct contact between two cells. Neurons add synaptic signalling across a synapse.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Endocrine – through the blood to distant cells",
+      "Endocrine"
+     ],
+     [
+      "Paracrine – to nearby cells",
+      "Paracrine"
+     ],
+     [
+      "Autocrine – back to the same cell",
+      "Autocrine"
+     ],
+     [
+      "Juxtacrine – direct contact",
+      "juxtacrine"
+     ],
+     [
+      "Synaptic – across a synapse",
+      "synaptic"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Receptor types",
+   "say": "Water soluble signals cannot cross the membrane, so they bind surface receptors. Ion channel receptors open when the ligand binds. G protein coupled receptors cross the membrane seven times and switch on enzymes that make second messengers. Enzyme linked receptors, mostly tyrosine kinases, are used by growth factors. Lipid soluble signals, like steroids and thyroid hormone, enter the cell and bind receptors that act on genes.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-signal.jpg"
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Second messengers and growth factors",
+   "say": "Second messengers, like cyclic A M P, calcium, I P three and D A G, carry the signal inside and amplify it. One hormone molecule can switch on thousands of enzymes. Growth factors tell cells to survive, divide or differentiate: E G F, P D G F, F G F, V E G F for new vessels, N G F for neurons, and erythropoietin for red cells.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Second messengers: cAMP, cGMP, Ca²⁺, IP₃, DAG",
+      "Second messengers"
+     ],
+     [
+      "They amplify: one hormone → thousands of enzymes",
+      "thousands"
+     ],
+     [
+      "Growth factors: EGF, PDGF, FGF",
+      "Growth factors"
+     ],
+     [
+      "VEGF (vessels), NGF (neurons), EPO (red cells)",
+      "V E G F"
+     ]
+    ]
+   },
+   "sub": "Second messengers, like cyclic AMP, calcium, IP₃ and DAG, carry the signal inside and amplify it. One hormone molecule can switch on thousands of enzymes. Growth factors tell cells to survive, divide or differentiate: EGF, PDGF, FGF, VEGF for new vessels, NGF for neurons, and erythropoietin for red cells."
+  },
+  {
+   "id": "s4",
+   "title": "Must know",
+   "say": "So remember the four ways a signal travels, the three surface receptor types, intracellular receptors for steroids, and that second messengers amplify.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Endocrine, paracrine, autocrine, juxtacrine",
+      "four ways"
+     ],
+     [
+      "Surface: ion channel, G-protein (cAMP, Ca²⁺), tyrosine kinase",
+      "three surface"
+     ],
+     [
+      "Intracellular receptors: steroids, thyroid hormone → genes",
+      "intracellular"
+     ],
+     [
+      "Second messengers amplify the signal",
+      "amplify"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Why do steroid hormones act more slowly than adrenaline?",
+   "v": {
+    "t": "quiz",
+    "q": "Why do steroid hormones act more slowly than adrenaline?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Steroids act on genes, so new proteins must be made. Adrenaline changes existing enzymes within seconds, through a G protein and cyclic A M P.",
+   "v": {
+    "t": "card",
+    "text": "Steroids act on genes (new proteins must be made); adrenaline changes existing enzymes in seconds via G protein + cAMP."
+   }
+  }
+ ],
+ "caption": "Short video: Cell signalling, receptors and growth factors – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

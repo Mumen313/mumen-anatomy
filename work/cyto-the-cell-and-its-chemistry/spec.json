@@ -1,0 +1,184 @@
+{
+ "title": "The cell: prokaryotes, eukaryotes and chemistry",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Every cell, from a bacterium to a neuron, is a membrane bag of water and four kinds of large molecules. The eukaryotic cell adds a nucleus and many membrane compartments, each with its own job.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The cytoplasm",
+    "text": "The cell: prokaryotes, eukaryotes and chemistry",
+    "foot": "Chapter 4 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Prokaryotes and eukaryotes",
+   "say": "Prokaryotes, the bacteria, are small and have no nucleus. Their circular DNA lies free in a nucleoid. They have small seventy S ribosomes and no membrane organelles. Eukaryotes are bigger. They keep their DNA in a nucleus with a double membrane, and have eighty S ribosomes, a cytoskeleton and many organelles.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Prokaryote: no nucleus – DNA in a nucleoid",
+      "no nucleus"
+     ],
+     [
+      "70S ribosomes, no membrane organelles",
+      "seventy"
+     ],
+     [
+      "Eukaryote: nucleus with a double membrane",
+      "Eukaryotes"
+     ],
+     [
+      "80S ribosomes, cytoskeleton, organelles",
+      "eighty"
+     ]
+    ]
+   },
+   "sub": "Prokaryotes, the bacteria, are small and have no nucleus. Their circular DNA lies free in a nucleoid. They have small 70S ribosomes and no membrane organelles. Eukaryotes are bigger. They keep their DNA in a nucleus with a double membrane, and have 80S ribosomes, a cytoskeleton and many organelles."
+  },
+  {
+   "id": "s2",
+   "title": "The parts of a eukaryotic cell",
+   "say": "Here is a eukaryotic cell. The plasma membrane, with microvilli on top. The nucleus, with its envelope and nucleolus. Around it, the rough E R, the Golgi apparatus and secretory vesicles. Mitochondria make energy, lysosomes digest, and there is smooth E R and a pair of centrioles. The cytoplasm is cytosol, organelles, cytoskeleton and inclusions.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-cell.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Plasma membrane",
+     null,
+     "plasma membrane",
+     [
+      128.0,
+      560.0
+     ]
+    ],
+    [
+     "Microvilli",
+     null,
+     "microvilli",
+     [
+      740.0,
+      99.2
+     ]
+    ],
+    [
+     "Nucleus",
+     null,
+     "nucleus",
+     [
+      650.0,
+      704.0
+     ]
+    ],
+    [
+     "Nucleolus",
+     null,
+     "nucleolus",
+     [
+      783.2,
+      596.0
+     ]
+    ],
+    [
+     "Rough ER",
+     null,
+     "rough",
+     [
+      380.0,
+      423.2
+     ]
+    ],
+    [
+     "Golgi apparatus",
+     null,
+     "Golgi",
+     [
+      1136.0,
+      405.2
+     ]
+    ],
+    [
+     "Mitochondrion",
+     null,
+     "Mitochondria",
+     [
+      416.0,
+      830.0
+     ]
+    ],
+    [
+     "Lysosome",
+     null,
+     "lysosomes",
+     [
+      578.0,
+      938.0
+     ]
+    ],
+    [
+     "Centrioles",
+     null,
+     "centrioles",
+     [
+      941.6,
+      408.8
+     ]
+    ]
+   ],
+   "sub": "Here is a eukaryotic cell. The plasma membrane, with microvilli on top. The nucleus, with its envelope and nucleolus. Around it, the rough ER, the Golgi apparatus and secretory vesicles. Mitochondria make energy, lysosomes digest, and there is smooth ER and a pair of centrioles. The cytoplasm is cytosol, organelles, cytoskeleton and inclusions."
+  },
+  {
+   "id": "s3",
+   "title": "What cells are made of",
+   "say": "A cell is about seventy percent water. Potassium is high inside, sodium and calcium are low. The rest is organic. Phospholipids have a water loving head and two water fearing tails, so in water they form the lipid bilayer. Glycogen stores glucose. And D N A stores the information, while R N A carries it out.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "≈ 70 % water",
+      "seventy"
+     ],
+     [
+      "K⁺ high inside; Na⁺ and Ca²⁺ low",
+      "Potassium"
+     ],
+     [
+      "Phospholipids form the bilayer",
+      "Phospholipids"
+     ],
+     [
+      "Glycogen stores glucose",
+      "Glycogen"
+     ],
+     [
+      "DNA stores, RNA transfers the information",
+      "D N A"
+     ]
+    ]
+   },
+   "sub": "A cell is about 70 % water. Potassium is high inside, sodium and calcium are low. The rest is organic. Phospholipids have a water-loving head and two water-fearing tails, so in water they form the lipid bilayer. Glycogen stores glucose. And DNA stores the information, while RNA carries it out."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Give three differences between prokaryotic and eukaryotic cells.",
+   "v": {
+    "t": "quiz",
+    "q": "Give three differences between prokaryotic and eukaryotic cells."
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Prokaryotes have no nucleus, no membrane organelles, and seventy S ribosomes. Eukaryotes have a nucleus, organelles, and eighty S ribosomes.",
+   "v": {
+    "t": "card",
+    "text": "Prokaryotes: no nucleus (nucleoid), no membrane organelles, 70S ribosomes. Eukaryotes: nucleus, organelles, 80S ribosomes."
+   }
+  }
+ ],
+ "caption": "Short video: The cell: prokaryotes, eukaryotes and chemistry – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

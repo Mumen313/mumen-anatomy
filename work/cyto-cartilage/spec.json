@@ -1,0 +1,111 @@
+{
+ "title": "Hyaline, elastic and fibrous cartilage",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Cartilage is a firm, flexible tissue without blood vessels. Its cells live in small holes in a matrix that resists pressure. The three types differ only in the fibres of that matrix.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Connective tissue",
+    "text": "Hyaline, elastic and fibrous cartilage",
+    "foot": "Chapter 19 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Three types of cartilage",
+   "say": "Hyaline cartilage has type two collagen, invisible in the glassy matrix, and chondrocytes in groups. It is in joints, ribs, airways and growth plates. Elastic cartilage adds elastic fibres: in the ear and epiglottis. Fibrocartilage has thick type one collagen bundles with rows of cells, in intervertebral discs, the pubic symphysis and menisci.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-cartilage.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "General features",
+   "say": "Chondrocytes sit in lacunae. The matrix is rich in proteoglycans, which hold water and resist compression. Cartilage has no vessels or nerves. It is fed by diffusion from the perichondrium or the synovial fluid, so it heals poorly.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Chondrocytes in lacunae",
+      "lacunae"
+     ],
+     [
+      "Proteoglycans hold water → resist compression",
+      "proteoglycans"
+     ],
+     [
+      "No vessels or nerves – fed by diffusion",
+      "no vessels"
+     ],
+     [
+      "Heals poorly",
+      "heals"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Hyaline in detail",
+   "say": "In hyaline cartilage, cells sit in isogenous groups, daughters of one cell. Around each group is the darker territorial matrix, and between groups the paler interterritorial matrix. A perichondrium covers it, except on joint surfaces.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Isogenous groups – daughters of one cell",
+      "isogenous"
+     ],
+     [
+      "Territorial matrix – darker, around groups",
+      "territorial"
+     ],
+     [
+      "Interterritorial matrix – paler",
+      "interterritorial"
+     ],
+     [
+      "Perichondrium – not on joint surfaces",
+      "perichondrium"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Growth",
+   "say": "Cartilage grows in two ways. Interstitial growth from inside, as chondrocytes divide in the matrix. And appositional growth on the surface, as chondroblasts of the perichondrium add new layers.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Interstitial – chondrocytes divide inside",
+      "Interstitial"
+     ],
+     [
+      "Appositional – new layers from the perichondrium",
+      "appositional"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Where do you find fibrocartilage?",
+   "v": {
+    "t": "quiz",
+    "q": "Where do you find fibrocartilage?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "In intervertebral discs, the pubic symphysis, and the menisci of the knee.",
+   "v": {
+    "t": "card",
+    "text": "Intervertebral discs, pubic symphysis, menisci (and tendon attachments)."
+   }
+  }
+ ],
+ "caption": "Short video: Hyaline, elastic and fibrous cartilage – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

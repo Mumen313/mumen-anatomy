@@ -435,7 +435,7 @@ ${qs}
   const cytoSch = JSON.parse(await readFile(path.join(ROOT, 'cytology', 'schemes.json'), 'utf8'));
   await write('cytology/index.html', layout({ site, title: 'Cytology & general histology – short chapters', active: 'cytology', description: 'Cytology and general histology in short, clear chapters following Junqueira’s Basic Histology and the MU Varna syllabus: the cell, nucleus, epithelium, connective tissue, cartilage, bone, nerve, muscle, blood and hemopoiesis – with schemes, must-know points and exam questions.', body: cytologyIndexPage({ site, chapters: CYTO_CHAPTERS, locked: locker.on }) }));
   for (const [i, ch] of CYTO_CHAPTERS.entries()) {
-    await write(`cytology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Cytology`, active: 'cytology', description: ch.lead, body: cytologyChapterPage({ site, ch, prev: CYTO_CHAPTERS[i - 1], next: CYTO_CHAPTERS[i + 1], FIGS: CYTO_FIGS, SCH: cytoSch, leeds: CYTO_LEEDS[ch.slug] || [], photos: CYTO_PHOTOS[ch.slug] || [], locker }) }));
+    await write(`cytology/${ch.slug}/index.html`, layout({ site, title: `${ch.title} – Cytology`, active: 'cytology', description: ch.lead, body: cytologyChapterPage({ site, ch, prev: CYTO_CHAPTERS[i - 1], next: CYTO_CHAPTERS[i + 1], FIGS: CYTO_FIGS, SCH: cytoSch, leeds: CYTO_LEEDS[ch.slug] || [], photos: CYTO_PHOTOS[ch.slug] || [], locker, video: await localVideo('cyto-' + ch.slug) }) }));
   }
   log(`  ✓ Cytology: ${CYTO_CHAPTERS.length} chapters`);
 

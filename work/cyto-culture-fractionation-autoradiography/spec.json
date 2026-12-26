@@ -1,0 +1,119 @@
+{
+ "title": "Cell culture, cell fractionation and autoradiography",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "These three methods answer questions a fixed slide cannot answer: how living cells behave, what each organelle does, and where a molecule goes over time.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Histology & its methods",
+    "text": "Cell culture, cell fractionation and autoradiography",
+    "foot": "Chapter 3 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Cell and tissue culture",
+   "say": "In cell culture, cells live in a sterile dish with nutrients, at thirty-seven degrees. Cells taken straight from tissue make a primary culture, which stops dividing after a while. A cell line divides forever, like HeLa cells from a cervical cancer. Normal cells stop dividing when they touch each other. Cancer cells lose this contact inhibition.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Sterile dish, nutrient medium, 37 °C",
+      "sterile"
+     ],
+     [
+      "Primary culture – limited life",
+      "primary"
+     ],
+     [
+      "Cell line – immortal (HeLa)",
+      "cell line"
+     ],
+     [
+      "Contact inhibition – lost in cancer",
+      "contact"
+     ]
+    ]
+   },
+   "sub": "In cell culture, cells live in a sterile dish with nutrients, at 37 °C. Cells taken straight from tissue make a primary culture, which stops dividing after a while. A cell line divides forever, like HeLa cells from a cervical cancer. Normal cells stop dividing when they touch each other. Cancer cells lose this contact inhibition."
+  },
+  {
+   "id": "s2",
+   "title": "Cell fractionation",
+   "say": "To study one organelle, we need many of them on their own. Cells are broken gently, and spun in a centrifuge at rising speeds. The heaviest parts settle first: nuclei at low speed, then mitochondria and lysosomes, then microsomes, pieces of E R, and finally ribosomes in the ultracentrifuge.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-fraction.jpg"
+   },
+   "sub": "To study one organelle, we need many of them on their own. Cells are broken gently, and spun in a centrifuge at rising speeds. The heaviest parts settle first: nuclei at low speed, then mitochondria and lysosomes, then microsomes, pieces of ER, and finally ribosomes in the ultracentrifuge."
+  },
+  {
+   "id": "s3",
+   "title": "Autoradiography",
+   "say": "In autoradiography, cells get a radioactive building block, like tritiated thymidine for new DNA, or a labelled amino acid for new protein. The section is covered with photographic emulsion, and silver grains appear over the labelled spots. Pulse chase experiments showed secretory protein moving from the rough E R, to the Golgi, to granules, and out of the cell.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Radioactive precursor (³H-thymidine → DNA)",
+      "radioactive"
+     ],
+     [
+      "Photographic emulsion → silver grains",
+      "emulsion"
+     ],
+     [
+      "Pulse–chase: RER → Golgi → granules → out",
+      "Pulse"
+     ]
+    ]
+   },
+   "sub": "In autoradiography, cells get a radioactive building block, like tritiated thymidine for new DNA, or a labelled amino acid for new protein. The section is covered with photographic emulsion, and silver grains appear over the labelled spots. Pulse–chase experiments showed secretory protein moving from the rough ER, to the Golgi, to granules, and out of the cell."
+  },
+  {
+   "id": "s4",
+   "title": "Must know",
+   "say": "Remember: a primary culture has a limited life, a cell line is immortal. Centrifuge order: nuclei, mitochondria, microsomes, ribosomes. Autoradiography shows where and when a molecule is made. And X ray crystallography shows the atomic structure of a molecule.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Primary culture limited; cell line immortal",
+      "primary"
+     ],
+     [
+      "Nuclei → mitochondria/lysosomes → microsomes → ribosomes",
+      "Centrifuge"
+     ],
+     [
+      "Autoradiography = where and when a molecule is made",
+      "Autoradiography"
+     ],
+     [
+      "X-ray crystallography = atomic 3-D structure",
+      "X ray"
+     ]
+    ]
+   },
+   "sub": "Remember: a primary culture has a limited life, a cell line is immortal. Centrifuge order: nuclei, mitochondria, microsomes, ribosomes. Autoradiography shows where and when a molecule is made. And X-ray crystallography shows the atomic structure of a molecule."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. In differential centrifugation, which part settles first?",
+   "v": {
+    "t": "quiz",
+    "q": "In differential centrifugation, which part settles first?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The nuclei, because they are the heaviest. Ribosomes come last.",
+   "v": {
+    "t": "card",
+    "text": "The nuclei (heaviest) – ribosomes come last, in the ultracentrifuge."
+   }
+  }
+ ],
+ "caption": "Short video: Cell culture, cell fractionation and autoradiography – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

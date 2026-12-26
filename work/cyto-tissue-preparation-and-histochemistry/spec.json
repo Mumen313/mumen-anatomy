@@ -1,0 +1,147 @@
+{
+ "title": "Making a slide, staining and histochemistry",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "A slide is the end of a long chain: fix the tissue, harden it, cut it, and stain it. Histochemistry goes one step further, and uses chemistry to show exactly where a molecule is.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Histology & its methods",
+    "text": "Making a slide, staining and histochemistry",
+    "foot": "Chapter 2 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "From tissue to slide",
+   "say": "First, fixation with formalin stops the tissue from breaking down. Then alcohol removes the water, xylene clears it, and the tissue is soaked in melted paraffin. A microtome cuts the block into very thin sections. Last, we stain them.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Fixation – formalin cross-links proteins",
+      "fixation"
+     ],
+     [
+      "Dehydration – rising alcohol",
+      "alcohol"
+     ],
+     [
+      "Clearing – xylene",
+      "xylene"
+     ],
+     [
+      "Embedding – paraffin",
+      "paraffin"
+     ],
+     [
+      "Microtome – thin sections",
+      "microtome"
+     ],
+     [
+      "Staining",
+      "stain"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "title": "H&E: basophilic and acidophilic",
+   "say": "The everyday stain is hematoxylin and eosin. Hematoxylin acts like a basic dye. It binds acidic structures, like DNA in the nucleus and RNA in ribosomes, and colours them blue purple. We call them basophilic. Eosin is acidic. It binds basic proteins in the cytoplasm and collagen, and colours them pink: acidophilic.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-he.jpg"
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Histochemistry",
+   "say": "Histochemistry leaves a coloured product exactly where a molecule sits. The P A S reaction turns carbohydrates magenta: glycogen, mucus and basement membranes. Sudan dyes show lipids, but only on frozen sections, because alcohol would dissolve the fat. And the Feulgen reaction stains only DNA.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "PAS – carbohydrates: glycogen, mucus, basement membrane",
+      "P A S"
+     ],
+     [
+      "Sudan / Oil red O – lipids, on frozen sections",
+      "Sudan"
+     ],
+     [
+      "Feulgen – DNA only",
+      "Feulgen"
+     ]
+    ]
+   },
+   "sub": "Histochemistry leaves a coloured product exactly where a molecule sits. The PAS reaction turns carbohydrates magenta: glycogen, mucus and basement membranes. Sudan dyes show lipids, but only on frozen sections, because alcohol would dissolve the fat. And the Feulgen reaction stains only DNA."
+  },
+  {
+   "id": "s4",
+   "title": "Immunohistochemistry",
+   "say": "The most specific method is immunohistochemistry. An antibody binds only its antigen, and carries a label: a fluorescent dye, an enzyme that makes a brown product, or gold for the electron microscope. In the indirect method, a second antibody binds the first one, and makes the signal stronger.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Antibody binds only its antigen",
+      "antibody binds"
+     ],
+     [
+      "Label: fluorescent dye, peroxidase (brown), gold (EM)",
+      "label"
+     ],
+     [
+      "Indirect method – second antibody amplifies the signal",
+      "indirect"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "title": "Must know",
+   "say": "So: fix, dehydrate, clear, embed, cut and stain. Basophilic means it binds hematoxylin and is acidic. P A S for sugars, Sudan for fats, Feulgen for DNA. And antibodies for specific proteins.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Formalin → alcohol → xylene → paraffin → microtome → stain",
+      "fix"
+     ],
+     [
+      "Basophilic = hematoxylin = acidic (DNA, RNA)",
+      "Basophilic"
+     ],
+     [
+      "PAS sugars · Sudan lipids · Feulgen DNA",
+      "sugars"
+     ],
+     [
+      "Immunohistochemistry = antibody + label",
+      "antibodies"
+     ]
+    ]
+   },
+   "sub": "So: fix, dehydrate, clear, embed, cut and stain. Basophilic means it binds hematoxylin and is acidic. PAS for sugars, Sudan for fats, Feulgen for DNA. And antibodies for specific proteins."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Why are lipids shown on frozen sections?",
+   "v": {
+    "t": "quiz",
+    "q": "Why are lipids shown on frozen sections?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Because the alcohol and xylene used for paraffin embedding dissolve the lipids. Freezing keeps them in place.",
+   "v": {
+    "t": "card",
+    "text": "Alcohol and xylene of paraffin embedding dissolve lipids – freezing keeps them for Sudan or Oil red O."
+   }
+  }
+ ],
+ "caption": "Short video: Making a slide, staining and histochemistry – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

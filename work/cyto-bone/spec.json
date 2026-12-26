@@ -1,0 +1,156 @@
+{
+ "title": "Bone: cells, matrix and ossification",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Bone is living tissue, built and broken down all the time. Osteoblasts make it, osteocytes keep it alive, osteoclasts remove it. And its hard matrix is collagen made strong by calcium phosphate crystals.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Connective tissue",
+    "text": "Bone: cells, matrix and ossification",
+    "foot": "Chapter 20 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Bone cells",
+   "say": "Osteoprogenitor cells become osteoblasts. Osteoblasts line growing surfaces and lay down osteoid, the unmineralised matrix. When they are trapped in it, they become osteocytes, which live in lacunae and talk through canaliculi. Osteoclasts are giant multinucleated cells from monocytes. With a ruffled border they dissolve bone with acid and cathepsin K, in a Howship lacuna.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-bonecells.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Matrix and control",
+   "say": "The matrix is about half hydroxyapatite crystals, for hardness, and half type one collagen and proteins, for toughness. Bone stores ninety-nine percent of the body's calcium. Parathyroid hormone activates osteoclasts through osteoblasts, and calcitonin inhibits them. The periosteum, anchored by Sharpey's fibres, covers the outside.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "≈ 50 % hydroxyapatite (hard) + collagen I (tough)",
+      "hydroxyapatite"
+     ],
+     [
+      "99 % of the body's calcium",
+      "ninety-nine"
+     ],
+     [
+      "PTH → osteoclasts (via osteoblasts, RANKL)",
+      "Parathyroid"
+     ],
+     [
+      "Calcitonin inhibits osteoclasts",
+      "calcitonin"
+     ],
+     [
+      "Periosteum with Sharpey's fibres; endosteum",
+      "periosteum"
+     ]
+    ]
+   },
+   "sub": "The matrix is about half hydroxyapatite crystals, for hardness, and half type I collagen and proteins, for toughness. Bone stores 99 % of the body's calcium. Parathyroid hormone activates osteoclasts through osteoblasts, and calcitonin inhibits them. The periosteum, anchored by Sharpey's fibres, covers the outside."
+  },
+  {
+   "id": "s3",
+   "title": "Compact bone: the osteon",
+   "say": "Compact bone is built of osteons. In the centre is the Haversian canal, with a blood vessel. Around it, concentric lamellae, with osteocytes in their lacunae, linked by canaliculi. A cement line marks the edge of each osteon, and Volkmann canals connect the Haversian canals across.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-osteon.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Haversian canal",
+     null,
+     "Haversian canal",
+     [
+      804.8000000000001,
+      524.0
+     ]
+    ],
+    [
+     "Blood vessel",
+     null,
+     "blood vessel",
+     [
+      704.0,
+      567.2
+     ]
+    ],
+    [
+     "Lamellae",
+     null,
+     "lamellae",
+     [
+      668.0,
+      416.0
+     ]
+    ],
+    [
+     "Osteocyte",
+     null,
+     "osteocytes",
+     [
+      938.0,
+      362.0
+     ]
+    ],
+    [
+     "Canaliculi",
+     null,
+     "canaliculi",
+     [
+      984.8000000000001,
+      480.8
+     ]
+    ],
+    [
+     "Cement line",
+     null,
+     "cement",
+     [
+      740.0,
+      156.8
+     ]
+    ],
+    [
+     "Volkmann canal",
+     null,
+     "Volkmann",
+     [
+      1298.0,
+      344.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Ossification",
+   "say": "Bone forms in two ways. In intramembranous ossification, mesenchyme turns straight into bone: this makes the flat bones of the skull and the mandible. In endochondral ossification, a cartilage model is replaced by bone: this makes long bones. The growth plate lengthens the bone, through its zones: resting, proliferating, hypertrophic, calcified, and ossification.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-ossif.jpg"
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Describe an osteoclast.",
+   "v": {
+    "t": "quiz",
+    "q": "Describe an osteoclast."
+   }
+  },
+  {
+   "id": "answer",
+   "say": "A giant multinucleated cell from monocytes, in a Howship lacuna. Its ruffled border dissolves bone with acid and cathepsin K. Calcitonin inhibits it.",
+   "v": {
+    "t": "card",
+    "text": "Giant multinucleated cell (monocyte origin) in a Howship lacuna; ruffled border secretes H⁺ + cathepsin K; inhibited by calcitonin."
+   }
+  }
+ ],
+ "caption": "Short video: Bone: cells, matrix and ossification – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

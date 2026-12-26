@@ -1,0 +1,131 @@
+{
+ "title": "Blood: plasma, red cells, white cells and platelets",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Blood is a fluid connective tissue: cells floating in plasma. On a smear you must recognise five white cells, the red cells and platelets. Learn each one by its nucleus and its granules.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Blood",
+    "text": "Blood: plasma, red cells, white cells and platelets",
+    "foot": "Chapter 24 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Blood and plasma",
+   "say": "An adult has about five litres of blood. Spun down, red cells settle at the bottom, about forty-five percent: the haematocrit. Above them, a thin buffy coat of white cells and platelets, and plasma on top. Plasma is mostly water, with albumin, globulins, including the antibodies, and fibrinogen. Serum is plasma without the clotting factors.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "≈ 5 L of blood",
+      "five litres"
+     ],
+     [
+      "Haematocrit ≈ 45 % red cells",
+      "haematocrit"
+     ],
+     [
+      "Buffy coat – white cells + platelets",
+      "buffy"
+     ],
+     [
+      "Plasma: albumin, globulins (antibodies), fibrinogen",
+      "albumin"
+     ],
+     [
+      "Serum = plasma minus clotting factors",
+      "Serum"
+     ]
+    ]
+   },
+   "sub": "An adult has about 5 litres of blood. Spun down, red cells settle at the bottom, about 45 %: the haematocrit. Above them, a thin buffy coat of white cells and platelets, and plasma on top. Plasma is mostly water, with albumin, globulins, including the antibodies, and fibrinogen. Serum is plasma without the clotting factors."
+  },
+  {
+   "id": "s2",
+   "title": "The cells on a smear",
+   "say": "Red cells are biconcave discs, seven and a half micrometres, with no nucleus, and live a hundred and twenty days. Neutrophils, the most common white cells, have three to five lobes. Eosinophils have two lobes and big red granules. Basophils hide their nucleus behind dark granules. Lymphocytes have a round dark nucleus with a thin rim. Monocytes are the largest, with a kidney shaped nucleus. And platelets are small fragments.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-blood.jpg"
+   },
+   "sub": "Red cells are biconcave discs, 7.5 µm, with no nucleus, and live 120 days. Neutrophils, the most common white cells, have 3–5 lobes. Eosinophils have two lobes and big red granules. Basophils hide their nucleus behind dark granules. Lymphocytes have a round dark nucleus with a thin rim. Monocytes are the largest, with a kidney-shaped nucleus. And platelets are small fragments."
+  },
+  {
+   "id": "s3",
+   "title": "What each white cell does",
+   "say": "Neutrophils, fifty to seventy percent, kill bacteria. Eosinophils fight parasites and act in allergy. Basophils release histamine and heparin. Lymphocytes run adaptive immunity: B cells become plasma cells that make antibodies, T cells kill and direct. Monocytes leave the blood and become macrophages.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Neutrophils 50–70 % – bacteria",
+      "Neutrophils"
+     ],
+     [
+      "Eosinophils 1–4 % – parasites, allergy",
+      "Eosinophils"
+     ],
+     [
+      "Basophils < 1 % – histamine, heparin",
+      "Basophils"
+     ],
+     [
+      "Lymphocytes 20–40 % – B (antibodies), T, NK",
+      "Lymphocytes"
+     ],
+     [
+      "Monocytes 3–8 % → macrophages",
+      "Monocytes"
+     ]
+    ]
+   },
+   "sub": "Neutrophils, 50–70 %, kill bacteria. Eosinophils fight parasites and act in allergy. Basophils release histamine and heparin. Lymphocytes run adaptive immunity: B cells become plasma cells that make antibodies, T cells kill and direct. Monocytes leave the blood and become macrophages."
+  },
+  {
+   "id": "s4",
+   "title": "Platelets",
+   "say": "Platelets are pieces of megakaryocytes, two to four micrometres, with a pale hyalomere and a dark central granulomere. There are one hundred fifty to four hundred thousand per microlitre, and they live about ten days. They stick to damaged vessels, clump into a plug, and help the blood clot.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Fragments of megakaryocytes, 2–4 µm",
+      "megakaryocytes"
+     ],
+     [
+      "Hyalomere (pale) + granulomere (dark)",
+      "hyalomere"
+     ],
+     [
+      "150–400 × 10⁹/L, live ≈ 10 days",
+      "four hundred"
+     ],
+     [
+      "Adhesion, plug, clotting",
+      "stick"
+     ]
+    ]
+   },
+   "sub": "Platelets are pieces of megakaryocytes, 2–4 µm, with a pale hyalomere and a dark central granulomere. There are 150–400 × 10⁹ per litre, and they live about 10 days. They stick to damaged vessels, clump into a plug, and help the blood clot."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. How do you recognise a monocyte on a smear?",
+   "v": {
+    "t": "quiz",
+    "q": "How do you recognise a monocyte on a smear?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "It is the largest white cell, with a kidney shaped nucleus and grey blue cytoplasm.",
+   "v": {
+    "t": "card",
+    "text": "The largest white cell, kidney-shaped nucleus, grey-blue cytoplasm."
+   }
+  }
+ ],
+ "caption": "Short video: Blood: plasma, red cells, white cells and platelets – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

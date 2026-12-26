@@ -1,0 +1,147 @@
+{
+ "title": "Hemopoiesis: where and how blood cells are made",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Every day the marrow makes billions of new blood cells from a small pool of stem cells. Each line matures the same way: the cell gets smaller, the nucleus condenses, and the cytoplasm fills with what the mature cell needs.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Blood",
+    "text": "Hemopoiesis: where and how blood cells are made",
+    "foot": "Chapter 25 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Where blood is made",
+   "say": "Blood formation moves during development. From week three, in the yolk sac. From week six, in the liver and spleen. From month five, in the bone marrow, which after birth is the only normal site. In adults, red marrow stays in flat bones, vertebrae, and the ends of the femur and humerus.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Week 3 – yolk sac",
+      "week three"
+     ],
+     [
+      "Week 6 – liver (+ spleen)",
+      "week six"
+     ],
+     [
+      "Month 5 → bone marrow",
+      "month five"
+     ],
+     [
+      "Adult red marrow: flat bones, vertebrae, proximal femur",
+      "adults"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Red bone marrow",
+   "say": "Red marrow is a reticular stroma with wide sinusoids. Developing red cells form erythroblastic islands around a macrophage, which gives iron and eats the lost nuclei. Megakaryocytes sit beside the sinusoids and push platelets into them.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Reticular stroma + sinusoids",
+      "reticular"
+     ],
+     [
+      "Erythroblastic islands around a macrophage",
+      "islands"
+     ],
+     [
+      "Megakaryocytes beside sinusoids",
+      "Megakaryocytes"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "The family tree",
+   "say": "All blood cells come from one stem cell, marked C D thirty-four. It makes a myeloid progenitor, for red cells, platelets, granulocytes and monocytes, and a lymphoid progenitor, for lymphocytes. Growth factors steer each line: erythropoietin from the kidney, thrombopoietin from the liver, and G C S F for granulocytes.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-hemo.jpg"
+   },
+   "sub": "All blood cells come from one stem cell, marked CD34. It makes a myeloid progenitor, for red cells, platelets, granulocytes and monocytes, and a lymphoid progenitor, for lymphocytes. Growth factors steer each line: erythropoietin from the kidney, thrombopoietin from the liver, and G-CSF for granulocytes."
+  },
+  {
+   "id": "s4",
+   "title": "Erythropoiesis",
+   "say": "The red line takes about a week. Proerythroblast, then basophilic erythroblast, full of ribosomes. Then polychromatophilic, greyish as haemoglobin appears. Then orthochromatophilic, pink, which pushes out its nucleus. Then the reticulocyte enters the blood, and becomes a red cell.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Proerythroblast",
+      "Proerythroblast"
+     ],
+     [
+      "Basophilic erythroblast – ribosomes",
+      "basophilic"
+     ],
+     [
+      "Polychromatophilic – grey (last division)",
+      "polychromatophilic"
+     ],
+     [
+      "Orthochromatophilic – pink, nucleus out",
+      "orthochromatophilic"
+     ],
+     [
+      "Reticulocyte → erythrocyte",
+      "reticulocyte"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "title": "Granulocytes and platelets",
+   "say": "Granulocytes: myeloblast, promyelocyte with azurophilic granules, myelocyte with specific granules, metamyelocyte, band cell, and segmented cell. Platelets: the megakaryoblast copies its D N A without dividing, by endomitosis, becoming a huge megakaryocyte that breaks into platelets.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Myeloblast → promyelocyte (azurophilic granules)",
+      "myeloblast"
+     ],
+     [
+      "Myelocyte (specific granules) → metamyelocyte",
+      "myelocyte"
+     ],
+     [
+      "Band → segmented granulocyte",
+      "band"
+     ],
+     [
+      "Megakaryocyte: endomitosis → platelets",
+      "endomitosis"
+     ]
+    ]
+   },
+   "sub": "Granulocytes: myeloblast, promyelocyte with azurophilic granules, myelocyte with specific granules, metamyelocyte, band cell, and segmented cell. Platelets: the megakaryoblast copies its DNA without dividing, by endomitosis, becoming a huge megakaryocyte that breaks into platelets."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which stage of the red cell line pushes out its nucleus?",
+   "v": {
+    "t": "quiz",
+    "q": "Which stage of the red cell line pushes out its nucleus?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The orthochromatophilic erythroblast. Next comes the reticulocyte.",
+   "v": {
+    "t": "card",
+    "text": "The orthochromatophilic erythroblast (normoblast) – then the reticulocyte."
+   }
+  }
+ ],
+ "caption": "Short video: Hemopoiesis: where and how blood cells are made – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

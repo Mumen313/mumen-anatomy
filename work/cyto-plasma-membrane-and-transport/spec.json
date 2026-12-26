@@ -1,0 +1,166 @@
+{
+ "title": "The plasma membrane and membrane transport",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "The plasma membrane is a thin, fluid lipid film full of proteins. It decides what enters and leaves the cell, carries the receptors for signals, and bends in or out to swallow or release material.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The cytoplasm",
+    "text": "The plasma membrane and membrane transport",
+    "foot": "Chapter 5 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "The fluid mosaic model",
+   "say": "The membrane is about seven to ten nanometres thick. Phospholipid heads face the water on both sides, and the fatty acid tails meet in the middle. Proteins float in it like icebergs in a sea: integral proteins cross it, peripheral proteins sit on one side. Cholesterol keeps it fluid, and sugar chains form the glycocalyx outside.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-membrane.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Phospholipid head",
+     null,
+     "heads",
+     [
+      146.0,
+      434.0
+     ]
+    ],
+    [
+     "Fatty acid tails",
+     null,
+     "tails",
+     [
+      434.0,
+      524.0
+     ]
+    ],
+    [
+     "Integral protein",
+     null,
+     "integral",
+     [
+      560.0,
+      578.0
+     ]
+    ],
+    [
+     "Peripheral protein",
+     null,
+     "peripheral",
+     [
+      308.0,
+      840.8000000000001
+     ]
+    ],
+    [
+     "Cholesterol",
+     null,
+     "Cholesterol",
+     [
+      232.4,
+      527.6
+     ]
+    ],
+    [
+     "Glycocalyx",
+     null,
+     "glycocalyx",
+     [
+      560.0,
+      236.0
+     ]
+    ]
+   ],
+   "sub": "The membrane is about 7.5–10 nm thick. Phospholipid heads face the water on both sides, and the fatty-acid tails meet in the middle. Proteins float in it like icebergs in a sea: integral proteins cross it, peripheral proteins sit on one side. Cholesterol keeps it fluid, and sugar chains form the glycocalyx outside."
+  },
+  {
+   "id": "s2",
+   "title": "Passive and active transport",
+   "say": "Oxygen, carbon dioxide and steroids simply diffuse through. Water moves through aquaporins. Ions need channels or carriers, but still move down their gradient. Active transport goes against the gradient and needs energy. The sodium potassium pump uses A T P to push three sodium out and two potassium in. Secondary transport, like sodium glucose symport, uses that sodium gradient.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Simple diffusion – O₂, CO₂, steroids",
+      "diffuse"
+     ],
+     [
+      "Osmosis – aquaporins",
+      "aquaporins"
+     ],
+     [
+      "Facilitated – channels and carriers",
+      "channels"
+     ],
+     [
+      "Primary active – Na⁺/K⁺-ATPase: 3 Na⁺ out, 2 K⁺ in",
+      "pump"
+     ],
+     [
+      "Secondary active – Na⁺–glucose symport",
+      "Secondary"
+     ]
+    ]
+   },
+   "sub": "Oxygen, carbon dioxide and steroids simply diffuse through. Water moves through aquaporins. Ions need channels or carriers, but still move down their gradient. Active transport goes against the gradient and needs energy. The sodium–potassium pump uses ATP to push 3 Na⁺ out and 2 K⁺ in. Secondary transport, like sodium–glucose symport, uses that sodium gradient."
+  },
+  {
+   "id": "s3",
+   "title": "Endocytosis",
+   "say": "Big particles are wrapped in membrane. In phagocytosis, macrophages surround bacteria with pseudopodia. In pinocytosis, small vesicles take up fluid. And in receptor mediated endocytosis, ligands like L D L bind receptors in clathrin coated pits, which pinch off as coated vesicles and go to endosomes.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-endo.jpg"
+   },
+   "sub": "Big particles are wrapped in membrane. In phagocytosis, macrophages surround bacteria with pseudopodia. In pinocytosis, small vesicles take up fluid. And in receptor-mediated endocytosis, ligands like LDL bind receptors in clathrin-coated pits, which pinch off as coated vesicles and go to endosomes."
+  },
+  {
+   "id": "s4",
+   "title": "Exocytosis and secretion",
+   "say": "Exocytosis is the reverse: a vesicle fuses with the membrane, guided by SNARE proteins. Constitutive secretion goes on all the time. Regulated secretion waits in granules for a signal, usually calcium. Glands release their product in three ways: merocrine by exocytosis, apocrine with a bit of cytoplasm, and holocrine, where the whole cell breaks down.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Vesicle fuses with the membrane (SNAREs)",
+      "fuses"
+     ],
+     [
+      "Constitutive – all the time",
+      "Constitutive"
+     ],
+     [
+      "Regulated – stored, released by Ca²⁺",
+      "Regulated"
+     ],
+     [
+      "Merocrine · apocrine · holocrine",
+      "merocrine"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. What is the difference between primary and secondary active transport?",
+   "v": {
+    "t": "quiz",
+    "q": "What is the difference between primary and secondary active transport?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Primary uses A T P directly, like the sodium potassium pump. Secondary uses the energy of an ion gradient, like sodium glucose symport.",
+   "v": {
+    "t": "card",
+    "text": "Primary uses ATP directly (Na⁺/K⁺-ATPase); secondary uses an ion gradient made by a pump (Na⁺–glucose symport)."
+   }
+  }
+ ],
+ "caption": "Short video: The plasma membrane and membrane transport – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

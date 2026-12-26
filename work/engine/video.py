@@ -201,10 +201,14 @@ def make(slug, stills=None):
             img = cv2.resize(load(f'{WORK}/{slug}/r/{sid}.png'), (PW, PW), interpolation=cv2.INTER_AREA)
             vis = kb(img, 1.0, 1.75, 360, 360, min(5.0, D[sid])) if v.get('wide') else kb(img, 1.0, 1.06, 360, 360, D[sid] + 1)
         elif v['t'] == 'plate':
-            im = load(f'{REPO}/games/plates-src/{v["plate"]}.src.jpg'); s_ = min(PW / im.shape[1], PW / im.shape[0])
+            im = load(f'{REPO}/{v["img"]}' if v.get('img') else f'{REPO}/games/plates-src/{v["plate"]}.src.jpg'); s_ = min(PW / im.shape[1], PW / im.shape[0])
             im = cv2.resize(im, (round(im.shape[1] * s_), round(im.shape[0] * s_)), interpolation=cv2.INTER_AREA if s_ < 1 else cv2.INTER_CUBIC)
             fx, fy = v.get('focus', [im.shape[1] / 2 / s_, im.shape[0] / 2 / s_])
             vis = kb(im, 1.0, v.get('zoom', 1.15), fx * s_, fy * s_, D[sid] + 0.5)
+        elif v['t'] == 'fig':
+            im = load(f'{REPO}/{v["img"]}'); BW, BH = 1220, 460
+            fs_ = min(BW / im.shape[1], BH / im.shape[0]); im = cv2.resize(im, (round(im.shape[1] * fs_), round(im.shape[0] * fs_)), interpolation=cv2.INTER_AREA)
+            figimg = im
         # labels in time order, stacked on the right
         labs = []
         for lab in sc.get('labels', []):
@@ -226,14 +230,47 @@ def make(slug, stills=None):
                 panel, mp = vis(t); frame[:, PX:PX + PW] = panel
             buf[:, :, 0] = frame[:, :, 2]; buf[:, :, 1] = frame[:, :, 1]; buf[:, :, 2] = frame[:, :, 0]; surf.mark_dirty()
             cr = cairo.Context(surf)
-            if vis:
+            if vis and not v.get('img'):
                 g = cairo.LinearGradient(PX + PW - 120, 0, PX + PW, 0); g.add_color_stop_rgba(0, *[c / 255 for c in BG], 0); g.add_color_stop_rgba(1, *[c / 255 for c in BG], 1)
                 cr.set_source(g); cr.rectangle(PX + PW - 120, 0, 120, H); cr.fill()
+            if v['t'] == 'fig':
+                z = 1 + 0.04 * min(1, t / max(1, D[sid])); fh, fw = figimg.shape[:2]
+                im2 = cv2.resize(figimg, (round(fw * z), round(fh * z)), interpolation=cv2.INTER_LINEAR) if z > 1.001 else figimg
+                hh, ww = im2.shape[:2]; cy0 = 118 + (470 - min(hh, 490)) // 2; cx0 = (W - ww) // 2
+                crop = im2[:min(hh, 490), :min(ww, W - 20)]
+                # draw through numpy: paint into cairo surface
+                surf.flush(); arr = buf
+                y1, x1 = cy0, max(10, cx0); h_, w_ = crop.shape[:2]
+                arr[y1:y1 + h_, x1:x1 + w_, 0] = crop[:, :, 2]; arr[y1:y1 + h_, x1:x1 + w_, 1] = crop[:, :, 1]; arr[y1:y1 + h_, x1:x1 + w_, 2] = crop[:, :, 0]
+                surf.mark_dirty(); cr = cairo.Context(surf)
+                if title:
+                    font(cr, 'Instrument Serif', 46); e = cr.text_extents(title); cr.set_source_rgba(*GOLD, 1); cr.move_to((W - e.x_advance) / 2, 88); cr.show_text(title)
+            if v['t'] == 'title':
+                a1 = min(1, t / 0.4)
+                centre(cr, v.get('kicker', '').upper(), 230, 'Source Sans 3', 24, GOLD, True, a=a1)
+                font(cr, 'Instrument Serif', 66); words = v['text'].split(); lines = []; ln = ''
+                for wd in words:
+                    t2 = (ln + ' ' + wd).strip()
+                    if cr.text_extents(t2).x_advance > 1050 and ln: lines.append(ln); ln = wd
+                    else: ln = t2
+                lines.append(ln)
+                for i_, l_ in enumerate(lines): centre(cr, l_, 320 + i_ * 76, 'Instrument Serif', 66, (1, 1, 1), a=a1)
+                yl = 320 + len(lines) * 76 - 20
+                cr.new_path(); cr.set_source_rgba(*GOLD, a1); cr.rectangle(W / 2 - 60, yl, 120 * min(1, t / 0.8), 3); cr.fill()
+                if v.get('foot'): centre(cr, v['foot'], yl + 50, 'Source Sans 3', 24, (0.75, 0.75, 0.75), a=min(1, max(0, (t - 0.5) / 0.5)))
+            if v['t'] == 'list':
+                font(cr, 'Instrument Serif', 54); cr.set_source_rgba(*GOLD, 1); cr.move_to(110, 120); cr.show_text(title or 'Must know')
+                y = 190
+                for k_, (it, trig) in enumerate(v['items']):
+                    t0 = ttime(sc, trig); a = max(0.0, min(1.0, (t - t0) / 0.35))
+                    if a <= 0: break
+                    cr.new_path(); cr.set_source_rgba(*GOLD, a); cr.arc(124, y - 10, 7, 0, 2 * math.pi); cr.fill()
+                    y = wrap_draw(cr, it, 150, y, v.get('size', 33), (1, 1, 1), 1020, a=a, bold=False, lh=1.25) + 18
             if v['t'] in ('3d', 'plate') and title:
                 ts = 46
                 while True:
                     font(cr, 'Instrument Serif', ts)
-                    if cr.text_extents(title).x_advance <= 455 or ts <= 26: break
+                    if cr.text_extents(title).x_advance <= 405 or ts <= 26: break
                     ts -= 2
                 cr.set_source_rgba(*GOLD, 1); cr.move_to(800, 95); cr.show_text(title)
             if v['t'] == 'quiz':
@@ -291,8 +328,9 @@ def make(slug, stills=None):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{WORK}/{slug}/silent.mp4', '-i', f'{WORK}/{slug}/voice.wav', '-af', 'loudnorm=I=-16:TP=-1.5',
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], check=True)
     cap = f'{REPO}/videos/{slug}.txt'
-    plates = sorted({sc['v']['plate'] for sc in sp['scenes'] if sc['v']['t'] == 'plate'})
-    open(cap, 'w').write(f"Short video: where the {sp['title'][0].lower() + sp['title'][1:]} {'are' if sp.get('plural') else 'is'}, how to find {'them' if sp.get('plural') else 'it'} on yourself and what you meet in the dissection room. "
+    plates = sorted({sc['v'].get('plate', '') for sc in sp['scenes'] if sc['v']['t'] == 'plate' and sc['v'].get('plate')})
+    if sp.get('caption'): open(cap, 'w').write(sp['caption'] + '\n')
+    else: open(cap, 'w').write(f"Short video: where the {sp['title'][0].lower() + sp['title'][1:]} {'are' if sp.get('plural') else 'is'}, how to find {'them' if sp.get('plural') else 'it'} on yourself and what you meet in the dissection room. "
                          + ("Figures: Gray's Anatomy (1918), public domain. " if plates else '') + "3D: Mumen Anatomy Body Explorer.\n")
     # check stills
     os.makedirs(f'{WORK}/{slug}/chk', exist_ok=True)

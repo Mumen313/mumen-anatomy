@@ -1,0 +1,82 @@
+{
+ "title": "The cell cycle, mitosis and meiosis",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "A cell copies its D N A once and divides once: that is mitosis, which makes two identical cells. Meiosis copies once and divides twice. It halves the chromosomes and mixes them to make gametes.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The nucleus",
+    "text": "The cell cycle, mitosis and meiosis",
+    "foot": "Chapter 11 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "The cell cycle",
+   "say": "Most of the cycle is interphase. In G one the cell grows and works. In S it copies its D N A. In G two it gets ready to divide, and then comes M, mitosis. Cells that stop dividing rest in G zero. Cyclins and their kinases drive the cycle, and checkpoints, with p fifty-three and R B as brakes, stop it if the D N A is damaged.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-cycle.jpg"
+   },
+   "sub": "Most of the cycle is interphase. In G1 the cell grows and works. In S it copies its DNA. In G2 it gets ready to divide, and then comes M, mitosis. Cells that stop dividing rest in G0. Cyclins and their kinases drive the cycle, and checkpoints, with p53 and Rb as brakes, stop it if the DNA is damaged."
+  },
+  {
+   "id": "s2",
+   "title": "Mitosis step by step",
+   "say": "In prophase the chromosomes condense and the spindle forms. In prometaphase the nuclear envelope breaks up. In metaphase the chromosomes line up on the plate. In anaphase the sister chromatids are pulled apart. In telophase new nuclei form, and cytokinesis splits the cell in two.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-mitosis.jpg"
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Endomitosis and amitosis",
+   "say": "Sometimes the D N A is copied but the cell does not divide. This endomitosis makes polyploid cells, like the giant megakaryocyte that makes platelets. Amitosis is a direct split of the nucleus, without a spindle. It is rare.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Endomitosis → polyploid cells (megakaryocyte up to 64n)",
+      "endomitosis"
+     ],
+     [
+      "Mitosis without cytokinesis → binucleate cells",
+      "divide"
+     ],
+     [
+      "Amitosis – direct split, no spindle",
+      "Amitosis"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Meiosis",
+   "say": "Meiosis happens only in germ cells. In meiosis one, homologous chromosomes pair up and swap pieces by crossing over. Then whole homologues go to opposite poles, so the number halves. Meiosis two separates the sister chromatids. The result is four haploid cells, all different from each other.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-meiosis.jpg"
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Name two differences between mitosis and meiosis.",
+   "v": {
+    "t": "quiz",
+    "q": "Name two differences between mitosis and meiosis."
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Mitosis has one division and gives two identical diploid cells. Meiosis has two divisions and gives four different haploid cells.",
+   "v": {
+    "t": "card",
+    "text": "Mitosis: 1 division → 2 identical diploid cells. Meiosis: 2 divisions → 4 different haploid cells (crossing-over)."
+   }
+  }
+ ],
+ "caption": "Short video: The cell cycle, mitosis and meiosis – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

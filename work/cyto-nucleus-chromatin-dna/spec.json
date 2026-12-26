@@ -1,0 +1,194 @@
+{
+ "title": "The nucleus, chromatin, chromosomes and the nucleolus",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "The nucleus is the library of the cell. It keeps the D N A safe, reads it into R N A, and builds the ribosomes. Its look in a slide, dark or pale, tells you how busy the cell is.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The nucleus",
+    "text": "The nucleus, chromatin, chromosomes and the nucleolus",
+    "foot": "Chapter 10 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "The nuclear envelope",
+   "say": "The nucleus is wrapped in two membranes with the perinuclear cistern between them. The outer one carries ribosomes and joins the rough E R. The inner one is lined by the nuclear lamina. Nuclear pores join the two and control traffic. Inside: dark heterochromatin, pale euchromatin, and the nucleolus.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-nucleus.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Outer nuclear membrane",
+     null,
+     "outer one",
+     [
+      740.0,
+      106.4
+     ]
+    ],
+    [
+     "Perinuclear cistern",
+     null,
+     "perinuclear",
+     [
+      1107.2,
+      329.6
+     ]
+    ],
+    [
+     "Inner nuclear membrane",
+     null,
+     "inner one",
+     [
+      740.0,
+      146.0
+     ]
+    ],
+    [
+     "Nuclear lamina",
+     null,
+     "lamina",
+     [
+      344.0,
+      488.0
+     ]
+    ],
+    [
+     "Nuclear pore",
+     null,
+     "pores",
+     [
+      1143.2,
+      560.0
+     ]
+    ],
+    [
+     "Heterochromatin",
+     null,
+     "heterochromatin",
+     [
+      1028.0,
+      812.0
+     ]
+    ],
+    [
+     "Euchromatin",
+     null,
+     "euchromatin",
+     [
+      560.0,
+      776.0
+     ]
+    ],
+    [
+     "Nucleolus",
+     null,
+     "nucleolus",
+     [
+      848.0,
+      614.0
+     ]
+    ]
+   ],
+   "sub": "The nucleus is wrapped in two membranes with the perinuclear cistern between them. The outer one carries ribosomes and joins the rough ER. The inner one is lined by the nuclear lamina. Nuclear pores join the two and control traffic. Inside: dark heterochromatin, pale euchromatin, and the nucleolus."
+  },
+  {
+   "id": "s2",
+   "title": "Chromatin",
+   "say": "D N A is wound around eight histones, like thread on a bead: the nucleosome. Heterochromatin is tightly packed, dark and inactive. Euchromatin is loose, pale and active. So a large pale nucleus means a busy cell. In women, one X chromosome stays condensed: the Barr body.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Nucleosome = 8 histones + ≈ 146 bp DNA",
+      "nucleosome"
+     ],
+     [
+      "Heterochromatin – dark, inactive",
+      "Heterochromatin"
+     ],
+     [
+      "Euchromatin – pale, active",
+      "Euchromatin"
+     ],
+     [
+      "Barr body = inactive X in women",
+      "Barr"
+     ]
+    ]
+   },
+   "sub": "DNA is wound around eight histones, like thread on a bead: the nucleosome. Heterochromatin is tightly packed, dark and inactive. Euchromatin is loose, pale and active. So a large pale nucleus means a busy cell. In women, one X chromosome stays condensed: the Barr body."
+  },
+  {
+   "id": "s3",
+   "title": "Chromosomes and DNA",
+   "say": "In metaphase, each chromosome has two sister chromatids joined at the centromere, where the kinetochore binds the spindle. Telomeres protect the ends. Humans have forty-six chromosomes. D N A is copied in S phase, semi conservatively: each new helix keeps one old strand.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "2 sister chromatids + centromere / kinetochore",
+      "chromatids"
+     ],
+     [
+      "Telomeres protect the ends",
+      "Telomeres"
+     ],
+     [
+      "2n = 46, n = 23",
+      "forty-six"
+     ],
+     [
+      "Replication in S phase, semi-conservative",
+      "semi"
+     ]
+    ]
+   },
+   "sub": "In metaphase, each chromosome has two sister chromatids joined at the centromere, where the kinetochore binds the spindle. Telomeres protect the ends. Humans have 46 chromosomes. DNA is copied in S phase, semi-conservatively: each new helix keeps one old strand."
+  },
+  {
+   "id": "s4",
+   "title": "The nucleolus",
+   "say": "The nucleolus has no membrane. It makes ribosomal R N A and assembles ribosomes, around the organiser regions on chromosomes thirteen, fourteen, fifteen, twenty-one and twenty-two. It has a fibrillar centre, a dense fibrillar part, and a granular part.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "No membrane; rRNA + ribosome assembly",
+      "no membrane"
+     ],
+     [
+      "NORs on chromosomes 13, 14, 15, 21, 22",
+      "thirteen"
+     ],
+     [
+      "Fibrillar centre · dense fibrillar · granular",
+      "fibrillar centre"
+     ]
+    ]
+   },
+   "sub": "The nucleolus has no membrane. It makes ribosomal RNA and assembles ribosomes, around the organiser regions on chromosomes 13, 14, 15, 21 and 22. It has a fibrillar centre, a dense fibrillar part, and a granular part."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. What does a large pale nucleus with a big nucleolus tell you?",
+   "v": {
+    "t": "quiz",
+    "q": "What does a large pale nucleus with a big nucleolus tell you?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The cell is very active. Most chromatin is euchromatin being read, and the big nucleolus makes many ribosomes for protein, like in a neuron.",
+   "v": {
+    "t": "card",
+    "text": "A very active cell: mostly euchromatin + big nucleolus = lots of protein synthesis (e.g. neuron)."
+   }
+  }
+ ],
+ "caption": "Short video: The nucleus, chromatin, chromosomes and the nucleolus – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

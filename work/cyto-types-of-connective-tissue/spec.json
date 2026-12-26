@@ -1,0 +1,111 @@
+{
+ "title": "Types of connective tissue",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "All connective tissues use the same parts, in different amounts. Look at the proportion of cells and fibres, and the direction of the fibres, and you can name the type.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Connective tissue",
+    "text": "Types of connective tissue",
+    "foot": "Chapter 17 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Embryonic connective tissue",
+   "say": "Mesenchyme is the embryonic tissue that makes all connective tissues, muscles and vessels. Its star shaped cells sit in a lot of gel. Mucous tissue, Wharton's jelly, fills the umbilical cord and protects its vessels.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Mesenchyme – star-shaped multipotent cells, much gel",
+      "Mesenchyme"
+     ],
+     [
+      "Mucous tissue – Wharton's jelly of the umbilical cord",
+      "Wharton"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Loose and dense connective tissue",
+   "say": "Loose connective tissue has many cells and few loose fibres. It lies under epithelia and around vessels, and is where inflammation happens. Dense irregular tissue has thick bundles in all directions, like the dermis and organ capsules. Dense regular tissue has parallel bundles, with rows of fibroblasts, like tendons and ligaments.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-ctTypes.jpg"
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Special connective tissues",
+   "say": "Elastic tissue, with many elastic fibres, forms the ligamenta flava of the spine. Pigment tissue, rich in melanocytes, is in the choroid and iris. Reticular tissue is a net of type three collagen that holds the cells of lymph nodes, spleen and bone marrow.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Elastic – ligamenta flava",
+      "Elastic"
+     ],
+     [
+      "Pigment – choroid and iris",
+      "Pigment"
+     ],
+     [
+      "Reticular – lymph nodes, spleen, marrow",
+      "Reticular"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Mononuclear phagocyte system",
+   "say": "All macrophages come from blood monocytes. They have local names: Kupffer cells in the liver, alveolar macrophages in the lung, microglia in the brain, osteoclasts in bone, and Langerhans cells in the skin.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "All from blood monocytes",
+      "monocytes"
+     ],
+     [
+      "Kupffer cells – liver",
+      "Kupffer"
+     ],
+     [
+      "Alveolar macrophages – lung",
+      "alveolar"
+     ],
+     [
+      "Microglia – brain · osteoclasts – bone",
+      "microglia"
+     ],
+     [
+      "Langerhans cells – skin",
+      "Langerhans"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Compare dense regular and dense irregular connective tissue.",
+   "v": {
+    "t": "quiz",
+    "q": "Compare dense regular and dense irregular connective tissue."
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Both have many collagen fibres. In regular tissue they are parallel and resist pull in one direction, like a tendon. In irregular tissue they run in all directions, like the dermis.",
+   "v": {
+    "t": "card",
+    "text": "Dense regular: parallel bundles, pull in one direction (tendon). Dense irregular: bundles in all directions (dermis, capsules)."
+   }
+  }
+ ],
+ "caption": "Short video: Types of connective tissue – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

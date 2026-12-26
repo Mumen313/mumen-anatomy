@@ -1535,7 +1535,7 @@ function cyPhoto(file, cap) {
   const src = (w) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enc}/${w}px-${enc}`;
   return `<figure class="cyr-fig cyr-photo"><img src="${src(960)}" srcset="${src(500)} 500w, ${src(960)} 960w, ${src(1920)} 1920w" sizes="(max-width: 760px) 100vw, 720px" alt="${esc(cap)}" loading="lazy" decoding="async"><figcaption>${esc(cap)}<span class="cyr-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:${enc}" target="_blank" rel="noopener">Berkshire Community College Bioscience Image Library</a> · CC0 (public domain)</span></figcaption></figure>`;
 }
-export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [], photos = [], locker = null }) {
+export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [], photos = [], locker = null, video = '' }) {
   const u = (p = '') => site.base + p;
   const href = `cytology/${ch.slug}/`;
   const sections = ch.sections.map(([title, html]) => ({ id: slugify(title), title, html: cytologyChapterHtml(html, FIGS, SCH) + photos.filter((p) => p[0] === title).map((p) => cyPhoto(p[1], p[2])).join('') }));
@@ -1545,7 +1545,7 @@ export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [
     site, topic: { name: ch.title, slug: ch.slug }, hrefOverride: href, feelKey: `cytology/${ch.slug}`,
     crumbs: [{ href: 'cytology/', label: 'Cytology' }, { href: `cytology/#${slugify(ch.part)}`, label: ch.part }],
     chips: [`Chapter ${ch.no} of 25`, `Syllabus Q${ch.syl.join(', ')}`, `📖 ${ch.book.split(' · ')[0]}`],
-    intro: `<p class="cyr-lead">${esc(ch.lead)}</p><p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Junqueira /, 'Junqueira’s Basic Histology, 13th ed., '))}</p>${leeds.length ? `<div class="cyr-leeds"><b>🔬 See the real micrographs</b> – The Histology Guide, University of Leeds (opens in a new tab):<div class="cyr-leeds-links">${leeds.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>` : ''}`,
+    intro: `<p class="cyr-lead">${esc(ch.lead)}</p>${video ? `<div class="cyr-video"><h2>🎬 The chapter in 2 minutes</h2>${video}</div>` : ''}<p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Junqueira /, 'Junqueira’s Basic Histology, 13th ed., '))}</p>${leeds.length ? `<div class="cyr-leeds"><b>🔬 See the real micrographs</b> – The Histology Guide, University of Leeds (opens in a new tab):<div class="cyr-leeds-links">${leeds.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>` : ''}`,
     sections: lockChapter(sections, locker),
   });
   const link = (c, dir) => c ? `<a class="btn" href="${u(`cytology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';

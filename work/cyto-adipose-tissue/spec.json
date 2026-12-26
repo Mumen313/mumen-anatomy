@@ -1,0 +1,99 @@
+{
+ "title": "White and brown adipose tissue",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Fat is not just storage. White fat stores energy and works as an endocrine organ. Brown fat burns energy to make heat, especially in newborns.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Connective tissue",
+    "text": "White and brown adipose tissue",
+    "foot": "Chapter 18 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "White and brown fat",
+   "say": "A white fat cell holds one huge lipid droplet, which pushes the nucleus to the edge, like a signet ring. In paraffin sections the fat dissolves, so we see empty rings. A brown fat cell is smaller, with many small droplets, a central round nucleus, and very many mitochondria. Its brown colour comes from cytochromes and a rich blood supply.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-adipose.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "White adipose tissue",
+   "say": "White fat is fifteen to twenty-five percent of adult body weight. It stores energy, insulates, and cushions organs. It also makes the hormone leptin, which reduces appetite. Insulin and lipoprotein lipase help it store fat. Noradrenaline switches on hormone sensitive lipase to release it.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "15–25 % of adult body weight",
+      "fifteen"
+     ],
+     [
+      "Stores energy, insulates, cushions",
+      "insulates"
+     ],
+     [
+      "Leptin – reduces appetite",
+      "leptin"
+     ],
+     [
+      "Storage: insulin, lipoprotein lipase",
+      "Insulin"
+     ],
+     [
+      "Release: noradrenaline → hormone-sensitive lipase",
+      "Noradrenaline"
+     ]
+    ]
+   },
+   "sub": "White fat is 15–25 % of adult body weight. It stores energy, insulates, and cushions organs. It also makes the hormone leptin, which reduces appetite. Insulin and lipoprotein lipase help it store fat. Noradrenaline switches on hormone-sensitive lipase to release it."
+  },
+  {
+   "id": "s3",
+   "title": "Brown adipose tissue",
+   "say": "Brown fat is common in newborns, between the shoulder blades and around the kidneys. Sympathetic nerves switch it on. Its mitochondria contain thermogenin, U C P one, which lets protons leak back without making A T P. So the energy becomes heat.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Newborns – between the scapulae, around kidneys",
+      "newborns"
+     ],
+     [
+      "Sympathetic nerves switch it on",
+      "Sympathetic"
+     ],
+     [
+      "Thermogenin (UCP-1) uncouples",
+      "thermogenin"
+     ],
+     [
+      "Energy → heat instead of ATP",
+      "heat"
+     ]
+    ]
+   },
+   "sub": "Brown fat is common in newborns, between the shoulder blades and around the kidneys. Sympathetic nerves switch it on. Its mitochondria contain thermogenin, UCP-1, which lets protons leak back without making ATP. So the energy becomes heat."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. How does brown fat make heat?",
+   "v": {
+    "t": "quiz",
+    "q": "How does brown fat make heat?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Thermogenin, U C P one, in its mitochondria uncouples oxidation from A T P synthesis, so the energy is released as heat.",
+   "v": {
+    "t": "card",
+    "text": "Thermogenin (UCP-1) uncouples oxidation from ATP synthesis → energy is released as heat."
+   }
+  }
+ ],
+ "caption": "Short video: White and brown adipose tissue – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

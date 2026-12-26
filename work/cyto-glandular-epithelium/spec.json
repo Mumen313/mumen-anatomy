@@ -1,0 +1,116 @@
+{
+ "title": "Glandular epithelium: exocrine and endocrine glands",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Glands are epithelium that grew down into the connective tissue to secrete. If they keep a duct to the surface, they are exocrine. If they lose it and secrete into the blood, they are endocrine.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Epithelium",
+    "text": "Glandular epithelium: exocrine and endocrine glands",
+    "foot": "Chapter 15 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Classifying exocrine glands",
+   "say": "The goblet cell is a gland of one cell, making mucus. Multicellular glands are simple, with an unbranched duct, or compound, with a branched duct. Their secretory part is tubular, acinar, or both. Examples: intestinal crypts are simple tubular, sweat glands are coiled tubular, and the salivary glands are compound.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-glands.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Serous, mucous and mixed",
+   "say": "Serous cells make watery protein secretions. They have round nuclei, a blue base and pink granules. Mucous cells look pale and foamy, with flat nuclei pressed to the base. Mixed glands have both, with serous demilunes capping mucous tubules. Myoepithelial cells around the acini squeeze the product out.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Serous – round nuclei, granules, protein",
+      "Serous"
+     ],
+     [
+      "Mucous – pale, foamy, flat basal nuclei",
+      "Mucous"
+     ],
+     [
+      "Mixed – serous demilunes",
+      "Mixed"
+     ],
+     [
+      "Myoepithelial cells squeeze the acini",
+      "Myoepithelial"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Modes of secretion",
+   "say": "Glands release their product in three ways. Merocrine glands use exocrine vesicles, and the cell stays whole, like most glands. Apocrine glands lose a little apical cytoplasm, like the mammary gland. And holocrine glands release the whole cell, like sebaceous glands.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Merocrine – exocytosis, cell intact",
+      "Merocrine"
+     ],
+     [
+      "Apocrine – a little apical cytoplasm (mammary)",
+      "Apocrine"
+     ],
+     [
+      "Holocrine – the whole cell (sebaceous)",
+      "holocrine"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Endocrine glands",
+   "say": "Endocrine cells form cords or clusters next to capillaries, like the adrenal gland and the pancreatic islets. In the thyroid they form follicles that store colloid. Single endocrine cells are also scattered in the gut and airways. Peptide making cells have lots of rough E R. Steroid making cells have smooth E R and lipid droplets.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Cords / clusters (adrenal, islets)",
+      "cords"
+     ],
+     [
+      "Follicles with colloid (thyroid)",
+      "follicles"
+     ],
+     [
+      "Diffuse neuroendocrine cells (gut, airway)",
+      "scattered"
+     ],
+     [
+      "Peptide cells – RER · steroid cells – SER + lipid",
+      "Peptide"
+     ]
+    ]
+   },
+   "sub": "Endocrine cells form cords or clusters next to capillaries, like the adrenal gland and the pancreatic islets. In the thyroid they form follicles that store colloid. Single endocrine cells are also scattered in the gut and airways. Peptide-making cells have lots of rough ER. Steroid-making cells have smooth ER and lipid droplets."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. How do you tell a serous from a mucous acinus in H and E?",
+   "v": {
+    "t": "quiz",
+    "q": "How do you tell a serous from a mucous acinus in H and E?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Serous cells have round nuclei, a blue base and pink granules. Mucous cells are pale and foamy, with flat nuclei pressed to the base.",
+   "v": {
+    "t": "card",
+    "text": "Serous: round nuclei, basophilic base, pink granules. Mucous: pale foamy cells, flat basal nuclei, wider lumen."
+   }
+  }
+ ],
+ "caption": "Short video: Glandular epithelium: exocrine and endocrine glands – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

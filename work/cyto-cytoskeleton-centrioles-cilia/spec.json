@@ -1,0 +1,157 @@
+{
+ "title": "The cytoskeleton, centrioles, cilia and flagella",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "The cytoskeleton is three kinds of protein filament. They give the cell its shape, hold the organelles, move things inside, and let the cell move. Remember them by thickness: seven, ten and twenty-five nanometres.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The cytoplasm",
+    "text": "The cytoskeleton, centrioles, cilia and flagella",
+    "foot": "Chapter 9 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Three filaments",
+   "say": "Microfilaments, seven nanometres, are actin. Intermediate filaments, ten nanometres, give strength. Microtubules, twenty-five nanometres, are hollow tubes of tubulin. They grow and shrink all the time. Kinesin carries cargo to the plus end, dynein to the minus end. Colchicine and vinblastine block them, and stop cells in mitosis.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-filaments.jpg"
+   },
+   "sub": "Microfilaments, 7 nm, are actin. Intermediate filaments, 10 nm, give strength. Microtubules, 25 nm, are hollow tubes of tubulin. They grow and shrink all the time. Kinesin carries cargo to the plus end, dynein to the minus end. Colchicine and vinblastine block them, and stop cells in mitosis."
+  },
+  {
+   "id": "s2",
+   "title": "Actin and intermediate filaments",
+   "say": "Actin forms a net under the membrane, the core of microvilli, and the ring that divides the cell. With myosin it makes muscles contract and cells move. Intermediate filaments are tissue specific: keratin in epithelium, vimentin in connective tissue, desmin in muscle, G F A P in astrocytes, neurofilaments in neurons, and lamins in the nucleus.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Actin: cortex, microvilli, contractile ring",
+      "net"
+     ],
+     [
+      "Actin + myosin = contraction and movement",
+      "myosin"
+     ],
+     [
+      "Keratin – epithelium · vimentin – connective tissue",
+      "keratin"
+     ],
+     [
+      "Desmin – muscle · GFAP – astrocytes",
+      "desmin"
+     ],
+     [
+      "Neurofilaments – neurons · lamins – nucleus",
+      "neurofilaments"
+     ]
+    ]
+   },
+   "sub": "Actin forms a net under the membrane, the core of microvilli, and the ring that divides the cell. With myosin it makes muscles contract and cells move. Intermediate filaments are tissue-specific: keratin in epithelium, vimentin in connective tissue, desmin in muscle, GFAP in astrocytes, neurofilaments in neurons, and lamins in the nucleus."
+  },
+  {
+   "id": "s3",
+   "title": "Centrioles",
+   "say": "The centrosome near the nucleus organises microtubules. It holds a pair of centrioles at right angles. Each centriole is nine microtubule triplets, with nothing in the middle: nine times three plus zero. They copy themselves in S phase, and organise the spindle.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Centrosome = microtubule-organising centre",
+      "organises"
+     ],
+     [
+      "Two centrioles at right angles",
+      "right angles"
+     ],
+     [
+      "9 × 3 + 0 – nine triplets, no centre",
+      "nine microtubule"
+     ],
+     [
+      "Duplicate in S phase → spindle poles",
+      "S phase"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Cilia and flagella",
+   "say": "A motile cilium has an axoneme of nine doublets around a central pair: nine times two plus two. Dynein arms use A T P to slide the doublets, and radial spokes turn that sliding into bending. The cilium grows from a basal body, built like a centriole.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-axoneme.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Peripheral doublet",
+     null,
+     "nine doublets",
+     [
+      621.2,
+      560.0
+     ]
+    ],
+    [
+     "Central pair",
+     null,
+     "central pair",
+     [
+      398.0,
+      560.0
+     ]
+    ],
+    [
+     "Dynein arm",
+     null,
+     "Dynein",
+     [
+      560.0,
+      758.0
+     ]
+    ],
+    [
+     "Radial spoke",
+     null,
+     "radial",
+     [
+      498.8,
+      614.0
+     ]
+    ],
+    [
+     "Plasma membrane",
+     null,
+     "cilium grows",
+     [
+      398.0,
+      243.20000000000002
+     ]
+    ]
+   ],
+   "sub": "A motile cilium has an axoneme of nine doublets around a central pair: 9 × 2 + 2. Dynein arms use ATP to slide the doublets, and radial spokes turn that sliding into bending. The cilium grows from a basal body, built like a centriole."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Why does a patient with Kartagener syndrome have bronchitis and infertility?",
+   "v": {
+    "t": "quiz",
+    "q": "Why does a patient with Kartagener syndrome have bronchitis and infertility?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The dynein arms are faulty, so airway cilia cannot clear mucus, and sperm flagella cannot beat.",
+   "v": {
+    "t": "card",
+    "text": "Defective dynein arms → airway cilia cannot clear mucus, sperm flagella cannot beat."
+   }
+  }
+ ],
+ "caption": "Short video: The cytoskeleton, centrioles, cilia and flagella – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

@@ -1,0 +1,145 @@
+{
+ "title": "How we see cells: history and microscopes",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Cells are far too small for the eye. Every fact in cytology comes from a microscope. So if you know what each microscope can and cannot show, you understand why we describe cells the way we do.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Histology & its methods",
+    "text": "How we see cells: history and microscopes",
+    "foot": "Chapter 1 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "A short history",
+   "say": "In sixteen sixty-five Robert Hooke looked at cork and named the little boxes cells. Leeuwenhoek saw living bacteria and blood cells. In eighteen thirty-eight, Schleiden and Schwann said all living things are made of cells. And Virchow added: every cell comes from another cell. That is the cell theory.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "1665 – Hooke names \"cells\" in cork",
+      "Hooke"
+     ],
+     [
+      "Leeuwenhoek – living bacteria, sperm, red cells",
+      "Leeuwenhoek"
+     ],
+     [
+      "1838–39 – Schleiden & Schwann: all life is cells",
+      "Schleiden"
+     ],
+     [
+      "1855 – Virchow: every cell from a cell",
+      "Virchow"
+     ]
+    ]
+   },
+   "sub": "In 1665 Robert Hooke looked at cork and named the little boxes cells. Leeuwenhoek saw living bacteria and blood cells. In 1838, Schleiden and Schwann said all living things are made of cells. And Virchow added: every cell comes from another cell. That is the cell theory."
+  },
+  {
+   "id": "s2",
+   "title": "The light microscope",
+   "say": "In the light microscope, light passes through a thin stained section, then the objective and the eyepiece. Forty times ten gives four hundred times. But the key number is resolution: the smallest distance at which two points still look like two. For light it is about zero point two micrometres. That is why we see nuclei, but not membranes or ribosomes.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Objective × eyepiece = magnification (40 × 10 = 400×)",
+      "objective"
+     ],
+     [
+      "Resolution = smallest distance still seen as two points",
+      "resolution"
+     ],
+     [
+      "Light: about 0.2 µm",
+      "zero point two"
+     ],
+     [
+      "Nuclei yes – membranes and ribosomes no",
+      "nuclei"
+     ]
+    ]
+   },
+   "sub": "In the light microscope, light passes through a thin stained section, then the objective and the eyepiece. 40 × 10 gives 400×. But the key number is resolution: the smallest distance at which two points still look like two. For light it is about 0.2 µm. That is why we see nuclei, but not membranes or ribosomes."
+  },
+  {
+   "id": "s3",
+   "title": "Special light microscopes",
+   "say": "Special light microscopes show more. Phase contrast shows living, unstained cells. Polarizing shows ordered structures, like collagen and muscle bands. Fluorescence and confocal microscopes show labelled molecules, and confocal builds sharp optical slices in 3D.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Phase contrast – living, unstained cells",
+      "Phase"
+     ],
+     [
+      "Polarizing – ordered structures (collagen, muscle)",
+      "Polarizing"
+     ],
+     [
+      "Fluorescence / confocal – labelled molecules, 3-D slices",
+      "Fluorescence"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Electron microscopes",
+   "say": "Electrons have a much shorter wavelength, so they resolve much smaller details. The transmission electron microscope sends the beam through an ultrathin section stained with heavy metals. It shows organelles and membranes, at about one to three nanometres. The scanning electron microscope looks at the surface, and gives a three-D picture of cells and microvilli.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-micro.jpg"
+   },
+   "sub": "Electrons have a much shorter wavelength, so they resolve much smaller details. The transmission electron microscope sends the beam through an ultrathin section stained with heavy metals. It shows organelles and membranes, at about 1–3 nm. The scanning electron microscope looks at the surface, and gives a 3-D picture of cells and microvilli."
+  },
+  {
+   "id": "s5",
+   "title": "Must know",
+   "say": "Remember four things. The cell theory. Resolution decides what you see: light zero point two micrometres, electrons a few nanometres. Phase contrast for living cells. And T E M for the inside, S E M for the surface.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Cell theory: Schleiden & Schwann, Virchow",
+      "cell theory"
+     ],
+     [
+      "Resolution: light ≈ 0.2 µm, TEM ≈ 1–3 nm",
+      "Resolution"
+     ],
+     [
+      "Phase contrast = living cells; polarizing = ordered; fluorescence = labels",
+      "Phase"
+     ],
+     [
+      "TEM = inside of the cell; SEM = 3-D surface",
+      "inside"
+     ]
+    ]
+   },
+   "sub": "Remember four things. The cell theory. Resolution decides what you see: light 0.2 µm, electrons a few nanometres. Phase contrast for living cells. And TEM for the inside, SEM for the surface."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. What is resolution, and what limits it?",
+   "v": {
+    "t": "quiz",
+    "q": "What is resolution, and what limits it?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The smallest distance at which two points are still seen as two. It is limited by the wavelength of light or electrons.",
+   "v": {
+    "t": "card",
+    "text": "The smallest distance at which two points are still seen as separate – limited by the wavelength (light ≈ 0.2 µm)."
+   }
+  }
+ ],
+ "caption": "Short video: How we see cells: history and microscopes – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

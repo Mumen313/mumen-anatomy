@@ -1,0 +1,118 @@
+{
+ "title": "Ribosomes, ER, Golgi and the secretory pathway",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Proteins that leave the cell, or live in membranes, follow one road: made on ribosomes of the rough E R, finished in the Golgi, and shipped in vesicles. Follow this road, and half of cytology falls into place.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The cytoplasm",
+    "text": "Ribosomes, ER, Golgi and the secretory pathway",
+    "foot": "Chapter 7 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Ribosomes",
+   "say": "Ribosomes read messenger R N A and join amino acids into protein. Eukaryotic ribosomes are eighty S, made of a sixty S and a forty S subunit, assembled in the nucleolus. Many ribosomes on one m R N A form a polysome. Because of their R N A they are basophilic, so protein making cells, like plasma cells, look blue in H and E.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Read mRNA → protein",
+      "read"
+     ],
+     [
+      "80S = 60S + 40S, assembled in the nucleolus",
+      "eighty"
+     ],
+     [
+      "Polysome = many ribosomes on one mRNA",
+      "polysome"
+     ],
+     [
+      "RNA → basophilic (plasma cells look blue)",
+      "basophilic"
+     ]
+    ]
+   },
+   "sub": "Ribosomes read messenger RNA and join amino acids into protein. Eukaryotic ribosomes are 80S, made of a 60S and a 40S subunit, assembled in the nucleolus. Many ribosomes on one mRNA form a polysome. Because of their RNA they are basophilic, so protein-making cells, like plasma cells, look blue in H&E."
+  },
+  {
+   "id": "s2",
+   "title": "Rough and smooth ER",
+   "say": "If a new protein has a signal sequence, the signal recognition particle brings its ribosome to the rough E R. The protein enters the lumen, folds and gets its first sugars. Rough E R makes secretory, membrane and lysosomal proteins. Smooth E R has no ribosomes. It makes lipids and steroids, detoxifies drugs in the liver, and stores calcium in muscle as the sarcoplasmic reticulum.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Signal sequence + SRP → ribosome docks on the RER",
+      "signal"
+     ],
+     [
+      "RER: secretory, membrane, lysosomal proteins",
+      "Rough E R makes"
+     ],
+     [
+      "SER: lipids and steroids",
+      "lipids"
+     ],
+     [
+      "SER: detoxification (liver), Ca²⁺ store (muscle)",
+      "detoxifies"
+     ]
+    ]
+   },
+   "sub": "If a new protein has a signal sequence, the signal-recognition particle brings its ribosome to the rough ER. The protein enters the lumen, folds and gets its first sugars. Rough ER makes secretory, membrane and lysosomal proteins. Smooth ER has no ribosomes. It makes lipids and steroids, detoxifies drugs in the liver, and stores calcium in muscle as the sarcoplasmic reticulum."
+  },
+  {
+   "id": "s3",
+   "title": "The Golgi and the secretory pathway",
+   "say": "Now follow the road. Vesicles carry the protein from the rough E R to the cis face of the Golgi. In the medial cisternae, sugar chains are finished and sulfate and phosphate are added. At the trans face, products are sorted: into secretory granules, to the membrane, or, with a mannose six phosphate tag, to lysosomes. Granules wait near the apex until a signal triggers exocytosis.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-secretory.jpg"
+   },
+   "sub": "Now follow the road. Vesicles carry the protein from the rough ER to the cis face of the Golgi. In the medial cisternae, sugar chains are finished and sulfate and phosphate are added. At the trans face, products are sorted: into secretory granules, to the membrane, or, with a mannose-6-phosphate tag, to lysosomes. Granules wait near the apex until a signal triggers exocytosis."
+  },
+  {
+   "id": "s4",
+   "title": "Coated vesicles",
+   "say": "Transport vesicles have protein coats. Coat protein two carries cargo forward, from the E R to the Golgi. Coat protein one carries it back. And clathrin coats vesicles from the Golgi to endosomes, and in endocytosis.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "COPII – ER → Golgi",
+      "two"
+     ],
+     [
+      "COPI – Golgi → back to ER",
+      "one"
+     ],
+     [
+      "Clathrin – Golgi → endosomes, endocytosis",
+      "clathrin"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which cells have a lot of smooth E R, and why?",
+   "v": {
+    "t": "quiz",
+    "q": "Which cells have a lot of smooth E R, and why?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Steroid making cells for steroid synthesis, liver cells for detoxification, and muscle cells, where it stores calcium.",
+   "v": {
+    "t": "card",
+    "text": "Steroid-producing cells (steroids), liver cells (detoxification, glycogen), muscle (sarcoplasmic reticulum stores Ca²⁺)."
+   }
+  }
+ ],
+ "caption": "Short video: Ribosomes, ER, Golgi and the secretory pathway – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

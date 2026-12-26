@@ -1,0 +1,160 @@
+{
+ "title": "Muscle tissue: skeletal, cardiac and smooth",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "All muscle contracts by actin sliding over myosin. The three types differ in how this machinery is arranged, how it is switched on, and whether the tissue can regenerate.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Muscle tissue",
+    "text": "Muscle tissue: skeletal, cardiac and smooth",
+    "foot": "Chapter 23 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Three types of muscle",
+   "say": "Skeletal muscle fibres are long, striated, with many nuclei at the edge. They form by fusion of myoblasts, and satellite cells allow some repair. Cardiac cells are branched and striated, with one or two central nuclei, joined by intercalated discs. Smooth muscle cells are spindle shaped, with one central nucleus, and no striations.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-muscles.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "The sarcomere",
+   "say": "The sarcomere runs from one Z disc to the next. Thin actin filaments are anchored in the Z discs. Thick myosin filaments sit in the middle, held at the M line. The dark A band is the length of the thick filaments. The light I band has only thin filaments. And the H zone has only thick ones.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-sarcomere.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Z disc",
+     null,
+     "Z disc",
+     [
+      164.0,
+      236.0
+     ]
+    ],
+    [
+     "Thin filament (actin)",
+     null,
+     "Thin",
+     [
+      308.0,
+      470.0
+     ]
+    ],
+    [
+     "Thick filament (myosin)",
+     null,
+     "Thick",
+     [
+      956.0,
+      524.0
+     ]
+    ],
+    [
+     "M line",
+     null,
+     "M line",
+     [
+      740.0,
+      243.20000000000002
+     ]
+    ],
+    [
+     "A band",
+     null,
+     "A band",
+     [
+      740.0,
+      930.8000000000001
+     ]
+    ],
+    [
+     "I band",
+     null,
+     "I band",
+     [
+      300.8,
+      984.8000000000001
+     ]
+    ],
+    [
+     "H zone",
+     null,
+     "H zone",
+     [
+      740.0,
+      171.20000000000002
+     ]
+    ],
+    [
+     "Sarcomere",
+     null,
+     "sarcomere",
+     [
+      740.0,
+      99.2
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "How contraction starts",
+   "say": "The signal runs down the T tubules. At the triad, the receptor in the T tubule opens the ryanodine receptor of the sarcoplasmic reticulum, and calcium floods out. Calcium binds troponin C, tropomyosin moves aside, and myosin heads pull the thin filaments to the centre. The I band and H zone shorten. The A band stays the same.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-triad.jpg"
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Cardiac and smooth muscle",
+   "say": "Intercalated discs join heart cells: fasciae adherentes and desmosomes hold them, and gap junctions couple them electrically. Heart muscle does not regenerate. Smooth muscle has no sarcomeres. Its filaments attach to dense bodies, calcium works through calmodulin, and it contracts slowly and can still divide.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Intercalated discs: fascia adherens, desmosomes, gap junctions",
+      "Intercalated"
+     ],
+     [
+      "Heart muscle does not regenerate",
+      "regenerate"
+     ],
+     [
+      "Smooth: no sarcomeres – dense bodies",
+      "dense bodies"
+     ],
+     [
+      "Ca²⁺ → calmodulin → MLCK; slow; can divide",
+      "calmodulin"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. What happens to the bands of the sarcomere during contraction?",
+   "v": {
+    "t": "quiz",
+    "q": "What happens to the bands of the sarcomere during contraction?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The I band and H zone shorten, the Z discs come closer, but the A band keeps its length.",
+   "v": {
+    "t": "card",
+    "text": "I band and H zone shorten, Z discs come closer – the A band stays the same."
+   }
+  }
+ ],
+ "caption": "Short video: Muscle tissue: skeletal, cardiac and smooth – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

@@ -1,0 +1,124 @@
+{
+ "title": "Connective tissue: cells, fibres and ground substance",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Connective tissue is mostly what lies between its cells. The matrix, fibres in a gel of ground substance, decides whether a tissue is soft like fat, tough like a tendon, or hard like bone.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Connective tissue",
+    "text": "Connective tissue: cells, fibres and ground substance",
+    "foot": "Chapter 16 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "The cells",
+   "say": "The fibroblast is the most common cell. It makes collagen, elastin and ground substance. Mast cells store heparin and histamine. Macrophages come from blood monocytes and eat debris. Fat cells store lipid. Plasma cells, with their cartwheel nucleus, make antibodies, and white blood cells visit during inflammation.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-ct.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Fibres",
+   "say": "Collagen fibres are strong, pink and wavy. Type one is in skin, tendon and bone. Type two in cartilage. Type three forms reticular fibres, seen with silver. And type four is in the basal lamina. Elastic fibres, made of elastin and fibrillin, let tissues stretch and spring back. Faulty fibrillin causes Marfan syndrome.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Collagen I – skin, tendon, bone",
+      "Type one"
+     ],
+     [
+      "Collagen II – cartilage",
+      "Type two"
+     ],
+     [
+      "Collagen III – reticular fibres (silver)",
+      "Type three"
+     ],
+     [
+      "Collagen IV – basal lamina",
+      "type four"
+     ],
+     [
+      "Elastic fibres: elastin + fibrillin (Marfan)",
+      "Elastic"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "How collagen is made",
+   "say": "Inside the fibroblast, collagen chains are made on the rough E R. Proline and lysine are hydroxylated, which needs vitamin C. Three chains wind into procollagen, which is secreted. Outside, its ends are cut off to make tropocollagen, which builds fibrils, cross linked by lysyl oxidase. Without vitamin C you get scurvy.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Chains on the RER",
+      "rough"
+     ],
+     [
+      "Hydroxylation – needs vitamin C",
+      "vitamin C"
+     ],
+     [
+      "Triple helix = procollagen → secreted",
+      "procollagen"
+     ],
+     [
+      "Ends cut → tropocollagen → fibrils",
+      "tropocollagen"
+     ],
+     [
+      "Cross-links: lysyl oxidase · scurvy",
+      "lysyl"
+     ]
+    ]
+   },
+   "sub": "Inside the fibroblast, collagen chains are made on the rough ER. Proline and lysine are hydroxylated, which needs vitamin C. Three chains wind into procollagen, which is secreted. Outside, its ends are cut off to make tropocollagen, which builds fibrils, cross-linked by lysyl oxidase. Without vitamin C you get scurvy."
+  },
+  {
+   "id": "s4",
+   "title": "Ground substance",
+   "say": "The ground substance is a watery gel. Glycosaminoglycans, like hyaluronic acid, are long negative sugar chains that hold water. Proteoglycans are a core protein with many of them, like a bottle brush. And glycoproteins, like fibronectin and laminin, glue cells to the matrix.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "GAGs – hyaluronic acid + sulfated GAGs, hold water",
+      "Glycosaminoglycans"
+     ],
+     [
+      "Proteoglycans – core protein + GAGs (bottle brush)",
+      "Proteoglycans"
+     ],
+     [
+      "Glycoproteins – fibronectin, laminin (adhesion)",
+      "fibronectin"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which collagen type forms reticular fibres?",
+   "v": {
+    "t": "quiz",
+    "q": "Which collagen type forms reticular fibres?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Type three collagen. It is shown with silver stains.",
+   "v": {
+    "t": "card",
+    "text": "Type III collagen – shown with silver stains."
+   }
+  }
+ ],
+ "caption": "Short video: Connective tissue: cells, fibres and ground substance – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

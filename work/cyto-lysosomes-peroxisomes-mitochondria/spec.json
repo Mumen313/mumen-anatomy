@@ -1,0 +1,179 @@
+{
+ "title": "Lysosomes, peroxisomes, mitochondria and inclusions",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Some organelles digest, some detoxify, some make energy. Learn each one by its enzymes, its membrane, and the disease that appears when it fails.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The cytoplasm",
+    "text": "Lysosomes, peroxisomes, mitochondria and inclusions",
+    "foot": "Chapter 8 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Endosomes and lysosomes",
+   "say": "Material taken in reaches early endosomes, where receptors are freed and recycled, then late endosomes. Lysosomes hold about forty acid hydrolases, working at p H four point five to five. A proton pump keeps them acidic. They digest material from outside, worn out organelles in autophagy, and leave residual bodies full of lipofuscin. If one enzyme is missing, its substrate piles up: a storage disease, like Tay Sachs.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Early endosome → late endosome → lysosome",
+      "early"
+     ],
+     [
+      "≈ 40 acid hydrolases, pH 4.5–5 (H⁺ pump)",
+      "forty"
+     ],
+     [
+      "Heterophagy, autophagy, residual bodies (lipofuscin)",
+      "autophagy"
+     ],
+     [
+      "Missing enzyme → storage disease (Tay–Sachs)",
+      "storage"
+     ]
+    ]
+   },
+   "sub": "Material taken in reaches early endosomes, where receptors are freed and recycled, then late endosomes. Lysosomes hold about 40 acid hydrolases, working at pH 4.5–5. A proton pump keeps them acidic. They digest material from outside, worn-out organelles in autophagy, and leave residual bodies full of lipofuscin. If one enzyme is missing, its substrate piles up: a storage disease, like Tay–Sachs."
+  },
+  {
+   "id": "s2",
+   "title": "Peroxisomes",
+   "say": "Peroxisomes are small vesicles with one membrane. Their oxidases use oxygen and make hydrogen peroxide, which catalase breaks down at once. They break down very long fatty acids, detoxify alcohol in the liver, and make plasmalogens for myelin.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Single membrane, proteins imported from the cytosol",
+      "one membrane"
+     ],
+     [
+      "Oxidases → H₂O₂ → catalase",
+      "catalase"
+     ],
+     [
+      "β-oxidation of very long fatty acids",
+      "fatty acids"
+     ],
+     [
+      "Alcohol detoxification, plasmalogens",
+      "alcohol"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Mitochondria",
+   "say": "Mitochondria make most of the cell's A T P. A smooth outer membrane is permeable to small molecules. The inner membrane folds into cristae, carrying the respiratory chain and A T P synthase. Inside is the matrix, with Krebs cycle enzymes, granules, and its own circular D N A, inherited only from the mother.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-mito.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Outer membrane",
+     null,
+     "outer",
+     [
+      740.0,
+      225.20000000000002
+     ]
+    ],
+    [
+     "Intermembrane space",
+     null,
+     "permeable",
+     [
+      164.0,
+      560.0
+     ]
+    ],
+    [
+     "Crista",
+     null,
+     "cristae",
+     [
+      416.0,
+      740.0
+     ]
+    ],
+    [
+     "ATP synthase",
+     null,
+     "synthase",
+     [
+      304.40000000000003,
+      416.0
+     ]
+    ],
+    [
+     "Matrix",
+     null,
+     "matrix",
+     [
+      740.0,
+      560.0
+     ]
+    ],
+    [
+     "Mitochondrial DNA",
+     null,
+     "circular",
+     [
+      1118.0,
+      686.0
+     ]
+    ]
+   ],
+   "sub": "Mitochondria make most of the cell's ATP. A smooth outer membrane is permeable to small molecules. The inner membrane folds into cristae, carrying the respiratory chain and ATP synthase. Inside is the matrix, with Krebs-cycle enzymes, granules, and its own circular DNA, inherited only from the mother."
+  },
+  {
+   "id": "s4",
+   "title": "Inclusions",
+   "say": "Inclusions are not organelles. They are stores or products: glycogen, which is P A S positive, lipid droplets, which look empty in paraffin sections, and pigments: melanin, lipofuscin, the age pigment, and hemosiderin, an iron store.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Glycogen – PAS+",
+      "glycogen"
+     ],
+     [
+      "Lipid droplets – empty in paraffin",
+      "lipid"
+     ],
+     [
+      "Melanin",
+      "melanin"
+     ],
+     [
+      "Lipofuscin (age) · hemosiderin (iron)",
+      "lipofuscin"
+     ]
+    ]
+   },
+   "sub": "Inclusions are not organelles. They are stores or products: glycogen, which is PAS-positive, lipid droplets, which look empty in paraffin sections, and pigments: melanin, lipofuscin, the age pigment, and hemosiderin, an iron store."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. What happens in a lysosomal storage disease?",
+   "v": {
+    "t": "quiz",
+    "q": "What happens in a lysosomal storage disease?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "One lysosomal enzyme is missing, so its substrate is not broken down and piles up in the lysosomes. Example: Tay Sachs disease.",
+   "v": {
+    "t": "card",
+    "text": "One enzyme is missing → its substrate piles up in lysosomes → the cell is damaged (e.g. Tay–Sachs)."
+   }
+  }
+ ],
+ "caption": "Short video: Lysosomes, peroxisomes, mitochondria and inclusions – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

@@ -1,0 +1,183 @@
+{
+ "title": "Nerve tissue: development, neurons and neuroglia",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Nerve tissue has two kinds of cell. Neurons receive, process and send signals. Glial cells make everything possible for them: support, insulation, nutrition and defence.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Nerve tissue",
+    "text": "Nerve tissue: development, neurons and neuroglia",
+    "foot": "Chapter 21 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Development",
+   "say": "Nerve tissue comes from ectoderm. The neural tube becomes the brain and spinal cord, with its neurons, astrocytes, oligodendrocytes and ependyma. The neural crest makes the peripheral nervous system: ganglion neurons, Schwann cells and satellite cells. Only microglia come from mesoderm.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Ectoderm",
+      "ectoderm"
+     ],
+     [
+      "Neural tube → CNS neurons, astrocytes, oligodendrocytes, ependyma",
+      "neural tube"
+     ],
+     [
+      "Neural crest → PNS neurons, Schwann and satellite cells",
+      "neural crest"
+     ],
+     [
+      "Microglia – from mesoderm",
+      "microglia"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "title": "The neuron",
+   "say": "The cell body has a large pale nucleus with a big nucleolus, the sign of a very active cell. Its cytoplasm is full of Nissl bodies, clumps of rough E R. Dendrites bring signals in. The single axon starts at the axon hillock, which has no Nissl bodies. It may be wrapped in myelin, interrupted at nodes of Ranvier, and ends in terminals.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-neuron.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Perikaryon",
+     null,
+     "cell body",
+     [
+      470.0,
+      704.0
+     ]
+    ],
+    [
+     "Nucleolus",
+     null,
+     "nucleolus",
+     [
+      452.0,
+      516.8
+     ]
+    ],
+    [
+     "Nissl bodies",
+     null,
+     "Nissl",
+     [
+      534.8000000000001,
+      603.2
+     ]
+    ],
+    [
+     "Dendrite",
+     null,
+     "Dendrites",
+     [
+      182.0,
+      146.0
+     ]
+    ],
+    [
+     "Axon hillock",
+     null,
+     "hillock",
+     [
+      632.0,
+      516.8
+     ]
+    ],
+    [
+     "Myelin sheath",
+     null,
+     "myelin",
+     [
+      815.6,
+      524.0
+     ]
+    ],
+    [
+     "Node of Ranvier",
+     null,
+     "nodes",
+     [
+      923.6,
+      524.0
+     ]
+    ],
+    [
+     "Axon terminals",
+     null,
+     "terminals",
+     [
+      1416.8,
+      567.2
+     ]
+    ]
+   ],
+   "sub": "The cell body has a large pale nucleus with a big nucleolus, the sign of a very active cell. Its cytoplasm is full of Nissl bodies, clumps of rough ER. Dendrites bring signals in. The single axon starts at the axon hillock, which has no Nissl bodies. It may be wrapped in myelin, interrupted at nodes of Ranvier, and ends in terminals."
+  },
+  {
+   "id": "s3",
+   "title": "Types of neurons",
+   "say": "Multipolar neurons have one axon and many dendrites: most neurons, like motor neurons. Bipolar neurons have one dendrite and one axon: in the retina, olfactory epithelium and the ganglia of the eighth cranial nerve. Pseudounipolar neurons have one process that splits like a T: the sensory neurons of the dorsal root ganglia.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-neurontypes.jpg"
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Neuroglia",
+   "say": "Glial cells outnumber neurons ten to one. In the C N S: astrocytes, with G F A P, help form the blood brain barrier. Oligodendrocytes make myelin. Microglia are the macrophages. Ependymal cells line the ventricles. In the periphery: Schwann cells make myelin, and satellite cells surround ganglion neurons.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Astrocytes – GFAP, blood–brain barrier, scars",
+      "astrocytes"
+     ],
+     [
+      "Oligodendrocytes – CNS myelin",
+      "Oligodendrocytes"
+     ],
+     [
+      "Microglia – macrophages",
+      "Microglia"
+     ],
+     [
+      "Ependyma – line ventricles, CSF",
+      "Ependymal"
+     ],
+     [
+      "Schwann cells (PNS myelin) · satellite cells",
+      "Schwann"
+     ]
+    ]
+   },
+   "sub": "Glial cells outnumber neurons ten to one. In the CNS: astrocytes, with GFAP, help form the blood–brain barrier. Oligodendrocytes make myelin. Microglia are the macrophages. Ependymal cells line the ventricles. In the periphery: Schwann cells make myelin, and satellite cells surround ganglion neurons."
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Name two differences between dendrites and the axon.",
+   "v": {
+    "t": "quiz",
+    "q": "Name two differences between dendrites and the axon."
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Dendrites are many, short, and contain Nissl bodies, and carry signals to the cell body. The axon is single, starts at a hillock without Nissl bodies, and carries signals away.",
+   "v": {
+    "t": "card",
+    "text": "Dendrites: many, short, Nissl+, conduct towards the soma. Axon: single, hillock without Nissl, may be myelinated, conducts away."
+   }
+  }
+ ],
+ "caption": "Short video: Nerve tissue: development, neurons and neuroglia – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

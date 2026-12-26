@@ -1,0 +1,123 @@
+{
+ "title": "Differentiation, stem cells, cell movement and cell death",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Every tissue keeps a balance. Stem cells make new cells, and programmed death removes old or damaged ones. Too little death means cancer. Too much means degeneration.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · The nucleus",
+    "text": "Differentiation, stem cells, cell movement and cell death",
+    "foot": "Chapter 12 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Movement and differentiation",
+   "say": "Cells move with actin: they push out lamellipodia, grip the matrix with integrins, and pull the back forward. Neutrophils follow chemical signals by chemotaxis. Differentiation means a cell switches on only the genes its job needs. Tissues renew differently: epidermis, gut and blood all the time; liver and kidney only when needed; neurons and heart muscle almost never.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Lamellipodia, integrins – chemotaxis",
+      "lamellipodia"
+     ],
+     [
+      "Differentiation = only the needed genes are on",
+      "Differentiation"
+     ],
+     [
+      "Renewing: epidermis, gut, blood",
+      "epidermis"
+     ],
+     [
+      "Stable: liver, kidney",
+      "liver"
+     ],
+     [
+      "Static: neurons, heart muscle",
+      "neurons"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Stem cells",
+   "say": "Stem cells renew themselves and make differentiated cells. One daughter stays a stem cell, the other becomes a progenitor that divides more. The zygote is totipotent, embryonic stem cells are pluripotent, and adult stem cells are multipotent. They live in protected niches.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Self-renewal + differentiation",
+      "renew"
+     ],
+     [
+      "Stem cell → progenitor (transit-amplifying)",
+      "progenitor"
+     ],
+     [
+      "Totipotent → pluripotent → multipotent",
+      "totipotent"
+     ],
+     [
+      "Niches control them",
+      "niches"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Necrosis and apoptosis",
+   "say": "Necrosis is accidental death after severe injury. The cell swells and bursts, its contents leak out, and inflammation follows, usually in many cells. Apoptosis is programmed death, driven by caspases. The cell shrinks, the chromatin condenses, and it breaks into apoptotic bodies that are eaten quietly, without inflammation, one cell at a time.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-death.jpg"
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Must know",
+   "say": "So: cells move with actin. Tissues are renewing, stable or static. Stem cells renew and differentiate. And necrosis swells and inflames, while apoptosis shrinks quietly.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Motility: lamellipodia, chemotaxis",
+      "actin"
+     ],
+     [
+      "Renewing · stable · static tissues",
+      "renewing"
+     ],
+     [
+      "Stem cells: self-renewal + differentiation",
+      "renew and"
+     ],
+     [
+      "Necrosis: swelling, inflammation · apoptosis: shrinkage, caspases",
+      "necrosis"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Give two differences between necrosis and apoptosis.",
+   "v": {
+    "t": "quiz",
+    "q": "Give two differences between necrosis and apoptosis."
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Necrosis: the cell swells and bursts, with inflammation. Apoptosis: the cell shrinks, is driven by caspases, and is removed without inflammation.",
+   "v": {
+    "t": "card",
+    "text": "Necrosis: swelling, rupture, inflammation, groups of cells. Apoptosis: shrinkage, caspases, apoptotic bodies, no inflammation, single cells."
+   }
+  }
+ ],
+ "caption": "Short video: Differentiation, stem cells, cell movement and cell death – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}

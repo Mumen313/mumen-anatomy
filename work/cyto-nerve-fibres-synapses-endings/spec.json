@@ -1,0 +1,147 @@
+{
+ "title": "Nerve fibres, synapses and nerve endings",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "A nerve fibre is an axon with its glial wrapping. Signals jump along myelinated fibres, cross to the next cell at synapses through a chemical messenger, and start or end in special nerve endings.",
+   "v": {
+    "t": "title",
+    "kicker": "Cytology · Nerve tissue",
+    "text": "Nerve fibres, synapses and nerve endings",
+    "foot": "Chapter 22 of 25"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Myelinated fibres",
+   "say": "In myelinated fibres, a Schwann cell or an oligodendrocyte wraps its membrane many times around the axon. The sheath is broken at nodes of Ranvier, rich in sodium channels, so the signal jumps from node to node: saltatory conduction, fast and cheap. One Schwann cell makes one internode, but one oligodendrocyte wraps many axons.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-myelin.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Peripheral nerves",
+   "say": "A peripheral nerve has three sheaths. The epineurium wraps the whole nerve. The perineurium wraps each fascicle and forms the blood nerve barrier. And the endoneurium surrounds each single fibre.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Epineurium – the whole nerve",
+      "epineurium"
+     ],
+     [
+      "Perineurium – each fascicle, blood–nerve barrier",
+      "perineurium"
+     ],
+     [
+      "Endoneurium – each fibre",
+      "endoneurium"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "title": "The chemical synapse",
+   "say": "At a chemical synapse, the presynaptic terminal holds mitochondria and vesicles of neurotransmitter. When the signal arrives, calcium enters, and the vesicles release their transmitter into the cleft. It binds receptors on the postsynaptic membrane. Then it is removed by enzymes, reuptake or diffusion.",
+   "v": {
+    "t": "plate",
+    "img": "work/cyto/png/sch-synapse.jpg",
+    "zoom": 1.06
+   },
+   "labels": [
+    [
+     "Presynaptic terminal",
+     null,
+     "presynaptic terminal",
+     [
+      740.0,
+      236.0
+     ]
+    ],
+    [
+     "Mitochondrion",
+     null,
+     "mitochondria",
+     [
+      596.0,
+      164.0
+     ]
+    ],
+    [
+     "Synaptic vesicles",
+     null,
+     "vesicles of",
+     [
+      884.0,
+      434.0
+     ]
+    ],
+    [
+     "Synaptic cleft",
+     null,
+     "cleft",
+     [
+      920.0,
+      729.2
+     ]
+    ],
+    [
+     "Receptors",
+     null,
+     "receptors",
+     [
+      668.0,
+      783.2
+     ]
+    ],
+    [
+     "Postsynaptic membrane",
+     null,
+     "postsynaptic",
+     [
+      740.0,
+      920.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Sensory endings",
+   "say": "Free nerve endings sense pain and temperature. Meissner corpuscles in the dermal papillae sense light touch. Pacinian corpuscles, big and onion like, sense vibration and pressure. Muscle spindles and Golgi tendon organs sense stretch and tension.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-receptors.jpg"
+   }
+  },
+  {
+   "id": "s5",
+   "title": "The neuromuscular junction",
+   "say": "At the neuromuscular junction, the motor axon ends in boutons full of acetylcholine. The cleft holds acetylcholinesterase, and the muscle membrane forms junctional folds with nicotinic receptors. In myasthenia gravis, antibodies attack these receptors, and muscles become weak.",
+   "v": {
+    "t": "fig",
+    "img": "work/cyto/png/fig-nmj.jpg"
+   }
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. What are the three connective tissue sheaths of a peripheral nerve?",
+   "v": {
+    "t": "quiz",
+    "q": "What are the three connective tissue sheaths of a peripheral nerve?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "Epineurium around the whole nerve, perineurium around each fascicle, and endoneurium around each fibre.",
+   "v": {
+    "t": "card",
+    "text": "Epineurium (whole nerve), perineurium (fascicle, blood–nerve barrier), endoneurium (each fibre)."
+   }
+  }
+ ],
+ "caption": "Short video: Nerve fibres, synapses and nerve endings – the chapter explained step by step. Figures: own schemes, Mumen Anatomy."
+}
