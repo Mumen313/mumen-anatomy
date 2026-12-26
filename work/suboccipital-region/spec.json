@@ -1,0 +1,229 @@
+{
+ "title": "Suboccipital region",
+ "view": [
+  0.1,
+  -0.35,
+  -1
+ ],
+ "frame": [
+  "Atlas (C1)",
+  "Axis (C2)",
+  "Rectus posterior major capitis muscle",
+  "Obliquus superior capitis muscle"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "Deep under the back of the skull, between the occipital bone, the atlas and the axis, four small muscles fine-tune head movements.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Occipital bone",
+     "Atlas (C1)",
+     "Axis (C2)",
+     "Rectus posterior major capitis muscle",
+     "Obliquus superior capitis muscle",
+     "Obliquus inferior capitis muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Occipital bone",
+     "Occipital bone",
+     "occipital"
+    ],
+    [
+     "Atlas",
+     "Atlas (C1)",
+     "atlas"
+    ],
+    [
+     "Axis",
+     "Axis (C2)",
+     "axis"
+    ]
+   ]
+  },
+  {
+   "id": "feel",
+   "say": "Put your thumb just under the back of your skull and nod gently. Under trapezius and semispinalis capitis, these small muscles are working.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Occipital bone",
+     "Atlas (C1)",
+     "Axis (C2)",
+     "Rectus posterior major capitis muscle",
+     "Rectus posterior minor capitis muscle",
+     "Obliquus superior capitis muscle",
+     "Obliquus inferior capitis muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Back of the skull",
+     "Occipital bone",
+     "skull"
+    ]
+   ]
+  },
+  {
+   "id": "muscles",
+   "title": "Four muscles",
+   "say": "Rectus capitis posterior major runs from the axis spine to the skull. Minor runs from the atlas. Obliquus inferior goes from the axis spine to the atlas, and never touches the skull. Obliquus superior goes from the atlas to the skull.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Occipital bone",
+     "Atlas (C1)",
+     "Axis (C2)",
+     "Rectus posterior major capitis muscle",
+     "Rectus posterior minor capitis muscle",
+     "Obliquus superior capitis muscle",
+     "Obliquus inferior capitis muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Rectus major",
+     "Rectus posterior major capitis muscle",
+     "major"
+    ],
+    [
+     "Rectus minor",
+     "Rectus posterior minor capitis muscle",
+     "Minor"
+    ],
+    [
+     "Obliquus inferior",
+     "Obliquus inferior capitis muscle",
+     "inferior"
+    ],
+    [
+     "Obliquus superior",
+     "Obliquus superior capitis muscle",
+     "superior"
+    ]
+   ]
+  },
+  {
+   "id": "triangle",
+   "title": "The triangle",
+   "say": "Rectus major and the two obliques make the suboccipital triangle. In its floor, the vertebral artery runs on the arch of the atlas, with the suboccipital nerve, C one, which supplies all four muscles.",
+   "sub": "Rectus major and the two obliques make the suboccipital triangle. In its floor, the vertebral artery runs on the arch of the atlas, with the suboccipital nerve, C1, which supplies all four muscles.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Occipital bone",
+     "Atlas (C1)",
+     "Axis (C2)",
+     "Rectus posterior major capitis muscle",
+     "Obliquus superior capitis muscle",
+     "Obliquus inferior capitis muscle",
+     "Vertebral artery (atlantic part)",
+     "Suboccipital nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Suboccipital triangle",
+     null,
+     "triangle"
+    ],
+    [
+     "Vertebral artery",
+     "Vertebral artery (atlantic part)",
+     "vertebral"
+    ],
+    [
+     "Suboccipital nerve (C1)",
+     "Suboccipital nerve",
+     "nerve"
+    ]
+   ]
+  },
+  {
+   "id": "gon",
+   "title": "Greater occipital nerve",
+   "say": "The greater occipital nerve, C two, curves under obliquus inferior. It pierces the muscles and supplies the skin of the back of the scalp.",
+   "sub": "The greater occipital nerve, C2, curves under obliquus inferior. It pierces the muscles and supplies the skin of the back of the scalp.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Occipital bone",
+     "Atlas (C1)",
+     "Axis (C2)",
+     "Obliquus inferior capitis muscle",
+     "Greater occipital nerve",
+     "Third occipital nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Greater occipital nerve (C2)",
+     "Greater occipital nerve",
+     "greater"
+    ],
+    [
+     "Obliquus inferior",
+     "Obliquus inferior capitis muscle",
+     "obliquus"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "In the dissection room",
+   "say": "Remove trapezius, then semispinalis capitis, the roof. Only then do the four small muscles and the triangle appear.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray389",
+    "zoom": 1.1
+   },
+   "labels": [
+    [
+     "Semispinalis capitis \u2013 roof",
+     null,
+     "roof"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "Irritation of the greater occipital nerve gives occipital neuralgia: shooting pain from the back of the head to the vertex.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Occipital bone",
+     "Atlas (C1)",
+     "Axis (C2)",
+     "Greater occipital nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Occipital neuralgia",
+     "Greater occipital nerve",
+     "neuralgia"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which artery lies in the floor of the suboccipital triangle?",
+   "v": {
+    "t": "quiz",
+    "q": "Which artery lies in the floor of the suboccipital triangle?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The vertebral artery, on the arch of the atlas.",
+   "v": {
+    "t": "card",
+    "text": "The vertebral artery on the posterior arch of the atlas."
+   }
+  }
+ ]
+}

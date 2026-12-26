@@ -1,0 +1,231 @@
+{
+ "title": "Spinal cord and meninges",
+ "oneSide": false,
+ "view": [
+  0.9,
+  0.05,
+  -0.6
+ ],
+ "frame": [
+  "Vertebra T11",
+  "Sacrum"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The spinal cord runs in the vertebral canal from the foramen magnum to about L one to L two. Thirty-one pairs of spinal nerves leave it.",
+   "sub": "The spinal cord runs in the vertebral canal from the foramen magnum to about L1\u2013L2. 31 pairs of spinal nerves leave it.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Vertebra T11",
+     "Vertebra T12",
+     "Vertebra L1",
+     "Vertebra L2",
+     "Vertebra L3",
+     "Vertebra L4",
+     "Vertebra L5",
+     "Sacrum",
+     "Spinal dura",
+     "Cauda equina"
+    ]
+   },
+   "labels": [
+    [
+     "Spinal dura",
+     "Spinal dura",
+     "canal"
+    ],
+    [
+     "Cauda equina",
+     "Cauda equina",
+     "nerves"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Where it ends",
+   "say": "The cord ends in a cone, the conus medullaris, at L one to L two. Below it, the bundle of roots is the cauda equina. The dural sac goes on to S two.",
+   "sub": "The cord ends in a cone, the conus medullaris, at L1\u2013L2. Below it, the bundle of roots is the cauda equina. The dural sac goes on to S2.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Vertebra T11",
+     "Vertebra T12",
+     "Vertebra L1",
+     "Vertebra L2",
+     "Vertebra L3",
+     "Vertebra L4",
+     "Vertebra L5",
+     "Sacrum",
+     "Cauda equina",
+     "Spinal dura"
+    ]
+   },
+   "labels": [
+    [
+     "Conus \u2013 L1\u2013L2",
+     "Vertebra L1",
+     "cone"
+    ],
+    [
+     "Cauda equina",
+     "Cauda equina",
+     "cauda"
+    ],
+    [
+     "Dural sac \u2013 S2",
+     "Sacrum",
+     "S two"
+    ]
+   ]
+  },
+  {
+   "id": "layers",
+   "title": "From outside in",
+   "say": "From outside in: the epidural space with fat and veins, the dura, the arachnoid, the subarachnoid space with CSF, and the pia on the cord.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray662",
+    "zoom": 1.0
+   },
+   "labels": [
+    [
+     "Epidural space",
+     null,
+     "epidural"
+    ],
+    [
+     "Dura + arachnoid",
+     null,
+     "dura"
+    ],
+    [
+     "Subarachnoid \u2013 CSF",
+     null,
+     "subarachnoid"
+    ],
+    [
+     "Pia",
+     null,
+     "pia"
+    ]
+   ]
+  },
+  {
+   "id": "roots",
+   "title": "Roots and rami",
+   "say": "The dorsal root is sensory and carries the ganglion. The ventral root is motor. They join to form the spinal nerve, which splits into a small dorsal ramus for the back, and a large ventral ramus for the rest.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Vertebra L2",
+     "Vertebra L3"
+    ],
+    "show": [
+     "Vertebra L2",
+     "Vertebra L3",
+     "Spinal ganglion",
+     "Anterior root of spinal nerve",
+     "Posterior root of spinal nerve"
+    ],
+    "view": [
+     0.3,
+     0.05,
+     -1
+    ]
+   },
+   "labels": [
+    [
+     "Spinal ganglion",
+     "Spinal ganglion",
+     "ganglion"
+    ],
+    [
+     "Ventral root \u2013 motor",
+     "Anterior root of spinal nerve",
+     "ventral root"
+    ],
+    [
+     "Dorsal ramus \u2192 back",
+     null,
+     "dorsal ramus"
+    ]
+   ]
+  },
+  {
+   "id": "inside",
+   "title": "Inside the cord",
+   "say": "In cross section, the grey matter is a butterfly: dorsal horns are sensory, ventral horns motor, and from T one to L two there are lateral horns for sympathetic neurons.",
+   "sub": "In cross section, the grey matter is a butterfly: dorsal horns are sensory, ventral horns motor, and from T1 to L2 there are lateral horns for sympathetic neurons.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray664",
+    "zoom": 1.05
+   },
+   "labels": [
+    [
+     "Dorsal horn \u2013 sensory",
+     null,
+     "dorsal horns"
+    ],
+    [
+     "Ventral horn \u2013 motor",
+     null,
+     "ventral horns"
+    ],
+    [
+     "Lateral horn T1\u2013L2",
+     null,
+     "lateral"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "In a lumbar puncture, the needle enters the lumbar cistern below the conus, at L three to four or L four to five, and takes CSF safely.",
+   "sub": "In a lumbar puncture, the needle enters the lumbar cistern below the conus, at L3\u2013L4 or L4\u2013L5, and takes CSF safely.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Vertebra T11",
+     "Vertebra T12",
+     "Vertebra L1",
+     "Vertebra L2",
+     "Vertebra L3",
+     "Vertebra L4",
+     "Vertebra L5",
+     "Sacrum",
+     "Cauda equina",
+     "Spinal dura"
+    ]
+   },
+   "labels": [
+    [
+     "Lumbar puncture L3\u2013L5",
+     "Vertebra L4",
+     "L three"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Where does the dural sac end?",
+   "v": {
+    "t": "quiz",
+    "q": "At which level does the dural sac end?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "At S two.",
+   "sub": "At S2.",
+   "v": {
+    "t": "card",
+    "text": "At S2."
+   }
+  }
+ ]
+}
