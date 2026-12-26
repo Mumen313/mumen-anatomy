@@ -1,0 +1,23 @@
+{"title": "Portal venous system and IVC", "oneSide": false, "view": [0, 0.05, 1], "frame": ["Hepatic portal vein", "Splenic vein", "Inferior vena cava (abdominal part)", "Kidney"],
+ "scenes": [
+ {"id": "where", "say": "Blood from the gut, spleen and pancreas first collects in the portal vein and passes through the liver, before it reaches the heart.",
+  "v": {"t": "3d", "wide": true, "show": ["Hepatic portal vein", "Splenic vein", "Superior mesenteric vein", "Liver", "Spleen"]}, "labels": [["Portal vein", "Hepatic portal vein", "portal vein"], ["Liver", "Liver", "liver"]]},
+ {"id": "form", "title": "How it forms", "say": "Behind the neck of the pancreas, the superior mesenteric vein joins the splenic vein to form the portal vein. The inferior mesenteric vein usually drains into the splenic vein.",
+  "v": {"t": "3d", "show": ["Hepatic portal vein", "Splenic vein", "Superior mesenteric vein", "Inferior mesenteric vein", "Spleen"]},
+  "labels": [["Superior mesenteric vein", "Superior mesenteric vein", "superior mesenteric"], ["Splenic vein", "Splenic vein", "splenic vein to"], ["Portal vein", "Hepatic portal vein", "portal vein"], ["Inferior mesenteric vein", "Inferior mesenteric vein", "inferior mesenteric"]]},
+ {"id": "anast", "title": "Portocaval anastomoses", "say": "Where portal and systemic veins meet, they swell in portal hypertension: at the lower oesophagus, the anal canal, the umbilicus, and the retroperitoneum. The oesophageal varices are the most dangerous.",
+  "v": {"t": "3d", "show": ["Hepatic portal vein", "Left gastric vein", "Paraumbilical veins", "Splenic vein", "Superior mesenteric vein", "Liver"]},
+  "labels": [["Oesophagus: left gastric vein", "Left gastric vein", "oesophagus"], ["Anal canal", null, "anal"], ["Umbilicus: caput medusae", "Paraumbilical veins", "umbilicus"], ["Retroperitoneum", null, "retroperitoneum"]]},
+ {"id": "ivc", "title": "Inferior vena cava", "say": "The inferior vena cava starts at L five from the two common iliac veins. It runs up to the right of the aorta, receives the renal veins, and passes through the diaphragm at T eight.",
+  "sub": "The inferior vena cava starts at L5 from the two common iliac veins. It runs up to the right of the aorta, receives the renal veins, and passes through the diaphragm at T8.",
+  "v": {"t": "3d", "show": ["Inferior vena cava (abdominal part)", "Common iliac vein", "Left renal vein", "Right renal vein", "Lumbar veins", "Kidney"]},
+  "labels": [["Common iliac veins – L5", "Common iliac vein", "common iliac"], ["IVC", "Inferior vena cava (abdominal part)", "runs up"], ["Renal veins", "Left renal vein", "renal veins"]]},
+ {"id": "dissect", "title": "Portal tributaries", "say": "Gray's figure shows the portal vein and its tributaries from the gut and spleen, running up to the liver.",
+  "v": {"t": "plate", "plate": "Gray591", "zoom": 1.1},
+  "labels": [["Portal vein → liver", null, "portal"], ["Tributaries from gut + spleen", null, "tributaries"]]},
+ {"id": "clinic", "say": "In cirrhosis, portal pressure rises. Patients get varices, caput medusae, an enlarged spleen and ascites.",
+  "v": {"t": "3d", "show": ["Hepatic portal vein", "Left gastric vein", "Paraumbilical veins", "Splenic vein", "Liver", "Spleen"]},
+  "labels": [["Oesophageal varices", "Left gastric vein", "varices"], ["Caput medusae", "Paraumbilical veins", "caput"], ["Splenomegaly", "Spleen", "spleen"], ["Ascites", null, "ascites"]]},
+ {"id": "quiz", "say": "Quick check. Which two veins form the portal vein?", "v": {"t": "quiz", "q": "Which two veins form the portal vein?"}},
+ {"id": "answer", "say": "The superior mesenteric vein and the splenic vein.", "v": {"t": "card", "text": "The superior mesenteric vein and the splenic vein – behind the neck of the pancreas."}}
+]}

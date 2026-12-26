@@ -1,0 +1,20 @@
+{"title": "Posterior abdominal wall and lumbar plexus", "oneSide": false, "view": [0, 0.05, 1], "frame": ["Psoas major", "Quadratus lumborum muscle", "Hip bone"],
+ "scenes": [
+ {"id": "where", "say": "Behind the kidneys and great vessels, the back wall of the abdomen is made of muscles, with the lumbar plexus inside psoas.",
+  "v": {"t": "3d", "wide": true, "show": ["Psoas major", "Quadratus lumborum muscle", "Iliopsoas", "Hip bone"]}, "labels": [["Posterior abdominal wall", "Psoas major", "back wall"]]},
+ {"id": "muscles", "title": "Muscles", "say": "Psoas major runs from the lumbar vertebrae to the lesser trochanter. With iliacus, it forms iliopsoas, the strongest hip flexor. Quadratus lumborum lies beside it, from the iliac crest to the twelfth rib.",
+  "v": {"t": "3d", "show": ["Psoas major", "Iliopsoas", "Quadratus lumborum muscle", "Twelfth rib", "Hip bone"]},
+  "labels": [["Psoas major", "Psoas major", "psoas major"], ["Iliopsoas – hip flexor", "Iliopsoas", "iliopsoas"], ["Quadratus lumborum", "Quadratus lumborum muscle", "quadratus"]]},
+ {"id": "plexus", "title": "Lumbar plexus", "say": "Inside psoas, L one to L four form the lumbar plexus. From its lateral border come the iliohypogastric, ilioinguinal, lateral femoral cutaneous and femoral nerves. The genitofemoral nerve pierces its front. The obturator nerve leaves its medial border.",
+  "sub": "Inside psoas, L1 to L4 form the lumbar plexus. From its lateral border come the iliohypogastric, ilioinguinal, lateral femoral cutaneous and femoral nerves. The genitofemoral nerve pierces its front. The obturator nerve leaves its medial border.",
+  "v": {"t": "3d", "show": ["Psoas major", "Iliohypogastric nerve", "Ilio-inguinal nerve", "Lateral femoral cutaneous nerve", "Femoral nerve", "Genitofemoral nerve", "Obturator nerve", "Hip bone"]},
+  "labels": [["Iliohypogastric", "Iliohypogastric nerve", "iliohypogastric"], ["Ilioinguinal", "Ilio-inguinal nerve", "ilioinguinal"], ["Lateral femoral cutaneous", "Lateral femoral cutaneous nerve", "lateral femoral"], ["Femoral – lateral border", "Femoral nerve", "femoral nerves"], ["Genitofemoral – front", "Genitofemoral nerve", "genitofemoral"], ["Obturator – medial border", "Obturator nerve", "obturator"]]},
+ {"id": "dissect", "title": "Gray's view", "say": "Gray's figure shows the lumbar plexus and its branches spreading out over the back wall of the abdomen.",
+  "v": {"t": "plate", "plate": "Gray823", "zoom": 1.1},
+  "labels": [["Lumbar plexus + branches", null, "lumbar plexus"]]},
+ {"id": "clinic", "say": "A tight belt or pregnancy can trap the lateral femoral cutaneous nerve under the inguinal ligament. This causes burning numbness of the outer thigh: meralgia paraesthetica.",
+  "v": {"t": "3d", "show": ["Lateral femoral cutaneous nerve", "Psoas major", "Hip bone"]},
+  "labels": [["Lateral femoral cutaneous nerve", "Lateral femoral cutaneous nerve", "lateral femoral"], ["Meralgia paraesthetica", null, "meralgia"]]},
+ {"id": "quiz", "say": "Quick check. Which lumbar plexus branch pierces the front of psoas?", "v": {"t": "quiz", "q": "Which lumbar plexus branch pierces the front of psoas?"}},
+ {"id": "answer", "say": "The genitofemoral nerve.", "v": {"t": "card", "text": "The genitofemoral nerve."}}
+]}
