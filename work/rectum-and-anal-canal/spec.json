@@ -1,0 +1,23 @@
+{"title": "Rectum and anal canal", "view": [1, 0.05, 0.1], "frame": ["Rectum", "Sacrum", "Coccyx"],
+ "scenes": [
+ {"id": "where", "say": "The rectum is the last part of the large intestine. It starts at S three and follows the curve of the sacrum down to the pelvic floor.",
+  "sub": "The rectum is the last part of the large intestine. It starts at S3 and follows the curve of the sacrum down to the pelvic floor.",
+  "v": {"t": "3d", "wide": true, "show": ["Rectum", "Sacrum", "Coccyx", "Hip bone"]}, "labels": [["Rectum", "Rectum", "rectum"], ["Sacrum", "Sacrum", "sacrum"]]},
+ {"id": "shape", "title": "Ampulla and anorectal angle", "say": "It has no taeniae. Its lower part widens into the rectal ampulla, which stores faeces. At the anorectal junction, puborectalis loops around it and bends it sharply. The anal canal is the last four centimetres.",
+  "v": {"t": "3d", "show": ["Rectum", "Levator ani", "External anal sphincter", "Sacrum", "Coccyx", "Hip bone"]},
+  "labels": [["Rectal ampulla", "Rectum", "ampulla"], ["Puborectalis sling", "Levator ani", "puborectalis"], ["Anal canal ≈ 4 cm", "External anal sphincter", "anal canal"]]},
+ {"id": "relations", "title": "In front of the rectum", "say": "In men, the prostate lies in front of the rectum and can be felt on rectal examination. In women, the vagina and cervix lie in front.",
+  "v": {"t": "3d", "show": ["Rectum", "Prostate", "Urinary bladder", "Sacrum", "Coccyx", "Hip bone"]},
+  "labels": [["Prostate – felt on rectal exam", "Prostate", "prostate"], ["Bladder", "Urinary bladder", "rectum and"], ["Women: vagina and cervix", null, "women"]]},
+ {"id": "dissect", "title": "The pectinate line", "say": "Inside the anal canal, the anal columns end at the pectinate line. Above it, the lining is gut: portal veins, painless, internal iliac nodes. Below it is skin: systemic veins, painful, inguinal nodes.",
+  "v": {"t": "plate", "plate": "Gray1080", "zoom": 1.1},
+  "labels": [["Anal columns", null, "anal columns"], ["Pectinate line", null, "pectinate"], ["Above: portal, painless, internal iliac", null, "above"], ["Below: systemic, painful, inguinal", null, "below"]]},
+ {"id": "sphincters", "title": "Two sphincters", "say": "The internal sphincter is smooth muscle and works without your will. The external sphincter is skeletal and voluntary, supplied by the inferior rectal nerve.",
+  "v": {"t": "3d", "show": ["Rectum", "External anal sphincter", "Levator ani", "Coccyx", "Hip bone"]},
+  "labels": [["Internal sphincter – involuntary", "Rectum", "internal", "bottom"], ["External sphincter – voluntary", "External anal sphincter", "external"]]},
+ {"id": "clinic", "say": "Internal haemorrhoids lie above the line, so they bleed but do not hurt. An anal fissure lies below it, so it is very painful.",
+  "v": {"t": "plate", "plate": "Gray1080", "zoom": 1.1},
+  "labels": [["Internal haemorrhoids: painless bleeding", null, "haemorrhoids"], ["Anal fissure: very painful", null, "fissure"]]},
+ {"id": "quiz", "say": "Quick check. Where does lymph from below the pectinate line drain?", "v": {"t": "quiz", "q": "Where does lymph from below the pectinate line drain?"}},
+ {"id": "answer", "say": "To the superficial inguinal nodes.", "v": {"t": "card", "text": "To the superficial inguinal nodes."}}
+]}

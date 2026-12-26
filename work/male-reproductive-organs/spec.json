@@ -1,0 +1,230 @@
+{
+ "title": "Male reproductive organs",
+ "plural": true,
+ "view": [
+  1,
+  0.1,
+  0.5
+ ],
+ "frame": [
+  "Urinary bladder",
+  "Testis",
+  "Penis"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "Sperm are made in the testes, then travel through a chain of ducts to the urethra.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Testis",
+     "Ductus deferens",
+     "Prostate",
+     "Penis",
+     "Urinary bladder",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Testis",
+     "Testis",
+     "testes"
+    ],
+    [
+     "Ductus deferens",
+     "Ductus deferens",
+     "ducts"
+    ]
+   ]
+  },
+  {
+   "id": "testis",
+   "title": "Testis and epididymis",
+   "say": "The testis hangs in the scrotum, two or three degrees cooler than the body. Sperm mature in the epididymis on its back. The testicular artery comes from the aorta at L two, and lymph drains to the para-aortic nodes.",
+   "sub": "The testis hangs in the scrotum, 2\u20133 \u00b0C cooler than the body. Sperm mature in the epididymis on its back. The testicular artery comes from the aorta at L2, and lymph drains to the para-aortic nodes.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Testis",
+     "Epididymis"
+    ],
+    "show": [
+     "Testis",
+     "Epididymis",
+     "Spermatic cord",
+     "Ductus deferens"
+    ],
+    "minR": 0.05
+   },
+   "labels": [
+    [
+     "Testis",
+     "Testis",
+     "testis"
+    ],
+    [
+     "Epididymis",
+     "Epididymis",
+     "epididymis"
+    ],
+    [
+     "Artery from aorta at L2",
+     null,
+     "aorta"
+    ],
+    [
+     "Lymph \u2192 para-aortic nodes",
+     null,
+     "para-aortic"
+    ]
+   ]
+  },
+  {
+   "id": "ducts",
+   "title": "Path of sperm",
+   "say": "The ductus deferens runs up in the spermatic cord, through the inguinal canal, and over the ureter. It joins the duct of the seminal vesicle to form the ejaculatory duct inside the prostate.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Ductus deferens",
+     "Seminal gland",
+     "Ejaculatory duct",
+     "Prostate",
+     "Urinary bladder",
+     "Spermatic cord",
+     "Testis",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Ductus deferens",
+     "Ductus deferens",
+     "ductus"
+    ],
+    [
+     "Seminal vesicle",
+     "Seminal gland",
+     "seminal"
+    ],
+    [
+     "Ejaculatory duct",
+     "Ejaculatory duct",
+     "ejaculatory"
+    ],
+    [
+     "Prostate",
+     "Prostate",
+     "prostate"
+    ]
+   ]
+  },
+  {
+   "id": "penis",
+   "title": "Erectile bodies",
+   "say": "The penis has three erectile bodies: two corpora cavernosa on top, and the corpus spongiosum below, which carries the urethra and ends as the glans.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Corpus cavernosum of penis",
+     "Corpus spongiosum of penis",
+     "Glans penis",
+     "Urethra",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Corpora cavernosa",
+     "Corpus cavernosum of penis",
+     "cavernosa"
+    ],
+    [
+     "Corpus spongiosum + urethra",
+     "Corpus spongiosum of penis",
+     "spongiosum"
+    ],
+    [
+     "Glans",
+     "Glans penis",
+     "glans"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "Behind the bladder",
+   "say": "From behind, you see the ductus deferens crossing to the back of the bladder, the seminal vesicles beside it, and the prostate below.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray1152",
+    "zoom": 1.1
+   },
+   "labels": [
+    [
+     "Ductus deferens",
+     null,
+     "ductus"
+    ],
+    [
+     "Seminal vesicles",
+     null,
+     "seminal"
+    ],
+    [
+     "Prostate below",
+     null,
+     "prostate"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "Sudden severe testicular pain with a high-riding testis is testicular torsion. It is a surgical emergency.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Testis",
+     "Epididymis"
+    ],
+    "show": [
+     "Testis",
+     "Epididymis",
+     "Spermatic cord"
+    ],
+    "minR": 0.05
+   },
+   "labels": [
+    [
+     "Testicular torsion",
+     "Spermatic cord",
+     "torsion"
+    ],
+    [
+     "Surgical emergency",
+     null,
+     "emergency"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. To which nodes does testicular lymph drain?",
+   "v": {
+    "t": "quiz",
+    "q": "To which lymph nodes does the testis drain?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The para-aortic nodes.",
+   "v": {
+    "t": "card",
+    "text": "The para-aortic (lumbar) nodes."
+   }
+  }
+ ]
+}

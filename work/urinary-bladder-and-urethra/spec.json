@@ -1,0 +1,23 @@
+{"title": "Urinary bladder and urethra", "plural": true, "view": [1, 0.1, 0.35], "frame": ["Urinary bladder", "Pubic symphysis", "Prostate"],
+ "scenes": [
+ {"id": "where", "say": "The bladder lies behind the pubic symphysis. When it fills, it rises up into the abdomen.",
+  "v": {"t": "3d", "wide": true, "show": ["Urinary bladder", "Ureter", "Hip bone", "Pubic symphysis"]}, "labels": [["Urinary bladder", "Urinary bladder", "bladder"], ["Pubic symphysis", "Pubic symphysis", "pubic"]]},
+ {"id": "parts", "title": "Parts of the bladder", "say": "It has an apex in front, a body, a base at the back, and a neck below, where the urethra begins. Its wall is smooth muscle, the detrusor. The ureters pass obliquely through the wall, which stops reflux.",
+  "v": {"t": "3d", "show": ["Urinary bladder", "Ureter", "Urethra", "Prostate", "Pubic symphysis", "Hip bone"]},
+  "labels": [["Apex – front", "Urinary bladder", "apex", "top"], ["Neck – urethra begins", "Urethra", "neck"], ["Detrusor muscle", "Urinary bladder", "detrusor"], ["Ureters – oblique entry", "Ureter", "ureters"]]},
+ {"id": "dissect", "title": "The trigone", "say": "Inside, on the base, is the smooth trigone, between the two ureteric openings and the internal urethral opening.",
+  "v": {"t": "plate", "plate": "Gray1140", "zoom": 1.1},
+  "labels": [["Trigone – smooth", null, "trigone"], ["Two ureteric openings", null, "ureteric"], ["Internal urethral opening", null, "internal urethral"]]},
+ {"id": "nerves", "title": "Storage and emptying", "say": "Parasympathetic nerves from S two to S four empty the bladder. Sympathetic nerves help it store urine. The pudendal nerve controls the external sphincter. Remember: parasympathetic pees, sympathetic stores.",
+  "sub": "Parasympathetic nerves from S2 to S4 empty the bladder. Sympathetic nerves help it store urine. The pudendal nerve controls the external sphincter. Remember: parasympathetic pees, sympathetic stores.",
+  "v": {"t": "3d", "show": ["Urinary bladder", "Urethra", "Prostate", "Pubic symphysis", "Hip bone"]},
+  "labels": [["Parasympathetic S2–S4: empty", "Urinary bladder", "parasympathetic nerves"], ["Sympathetic T11–L2: store", null, "sympathetic nerves"], ["Pudendal: external sphincter", "Urethra", "pudendal"]]},
+ {"id": "urethra", "title": "The urethra", "say": "The male urethra is about twenty centimetres long, with prostatic, membranous and spongy parts. The membranous part is the narrowest. The female urethra is only about four centimetres.",
+  "v": {"t": "3d", "show": ["Urinary bladder", "Urethra", "Prostate", "Penis", "Pubic symphysis", "Hip bone"]},
+  "labels": [["Prostatic urethra – widest", "Prostate", "prostatic"], ["Membranous – narrowest", "Urethra", "membranous"], ["Spongy – longest", "Penis", "spongy"], ["Female urethra ≈ 4 cm", null, "female"]]},
+ {"id": "clinic", "say": "A pelvic fracture can tear the membranous urethra. Blood at the meatus means: do not pass a catheter through the urethra.",
+  "v": {"t": "3d", "show": ["Urinary bladder", "Urethra", "Prostate", "Pubic symphysis", "Hip bone"]},
+  "labels": [["Membranous urethra torn", "Urethra", "membranous"], ["No urethral catheter", null, "catheter"]]},
+ {"id": "quiz", "say": "Quick check. Which part of the male urethra is the narrowest?", "v": {"t": "quiz", "q": "Which part of the male urethra is the narrowest?"}},
+ {"id": "answer", "say": "The membranous part.", "v": {"t": "card", "text": "The membranous urethra."}}
+]}
