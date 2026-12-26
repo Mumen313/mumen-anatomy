@@ -1,0 +1,239 @@
+{
+ "title": "Inguinal canal",
+ "view": [
+  -0.3,
+  -0.05,
+  1
+ ],
+ "frame": [
+  "Inguinal ligament",
+  "Pubic symphysis"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The inguinal canal is a four-centimetre tunnel just above the medial half of the inguinal ligament.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Inguinal canal",
+     "Inguinal ligament",
+     "Spermatic cord",
+     "Hip bone",
+     "Pubic symphysis"
+    ]
+   },
+   "labels": [
+    [
+     "Inguinal canal",
+     "Inguinal canal",
+     "inguinal canal"
+    ]
+   ]
+  },
+  {
+   "id": "rings",
+   "title": "Two rings",
+   "say": "It starts at the deep ring, a hole in the transversalis fascia, lateral to the inferior epigastric vessels. It ends at the superficial ring, a gap in the external oblique above the pubic tubercle.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Deep inguinal ring",
+     "Superficial inguinal ring",
+     "Inguinal canal",
+     "Inferior epigastric artery",
+     "Inguinal ligament",
+     "Hip bone",
+     "Pubic symphysis"
+    ],
+    "minR": 0.06
+   },
+   "labels": [
+    [
+     "Deep ring \u2013 transversalis fascia",
+     "Inguinal ligament",
+     "deep ring",
+     [
+      0,
+      -35
+     ]
+    ],
+    [
+     "Inferior epigastric vessels",
+     "Inferior epigastric artery",
+     "inferior epigastric"
+    ],
+    [
+     "Superficial ring \u2013 external oblique",
+     "Inguinal ligament",
+     "superficial ring",
+     "right"
+    ]
+   ]
+  },
+  {
+   "id": "walls",
+   "title": "Walls: MALT",
+   "say": "Its walls spell MALT: muscle in the roof, aponeurosis in front, ligament in the floor, and transversalis fascia with the conjoint tendon behind.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Inguinal canal",
+     "Internal abdominal oblique muscle",
+     "External abdominal oblique muscle",
+     "Inguinal ligament",
+     "Hip bone",
+     "Pubic symphysis"
+    ],
+    "minR": 0.06
+   },
+   "labels": [
+    [
+     "M \u2013 muscle roof",
+     "Internal abdominal oblique muscle",
+     "muscle"
+    ],
+    [
+     "A \u2013 aponeurosis in front",
+     "External abdominal oblique muscle",
+     "aponeurosis"
+    ],
+    [
+     "L \u2013 ligament floor",
+     "Inguinal ligament",
+     "ligament"
+    ],
+    [
+     "T \u2013 transversalis + tendon behind",
+     null,
+     "transversalis"
+    ]
+   ]
+  },
+  {
+   "id": "contents",
+   "title": "Contents",
+   "say": "In men, it carries the spermatic cord. In women, the round ligament of the uterus. The ilioinguinal nerve runs on top of the cord.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Spermatic cord",
+     "Cremaster",
+     "Ilio-inguinal nerve",
+     "Genital branch of genitofemoral nerve",
+     "Inguinal ligament",
+     "Hip bone",
+     "Pubic symphysis"
+    ],
+    "minR": 0.06
+   },
+   "labels": [
+    [
+     "Spermatic cord",
+     "Spermatic cord",
+     "spermatic cord"
+    ],
+    [
+     "Women: round ligament",
+     null,
+     "women"
+    ],
+    [
+     "Ilioinguinal nerve",
+     "Ilio-inguinal nerve",
+     "ilioinguinal"
+    ]
+   ]
+  },
+  {
+   "id": "hernias",
+   "title": "Hernias",
+   "say": "An indirect hernia enters the deep ring, lateral to the inferior epigastric vessels. A direct hernia pushes through the back wall, medial to them, in Hesselbach's triangle. Remember: MDs don't LIe.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Deep inguinal ring",
+     "Inferior epigastric artery",
+     "Rectus abdominis muscle",
+     "Inguinal ligament",
+     "Hip bone",
+     "Pubic symphysis"
+    ],
+    "minR": 0.06
+   },
+   "labels": [
+    [
+     "Indirect \u2013 lateral (deep ring)",
+     "Inguinal ligament",
+     "indirect",
+     [
+      0,
+      -35
+     ]
+    ],
+    [
+     "Inferior epigastric vessels",
+     "Inferior epigastric artery",
+     "lateral to"
+    ],
+    [
+     "Direct \u2013 medial (Hesselbach)",
+     "Inguinal ligament",
+     "direct hernia",
+     [
+      60,
+      -45
+     ]
+    ],
+    [
+     "MDs don't LIe",
+     null,
+     "MDs"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "say": "Opened up, you see the deep inguinal ring, the inferior epigastric artery beside it, and the cord in the canal.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray401",
+    "zoom": 1.1
+   },
+   "labels": [
+    [
+     "Deep inguinal ring",
+     null,
+     "deep"
+    ],
+    [
+     "Inferior epigastric artery",
+     null,
+     "epigastric"
+    ],
+    [
+     "Cord in the canal",
+     null,
+     "cord"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which hernia passes lateral to the inferior epigastric vessels?",
+   "v": {
+    "t": "quiz",
+    "q": "Which hernia passes lateral to the inferior epigastric vessels?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "An indirect inguinal hernia.",
+   "v": {
+    "t": "card",
+    "text": "An indirect inguinal hernia."
+   }
+  }
+ ]
+}

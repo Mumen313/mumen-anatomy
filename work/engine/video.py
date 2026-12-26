@@ -230,7 +230,12 @@ def make(slug, stills=None):
                 g = cairo.LinearGradient(PX + PW - 120, 0, PX + PW, 0); g.add_color_stop_rgba(0, *[c / 255 for c in BG], 0); g.add_color_stop_rgba(1, *[c / 255 for c in BG], 1)
                 cr.set_source(g); cr.rectangle(PX + PW - 120, 0, 120, H); cr.fill()
             if v['t'] in ('3d', 'plate') and title:
-                font(cr, 'Instrument Serif', 46); cr.set_source_rgba(*GOLD, 1); cr.move_to(800, 95); cr.show_text(title)
+                ts = 46
+                while True:
+                    font(cr, 'Instrument Serif', ts)
+                    if cr.text_extents(title).x_advance <= 455 or ts <= 26: break
+                    ts -= 2
+                cr.set_source_rgba(*GOLD, 1); cr.move_to(800, 95); cr.show_text(title)
             if v['t'] == 'quiz':
                 font(cr, 'Instrument Serif', 58); cr.set_source_rgba(*GOLD, 1); cr.move_to(140, 220); cr.show_text('Quick check')
                 y = wrap_draw(cr, v['q'], 140, 310, 40, (1, 1, 1), 1000)

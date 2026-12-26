@@ -1,0 +1,23 @@
+{"title": "Anterolateral abdominal wall", "view": [-0.25, 0.05, 1], "frame": ["Rectus abdominis muscle", "External abdominal oblique muscle", "Hip bone"],
+ "scenes": [
+ {"id": "where", "say": "The front and side of the abdomen are closed by three flat muscles and the rectus abdominis in the middle.",
+  "v": {"t": "3d", "wide": true, "show": ["External abdominal oblique muscle", "Rectus abdominis muscle", "Hip bone"]}, "labels": [["Abdominal wall", "External abdominal oblique muscle", "abdomen"]]},
+ {"id": "external", "title": "External oblique", "say": "External oblique runs down and medially, like hands in pockets. Its lower free edge is the inguinal ligament.",
+  "v": {"t": "3d", "show": ["External abdominal oblique muscle", "Inguinal ligament", "Hip bone"]},
+  "labels": [["External oblique – hands in pockets", "External abdominal oblique muscle", "external oblique"], ["Inguinal ligament", "Inguinal ligament", "inguinal"]]},
+ {"id": "deeper", "title": "Internal oblique and transversus", "say": "Internal oblique fans upwards at right angles to it. Transversus abdominis is the deepest, and runs horizontally like a belt. The nerves, T seven to L one, run between these two layers.",
+  "sub": "Internal oblique fans upwards at right angles to it. Transversus abdominis is the deepest, and runs horizontally like a belt. The nerves, T7 to L1, run between these two layers.",
+  "v": {"t": "3d", "show": ["Internal abdominal oblique muscle", "Transversus abdominis muscle", "Iliohypogastric nerve", "Ilio-inguinal nerve", "Subcostal nerve", "Hip bone"]},
+  "labels": [["Internal oblique – at right angles", "Internal abdominal oblique muscle", "internal oblique"], ["Transversus – belt", "Transversus abdominis muscle", "transversus"], ["Nerves T7–L1 between them", "Ilio-inguinal nerve", "nerves"]]},
+ {"id": "rectus", "title": "Rectus abdominis", "say": "Rectus abdominis runs vertically, with three tendinous intersections: the six-pack. The aponeuroses meet in the midline at the linea alba. Below the arcuate line, all of them pass in front of rectus.",
+  "v": {"t": "3d", "show": ["Rectus abdominis muscle", "Tendinous intersections", "Linea alba", "Rectus sheath", "Hip bone"]},
+  "labels": [["Rectus abdominis", "Rectus abdominis muscle", "rectus abdominis"], ["Tendinous intersections", "Tendinous intersections", "tendinous"], ["Linea alba", "Linea alba", "linea alba"], ["Arcuate line", null, "arcuate"]]},
+ {"id": "dissect", "title": "Gray's view", "say": "Gray's figure shows transversus abdominis on the side, and rectus abdominis with its tendinous intersections in front.",
+  "v": {"t": "plate", "plate": "Gray397", "zoom": 1.1},
+  "labels": [["Transversus abdominis", null, "transversus"], ["Rectus + tendinous intersections", null, "rectus"]]},
+ {"id": "clinic", "say": "Below the arcuate line, only transversalis fascia lies behind rectus. A torn inferior epigastric artery here causes a rectus sheath haematoma.",
+  "v": {"t": "3d", "show": ["Rectus abdominis muscle", "Inferior epigastric artery", "Inferior epigastric vein", "Hip bone"]},
+  "labels": [["Inferior epigastric artery", "Inferior epigastric artery", "inferior epigastric"], ["Rectus sheath haematoma", "Rectus abdominis muscle", "haematoma"]]},
+ {"id": "quiz", "say": "Quick check. Which muscle forms the inguinal ligament?", "v": {"t": "quiz", "q": "Which muscle forms the inguinal ligament?"}},
+ {"id": "answer", "say": "The external oblique.", "v": {"t": "card", "text": "The external oblique – its lower free edge."}}
+]}
