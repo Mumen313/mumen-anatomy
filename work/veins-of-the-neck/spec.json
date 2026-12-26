@@ -1,0 +1,23 @@
+{"title": "Veins of the neck", "plural": true, "view": [0.8, 0.1, 1], "frame": ["Internal jugular vein", "Mandible", "Clavicle"],
+ "scenes": [
+ {"id": "where", "say": "Almost all blood from the head and neck drains into three pairs of jugular veins: internal, external, and anterior.",
+  "v": {"t": "3d", "wide": true, "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Hyoid bone", "Thyroid cartilage", "Temporal bone", "Occipital bone", "Internal jugular vein", "External jugular vein", "Anterior jugular vein"]},
+  "labels": [["Internal jugular", "Internal jugular vein", "internal"], ["External jugular", "External jugular vein", "external"]]},
+ {"id": "feel", "say": "Strain or shout, and you may see the external jugular vein crossing the sternocleidomastoid.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Hyoid bone", "Thyroid cartilage", "Temporal bone", "Occipital bone", "Sternocleidomastoid muscle", "External jugular vein"]},
+  "labels": [["External jugular vein", "External jugular vein", "external jugular"], ["Sternocleidomastoid", "Sternocleidomastoid muscle", "sternocleidomastoid"]]},
+ {"id": "internal", "title": "Internal jugular vein", "say": "The internal jugular starts at the jugular foramen and runs down in the carotid sheath, lateral to the artery. It receives the facial, lingual and thyroid veins, and joins the subclavian vein to form the brachiocephalic vein.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Hyoid bone", "Thyroid cartilage", "Temporal bone", "Occipital bone", "Internal jugular vein", "Facial vein", "Lingual vein", "Superior thyroid vein", "Right subclavian vein"]},
+  "labels": [["Internal jugular", "Internal jugular vein", "jugular foramen"], ["Facial vein", "Facial vein", "facial"], ["Superior thyroid vein", "Superior thyroid vein", "thyroid"]]},
+ {"id": "external", "title": "External and anterior", "say": "The external jugular forms below the jaw from the retromandibular and posterior auricular veins, and ends in the subclavian vein. The anterior jugular veins run near the midline.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Hyoid bone", "Thyroid cartilage", "Temporal bone", "Occipital bone", "External jugular vein", "Retromandibular vein", "Posterior auricular vein", "Anterior jugular vein", "Right subclavian vein"]},
+  "labels": [["Retromandibular", "Retromandibular vein", "retromandibular"], ["Posterior auricular", "Posterior auricular vein", "posterior auricular"], ["Anterior jugular", "Anterior jugular vein", "anterior jugular"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "Gray's figure shows the veins of the head and neck flowing into the external and internal jugular veins.",
+  "v": {"t": "plate", "plate": "Gray557", "zoom": 1.05},
+  "labels": [["External jugular", null, "external"], ["Internal jugular", null, "internal"]]},
+ {"id": "clinic", "say": "The right internal jugular runs straight to the heart without valves. Its pulsation shows right heart pressure, and it is used for central lines.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Hyoid bone", "Thyroid cartilage", "Temporal bone", "Occipital bone", "Internal jugular vein", "Right subclavian vein"]},
+  "labels": [["JVP + central lines", "Internal jugular vein", "central lines"]]},
+ {"id": "quiz", "say": "Quick check. Which two veins form the external jugular vein?", "v": {"t": "quiz", "q": "Which two veins form the external jugular vein?"}},
+ {"id": "answer", "say": "The retromandibular and posterior auricular veins.", "v": {"t": "card", "text": "Posterior division of the retromandibular vein + posterior auricular vein."}}
+]}
