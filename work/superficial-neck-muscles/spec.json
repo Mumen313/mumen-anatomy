@@ -1,0 +1,23 @@
+{"title": "Platysma and sternocleidomastoid", "view": [0.9, 0.1, 0.8], "frame": ["Sternocleidomastoid muscle", "Mandible", "Clavicle"],
+ "scenes": [
+ {"id": "where", "say": "Two muscles lie closest to the surface of the neck: the paper-thin platysma in the skin, and the strong sternocleidomastoid, the landmark that divides the neck into its triangles.",
+  "v": {"t": "3d", "wide": true, "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Temporal bone", "Occipital bone", "Platysma"]},
+  "labels": [["Platysma", "Platysma", "paper-thin"]]},
+ {"id": "platysma", "title": "Platysma", "say": "Grimace and tense the skin of your neck. That is platysma, from the chest fascia up to the mandible and the corner of the mouth. Like the facial muscles, it is supplied by the facial nerve.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Platysma"]},
+  "labels": [["Platysma", "Platysma", "platysma"], ["Facial nerve (VII)", null, "facial nerve"]]},
+ {"id": "scm", "title": "Sternocleidomastoid", "say": "Turn your head to the left. The right sternocleidomastoid stands out. Its sternal and clavicular heads join and run up to the mastoid process. One side turns the face to the opposite side. Nerve: the accessory nerve.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Temporal bone", "Occipital bone", "Sternocleidomastoid muscle", "Accessory nerve (XI)"]},
+  "labels": [["Sternocleidomastoid", "Sternocleidomastoid muscle", "stands out"], ["Mastoid process", "Temporal bone", "mastoid"], ["Accessory nerve (XI)", "Accessory nerve (XI)", "accessory"]]},
+ {"id": "landmark", "title": "The key landmark", "say": "In front of it lies the anterior triangle, behind it the posterior triangle. The external jugular vein crosses it, and deep to it run the carotid sheath and the cervical plexus.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Hyoid bone", "Thyroid cartilage", "Sternocleidomastoid muscle", "External jugular vein"]},
+  "labels": [["Anterior triangle", "Thyroid cartilage", "In front"], ["External jugular vein", "External jugular vein", "external jugular"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "Gray's figure of the side of the neck shows sternocleidomastoid running from the sternum and clavicle to the mastoid.",
+  "v": {"t": "plate", "plate": "Gray385", "zoom": 1.05},
+  "labels": [["Sternocleidomastoid", null, "sternocleidomastoid"]]},
+ {"id": "clinic", "say": "In congenital torticollis, one sternocleidomastoid is short and scarred. The baby's head tilts to that side, with the chin turned to the other side.",
+  "v": {"t": "3d", "show": ["Mandible", "Clavicle", "Manubrium of sternum", "Temporal bone", "Sternocleidomastoid muscle"]},
+  "labels": [["Torticollis – short SCM", "Sternocleidomastoid muscle", "torticollis"]]},
+ {"id": "quiz", "say": "Quick check. Which way does the face turn when the right sternocleidomastoid contracts?", "v": {"t": "quiz", "q": "Which way does the face turn when the right SCM contracts?"}},
+ {"id": "answer", "say": "To the left, the opposite side.", "v": {"t": "card", "text": "To the left (opposite side)."}}
+]}

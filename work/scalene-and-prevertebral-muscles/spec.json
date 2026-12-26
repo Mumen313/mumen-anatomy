@@ -1,0 +1,23 @@
+{"title": "Scalene and prevertebral muscles", "plural": true, "view": [0.5, 0.15, 1], "frame": ["Scalenus anterior muscle", "Scalenus medius muscle", "First rib", "Atlas (C1)"],
+ "scenes": [
+ {"id": "where", "say": "Deep in the neck, wrapped in the prevertebral fascia, lie the scalenes on the side, and the prevertebral muscles in front of the spine.",
+  "v": {"t": "3d", "wide": true, "show": ["First rib", "Clavicle", "Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7", "Scalenus anterior muscle", "Scalenus medius muscle", "Longus colli muscle"]},
+  "labels": [["Scalenes", "Scalenus medius muscle", "scalenes"], ["Longus colli", "Longus colli muscle", "prevertebral"]]},
+ {"id": "scalenes", "title": "The scalenes", "say": "Scalenus anterior and medius go to the first rib. Scalenus posterior goes to the second. They lift these ribs in deep breathing, and bend the neck. The phrenic nerve runs on scalenus anterior.",
+  "v": {"t": "3d", "show": ["First rib", "Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7", "Scalenus anterior muscle", "Scalenus medius muscle", "Scalenus posterior muscle", "Phrenic nerve"]},
+  "labels": [["Scalenus anterior", "Scalenus anterior muscle", "anterior"], ["Scalenus medius", "Scalenus medius muscle", "medius"], ["Scalenus posterior", "Scalenus posterior muscle", "posterior"], ["Phrenic nerve", "Phrenic nerve", "phrenic"]]},
+ {"id": "gap", "title": "The scalene gap", "say": "Between scalenus anterior, medius and the first rib is the scalene gap. The brachial plexus and the subclavian artery pass through it. The subclavian vein stays outside, in front of scalenus anterior.",
+  "v": {"t": "3d", "show": ["First rib", "Clavicle", "Scalenus anterior muscle", "Scalenus medius muscle", "Brachial plexus", "Right subclavian artery"]},
+  "labels": [["Brachial plexus", "Brachial plexus", "plexus"], ["Subclavian artery", "Right subclavian artery", "artery"]]},
+ {"id": "prevertebral", "title": "Prevertebral muscles", "say": "In front of the spine, longus colli lies on the vertebral bodies and flexes the neck. Longus capitis goes up to the occipital bone and flexes the head. Short recti join the atlas to the skull.",
+  "v": {"t": "3d", "oneSide": false, "frame": ["Longus colli muscle", "Longus capitis muscle", "Occipital bone"], "show": ["Occipital bone", "Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7", "Longus colli muscle", "Longus capitis muscle", "Rectus anterior capitis muscle", "Rectus lateralis capitis muscle"]},
+  "labels": [["Longus colli", "Longus colli muscle", "colli"], ["Longus capitis", "Longus capitis muscle", "capitis"], ["Rectus capitis", "Rectus lateralis capitis muscle", "recti"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "With the organs removed, Gray's figure shows the prevertebral and scalene muscles from the front.",
+  "v": {"t": "plate", "plate": "Gray387", "zoom": 1.05},
+  "labels": [["Prevertebral muscles", null, "prevertebral"], ["Scalenes", null, "scalene"]]},
+ {"id": "clinic", "say": "An interscalene block numbs the brachial plexus for shoulder surgery. Because the phrenic nerve lies right there, the diaphragm on that side is often weakened too.",
+  "v": {"t": "3d", "show": ["First rib", "Scalenus anterior muscle", "Scalenus medius muscle", "Brachial plexus", "Phrenic nerve"]},
+  "labels": [["Interscalene block", "Brachial plexus", "block"], ["Phrenic nerve", "Phrenic nerve", "phrenic"]]},
+ {"id": "quiz", "say": "Quick check. Which structures pass through the scalene gap?", "v": {"t": "quiz", "q": "Which structures pass through the scalene gap?"}},
+ {"id": "answer", "say": "The brachial plexus and the subclavian artery.", "v": {"t": "card", "text": "The roots/trunks of the brachial plexus and the subclavian artery."}}
+]}
