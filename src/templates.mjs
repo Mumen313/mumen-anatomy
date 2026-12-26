@@ -1,3 +1,4 @@
+import { planPromo } from '../cytology/plan-page.mjs';
 import { FILES as EM_FILES, VIEWS as EM_VIEWS, viewsOf as emViews, kindOf as emKind, commonsPage as emCommons } from '../embryology/real.mjs';
 import { createHash } from 'node:crypto';
 import { esc, formatDate, slugify } from './render.mjs';
@@ -1516,7 +1517,7 @@ export function cytologyIndexPage({ site, chapters, locked = false }) {
 <div class="eyebrow">Cytology &amp; general histology</div>
 <h1>Cytology, one short chapter at a time.</h1>
 ${introVideo(site, 'cytology', 'How to study cytology', 'In two minutes you see how to read a chapter, how to prepare for the test, the written part and the oral, and which games to play.', `<p class="lede">The cell and the basic tissues in the order of <i>Junqueira’s Basic Histology</i>, covering every cytology and general-histology question of the MU Varna syllabus (questions 1–92). Each chapter takes about 5–10 minutes: easy sentences, a scheme that shows the idea, the must-know points and two questions to answer out loud.</p>`)}
-<div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at its scheme → 2 say the must-know points out loud → 3 answer the two exam questions before opening them → 4 mark each part as read (the chapter turns green here when you mark its last part, “Must know”) and rate how well you know it → 5 train the topic in the <a href="${u('games/cyto-exam/')}">Cyto Exam Arena</a> 🔒. The reference book is Junqueira (13th ed.); page numbers are given on every chapter so you can look at the real micrographs there.</div>
+${planPromo(site)}<div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at its scheme → 2 say the must-know points out loud → 3 answer the two exam questions before opening them → 4 mark each part as read (the chapter turns green here when you mark its last part, “Must know”) and rate how well you know it → 5 train the topic in the <a href="${u('games/cyto-exam/')}">Cyto Exam Arena</a> 🔒. The reference book is Junqueira (13th ed.); page numbers are given on every chapter so you can look at the real micrographs there.</div>
 ${chapterFreeNote(locked, site.base)}
 ${readProgress(keys)}
 ${parts.map((p) => `<section class="block" id="${slugify(p)}">
@@ -1573,7 +1574,7 @@ export function embryologyIndexPage({ site, chapters, locked = false, src = {} }
     <p class="lede">From one cell to a human form in ${chapters.length} short chapters. Each one starts with real photos, models and medical figures that you move through one by one. A simple scheme is one tap away. Easy words, one idea at a time. It covers every embryology question of the MU Varna syllabus (questions 93–114).</p>
   </div>
 </div>
-<div class="em-guide"><span aria-hidden="true">📄</span><div><b>Free PDF guide: Embryology, step by step</b><p>31 pages with the real pictures of all chapters, a plan to tick off, exam questions and a picture test. Good for printing or GoodNotes.</p></div><p class="btns"><a class="btn primary" href="${u('assets/guides/embryology-guide.pdf')}?v=${site.v || ''}" target="_blank" rel="noopener">Open the PDF</a> <a class="btn" href="${u('assets/guides/embryology-guide.pdf')}?v=${site.v || ''}" download="Embryology step by step - Mumen Anatomy.pdf">Download</a></p></div>
+${planPromo(site)}<div class="em-guide"><span aria-hidden="true">📄</span><div><b>Free PDF guide: Embryology, step by step</b><p>31 pages with the real pictures of all chapters, a plan to tick off, exam questions and a picture test. Good for printing or GoodNotes.</p></div><p class="btns"><a class="btn primary" href="${u('assets/guides/embryology-guide.pdf')}?v=${site.v || ''}" target="_blank" rel="noopener">Open the PDF</a> <a class="btn" href="${u('assets/guides/embryology-guide.pdf')}?v=${site.v || ''}" download="Embryology step by step - Mumen Anatomy.pdf">Download</a></p></div>
 <div class="bc-how"><b>How to use it:</b> 1 start with chapter 1, it is the whole film in ten pictures → 2 in every chapter, go through the pictures first → 3 hide the names and say them yourself → 4 read the short text → 5 play <a href="${u('games/embryo-journey/')}">Embryo Journey</a> until you can tell the film from memory.</div>
 <a class="em-promo" href="${u('games/embryo-journey/')}"><span class="em-strip" aria-hidden="true">${['pronuclei', 'morula', 'blastocyst', 'day13', 'groove', 'wk4', 'wk8'].map((id) => emSvg(id, { labels: false })).join('')}</span><span class="em-ptxt"><b>🎮 Play Embryo Journey</b><small>Grow an embryo yourself: what happens next?</small></span></a>
 ${emLegend}

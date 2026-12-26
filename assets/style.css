@@ -2572,3 +2572,42 @@ nav.main .nav-menu a:hover,nav.main .nav-menu a[aria-current="page"]{background:
 .phx-t th{text-transform:none;letter-spacing:0;font-size:inherit;color:inherit}
 .phx-t tbody th{width:38%}
 .phx-train{white-space:normal}
+
+/* ---- Cytology exam checklist ---- */
+.xp-top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start;margin:24px 0}
+.xp-top h2{font-size:1.6rem;margin:26px 0 8px}
+.xp-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.xp-date{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.xp-date input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:8px;padding:8px 10px;min-height:44px}
+.xp-left{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin:12px 0}
+.xp-bars>div{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;gap:10px;align-items:center;margin:8px 0}
+.xp-bars i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.xp-bars i b{display:block;height:100%;width:0;background:#3c9a5f;transition:width .3s}
+.xp-bars em{font-style:normal;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.xp-note{color:var(--muted);font-size:.95rem;margin:12px 0 0}
+.xp-parts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.xp-parts a{display:block;height:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+.xp-parts small,.xp-row small{display:block;color:var(--muted);font-size:.92rem}
+.xp-how li{margin:4px 0}
+.xp-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.xp-day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.xp-day.train{background:var(--nerve-soft)}.xp-day.today{border:2px solid var(--nerve);padding:15px 17px}
+.xp-day h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px;font-size:1.35rem}
+.xp-day time{font-family:var(--body);font-size:.95rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.xp-day.today time::before{content:"Today · ";color:var(--nerve-ink)}.xp-day.late time{color:var(--artery)}.xp-day.done h3>span::before{content:"✓ ";color:#3c9a5f}
+.xp-day ul,.xp-group ol{list-style:none;padding:0;margin:0}
+.xp-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);min-height:52px;padding:6px 0;margin:0}
+.xp-row:first-child{border-top:0}
+.xp-row label{position:relative;width:44px;height:44px;display:grid;place-items:center;margin-left:-8px;cursor:pointer}
+.xp-row input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.xp-box{box-sizing:border-box;width:24px;height:24px;border:2px solid var(--muted);border-radius:6px;display:grid;place-items:center}
+.xp-row input:checked+.xp-box{background:#2e7d4f;border-color:#2e7d4f}
+.xp-row input:checked+.xp-box::after{content:"";width:5px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.xp-row input:focus-visible+.xp-box{outline:3px solid var(--nerve);outline-offset:2px}
+.xp-row:has(input:checked) b{color:var(--muted)}
+.xp-row>a{text-decoration:none}.xp-row>a:hover b{text-decoration:underline}.xp-row b{font-weight:600;line-height:1.3}
+.xp-tag{font-style:normal;font-weight:600}.xp-tag.cy1{color:var(--posterior)}.xp-tag.hi1{color:var(--artery)}.xp-tag.em1{color:var(--nerve-ink)}
+.xp-group{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:0 0 14px}
+.xp-group summary{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:16px 0;cursor:pointer}
+.xp-group summary b{font-family:var(--display);font-weight:400;font-size:1.5rem}.xp-group summary span{color:var(--muted)}.xp-group summary em{margin-left:auto;font-style:normal;font-weight:600}
+@media (max-width:760px){.xp-top{grid-template-columns:minmax(0,1fr)}.xp-top .em-video{width:100%;max-width:260px;margin:0 auto}}
+@media (prefers-color-scheme:dark){.xp-promo{background:var(--surface)}}
