@@ -543,7 +543,7 @@ if (new URLSearchParams(location.search).get('render') === '1') {
     ext(ids) { const v = new THREE.Vector3(), W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight; let pts = [];
       for (const o of [].concat(ids).flatMap((i) => STRUCTS[i].objs)) { if (!o.visible) continue; o.updateMatrixWorld(); const P = o.geometry.attributes.position; const st = Math.max(1, Math.floor(P.count / 400));
         for (let k = 0; k < P.count; k += st) { v.fromBufferAttribute(P, k).applyMatrix4(o.matrixWorld).project(camera); pts.push([(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]); } }
-      if (!pts.length) return null; pts.sort((a, b) => a[0] - b[0]); const n = pts.length;
+      const inb = pts.filter((p) => p[0] > 20 && p[0] < W - 20 && p[1] > 20 && p[1] < H - 20); if (inb.length) pts = inb; if (!pts.length) return null; pts.sort((a, b) => a[0] - b[0]); const n = pts.length;
       const cx = pts.reduce((a, p) => a + p[0], 0) / n, cy = pts.reduce((a, p) => a + p[1], 0) / n;
       let best = pts[0], bd = 1e9; for (const p of pts) { const d = (p[0] - cx) ** 2 + (p[1] - cy) ** 2; if (d < bd) { bd = d; best = p; } }
       const by = [...pts].sort((a, b) => a[1] - b[1]); return { minx: pts[0], maxx: pts[n - 1], miny: by[0], maxy: by[n - 1], c: best, n }; },

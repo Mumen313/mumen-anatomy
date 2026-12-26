@@ -1,0 +1,23 @@
+{"title": "Muscles of the thigh", "plural": true, "frame": ["Femur", "Hip bone"], "view": [-0.25, 0.03, 1],
+ "scenes": [
+ {"id": "where", "say": "The thigh has three muscle compartments. Each has its own job and its own nerve.",
+  "v": {"t": "3d", "wide": true, "show": ["Rectus femoris muscle", "Vastus lateralis muscle", "Vastus medialis muscle", "Sartorius muscle", "Adductor longus", "Gracilis muscle", "Femur", "Hip bone", "Patella"]}, "labels": [["Thigh", "Vastus lateralis muscle", "thigh"]]},
+ {"id": "anterior", "title": "Front – femoral nerve", "say": "In front, the quadriceps has four heads. Rectus femoris comes from the anterior inferior iliac spine, so it also flexes the hip. The three vasti come from the femur. Sartorius, the longest muscle, crosses the thigh diagonally. The femoral nerve supplies them all.",
+  "v": {"t": "3d", "show": ["Rectus femoris muscle", "Vastus lateralis muscle", "Vastus medialis muscle", "Vastus intermedius muscle", "Sartorius muscle", "Femur", "Hip bone", "Patella"]},
+  "labels": [["Rectus femoris – crosses the hip", "Rectus femoris muscle", "rectus femoris"], ["Vastus lateralis", "Vastus lateralis muscle", "vasti"], ["Vastus medialis", "Vastus medialis muscle", "vasti"], ["Sartorius – longest muscle", "Sartorius muscle", "sartorius"], ["Femoral nerve", null, "femoral nerve"]]},
+ {"id": "medial", "title": "Inside – obturator nerve", "say": "On the inside, adductor longus, brevis and magnus and gracilis pull the thigh in. The obturator nerve supplies them.",
+  "v": {"t": "3d", "show": ["Adductor longus", "Adductor brevis", "Adductor magnus", "Gracilis muscle", "Pectineus muscle", "Femur", "Hip bone"]},
+  "labels": [["Adductor longus", "Adductor longus", "longus"], ["Adductor brevis", "Adductor brevis", "brevis"], ["Adductor magnus", "Adductor magnus", "magnus"], ["Gracilis", "Gracilis muscle", "gracilis"], ["Obturator nerve", null, "obturator"]]},
+ {"id": "posterior", "title": "Back – sciatic nerve", "say": "Behind, the hamstrings arise from the ischial tuberosity: semitendinosus, semimembranosus and biceps femoris. They extend the hip and flex the knee. The sciatic nerve supplies them.",
+  "v": {"t": "3d", "view": [0.25, 0.03, -1], "show": ["Semitendinosus muscle", "Semimembranosus muscle", "Biceps femoris", "Adductor magnus", "Femur", "Hip bone"]},
+  "labels": [["Semitendinosus", "Semitendinosus muscle", "semitendinosus"], ["Semimembranosus", "Semimembranosus muscle", "semimembranosus"], ["Biceps femoris", "Biceps femoris", "biceps"], ["Sciatic nerve", null, "sciatic"]]},
+ {"id": "dissect", "title": "Cross section", "say": "In a cross section through the middle of the thigh, the femur lies in the centre, with the front, inner and back compartments around it.",
+  "v": {"t": "plate", "plate": "Gray432", "zoom": 1.1},
+  "labels": [["Femur in the centre", null, "femur"], ["Front: quadriceps", null, "front"], ["Inside: adductors", null, "inner"], ["Back: hamstrings", null, "back compartments"]]},
+ {"id": "clinic", "say": "Sartorius, gracilis and semitendinosus insert together on the upper medial tibia, the pes anserinus. In a groin strain, adductor longus tears.",
+  "title": "Pes anserinus and groin strain",
+  "v": {"t": "3d", "show": ["Sartorius muscle", "Gracilis muscle", "Semitendinosus muscle", "Adductor longus", "Femur", "Hip bone"]},
+  "labels": [["Sartorius", "Sartorius muscle", "sartorius"], ["Gracilis", "Gracilis muscle", "gracilis"], ["Semitendinosus", "Semitendinosus muscle", "semitendinosus"], ["Groin strain: adductor longus", "Adductor longus", "groin"]]},
+ {"id": "quiz", "say": "Quick check. Which head of quadriceps crosses the hip joint?", "v": {"t": "quiz", "q": "Which head of quadriceps crosses the hip joint?"}},
+ {"id": "answer", "say": "Rectus femoris.", "v": {"t": "card", "text": "Rectus femoris – from the anterior inferior iliac spine."}}
+]}

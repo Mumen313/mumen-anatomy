@@ -1,0 +1,22 @@
+{"title": "Tibia, fibula and bones of the foot", "plural": true, "frame": ["Tibia", "Fibula", "Calcaneus"], "view": [-0.2, 0.05, 1],
+ "scenes": [
+ {"id": "where", "say": "In the leg, the thick tibia carries the body's weight. The thin fibula lies on the outside. Below them is the foot.",
+  "v": {"t": "3d", "wide": true, "show": ["Tibia", "Fibula", "Talus", "Calcaneus", "Navicular bone", "Cuboid bone", "First metatarsal bone", "Fifth metatarsal bone"]}, "labels": [["Tibia – carries the weight", "Tibia", "tibia"], ["Fibula", "Fibula", "fibula"]]},
+ {"id": "feel", "say": "Find them on yourself. Run your finger down your shin: the sharp anterior border and the flat medial surface of the tibia lie right under the skin. Outside, below the knee, find the head of the fibula. At the ankle, the lateral malleolus is lower than the medial one.",
+  "v": {"t": "3d", "show": ["Tibia", "Fibula", "Talus", "Calcaneus"]},
+  "labels": [["Shin: medial surface of the tibia", "Tibia", "shin"], ["Head of the fibula", "Fibula", "head of the fibula", "top"], ["Lateral malleolus – lower", "Fibula", "lateral malleolus", "bottom"], ["Medial malleolus", "Tibia", "medial one", "bottom"]]},
+ {"id": "tarsals", "title": "Seven tarsal bones", "say": "The foot has seven tarsal bones. The talus sits between the malleoli, and no muscles attach to it. The calcaneus is the heel. In front lie the navicular on the inside, the cuboid on the outside, and three cuneiforms. Remember: Tiger Cubs Need MILC.",
+  "v": {"t": "3d", "view": [-0.15, 1, 0.5], "frame": ["Talus", "Calcaneus", "First metatarsal bone", "Fifth metatarsal bone"], "show": ["Talus", "Calcaneus", "Navicular bone", "Cuboid bone", "Medial cuneiform bone", "Intermediate cuneiform bone", "Lateral cuneiform bone", "First metatarsal bone", "Second metatarsal bone", "Third metatarsal bone", "Fourth metatarsal bone", "Fifth metatarsal bone"]},
+  "labels": [["Talus – no muscles", "Talus", "talus"], ["Calcaneus – heel", "Calcaneus", "calcaneus"], ["Navicular", "Navicular bone", "navicular"], ["Cuboid", "Cuboid bone", "cuboid"], ["Medial cuneiform", "Medial cuneiform bone", "cuneiforms"], ["Tiger Cubs Need MILC", null, "Tiger"]]},
+ {"id": "meta", "title": "Metatarsals and toes", "say": "Then come five metatarsals and fourteen phalanges. The fifth metatarsal has a tuberosity for fibularis brevis. The big toe has two phalanges, the others three.",
+  "v": {"t": "3d", "view": [-0.15, 1, 0.5], "frame": ["Talus", "Calcaneus", "First metatarsal bone", "Fifth metatarsal bone"], "show": ["Talus", "Calcaneus", "Navicular bone", "Cuboid bone", "Medial cuneiform bone", "Intermediate cuneiform bone", "Lateral cuneiform bone", "First metatarsal bone", "Second metatarsal bone", "Third metatarsal bone", "Fourth metatarsal bone", "Fifth metatarsal bone"]},
+  "labels": [["1st metatarsal", "First metatarsal bone", "five metatarsals"], ["5th metatarsal tuberosity – fibularis brevis", "Fifth metatarsal bone", "tuberosity"], ["Big toe: 2 phalanges, others 3", null, "big toe"]]},
+ {"id": "dissect", "title": "On the dry bone", "say": "On the dry foot from above, find the trochlea of the talus, the heel behind it, the navicular and the cuneiforms on the inner side, and the cuboid on the outer side.",
+  "v": {"t": "plate", "plate": "Gray268", "zoom": 1.1},
+  "labels": [["Trochlea of the talus", null, "trochlea"], ["Calcaneus behind", null, "heel"], ["Navicular + cuneiforms: inner side", null, "navicular"], ["Cuboid: outer side", null, "cuboid"]]},
+ {"id": "clinic", "say": "A fracture of the fibular neck injures the common fibular nerve and causes foot drop. A talar neck fracture can kill the body of the talus, because its blood enters from the front.",
+  "v": {"t": "3d", "show": ["Tibia", "Fibula", "Talus", "Calcaneus", "Common fibular nerve"]},
+  "labels": [["Fibular neck → foot drop", "Common fibular nerve", "fibular neck"], ["Talar neck → avascular necrosis", "Talus", "talar neck"]]},
+ {"id": "quiz", "say": "Quick check. Which nerve winds around the neck of the fibula?", "v": {"t": "quiz", "q": "Which nerve winds around the neck of the fibula?"}},
+ {"id": "answer", "say": "The common fibular nerve.", "v": {"t": "card", "text": "The common fibular nerve."}}
+]}

@@ -1,0 +1,289 @@
+{
+ "title": "Muscles of the leg",
+ "plural": true,
+ "frame": [
+  "Tibia",
+  "Fibula",
+  "Calcaneus"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "Below the knee, the leg has three compartments: front, side and back.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Tibialis anterior muscle",
+     "Fibularis longus muscle",
+     "Gastrocnemius",
+     "Soleus muscle",
+     "Tibia",
+     "Fibula"
+    ]
+   },
+   "labels": [
+    [
+     "Leg",
+     "Tibialis anterior muscle",
+     "leg"
+    ]
+   ]
+  },
+  {
+   "id": "anterior",
+   "title": "Front \u2013 deep fibular nerve",
+   "say": "The front lifts the foot. Tibialis anterior dorsiflexes and inverts it. The long extensors of the big toe and of the other toes run beside it. The deep fibular nerve supplies them.",
+   "v": {
+    "t": "3d",
+    "view": [
+     -0.2,
+     0.03,
+     1
+    ],
+    "show": [
+     "Tibialis anterior muscle",
+     "Extensor hallucis longus",
+     "Extensor digitorum longus",
+     "Fibularis tertius muscle",
+     "Tibia",
+     "Fibula",
+     "Talus",
+     "Calcaneus"
+    ]
+   },
+   "labels": [
+    [
+     "Tibialis anterior",
+     "Tibialis anterior muscle",
+     "tibialis anterior"
+    ],
+    [
+     "Extensor hallucis longus",
+     "Extensor hallucis longus",
+     "big toe"
+    ],
+    [
+     "Extensor digitorum longus",
+     "Extensor digitorum longus",
+     "other toes"
+    ],
+    [
+     "Deep fibular nerve",
+     null,
+     "deep fibular"
+    ]
+   ]
+  },
+  {
+   "id": "lateral",
+   "title": "Side \u2013 superficial fibular nerve",
+   "say": "On the side, fibularis longus and brevis evert the foot. Their tendons run behind the lateral malleolus. The superficial fibular nerve supplies them.",
+   "v": {
+    "t": "3d",
+    "view": [
+     -1,
+     0.03,
+     0.1
+    ],
+    "show": [
+     "Fibularis longus muscle",
+     "Fibularis brevis muscle",
+     "Tibia",
+     "Fibula",
+     "Talus",
+     "Calcaneus"
+    ]
+   },
+   "labels": [
+    [
+     "Fibularis longus",
+     "Fibularis longus muscle",
+     "longus"
+    ],
+    [
+     "Fibularis brevis",
+     "Fibularis brevis muscle",
+     "brevis"
+    ],
+    [
+     "Superficial fibular nerve",
+     null,
+     "superficial fibular"
+    ]
+   ]
+  },
+  {
+   "id": "posterior",
+   "title": "Back \u2013 tibial nerve",
+   "say": "Behind, gastrocnemius and soleus form the calf. They insert through the calcaneal tendon on the heel and push the foot down. Deeper lie tibialis posterior and the long toe flexors. The tibial nerve supplies them all.",
+   "v": {
+    "t": "3d",
+    "view": [
+     0.2,
+     0.03,
+     -1
+    ],
+    "show": [
+     "Gastrocnemius",
+     "Soleus muscle",
+     "Calcaneal tendon",
+     "Tibia",
+     "Fibula",
+     "Calcaneus"
+    ]
+   },
+   "labels": [
+    [
+     "Gastrocnemius",
+     "Gastrocnemius",
+     "gastrocnemius"
+    ],
+    [
+     "Soleus",
+     "Soleus muscle",
+     "soleus"
+    ],
+    [
+     "Calcaneal (Achilles) tendon",
+     "Calcaneal tendon",
+     "calcaneal tendon"
+    ],
+    [
+     "Tibial nerve",
+     null,
+     "tibial nerve"
+    ]
+   ]
+  },
+  {
+   "id": "malleolus",
+   "title": "Behind the medial malleolus",
+   "say": "Behind the medial malleolus, from front to back: tibialis posterior, flexor digitorum longus, the posterior tibial artery and veins, the tibial nerve, and flexor hallucis longus. Remember: Tom, Dick And Very Nervous Harry.",
+   "v": {
+    "t": "3d",
+    "view": [
+     1,
+     0.05,
+     0.1
+    ],
+    "frame": [
+     "Talus",
+     "Calcaneus"
+    ],
+    "show": [
+     "Tibialis posterior muscle",
+     "Flexor digitorum longus",
+     "Posterior tibial artery",
+     "Posterior tibial veins",
+     "Tibial nerve",
+     "Flexor hallucis longus",
+     "Tibia",
+     "Talus",
+     "Calcaneus"
+    ]
+   },
+   "labels": [
+    [
+     "T  Tibialis posterior",
+     "Tibialis posterior muscle",
+     "tibialis posterior"
+    ],
+    [
+     "D  Flexor digitorum longus",
+     "Flexor digitorum longus",
+     "digitorum"
+    ],
+    [
+     "A  Posterior tibial artery",
+     "Posterior tibial artery",
+     "artery"
+    ],
+    [
+     "V  Posterior tibial veins",
+     "Posterior tibial veins",
+     "veins"
+    ],
+    [
+     "N  Tibial nerve",
+     "Tibial nerve",
+     "tibial nerve"
+    ],
+    [
+     "H  Flexor hallucis longus",
+     "Flexor hallucis longus",
+     "hallucis"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "say": "In the dissection room, the fibular tendons pass behind the lateral malleolus inside their synovial sheaths.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray441",
+    "zoom": 1.15
+   },
+   "labels": [
+    [
+     "Fibular tendons behind the lateral malleolus",
+     null,
+     "fibular tendons"
+    ],
+    [
+     "Synovial sheaths",
+     null,
+     "sheaths"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "A sudden tear of the calcaneal tendon feels like a kick in the heel. Squeeze the calf: if the foot does not plantarflex, the tendon is ruptured.",
+   "v": {
+    "t": "3d",
+    "view": [
+     0.2,
+     0.03,
+     -1
+    ],
+    "show": [
+     "Gastrocnemius",
+     "Soleus muscle",
+     "Calcaneal tendon",
+     "Tibia",
+     "Fibula",
+     "Calcaneus"
+    ]
+   },
+   "labels": [
+    [
+     "Calcaneal tendon rupture",
+     "Calcaneal tendon",
+     "tear"
+    ],
+    [
+     "Thompson test: squeeze the calf",
+     "Gastrocnemius",
+     "squeeze"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which nerve supplies the front compartment of the leg?",
+   "v": {
+    "t": "quiz",
+    "q": "Which nerve supplies the anterior compartment of the leg?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The deep fibular nerve.",
+   "v": {
+    "t": "card",
+    "text": "The deep fibular (peroneal) nerve."
+   }
+  }
+ ]
+}
