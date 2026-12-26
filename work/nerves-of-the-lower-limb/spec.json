@@ -1,0 +1,290 @@
+{
+ "title": "Nerves of the lower limb",
+ "plural": true,
+ "frame": [
+  "Femur",
+  "Tibia",
+  "Hip bone"
+ ],
+ "view": [
+  -0.2,
+  0.03,
+  1
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "Three big nerves supply the leg: the femoral, the obturator and the sciatic nerve.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Femoral nerve",
+     "Obturator nerve",
+     "Sciatic nerve",
+     "Femur",
+     "Tibia",
+     "Fibula",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Femoral nerve",
+     "Femoral nerve",
+     "femoral"
+    ],
+    [
+     "Obturator nerve",
+     "Obturator nerve",
+     "obturator"
+    ],
+    [
+     "Sciatic nerve",
+     "Sciatic nerve",
+     "sciatic"
+    ]
+   ]
+  },
+  {
+   "id": "femoral",
+   "title": "Femoral nerve",
+   "say": "The femoral nerve passes under the inguinal ligament, lateral to the femoral artery. It supplies quadriceps and the skin of the front of the thigh. Its longest branch, the saphenous nerve, reaches the medial leg and foot.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Femoral nerve",
+     "Saphenous nerve",
+     "Femoral artery",
+     "Femur",
+     "Tibia",
+     "Fibula",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Femoral nerve \u2013 lateral to the artery",
+     "Femoral nerve",
+     "femoral nerve"
+    ],
+    [
+     "Femoral artery",
+     "Femoral artery",
+     "femoral artery"
+    ],
+    [
+     "Quadriceps + front of thigh",
+     null,
+     "quadriceps"
+    ],
+    [
+     "Saphenous nerve \u2013 medial leg",
+     "Saphenous nerve",
+     "saphenous"
+    ]
+   ]
+  },
+  {
+   "id": "obturator",
+   "title": "Obturator nerve",
+   "say": "The obturator nerve passes through the obturator canal into the inside of the thigh. It supplies the adductors.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Obturator nerve",
+     "Femur",
+     "Tibia",
+     "Fibula",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Obturator nerve",
+     "Obturator nerve",
+     "obturator nerve"
+    ],
+    [
+     "Adductors",
+     null,
+     "adductors"
+    ]
+   ]
+  },
+  {
+   "id": "sciatic",
+   "title": "Sciatic nerve",
+   "say": "The sciatic nerve leaves the pelvis below piriformis and runs down the back of the thigh to supply the hamstrings. At the top of the popliteal fossa, it divides into the tibial and the common fibular nerves.",
+   "v": {
+    "t": "3d",
+    "view": [
+     0.2,
+     0.03,
+     -1
+    ],
+    "show": [
+     "Sciatic nerve",
+     "Tibial nerve",
+     "Common fibular nerve",
+     "Femur",
+     "Tibia",
+     "Fibula",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Sciatic nerve",
+     "Sciatic nerve",
+     "sciatic nerve"
+    ],
+    [
+     "Hamstrings",
+     null,
+     "hamstrings"
+    ],
+    [
+     "Tibial nerve",
+     "Tibial nerve",
+     "tibial"
+    ],
+    [
+     "Common fibular nerve",
+     "Common fibular nerve",
+     "common fibular"
+    ]
+   ]
+  },
+  {
+   "id": "below",
+   "title": "Below the knee",
+   "say": "The tibial nerve runs down the calf and behind the medial malleolus into the sole. It plantarflexes and inverts. The common fibular nerve winds around the neck of the fibula, then splits. The superficial branch everts the foot, the deep branch dorsiflexes it.",
+   "v": {
+    "t": "3d",
+    "view": [
+     -0.6,
+     0.03,
+     1
+    ],
+    "frame": [
+     "Tibia",
+     "Fibula"
+    ],
+    "show": [
+     "Tibial nerve",
+     "Common fibular nerve",
+     "Superficial fibular nerve",
+     "Deep fibular nerve",
+     "Medial plantar nerve",
+     "Lateral plantar nerve",
+     "Tibia",
+     "Fibula",
+     "Femur"
+    ],
+    "pad": 1.05
+   },
+   "labels": [
+    [
+     "Tibial nerve \u2013 plantarflex, invert",
+     "Tibial nerve",
+     "tibial nerve"
+    ],
+    [
+     "Common fibular \u2013 neck of fibula",
+     "Common fibular nerve",
+     "winds"
+    ],
+    [
+     "Superficial fibular \u2013 evert",
+     "Superficial fibular nerve",
+     "superficial"
+    ],
+    [
+     "Deep fibular \u2013 dorsiflex",
+     "Deep fibular nerve",
+     "deep branch"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "say": "In the dissection room, the femoral nerve lies lateral to the femoral artery and soon splits into many branches.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray827",
+    "focus": [
+     190,
+     250
+    ],
+    "zoom": 1.9
+   },
+   "labels": [
+    [
+     "Femoral nerve: lateral to the artery",
+     null,
+     "lateral"
+    ],
+    [
+     "Splits into many branches",
+     null,
+     "splits"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "A fibular neck fracture or a tight plaster can injure the common fibular nerve. The foot drops, and the patient walks with a high-stepping gait.",
+   "v": {
+    "t": "3d",
+    "view": [
+     -0.6,
+     0.03,
+     1
+    ],
+    "frame": [
+     "Tibia",
+     "Fibula"
+    ],
+    "show": [
+     "Common fibular nerve",
+     "Superficial fibular nerve",
+     "Deep fibular nerve",
+     "Tibia",
+     "Fibula",
+     "Femur"
+    ],
+    "pad": 1.05
+   },
+   "labels": [
+    [
+     "Common fibular nerve at the fibular neck",
+     "Common fibular nerve",
+     "common fibular"
+    ],
+    [
+     "Foot drop, high-stepping gait",
+     null,
+     "foot drops"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which spinal segment does the ankle reflex test?",
+   "v": {
+    "t": "quiz",
+    "q": "Which spinal segment does the ankle reflex test?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "S one.",
+   "sub": "S1.",
+   "v": {
+    "t": "card",
+    "text": "S1 (knee jerk: L3\u2013L4)."
+   }
+  }
+ ]
+}

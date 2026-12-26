@@ -1,0 +1,292 @@
+{
+ "title": "Arteries of the lower limb",
+ "plural": true,
+ "frame": [
+  "Femur",
+  "Tibia",
+  "Hip bone"
+ ],
+ "view": [
+  -0.2,
+  0.03,
+  1
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The arteries of the leg form one chain, from the groin down to the sole.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Femoral artery",
+     "Popliteal artery",
+     "Anterior tibial artery",
+     "Posterior tibial artery",
+     "Femur",
+     "Tibia",
+     "Fibula",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Femoral artery",
+     "Femoral artery",
+     "groin"
+    ]
+   ]
+  },
+  {
+   "id": "chain",
+   "title": "Name changes",
+   "say": "Under the inguinal ligament, the external iliac becomes the femoral artery. At the adductor hiatus, it becomes the popliteal artery. At the lower border of popliteus, it divides into the anterior and posterior tibial arteries.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "External iliac artery",
+     "Femoral artery",
+     "Popliteal artery",
+     "Anterior tibial artery",
+     "Posterior tibial artery",
+     "Femur",
+     "Tibia",
+     "Fibula",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "External iliac artery",
+     "External iliac artery",
+     "external iliac"
+    ],
+    [
+     "Femoral artery",
+     "Femoral artery",
+     "femoral artery"
+    ],
+    [
+     "Popliteal artery",
+     "Popliteal artery",
+     "popliteal"
+    ],
+    [
+     "Anterior tibial artery",
+     "Anterior tibial artery",
+     "anterior and"
+    ],
+    [
+     "Posterior tibial artery",
+     "Posterior tibial artery",
+     "posterior tibial"
+    ]
+   ]
+  },
+  {
+   "id": "deep",
+   "title": "Deep femoral artery",
+   "say": "High in the thigh, the femoral artery gives the deep femoral artery, the main artery of the thigh. Its medial circumflex branch supplies the femoral head. Its perforating arteries reach the hamstrings.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Femur",
+     "Hip bone"
+    ],
+    "show": [
+     "Femoral artery",
+     "Deep femoral artery",
+     "Medial circumflex femoral artery",
+     "Lateral circumflex femoral artery",
+     "Perforating femoral arteries",
+     "Femur",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Deep femoral artery",
+     "Deep femoral artery",
+     "deep femoral"
+    ],
+    [
+     "Medial circumflex \u2013 femoral head",
+     "Medial circumflex femoral artery",
+     "medial circumflex"
+    ],
+    [
+     "Lateral circumflex",
+     "Lateral circumflex femoral artery",
+     "medial circumflex"
+    ],
+    [
+     "Perforating arteries",
+     "Perforating femoral arteries",
+     "perforating"
+    ]
+   ]
+  },
+  {
+   "id": "foot",
+   "title": "Leg and foot",
+   "say": "The anterior tibial artery becomes the dorsalis pedis on the foot. The posterior tibial artery gives the fibular artery, then the plantar arteries, which form the plantar arch.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Tibia",
+     "Fibula"
+    ],
+    "show": [
+     "Anterior tibial artery",
+     "Dorsalis pedis artery",
+     "Posterior tibial artery",
+     "Fibular artery",
+     "Medial plantar artery",
+     "Lateral plantar artery",
+     "Plantar arch",
+     "Tibia",
+     "Fibula"
+    ]
+   },
+   "labels": [
+    [
+     "Anterior tibial",
+     "Anterior tibial artery",
+     "anterior tibial"
+    ],
+    [
+     "Dorsalis pedis",
+     "Dorsalis pedis artery",
+     "dorsalis"
+    ],
+    [
+     "Posterior tibial",
+     "Posterior tibial artery",
+     "posterior tibial"
+    ],
+    [
+     "Fibular artery",
+     "Fibular artery",
+     "fibular"
+    ],
+    [
+     "Plantar arch",
+     "Plantar arch",
+     "arch"
+    ]
+   ]
+  },
+  {
+   "id": "feel",
+   "title": "Feel the pulses",
+   "say": "Feel the pulses on yourself: the femoral at the mid-inguinal point, the popliteal deep behind the bent knee, the posterior tibial behind the medial malleolus, and the dorsalis pedis lateral to the big toe tendon.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Femoral artery",
+     "Popliteal artery",
+     "Posterior tibial artery",
+     "Dorsalis pedis artery",
+     "Femur",
+     "Tibia",
+     "Fibula",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Femoral \u2013 mid-inguinal point",
+     "Femoral artery",
+     "femoral",
+     "top"
+    ],
+    [
+     "Popliteal \u2013 behind the bent knee",
+     "Popliteal artery",
+     "popliteal"
+    ],
+    [
+     "Posterior tibial \u2013 behind medial malleolus",
+     "Posterior tibial artery",
+     "posterior tibial",
+     "bottom"
+    ],
+    [
+     "Dorsalis pedis \u2013 lateral to EHL",
+     "Dorsalis pedis artery",
+     "dorsalis"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "The femoral branches",
+   "say": "This plan shows the femoral artery, and its deep femoral branch with the circumflex and perforating arteries.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray548",
+    "zoom": 1.3
+   },
+   "labels": [
+    [
+     "Femoral artery",
+     null,
+     "femoral artery"
+    ],
+    [
+     "Deep femoral artery",
+     null,
+     "deep femoral"
+    ],
+    [
+     "Circumflex + perforating arteries",
+     null,
+     "circumflex"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "Calf pain on walking that stops with rest is claudication. It often comes from narrowing of the femoral artery in the adductor canal.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Femoral artery",
+     "Popliteal artery",
+     "Femur",
+     "Tibia",
+     "Fibula",
+     "Hip bone"
+    ]
+   },
+   "labels": [
+    [
+     "Claudication",
+     null,
+     "claudication"
+    ],
+    [
+     "Narrowing in the adductor canal",
+     "Femoral artery",
+     "adductor canal"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Where does the femoral artery become the popliteal artery?",
+   "v": {
+    "t": "quiz",
+    "q": "Where does the femoral artery become the popliteal artery?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "At the adductor hiatus.",
+   "v": {
+    "t": "card",
+    "text": "At the adductor hiatus."
+   }
+  }
+ ]
+}
