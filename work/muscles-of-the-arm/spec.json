@@ -1,0 +1,23 @@
+{"title": "Muscles of the arm", "plural": true, "view": [0.8, 0, 0.6], "frame": ["Humerus", "Biceps brachii"],
+ "scenes": [
+ {"id": "where", "say": "The arm has a front compartment of elbow flexors, supplied by the musculocutaneous nerve, and a back compartment with triceps, supplied by the radial nerve.",
+  "v": {"t": "3d", "wide": true, "show": ["Humerus", "Scapula", "Radius", "Ulna", "Biceps brachii", "Triceps brachii"]}, "labels": [["Biceps – front", "Biceps brachii", "front"], ["Triceps – back", "Triceps brachii", "back"]]},
+ {"id": "biceps", "title": "Biceps brachii", "say": "Bend your elbow and turn your palm up, like driving a screw. Biceps tightens. Its long head starts at the supraglenoid tubercle, its short head at the coracoid. It inserts on the radial tuberosity and is the strongest supinator.",
+  "v": {"t": "3d", "show": ["Humerus", "Scapula", "Radius", "Ulna", "Long head of biceps brachii", "Short head of biceps brachii"]},
+  "labels": [["Long head", "Long head of biceps brachii", "long head"], ["Short head", "Short head of biceps brachii", "short head"], ["Radial tuberosity", "Radius", "radial tuberosity", "top"]]},
+ {"id": "deep", "title": "Under biceps", "say": "Under biceps lies brachialis, the pure elbow flexor, inserting on the ulna. Higher up, coracobrachialis. The musculocutaneous nerve pierces it, then runs between biceps and brachialis.",
+  "v": {"t": "3d", "show": ["Humerus", "Scapula", "Radius", "Ulna", "Brachialis muscle", "Coracobrachialis muscle", "Musculocutaneous nerve"]},
+  "labels": [["Brachialis", "Brachialis muscle", "brachialis"], ["Coracobrachialis", "Coracobrachialis muscle", "coracobrachialis"], ["Musculocutaneous nerve", "Musculocutaneous nerve", "musculocutaneous"]]},
+ {"id": "triceps", "title": "Triceps brachii", "say": "Behind, triceps has three heads: long from the infraglenoid tubercle, lateral, and medial. All insert on the olecranon. The radial nerve spirals between the lateral and medial heads.",
+  "v": {"t": "3d", "view": [0.5, 0, -1], "show": ["Humerus", "Scapula", "Radius", "Ulna", "Long head of triceps brachii", "Lateral head of triceps brachii", "Medial head of triceps brachii", "Anconeus muscle", "Radial nerve"]},
+  "labels": [["Long head", "Long head of triceps brachii", "long"], ["Lateral head", "Lateral head of triceps brachii", "lateral"], ["Radial nerve", "Radial nerve", "radial nerve"]]},
+ {"id": "dissect", "title": "In cross section", "say": "In a cross section of the arm, you see the two compartments, with the brachial artery and median nerve on the medial side.",
+  "v": {"t": "plate", "plate": "Gray413", "zoom": 1.05},
+  "labels": [["Front + back compartments", null, "compartments"], ["Brachial artery + median nerve", null, "brachial"]]},
+ {"id": "clinic", "say": "Tap the biceps tendon to test C five and C six. If the long head ruptures, the belly bunches up: the Popeye sign.",
+  "sub": "Tap the biceps tendon to test C5 and C6. If the long head ruptures, the belly bunches up: the Popeye sign.",
+  "v": {"t": "3d", "show": ["Humerus", "Radius", "Ulna", "Biceps brachii"]},
+  "labels": [["Biceps reflex C5–C6", "Biceps brachii", "tendon"], ["Popeye sign", null, "Popeye"]]},
+ {"id": "quiz", "say": "Quick check. Which muscle is the main pure flexor of the elbow?", "v": {"t": "quiz", "q": "Which muscle is the main pure flexor of the elbow?"}},
+ {"id": "answer", "say": "Brachialis.", "v": {"t": "card", "text": "Brachialis."}}
+]}

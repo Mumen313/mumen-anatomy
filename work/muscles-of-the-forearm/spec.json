@@ -1,0 +1,23 @@
+{"title": "Muscles of the forearm", "plural": true, "view": [0.3, 0, 1], "frame": ["Radius", "Ulna"],
+ "scenes": [
+ {"id": "where", "say": "The front of the forearm holds the flexors and pronators, mostly from the medial epicondyle. The back holds the extensors and supinator, from the lateral epicondyle.",
+  "v": {"t": "3d", "wide": true, "show": ["Humerus", "Radius", "Ulna", "Pronator teres", "Flexor carpi radialis", "Palmaris longus muscle", "Flexor carpi ulnaris", "Brachioradialis muscle"]},
+  "labels": [["Flexors – medial epicondyle", "Flexor carpi ulnaris", "flexors"], ["Brachioradialis", "Brachioradialis muscle", "back"]]},
+ {"id": "superficial", "title": "Superficial flexors", "say": "Put the heel of your hand on the opposite medial epicondyle. Your fingers lie on the four superficial flexors: pronator teres, flexor carpi radialis, palmaris longus, and flexor carpi ulnaris.",
+  "v": {"t": "3d", "show": ["Humerus", "Radius", "Ulna", "Pronator teres", "Flexor carpi radialis", "Palmaris longus muscle", "Flexor carpi ulnaris"]},
+  "labels": [["Pronator teres", "Pronator teres", "pronator"], ["Flexor carpi radialis", "Flexor carpi radialis", "radialis"], ["Palmaris longus", "Palmaris longus muscle", "palmaris"], ["Flexor carpi ulnaris", "Flexor carpi ulnaris", "ulnaris"]]},
+ {"id": "deeper", "title": "Deeper flexors", "say": "Below them, flexor digitorum superficialis goes to the middle phalanges. Deepest, profundus goes to the distal phalanges, with flexor pollicis longus and pronator quadratus. All median nerve, except flexor carpi ulnaris and half of profundus, which are ulnar.",
+  "v": {"t": "3d", "show": ["Humerus", "Radius", "Ulna", "Flexor digitorum superficialis", "Flexor digitorum profundus", "Flexor pollicis longus", "Pronator quadratus"]},
+  "labels": [["Superficialis", "Flexor digitorum superficialis", "superficialis"], ["Profundus", "Flexor digitorum profundus", "profundus"], ["Pronator quadratus", "Pronator quadratus", "quadratus"]]},
+ {"id": "extensors", "title": "Extensors", "say": "On the back, all supplied by the radial nerve: brachioradialis, the radial wrist extensors, extensor digitorum and extensor carpi ulnaris. Deeper lie supinator and the thumb muscles.",
+  "v": {"t": "3d", "view": [0.3, 0, -1], "show": ["Humerus", "Radius", "Ulna", "Brachioradialis muscle", "Extensor carpi radialis longus", "Extensor carpi radialis brevis", "Extensor digitorum", "Extensor carpi ulnaris", "Abductor pollicis longus", "Extensor pollicis brevis"]},
+  "labels": [["Brachioradialis", "Brachioradialis muscle", "brachioradialis"], ["Radial wrist extensors", "Extensor carpi radialis longus", "radial wrist"], ["Extensor digitorum", "Extensor digitorum", "digitorum"], ["Thumb muscles", "Abductor pollicis longus", "thumb"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "Gray's figure shows the superficial flexors fanning out from the medial epicondyle towards the wrist.",
+  "v": {"t": "plate", "plate": "Gray414", "zoom": 1.0},
+  "labels": [["Common flexor origin", null, "medial"]]},
+ {"id": "clinic", "say": "Overuse of the common extensor origin gives tennis elbow: pain at the lateral epicondyle when gripping.",
+  "v": {"t": "3d", "view": [0.3, 0, -1], "show": ["Humerus", "Radius", "Ulna", "Extensor carpi radialis brevis", "Extensor digitorum"]},
+  "labels": [["Tennis elbow – lateral epicondyle", "Extensor carpi radialis brevis", "tennis", "top"]]},
+ {"id": "quiz", "say": "Quick check. Where does flexor digitorum superficialis insert?", "v": {"t": "quiz", "q": "Where does flexor digitorum superficialis insert?"}},
+ {"id": "answer", "say": "On the middle phalanges.", "v": {"t": "card", "text": "The middle phalanges of the four fingers."}}
+]}

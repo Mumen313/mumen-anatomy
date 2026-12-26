@@ -1,0 +1,23 @@
+{"title": "Shoulder muscles and rotator cuff", "plural": true, "view": [0.6, 0.1, -0.8], "frame": ["Scapula", "Humerus", "Deltoid"],
+ "scenes": [
+ {"id": "where", "say": "Six muscles run from the scapula to the humerus: the big deltoid, teres major, and the four small rotator cuff muscles that hold the humeral head in its shallow socket.",
+  "v": {"t": "3d", "wide": true, "show": ["Scapula", "Humerus", "Clavicle", "Deltoid", "Teres major muscle"]}, "labels": [["Deltoid", "Deltoid", "deltoid"], ["Teres major", "Teres major muscle", "teres major"]]},
+ {"id": "deltoid", "title": "Deltoid", "say": "Feel the round cap of your shoulder and lift your arm sideways. That is the deltoid, from the clavicle, acromion and scapular spine to the deltoid tuberosity. It abducts from fifteen to ninety degrees. Nerve: axillary.",
+  "v": {"t": "3d", "show": ["Scapula", "Humerus", "Clavicle", "Deltoid"]},
+  "labels": [["Deltoid", "Deltoid", "deltoid"], ["Axillary nerve", null, "axillary"]]},
+ {"id": "cuff", "title": "Rotator cuff – SITS", "say": "Under it lies the cuff, SITS. Supraspinatus starts abduction. Infraspinatus and teres minor rotate laterally. These three go to the greater tubercle. Subscapularis, on the front, goes to the lesser tubercle and rotates medially.",
+  "v": {"t": "3d", "show": ["Scapula", "Humerus", "Clavicle", "Supraspinatus muscle", "Infraspinatus muscle", "Teres minor muscle", "Subscapularis muscle"]},
+  "labels": [["Supraspinatus", "Supraspinatus muscle", "Supraspinatus"], ["Infraspinatus", "Infraspinatus muscle", "Infraspinatus"], ["Teres minor", "Teres minor muscle", "teres minor"], ["Subscapularis", "Subscapularis muscle", "Subscapularis"]]},
+ {"id": "nerves", "title": "Nerves and spaces", "say": "The suprascapular nerve supplies supra- and infraspinatus. The axillary nerve and posterior circumflex humeral artery pass through the quadrangular space, and supply deltoid and teres minor.",
+  "v": {"t": "3d", "show": ["Scapula", "Humerus", "Teres minor muscle", "Teres major muscle", "Axillary nerve", "Suprascapular nerve", "Posterior circumflex humeral artery"]},
+  "labels": [["Suprascapular nerve", "Suprascapular nerve", "suprascapular"], ["Axillary nerve", "Axillary nerve", "axillary nerve"], ["Posterior circumflex humeral", "Posterior circumflex humeral artery", "circumflex"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "Gray's figure shows the back of the shoulder with the suprascapular and axillary nerves running to the scapular muscles.",
+  "v": {"t": "plate", "plate": "Gray810", "zoom": 1.05},
+  "labels": [["Suprascapular nerve", null, "suprascapular"], ["Axillary nerve", null, "axillary"]]},
+ {"id": "clinic", "say": "The supraspinatus tendon runs under the acromion. When it is pinched, abduction hurts between sixty and one hundred and twenty degrees: the painful arc.",
+  "sub": "The supraspinatus tendon runs under the acromion. When it is pinched, abduction hurts between 60° and 120°: the painful arc.",
+  "v": {"t": "3d", "show": ["Scapula", "Humerus", "Clavicle", "Supraspinatus muscle", "Subacromial bursa"]},
+  "labels": [["Supraspinatus tendon", "Supraspinatus muscle", "tendon"], ["Subacromial bursa", "Subacromial bursa", "pinched"]]},
+ {"id": "quiz", "say": "Quick check. Which muscle starts abduction?", "v": {"t": "quiz", "q": "Which muscle starts abduction (0–15°)?"}},
+ {"id": "answer", "say": "Supraspinatus.", "v": {"t": "card", "text": "Supraspinatus."}}
+]}
