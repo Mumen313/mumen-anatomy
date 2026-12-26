@@ -1,0 +1,23 @@
+{"title": "Vertebral column", "oneSide": false, "view": [1, 0.05, -0.1], "frame": ["Atlas (C1)", "Sacrum", "Coccyx"],
+ "scenes": [
+ {"id": "where", "say": "The vertebral column is a flexible chain of thirty-three bones. It carries the head and trunk, and protects the spinal cord.",
+  "v": {"t": "3d", "wide": true, "show": ["Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum", "Coccyx"]}, "labels": [["Vertebral column", "Vertebra T7", "chain"]]},
+ {"id": "groups", "title": "Five groups", "say": "There are seven cervical, twelve thoracic and five lumbar vertebrae. Then five fused sacral and about four coccygeal. Remember: breakfast at seven, lunch at twelve, dinner at five.",
+  "sub": "There are 7 cervical, 12 thoracic and 5 lumbar vertebrae. Then 5 fused sacral and about 4 coccygeal. Remember: breakfast at 7, lunch at 12, dinner at 5.",
+  "v": {"t": "3d", "show": ["Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum", "Coccyx"]},
+  "labels": [["7 cervical", "Vertebra C5", "seven cervical"], ["12 thoracic", "Vertebra T6", "twelve"], ["5 lumbar", "Vertebra L3", "five lumbar"], ["Sacrum + coccyx", "Sacrum", "sacral"]]},
+ {"id": "curves", "title": "Four curves", "say": "From the side, the spine is S-shaped. The thoracic and sacral curves are primary kyphoses, present before birth. The cervical and lumbar curves are secondary lordoses, which appear when the baby lifts its head and starts to walk.",
+  "v": {"t": "3d", "show": ["Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum", "Coccyx"]},
+  "labels": [["Cervical lordosis – secondary", "Vertebra C4", "cervical"], ["Thoracic kyphosis – primary", "Vertebra T7", "thoracic"], ["Lumbar lordosis – secondary", "Vertebra L3", "lumbar curves"], ["Sacral kyphosis – primary", "Sacrum", "sacral"]]},
+ {"id": "typical", "title": "A typical vertebra", "say": "A typical vertebra has a body in front, and an arch behind made of pedicles and laminae. Together they surround the vertebral foramen. The spinal nerve leaves through the intervertebral foramen between two vertebrae.",
+  "v": {"t": "3d", "view": [1, 0.3, -0.4], "frame": ["Vertebra T6", "Vertebra T7"], "show": ["Vertebra T5", "Vertebra T6", "Vertebra T7"]},
+  "labels": [["Body", "Vertebra T6", "body", "right"], ["Arch: pedicles + laminae", "Vertebra T6", "arch"], ["Intervertebral foramen", null, "intervertebral"]]},
+ {"id": "dissect", "title": "On the dry bone", "say": "On a thoracic vertebra from the side, find the body, the pedicle, the articular and transverse processes, the spinous process, and the facets for the ribs.",
+  "v": {"t": "plate", "plate": "Gray90", "zoom": 1.1},
+  "labels": [["Body + pedicle", null, "body"], ["Articular + transverse processes", null, "articular"], ["Spinous process", null, "spinous"], ["Rib facets", null, "facets"]]},
+ {"id": "clinic", "say": "Scoliosis is a sideways curve of the spine. You see it as uneven shoulders, or a rib hump when the patient bends forward.",
+  "v": {"t": "3d", "view": [0, 0.05, -1], "show": ["Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum", "Coccyx"]},
+  "labels": [["Scoliosis – sideways curve", "Vertebra T7", "scoliosis"], ["Rib hump on bending", null, "hump"]]},
+ {"id": "quiz", "say": "Quick check. Which curves of the spine are primary?", "v": {"t": "quiz", "q": "Which curves of the spine are primary?"}},
+ {"id": "answer", "say": "The thoracic and sacral curves.", "v": {"t": "card", "text": "The thoracic and sacral kyphoses."}}
+]}
