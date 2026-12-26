@@ -1,0 +1,263 @@
+{
+ "title": "Chambers and valves of the heart",
+ "plural": true,
+ "oneSide": false,
+ "view": [
+  0,
+  0.05,
+  1
+ ],
+ "frame": [
+  "Heart"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "Blood flows through four chambers: the right atrium and ventricle, then the left atrium and ventricle.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Right atrium",
+     "Right ventricle",
+     "Left atrium",
+     "Left ventricle"
+    ]
+   },
+   "labels": [
+    [
+     "Right atrium",
+     "Right atrium",
+     "right atrium"
+    ],
+    [
+     "Right ventricle",
+     "Right ventricle",
+     "and ventricle"
+    ],
+    [
+     "Left ventricle",
+     "Left ventricle",
+     "left atrium"
+    ]
+   ]
+  },
+  {
+   "id": "ra",
+   "title": "Right atrium",
+   "say": "In the right atrium, the crista terminalis separates the smooth back wall from the rough pectinate muscles. On the septum is the fossa ovalis, the remnant of the foramen ovale.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Crista terminalis",
+     "Pectinate muscles",
+     "Fossa ovalis",
+     "Opening of the coronary sinus",
+     "Tricuspid valve"
+    ]
+   },
+   "labels": [
+    [
+     "Crista terminalis",
+     "Crista terminalis",
+     "crista"
+    ],
+    [
+     "Pectinate muscles",
+     "Pectinate muscles",
+     "pectinate"
+    ],
+    [
+     "Fossa ovalis",
+     "Fossa ovalis",
+     "fossa ovalis"
+    ]
+   ]
+  },
+  {
+   "id": "rv",
+   "title": "Right ventricle",
+   "say": "The right ventricle has muscular ridges, the trabeculae carneae. Papillary muscles pull on the chordae of the tricuspid valve. The moderator band carries the right bundle branch.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Trabeculae carneae",
+     "Papillary muscles",
+     "Chordae tendineae",
+     "Tricuspid valve",
+     "Moderator band",
+     "Interventricular septum"
+    ]
+   },
+   "labels": [
+    [
+     "Trabeculae carneae",
+     "Trabeculae carneae",
+     "trabeculae"
+    ],
+    [
+     "Papillary muscles",
+     "Papillary muscles",
+     "papillary"
+    ],
+    [
+     "Chordae tendineae",
+     "Chordae tendineae",
+     "chordae"
+    ],
+    [
+     "Moderator band",
+     "Moderator band",
+     "moderator"
+    ]
+   ]
+  },
+  {
+   "id": "valves",
+   "title": "Four valves",
+   "say": "The tricuspid valve has three cusps, the mitral valve two. The pulmonary and aortic valves have three pocket-like cusps, without chordae. The left ventricle wall is three times thicker than the right.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Tricuspid valve",
+     "Mitral valve",
+     "Pulmonary valve",
+     "Aortic valve",
+     "Interventricular septum"
+    ]
+   },
+   "labels": [
+    [
+     "Tricuspid \u2013 3 cusps",
+     "Tricuspid valve",
+     "tricuspid"
+    ],
+    [
+     "Mitral \u2013 2 cusps",
+     "Mitral valve",
+     "mitral"
+    ],
+    [
+     "Pulmonary valve",
+     "Pulmonary valve",
+     "pulmonary"
+    ],
+    [
+     "Aortic valve",
+     "Aortic valve",
+     "aortic"
+    ]
+   ]
+  },
+  {
+   "id": "listen",
+   "title": "Where to listen",
+   "say": "Listen to the aortic valve in the right second space, the pulmonary in the left second space, the tricuspid at the lower left sternal edge, and the mitral at the apex. All Physicians Take Money.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Heart",
+     "Aortic valve",
+     "Pulmonary valve",
+     "Tricuspid valve",
+     "Mitral valve"
+    ]
+   },
+   "labels": [
+    [
+     "Aortic \u2013 right 2nd space",
+     "Aortic valve",
+     "aortic"
+    ],
+    [
+     "Pulmonary \u2013 left 2nd space",
+     "Pulmonary valve",
+     "pulmonary"
+    ],
+    [
+     "Tricuspid \u2013 lower left sternal edge",
+     "Tricuspid valve",
+     "tricuspid"
+    ],
+    [
+     "Mitral \u2013 apex",
+     "Heart",
+     "mitral",
+     "bottom"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "Right heart opened",
+   "say": "In the opened right heart, you see the crista terminalis, the fossa ovalis, the opening of the coronary sinus, and the tricuspid valve.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray493",
+    "zoom": 1.1
+   },
+   "labels": [
+    [
+     "Crista terminalis",
+     null,
+     "crista"
+    ],
+    [
+     "Fossa ovalis",
+     null,
+     "fossa"
+    ],
+    [
+     "Coronary sinus opening",
+     null,
+     "coronary"
+    ],
+    [
+     "Tricuspid valve",
+     null,
+     "tricuspid"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "A ventricular septal defect is usually in the thin membranous part of the septum, and gives a loud murmur at the left sternal edge.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Interventricular septum",
+     "Right ventricle",
+     "Left ventricle"
+    ]
+   },
+   "labels": [
+    [
+     "VSD \u2013 membranous septum",
+     "Interventricular septum",
+     "septal defect"
+    ],
+    [
+     "Loud murmur",
+     null,
+     "murmur"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which conduction branch runs in the moderator band?",
+   "v": {
+    "t": "quiz",
+    "q": "Which conduction branch runs in the moderator band?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The right bundle branch.",
+   "v": {
+    "t": "card",
+    "text": "The right bundle branch."
+   }
+  }
+ ]
+}

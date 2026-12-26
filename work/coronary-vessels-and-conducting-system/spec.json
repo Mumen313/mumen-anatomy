@@ -1,0 +1,22 @@
+{"title": "Coronary vessels and conducting system", "plural": true, "oneSide": false, "view": [0, 0.05, 1], "frame": ["Heart"],
+ "scenes": [
+ {"id": "where", "say": "The heart muscle is fed by two coronary arteries, from the root of the aorta.",
+  "v": {"t": "3d", "wide": true, "show": ["Heart", "Right coronary artery", "Left coronary artery", "Ascending aorta"]}, "labels": [["Coronary arteries", "Left coronary artery", "coronary"]]},
+ {"id": "rca", "title": "Right coronary artery", "say": "The right coronary artery runs in the right coronary groove. It gives the right marginal branch, and in most people the nodal arteries and the posterior descending artery. Right coronary means rhythm.",
+  "v": {"t": "3d", "show": ["Heart", "Right coronary artery", "Right marginal branch", "Posterior descending artery", "Ascending aorta"]},
+  "labels": [["Right coronary artery", "Right coronary artery", "right coronary artery"], ["Right marginal", "Right marginal branch", "marginal"], ["Posterior descending", "Posterior descending artery", "posterior descending"], ["SA + AV nodal arteries", null, "nodal"]]},
+ {"id": "lca", "title": "Left coronary artery", "say": "The short left coronary artery divides into the anterior interventricular artery, the LAD, which runs down the front to the apex, and the circumflex artery around the back.",
+  "v": {"t": "3d", "show": ["Heart", "Left coronary artery", "LAD", "Circumflex branch", "Ascending aorta"]},
+  "labels": [["Left coronary artery", "Left coronary artery", "left coronary"], ["LAD – the widow-maker", "LAD", "LAD"], ["Circumflex", "Circumflex branch", "circumflex"]]},
+ {"id": "veins", "title": "Cardiac veins", "say": "The great, middle and small cardiac veins drain into the coronary sinus at the back, which opens into the right atrium.",
+  "v": {"t": "3d", "view": [0, 0.05, -1], "show": ["Heart", "Great cardiac vein", "Middle cardiac vein", "Small cardiac vein", "Coronary sinus"]},
+  "labels": [["Coronary sinus", "Coronary sinus", "coronary sinus"], ["Great cardiac vein", "Great cardiac vein", "great"], ["Middle cardiac vein", "Middle cardiac vein", "middle"], ["Small cardiac vein", "Small cardiac vein", "small"]]},
+ {"id": "conduct", "title": "Conducting system", "say": "The beat starts in the SA node, near the superior vena cava. It spreads to the AV node, then down the bundle of His and its branches, to the Purkinje fibres.",
+  "v": {"t": "plate", "plate": "Gray501", "zoom": 1.1},
+  "labels": [["SA node – pacemaker", null, "SA node"], ["AV node – delay", null, "AV node"], ["Bundle of His → branches", null, "bundle"], ["Purkinje fibres", null, "Purkinje"]]},
+ {"id": "clinic", "say": "A blocked LAD causes a large anterior infarct. A blocked right coronary artery causes an inferior infarct, and can damage the AV node.",
+  "v": {"t": "3d", "show": ["Heart", "LAD", "Right coronary artery"]},
+  "labels": [["LAD → anterior MI", "LAD", "LAD"], ["RCA → inferior MI, heart block", "Right coronary artery", "right coronary"]]},
+ {"id": "quiz", "say": "Quick check. Which artery usually supplies the SA and AV nodes?", "v": {"t": "quiz", "q": "Which artery usually supplies the SA and AV nodes?"}},
+ {"id": "answer", "say": "The right coronary artery.", "v": {"t": "card", "text": "The right coronary artery."}}
+]}
