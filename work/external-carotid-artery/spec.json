@@ -1,0 +1,23 @@
+{"title": "External carotid artery", "oneSide": false, "view": [1, 0.15, 0.55], "frame": ["External carotid artery", "Superficial temporal artery", "Facial artery", "Mandible"],
+ "scenes": [
+ {"id": "where", "say": "The external carotid supplies almost everything of the head outside the skull: face, scalp, jaws, teeth, nose and tongue. Inside, it gives one big branch: the middle meningeal artery.",
+  "v": {"t": "3d", "wide": true, "show": ["Frontal bone", "Parietal bone", "Occipital bone", "Temporal bone", "Sphenoid bone", "Zygomatic bone", "Maxilla", "Mandible", "Nasal bone", "Right common carotid artery", "External carotid artery", "Facial artery", "Superficial temporal artery", "Maxillary artery"]},
+  "labels": [["External carotid", "External carotid artery", "external carotid"], ["Facial", "Facial artery", "face"]]},
+ {"id": "pulses", "title": "Feel the pulses", "say": "Feel the facial pulse where the artery crosses the mandible at the front edge of masseter. Feel the superficial temporal pulse just in front of your ear.",
+  "v": {"t": "3d", "show": ["Frontal bone", "Parietal bone", "Occipital bone", "Temporal bone", "Sphenoid bone", "Zygomatic bone", "Maxilla", "Mandible", "Nasal bone", "External carotid artery", "Facial artery", "Superficial temporal artery"]},
+  "labels": [["Facial pulse – mandible", "Facial artery", "facial pulse"], ["Temporal pulse – in front of ear", "Superficial temporal artery", "temporal pulse"]]},
+ {"id": "branches", "title": "Eight branches", "say": "It gives eight branches: superior thyroid, ascending pharyngeal, lingual, facial, occipital, posterior auricular, and the two end branches, maxillary and superficial temporal.",
+  "v": {"t": "3d", "show": ["Frontal bone", "Parietal bone", "Occipital bone", "Temporal bone", "Sphenoid bone", "Zygomatic bone", "Maxilla", "Mandible", "Nasal bone", "Right common carotid artery", "External carotid artery", "Ascending pharyngeal artery", "Facial artery", "Occipital artery", "Maxillary artery", "Superficial temporal artery", "Angular artery", "Superior labial artery"]},
+  "labels": [["Facial", "Facial artery", "facial"], ["Occipital", "Occipital artery", "occipital"], ["Maxillary", "Maxillary artery", "maxillary"], ["Superficial temporal", "Superficial temporal artery", "superficial temporal"]]},
+ {"id": "maxillary", "title": "Maxillary artery", "say": "The maxillary artery has three parts around the lateral pterygoid. The first part gives the middle meningeal artery, up through the foramen spinosum, and the inferior alveolar artery to the lower teeth.",
+  "v": {"t": "3d", "frame": ["Maxillary artery", "Middle meningeal artery", "Inferior alveolar artery"], "show": ["Temporal bone", "Sphenoid bone", "Mandible", "Maxilla", "Maxillary artery", "Middle meningeal artery", "Inferior alveolar artery", "Buccal artery", "Infra-orbital artery", "Posterior superior alveolar artery"]},
+  "labels": [["Maxillary artery", "Maxillary artery", "three parts"], ["Middle meningeal", "Middle meningeal artery", "middle meningeal"], ["Inferior alveolar", "Inferior alveolar artery", "inferior alveolar"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "Gray's figure shows the arteries of the face and scalp: the facial artery crossing the mandible, and the superficial temporal artery in front of the ear.",
+  "v": {"t": "plate", "plate": "Gray508", "zoom": 1.05},
+  "labels": [["Facial artery", null, "facial"], ["Superficial temporal", null, "superficial temporal"]]},
+ {"id": "clinic", "say": "A blow to the thin pterion can tear the middle meningeal artery. Blood collects between skull and dura: an epidural haematoma, with a lucid interval.",
+  "v": {"t": "3d", "show": ["Frontal bone", "Parietal bone", "Occipital bone", "Temporal bone", "Sphenoid bone", "Zygomatic bone", "Maxilla", "Mandible", "Nasal bone", "Middle meningeal artery", "Accessory branch of middle meningeal artery"]},
+  "labels": [["Middle meningeal – pterion", "Middle meningeal artery", "pterion"]]},
+ {"id": "quiz", "say": "Quick check. Through which foramen does the middle meningeal artery enter the skull?", "v": {"t": "quiz", "q": "Through which foramen does the middle meningeal artery enter the skull?"}},
+ {"id": "answer", "say": "The foramen spinosum.", "v": {"t": "card", "text": "The foramen spinosum."}}
+]}

@@ -1,0 +1,23 @@
+{"title": "Internal carotid and circle of Willis", "oneSide": false, "view": [0.5, -0.55, 1], "frame": ["Internal carotid artery", "Basilar artery", "Anterior cerebral artery"],
+ "scenes": [
+ {"id": "where", "say": "The brain and eye get blood from two pairs of arteries: the internal carotids in front, and the vertebrals behind. They join at the base of the brain in a ring, the circle of Willis.",
+  "v": {"t": "3d", "wide": true, "show": ["Temporal bone", "Sphenoid bone", "Occipital bone", "Right common carotid artery", "Internal carotid artery", "Vertebral artery", "Basilar artery"]},
+  "labels": [["Internal carotid", "Internal carotid artery", "internal carotids"], ["Vertebral", "Vertebral artery", "vertebrals"]]},
+ {"id": "parts", "title": "Four parts", "say": "The internal carotid has four parts: cervical, with no branches in the neck; petrous, in the carotid canal; cavernous, inside the cavernous sinus beside the abducens nerve; and cerebral.",
+  "v": {"t": "3d", "show": ["Temporal bone", "Sphenoid bone", "Right common carotid artery", "Internal carotid artery"]},
+  "labels": [["Cervical – no branches", "Internal carotid artery", "cervical", "bottom"], ["Petrous + cavernous", "Internal carotid artery", "petrous", "top"]]},
+ {"id": "ophthalmic", "title": "Ophthalmic artery", "say": "Its first branch, the ophthalmic artery, enters the orbit through the optic canal. Its central retinal artery is an end artery: if it is blocked, the retina dies.",
+  "v": {"t": "3d", "frame": ["Ophthalmic artery", "Supra-orbital artery", "Internal carotid artery"], "show": ["Sphenoid bone", "Internal carotid artery", "Ophthalmic artery", "Central retinal artery", "Lacrimal artery", "Supra-orbital artery", "Supratrochlear artery", "Long posterior ciliary arteries"]},
+  "labels": [["Ophthalmic artery", "Ophthalmic artery", "ophthalmic"], ["Central retinal", "Central retinal artery", "central retinal"], ["Supraorbital", "Supra-orbital artery", "orbit"]]},
+ {"id": "circle", "title": "Circle of Willis", "say": "The two vertebral arteries join into the basilar artery, which ends as the posterior cerebral arteries. Posterior communicating arteries link them to the internal carotids, and the anterior communicating artery joins the two anterior cerebrals.",
+  "v": {"t": "3d", "view": [0, -1, 0.15], "frame": ["Anterior cerebral artery", "Posterior cerebral artery", "Basilar artery"], "show": ["Internal carotid artery", "Anterior cerebral artery", "Anterior communicating artery", "Middle cerebral artery (M1-segment)", "Posterior communicating artery", "Posterior cerebral artery", "Basilar artery", "Vertebral artery", "Superior cerebellar artery", "Posterior inferior cerebellar artery"]},
+  "labels": [["Basilar", "Basilar artery", "basilar"], ["Posterior cerebral", "Posterior cerebral artery", "posterior cerebral"], ["Posterior communicating", "Posterior communicating artery", "Posterior communicating"], ["Anterior communicating", "Anterior communicating artery", "anterior communicating"]]},
+ {"id": "dissect", "title": "At the base of the brain", "say": "Gray's figure shows the arterial circle at the base of the brain, with the basilar and vertebral arteries.",
+  "v": {"t": "plate", "plate": "Gray519", "zoom": 1.05},
+  "labels": [["Circle of Willis", null, "circle"], ["Basilar + vertebral", null, "basilar"]]},
+ {"id": "clinic", "say": "Berry aneurysms form at branch points of the circle, most often at the anterior communicating artery. A rupture gives a sudden worst headache of my life: a subarachnoid haemorrhage.",
+  "v": {"t": "3d", "view": [0, -1, 0.15], "frame": ["Anterior cerebral artery", "Posterior cerebral artery", "Basilar artery"], "show": ["Internal carotid artery", "Anterior cerebral artery", "Anterior communicating artery", "Middle cerebral artery (M1-segment)", "Posterior communicating artery", "Posterior cerebral artery", "Basilar artery"]},
+  "labels": [["Anterior communicating – aneurysm", "Anterior communicating artery", "aneurysm"]]},
+ {"id": "quiz", "say": "Quick check. Which artery is an end artery of the retina?", "v": {"t": "quiz", "q": "Which branch of the ophthalmic artery is an end artery of the retina?"}},
+ {"id": "answer", "say": "The central retinal artery.", "v": {"t": "card", "text": "The central retinal artery."}}
+]}
