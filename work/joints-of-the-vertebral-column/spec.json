@@ -1,0 +1,23 @@
+{"title": "Joints of the vertebral column", "plural": true, "oneSide": false, "view": [1, 0.05, -0.2], "frame": ["Vertebra T12", "Vertebra L5"],
+ "scenes": [
+ {"id": "where", "say": "Neighbouring vertebrae are linked by a disc between the bodies, and two facet joints between the arches. Ligaments hold them together.",
+  "v": {"t": "3d", "wide": true, "show": ["Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum", "Intervertebral disc T12-L1", "Intervertebral disc L1-L2", "Intervertebral disc L2-L3", "Intervertebral disc L3-L4", "Intervertebral disc L4-L5", "Intervertebral disc L5-S1"]}, "labels": [["Intervertebral disc", "Intervertebral disc L3-L4", "disc"], ["Facet joints", "Vertebra L3", "facet", "left"]]},
+ {"id": "disc", "title": "The disc", "say": "Each disc has an outer anulus fibrosus, rings of fibrocartilage like plywood, and a soft inner nucleus pulposus, a remnant of the notochord. Discs are thickest in the lumbar region.",
+  "v": {"t": "3d", "frame": ["Vertebra L3", "Vertebra L4"], "show": ["Vertebra L3", "Vertebra L4", "Intervertebral disc L3-L4"]},
+  "labels": [["Anulus fibrosus", "Intervertebral disc L3-L4", "anulus"], ["Nucleus pulposus", null, "nucleus"]]},
+ {"id": "long", "title": "Long ligaments", "say": "The broad anterior longitudinal ligament runs down the front of the bodies and limits extension. The posterior longitudinal ligament lies inside the canal. It is narrow, so it covers only the middle of the disc.",
+  "v": {"t": "3d", "show": ["Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum", "Intervertebral disc T12-L1", "Intervertebral disc L1-L2", "Intervertebral disc L2-L3", "Intervertebral disc L3-L4", "Intervertebral disc L4-L5", "Intervertebral disc L5-S1", "Anterior longitudinal ligament", "Posterior longitudinal ligament"]},
+  "labels": [["Anterior longitudinal", "Anterior longitudinal ligament", "anterior"], ["Posterior longitudinal", "Posterior longitudinal ligament", "posterior", "left"]]},
+ {"id": "short", "title": "Behind the canal", "say": "Behind the canal, the elastic yellow ligamenta flava join the laminae. Interspinous ligaments lie between the spinous processes, and the supraspinous ligament joins their tips.",
+  "v": {"t": "3d", "show": ["Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum", "Ligamenta flava", "Interspinous ligaments", "Supraspinous ligament"]},
+  "labels": [["Ligamenta flava", "Ligamenta flava", "flava"], ["Interspinous", "Interspinous ligaments", "interspinous", "left"], ["Supraspinous", "Supraspinous ligament", "supraspinous", "left"]]},
+ {"id": "dissect", "title": "In section", "say": "Gray's sagittal section shows them all in one view. A lumbar puncture needle passes supraspinous, interspinous, then the ligamentum flavum with a pop, into the epidural space.",
+  "v": {"t": "plate", "plate": "Gray301", "zoom": 1.05},
+  "labels": [["Supraspinous → interspinous", null, "supraspinous"], ["Ligamentum flavum – 'pop'", null, "pop"], ["Epidural space", null, "epidural"]]},
+ {"id": "clinic", "say": "Discs usually herniate posterolaterally, where that ligament is thin, mostly at L four to five and L five to S one. They press the root that exits below.",
+  "sub": "Discs usually herniate posterolaterally, where that ligament is thin, mostly at L4–L5 and L5–S1. They press the root that exits below.",
+  "v": {"t": "3d", "show": ["Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum", "Intervertebral disc T12-L1", "Intervertebral disc L1-L2", "Intervertebral disc L2-L3", "Intervertebral disc L3-L4", "Intervertebral disc L4-L5", "Intervertebral disc L5-S1", "Posterior longitudinal ligament"]},
+  "labels": [["L4–L5 herniation", "Intervertebral disc L4-L5", "L four"], ["L5–S1 herniation", "Intervertebral disc L5-S1", "L five to S one"]]},
+ {"id": "quiz", "say": "Quick check. Which ligament joins the laminae?", "v": {"t": "quiz", "q": "Which ligament connects the laminae of neighbouring vertebrae?"}},
+ {"id": "answer", "say": "The ligamenta flava.", "v": {"t": "card", "text": "The ligamenta flava (elastic)."}}
+]}

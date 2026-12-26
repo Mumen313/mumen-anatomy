@@ -1,0 +1,23 @@
+{"title": "Superficial back muscles", "plural": true, "view": [0.15, 0.1, -1], "frame": ["Trapezius", "Latissimus dorsi muscle"],
+ "scenes": [
+ {"id": "where", "say": "The superficial back muscles lie on the back, but they move the shoulder and arm. So they are supplied by ventral rami or the accessory nerve.",
+  "v": {"t": "3d", "wide": true, "show": ["Trapezius", "Latissimus dorsi muscle", "Scapula", "Hip bone", "Sacrum"]}, "labels": [["Trapezius", "Trapezius", "back"], ["Latissimus dorsi", "Latissimus dorsi muscle", "arm"]]},
+ {"id": "trap", "title": "Trapezius", "say": "Shrug your shoulders and feel the trapezius. It runs from the skull and spines to the clavicle, acromion and scapular spine. It lifts, pulls back, and rotates the scapula. Nerve: the accessory nerve.",
+  "v": {"t": "3d", "show": ["Trapezius", "Scapula", "Vertebra C7", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum"]},
+  "labels": [["Trapezius", "Trapezius", "trapezius"], ["Scapular spine", "Scapula", "scapular spine"], ["Accessory nerve (XI)", null, "accessory"]]},
+ {"id": "lat", "title": "Latissimus dorsi", "say": "Latissimus dorsi is the broadest. From the lower spines, thoracolumbar fascia and iliac crest, it goes to the intertubercular groove. It extends, adducts and medially rotates the arm, the handcuff muscle. Nerve: thoracodorsal.",
+  "v": {"t": "3d", "show": ["Latissimus dorsi muscle", "Thoracolumbar fascia", "Scapula", "Hip bone", "Vertebra C7", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum"]},
+  "labels": [["Latissimus dorsi", "Latissimus dorsi muscle", "broadest"], ["Thoracolumbar fascia", "Thoracolumbar fascia", "fascia"], ["Thoracodorsal nerve", null, "thoracodorsal"]]},
+ {"id": "deeper", "title": "Under trapezius", "say": "Lift trapezius away. Levator scapulae lifts the scapula. Rhomboid minor and major pull it towards the spine. All three: dorsal scapular nerve, C five.",
+  "sub": "Lift trapezius away. Levator scapulae lifts the scapula. Rhomboid minor and major pull it towards the spine. All three: dorsal scapular nerve, C5.",
+  "v": {"t": "3d", "show": ["Levator scapulae", "Rhomboid major muscle", "Rhomboid minor muscle", "Serratus posterior superior muscle", "Scapula", "Vertebra C7", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum"]},
+  "labels": [["Levator scapulae", "Levator scapulae", "levator"], ["Rhomboid minor", "Rhomboid minor muscle", "minor"], ["Rhomboid major", "Rhomboid major muscle", "major"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "In Gray's figure, trapezius and latissimus are on one side. On the other, they are cut away to show the rhomboids and levator scapulae.",
+  "v": {"t": "plate", "plate": "Gray409", "zoom": 1.1},
+  "labels": [["Trapezius + latissimus", null, "trapezius"], ["Rhomboids + levator", null, "rhomboids"]]},
+ {"id": "clinic", "say": "If the accessory nerve is injured, trapezius is paralysed. The shoulder droops, and the patient cannot shrug.",
+  "v": {"t": "3d", "show": ["Trapezius", "Scapula", "Vertebra C7", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5", "Sacrum"]},
+  "labels": [["XI injury → shoulder drop", "Trapezius", "droops"]]},
+ {"id": "quiz", "say": "Quick check. Which nerve supplies the rhomboids?", "v": {"t": "quiz", "q": "Which nerve supplies the rhomboids?"}},
+ {"id": "answer", "say": "The dorsal scapular nerve, C five.", "sub": "The dorsal scapular nerve, C5.", "v": {"t": "card", "text": "Dorsal scapular nerve (C5)."}}
+]}
