@@ -1,0 +1,283 @@
+{
+ "title": "Brachial plexus",
+ "view": [
+  0.4,
+  0.1,
+  1
+ ],
+ "frame": [
+  "Superior trunk of brachial plexus",
+  "Inferior trunk of brachial plexus",
+  "Lateral cord",
+  "Medial cord",
+  "Posterior cord of brachial plexus"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The brachial plexus is the network of nerves in the neck and armpit that supplies the whole upper limb.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "frame": [
+     "Clavicle",
+     "Humerus",
+     "Brachial plexus"
+    ],
+    "show": [
+     "Clavicle",
+     "Scapula",
+     "Humerus",
+     "First rib",
+     "Brachial plexus",
+     "Musculocutaneous nerve",
+     "Median nerve",
+     "Ulnar nerve",
+     "Radial nerve",
+     "Axillary nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Brachial plexus",
+     "Brachial plexus",
+     "network"
+    ],
+    [
+     "Into the arm",
+     "Median nerve",
+     "upper limb"
+    ]
+   ]
+  },
+  {
+   "id": "roots",
+   "title": "Roots",
+   "say": "It comes from the ventral rami of C five to T one. The five roots pass between the anterior and middle scalene muscles, with the subclavian artery.",
+   "sub": "It comes from the ventral rami of C5 to T1. The five roots pass between the anterior and middle scalene muscles, with the subclavian artery.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Clavicle",
+     "First rib",
+     "Scalenus anterior muscle",
+     "Scalenus medius muscle",
+     "Right subclavian artery",
+     "Superior trunk of brachial plexus",
+     "Middle trunk of brachial plexus",
+     "Inferior trunk of brachial plexus",
+     "Anterior division of superior trunk of brachial plexus",
+     "Anterior division of middle trunk of brachial plexus",
+     "Anterior division of inferior trunk of brachial plexus",
+     "Posterior division of superior trunk of brachial plexus",
+     "Posterior division of middle trunk of brachial plexus",
+     "Lateral cord",
+     "Medial cord",
+     "Posterior cord of brachial plexus"
+    ],
+    "frame": [
+     "Clavicle",
+     "First rib",
+     "Scalenus anterior muscle",
+     "Scalenus medius muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Anterior scalene",
+     "Scalenus anterior muscle",
+     "anterior"
+    ],
+    [
+     "Middle scalene",
+     "Scalenus medius muscle",
+     "middle scalene"
+    ],
+    [
+     "Subclavian artery",
+     "Right subclavian artery",
+     "subclavian"
+    ]
+   ]
+  },
+  {
+   "id": "trunks",
+   "title": "Trunks, divisions, cords",
+   "say": "The roots join into three trunks: superior, middle and inferior. Behind the clavicle each splits into an anterior and a posterior division. In the axilla, they regroup into three cords, named by their position around the axillary artery.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Clavicle",
+     "First rib",
+     "Axillary artery",
+     "Superior trunk of brachial plexus",
+     "Middle trunk of brachial plexus",
+     "Inferior trunk of brachial plexus",
+     "Anterior division of superior trunk of brachial plexus",
+     "Anterior division of middle trunk of brachial plexus",
+     "Anterior division of inferior trunk of brachial plexus",
+     "Posterior division of superior trunk of brachial plexus",
+     "Posterior division of middle trunk of brachial plexus",
+     "Lateral cord",
+     "Medial cord",
+     "Posterior cord of brachial plexus"
+    ],
+    "frame": [
+     "Clavicle",
+     "First rib",
+     "Axillary artery",
+     "Superior trunk of brachial plexus"
+    ]
+   },
+   "labels": [
+    [
+     "Superior trunk",
+     "Superior trunk of brachial plexus",
+     "superior"
+    ],
+    [
+     "Inferior trunk",
+     "Inferior trunk of brachial plexus",
+     "inferior"
+    ],
+    [
+     "Lateral cord",
+     "Lateral cord",
+     "cords"
+    ],
+    [
+     "Posterior cord",
+     "Posterior cord of brachial plexus",
+     "position"
+    ]
+   ]
+  },
+  {
+   "id": "branches",
+   "title": "Five branches",
+   "say": "The five terminal branches: musculocutaneous from the lateral cord, median from lateral and medial, ulnar from medial, and axillary and radial from the posterior cord. Remember: Randy Travis Drinks Cold Beer.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "frame": [
+     "Lateral cord",
+     "Humerus"
+    ],
+    "show": [
+     "Clavicle",
+     "Humerus",
+     "Axillary artery",
+     "Lateral cord",
+     "Medial cord",
+     "Posterior cord of brachial plexus",
+     "Musculocutaneous nerve",
+     "Median nerve",
+     "Ulnar nerve",
+     "Radial nerve",
+     "Axillary nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Musculocutaneous",
+     "Musculocutaneous nerve",
+     "musculocutaneous"
+    ],
+    [
+     "Median",
+     "Median nerve",
+     "median"
+    ],
+    [
+     "Ulnar",
+     "Ulnar nerve",
+     "ulnar"
+    ],
+    [
+     "Axillary + radial",
+     "Radial nerve",
+     "radial"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "In the dissection room",
+   "say": "In the axilla, look in front of the axillary artery for an M shape. It is made by the musculocutaneous, median and ulnar nerves. The median nerve sits in the middle of the M.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray808",
+    "zoom": 1.05
+   },
+   "labels": [
+    [
+     "The 'M'",
+     null,
+     "M shape"
+    ],
+    [
+     "Median nerve \u2013 middle",
+     null,
+     "middle"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "In Erb's palsy, C five and C six are stretched: the arm hangs in the waiter's tip position. In Klumpke's palsy, C eight and T one: a claw hand.",
+   "sub": "In Erb's palsy, C5 and C6 are stretched: the arm hangs in the waiter's tip position. In Klumpke's palsy, C8 and T1: a claw hand.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Clavicle",
+     "First rib",
+     "Superior trunk of brachial plexus",
+     "Middle trunk of brachial plexus",
+     "Inferior trunk of brachial plexus",
+     "Anterior division of superior trunk of brachial plexus",
+     "Anterior division of middle trunk of brachial plexus",
+     "Anterior division of inferior trunk of brachial plexus",
+     "Posterior division of superior trunk of brachial plexus",
+     "Posterior division of middle trunk of brachial plexus",
+     "Lateral cord",
+     "Medial cord",
+     "Posterior cord of brachial plexus"
+    ],
+    "frame": [
+     "Clavicle",
+     "First rib",
+     "Superior trunk of brachial plexus",
+     "Inferior trunk of brachial plexus"
+    ]
+   },
+   "labels": [
+    [
+     "Erb \u2013 C5\u2013C6",
+     "Superior trunk of brachial plexus",
+     "Erb"
+    ],
+    [
+     "Klumpke \u2013 C8\u2013T1",
+     "Inferior trunk of brachial plexus",
+     "Klumpke"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which cord gives the axillary and radial nerves?",
+   "v": {
+    "t": "quiz",
+    "q": "Which cord gives the axillary and radial nerves?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The posterior cord.",
+   "v": {
+    "t": "card",
+    "text": "The posterior cord."
+   }
+  }
+ ]
+}

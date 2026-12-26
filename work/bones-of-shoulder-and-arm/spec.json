@@ -1,0 +1,23 @@
+{"title": "Clavicle, scapula and humerus", "plural": true, "view": [0.6, 0, 1], "frame": ["Clavicle", "Scapula", "Humerus"],
+ "scenes": [
+ {"id": "where", "say": "The clavicle and scapula form the shoulder girdle, which attaches the arm to the trunk. The humerus is the long bone of the arm.",
+  "v": {"t": "3d", "wide": true, "show": ["Clavicle", "Scapula", "Humerus"]},
+  "labels": [["Clavicle", "Clavicle", "clavicle"], ["Scapula", "Scapula", "scapula"], ["Humerus", "Humerus", "humerus"]]},
+ {"id": "feel", "say": "Run your finger along your clavicle, an S-shaped strut. At its end, feel the acromion, the tip of the shoulder. Below it, deep in the groove, press on the coracoid process.",
+  "v": {"t": "3d", "show": ["Clavicle", "Scapula", "Humerus"]},
+  "labels": [["Clavicle – S-shaped", "Clavicle", "S-shaped"], ["Acromion", "Scapula", "acromion", "top"], ["Coracoid process", "Scapula", "coracoid"]]},
+ {"id": "scapula", "title": "Scapula", "say": "From behind, the spine of the scapula separates the supraspinous and infraspinous fossae, and ends as the acromion. Laterally, the shallow glenoid cavity holds the humeral head.",
+  "v": {"t": "3d", "view": [0.4, 0.05, -1], "frame": ["Scapula"], "show": ["Clavicle", "Scapula", "Humerus"]},
+  "labels": [["Spine of scapula", "Scapula", "spine"], ["Infraspinous fossa", "Scapula", "infraspinous", "bottom"], ["Glenoid cavity", null, "glenoid"]]},
+ {"id": "humerus", "title": "Humerus", "say": "The humerus has a head, the anatomical and surgical necks, greater and lesser tubercles with the groove between them. At the lower end: two epicondyles, the trochlea for the ulna and the capitulum for the radius.",
+  "v": {"t": "plate", "plate": "Gray207", "zoom": 1.0},
+  "labels": [["Head + necks", null, "head"], ["Tubercles + groove", null, "tubercles"], ["Epicondyles", null, "epicondyles"], ["Trochlea + capitulum", null, "trochlea"]]},
+ {"id": "nerves", "title": "Nerves on the bone", "say": "Three nerves touch the humerus. Axillary at the surgical neck, radial in the groove on the shaft, and ulnar behind the medial epicondyle. A-R-U, top to bottom.",
+  "v": {"t": "3d", "frame": ["Humerus"], "show": ["Humerus", "Scapula", "Axillary nerve", "Radial nerve", "Ulnar nerve"]},
+  "labels": [["Axillary – surgical neck", "Axillary nerve", "Axillary"], ["Radial – spiral groove", "Radial nerve", "radial"], ["Ulnar – medial epicondyle", "Ulnar nerve", "ulnar"]]},
+ {"id": "clinic", "say": "So a midshaft fracture of the humerus can injure the radial nerve, and cause wrist drop.",
+  "v": {"t": "3d", "frame": ["Humerus"], "show": ["Humerus", "Radial nerve"]},
+  "labels": [["Midshaft fracture → wrist drop", "Radial nerve", "wrist drop"]]},
+ {"id": "quiz", "say": "Quick check. Which part of the humerus joins the radius?", "v": {"t": "quiz", "q": "Which part of the humerus articulates with the radius?"}},
+ {"id": "answer", "say": "The capitulum.", "v": {"t": "card", "text": "The capitulum."}}
+]}

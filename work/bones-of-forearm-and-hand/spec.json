@@ -1,0 +1,23 @@
+{"title": "Bones of the forearm and hand", "plural": true, "view": [0.3, 0, 1], "frame": ["Radius", "Ulna", "Third metacarpal bone"],
+ "scenes": [
+ {"id": "where", "say": "In the forearm, the ulna is the main bone at the elbow, and the radius the main bone at the wrist. The hand has eight carpal bones, five metacarpals and fourteen phalanges.",
+  "v": {"t": "3d", "wide": true, "show": ["Radius", "Ulna", "Scaphoid bone", "Lunate bone", "Triquetrum bone", "Pisiform bone", "Trapezium bone", "Trapezoid bone", "Capitate bone", "Hamate bone", "First metacarpal bone", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone", "Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of second finger of hand", "Middle phalanx of third finger of hand", "Middle phalanx of fourth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of second finger of hand", "Distal phalanx of third finger of hand", "Distal phalanx of fourth finger of hand", "Distal phalanx of fifth finger of hand"]},
+  "labels": [["Ulna – medial", "Ulna", "ulna"], ["Radius – lateral", "Radius", "radius"], ["Hand", "Third metacarpal bone", "hand"]]},
+ {"id": "feel", "say": "Feel the point of your elbow: the olecranon of the ulna. At the wrist, feel both styloid processes. The radial styloid lies about one centimetre lower than the ulnar one.",
+  "v": {"t": "3d", "show": ["Radius", "Ulna", "Scaphoid bone", "Lunate bone", "Triquetrum bone", "Pisiform bone", "Trapezium bone", "Trapezoid bone", "Capitate bone", "Hamate bone"]},
+  "labels": [["Olecranon", "Ulna", "elbow", "top"], ["Radial styloid", "Radius", "radial styloid", "bottom"], ["Ulnar styloid", "Ulna", "ulnar one", "bottom"]]},
+ {"id": "rotate", "title": "Rotation", "say": "The radial head turns in the annular ligament. The interosseous membrane joins the two bones. In pronation, the radius crosses over the ulna. In supination, they lie parallel.",
+  "v": {"t": "3d", "show": ["Radius", "Ulna", "Interosseous membrane of forearm"]},
+  "labels": [["Radial head", "Radius", "radial head", "top"], ["Interosseous membrane", "Interosseous membrane of forearm", "membrane"]]},
+ {"id": "carpals", "title": "Carpal bones", "say": "Proximal row from the thumb side: scaphoid, lunate, triquetrum, pisiform. Distal row: trapezium, trapezoid, capitate, hamate. So long to pinky, here comes the thumb.",
+  "v": {"t": "3d", "frame": ["Scaphoid bone", "Lunate bone", "Triquetrum bone", "Pisiform bone", "Trapezium bone", "Trapezoid bone", "Capitate bone", "Hamate bone"], "show": ["Radius", "Ulna", "Scaphoid bone", "Lunate bone", "Triquetrum bone", "Pisiform bone", "Trapezium bone", "Trapezoid bone", "Capitate bone", "Hamate bone", "First metacarpal bone", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"]},
+  "labels": [["Scaphoid", "Scaphoid bone", "scaphoid"], ["Lunate", "Lunate bone", "lunate"], ["Pisiform", "Pisiform bone", "pisiform"], ["Trapezium", "Trapezium bone", "trapezium"], ["Hamate", "Hamate bone", "hamate"]]},
+ {"id": "dissect", "title": "On the dry bone", "say": "On Gray's palm view, find the carpal bones, the five metacarpals, and the phalanges: two in the thumb, three in each finger.",
+  "v": {"t": "plate", "plate": "Gray219", "zoom": 1.0},
+  "labels": [["Carpals", null, "carpal"], ["Metacarpals", null, "metacarpals"], ["Phalanges", null, "phalanges"]]},
+ {"id": "clinic", "say": "After a fall on the hand, tenderness in the anatomical snuffbox suggests a scaphoid fracture. Its blood enters distally, so the proximal part can die.",
+  "v": {"t": "3d", "frame": ["Scaphoid bone", "Lunate bone", "Triquetrum bone", "Pisiform bone", "Trapezium bone", "Trapezoid bone", "Capitate bone", "Hamate bone"], "show": ["Radius", "Ulna", "Scaphoid bone", "Lunate bone", "Triquetrum bone", "Pisiform bone", "Trapezium bone", "Trapezoid bone", "Capitate bone", "Hamate bone"]},
+  "labels": [["Scaphoid fracture", "Scaphoid bone", "scaphoid"]]},
+ {"id": "quiz", "say": "Quick check. Which forearm bone is the main bone at the wrist?", "v": {"t": "quiz", "q": "Which forearm bone is the main bone at the wrist?"}},
+ {"id": "answer", "say": "The radius.", "v": {"t": "card", "text": "The radius."}}
+]}
