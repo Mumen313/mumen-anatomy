@@ -1,0 +1,237 @@
+{
+ "title": "Muscles of mastication",
+ "plural": true,
+ "view": [
+  0.9,
+  0.05,
+  0.5
+ ],
+ "frame": [
+  "Mandible",
+  "Temporal bone",
+  "Zygomatic bone"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "Four strong muscles move the mandible when we chew: masseter, temporalis, and the medial and lateral pterygoids. All four are supplied by V three.",
+   "sub": "Four strong muscles move the mandible when we chew: masseter, temporalis, and the medial and lateral pterygoids. All four are supplied by V3.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone",
+     "Zygomatic bone",
+     "Maxilla",
+     "Mandible",
+     "Nasal bone",
+     "Superficial part of masseter",
+     "Deep part of masseter",
+     "Temporalis muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Masseter",
+     "Superficial part of masseter",
+     "masseter"
+    ],
+    [
+     "Temporalis",
+     "Temporalis muscle",
+     "temporalis"
+    ]
+   ]
+  },
+  {
+   "id": "feel",
+   "say": "Clench your teeth. Feel the masseter bulge at the angle of the jaw, and the temporalis tighten on the side of your head.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone",
+     "Zygomatic bone",
+     "Maxilla",
+     "Mandible",
+     "Nasal bone",
+     "Superficial part of masseter",
+     "Deep part of masseter",
+     "Temporalis muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Masseter \u2013 angle",
+     "Superficial part of masseter",
+     "bulge"
+    ],
+    [
+     "Temporalis \u2013 temple",
+     "Temporalis muscle",
+     "side of your head"
+    ]
+   ]
+  },
+  {
+   "id": "elevators",
+   "title": "Closing the jaw",
+   "say": "Masseter runs from the zygomatic arch to the outer ramus. Temporalis converges on the coronoid process; its back fibres pull the jaw back. Medial pterygoid mirrors masseter on the inside.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone",
+     "Zygomatic bone",
+     "Maxilla",
+     "Mandible",
+     "Nasal bone",
+     "Superficial part of masseter",
+     "Deep part of masseter",
+     "Temporalis muscle",
+     "Medial pterygoid muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Masseter",
+     "Superficial part of masseter",
+     "Masseter runs"
+    ],
+    [
+     "Temporalis",
+     "Temporalis muscle",
+     "coronoid"
+    ],
+    [
+     "Medial pterygoid",
+     "Medial pterygoid muscle",
+     "Medial pterygoid"
+    ]
+   ]
+  },
+  {
+   "id": "lateral",
+   "title": "Lateral pterygoid",
+   "say": "The lateral pterygoid runs almost horizontally to the neck of the mandible and the joint disc. It pulls the condyle forward. It is the only chewing muscle that helps open the mouth. Lateral lowers.",
+   "v": {
+    "t": "3d",
+    "view": [
+     1,
+     0.05,
+     0.1
+    ],
+    "show": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone",
+     "Zygomatic bone",
+     "Maxilla",
+     "Mandible",
+     "Nasal bone",
+     "Superior head of lateral pterygoid muscle",
+     "Inferior head of lateral pterygoid muscle",
+     "Medial pterygoid muscle",
+     "Articular disc of temporomandibular joint"
+    ]
+   },
+   "labels": [
+    [
+     "Lateral pterygoid \u2013 upper head",
+     "Superior head of lateral pterygoid muscle",
+     "horizontally"
+    ],
+    [
+     "Lower head",
+     "Inferior head of lateral pterygoid muscle",
+     "condyle"
+    ],
+    [
+     "Joint disc",
+     "Articular disc of temporomandibular joint",
+     "disc"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "In the dissection room",
+   "say": "Remove the zygomatic arch and part of the ramus. Gray's figure then shows both pterygoids in the infratemporal fossa.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray383",
+    "zoom": 1.05
+   },
+   "labels": [
+    [
+     "Lateral pterygoid",
+     null,
+     "both"
+    ],
+    [
+     "Medial pterygoid",
+     null,
+     "infratemporal"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "If V three is damaged on one side, the jaw deviates towards the injured side when the mouth opens.",
+   "sub": "If V3 is damaged on one side, the jaw deviates towards the injured side when the mouth opens.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone",
+     "Zygomatic bone",
+     "Maxilla",
+     "Mandible",
+     "Nasal bone",
+     "Superior head of lateral pterygoid muscle",
+     "Inferior head of lateral pterygoid muscle",
+     "Anterior division of mandibular nerve"
+    ]
+   },
+   "labels": [
+    [
+     "V3 lesion \u2192 jaw to that side",
+     "Inferior head of lateral pterygoid muscle",
+     "deviates"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which chewing muscle helps to open the mouth?",
+   "v": {
+    "t": "quiz",
+    "q": "Which muscle of mastication helps to open the mouth?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The lateral pterygoid.",
+   "v": {
+    "t": "card",
+    "text": "The lateral pterygoid."
+   }
+  }
+ ],
+ "oneSide": false
+}

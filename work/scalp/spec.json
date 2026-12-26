@@ -1,0 +1,22 @@
+{"title": "Scalp", "oneSide": false, "view": [0.55, 0.35, 1], "frame": ["Frontal bone", "Parietal bone", "Occipital bone"],
+ "scenes": [
+ {"id": "where", "say": "The scalp covers the top of the skull, from the eyebrows in front to the superior nuchal lines behind, and down to the zygomatic arches.",
+  "v": {"t": "3d", "wide": true, "show": ["Frontal bone", "Parietal bone", "Occipital bone", "Temporal bone", "Sphenoid bone", "Zygomatic bone", "Maxilla", "Mandible", "Nasal bone", "Epicranial aponeurosis", "Frontalis muscle", "Occipitalis muscle"]},
+  "labels": [["Scalp", "Epicranial aponeurosis", "top"]]},
+ {"id": "layers", "title": "S-C-A-L-P", "say": "Five layers: skin, dense connective tissue, the epicranial aponeurosis, loose areolar tissue, and the pericranium. The first three move together as one unit.",
+  "v": {"t": "card", "text": "S – Skin\nC – dense Connective tissue\nA – Aponeurosis (epicranial)\nL – Loose areolar tissue\nP – Pericranium"}},
+ {"id": "muscle", "title": "Occipitofrontalis", "say": "Raise your eyebrows and feel your scalp slide. The aponeurosis joins the frontal and occipital bellies of occipitofrontalis, moved by the facial nerve.",
+  "v": {"t": "3d", "show": ["Frontal bone", "Parietal bone", "Occipital bone", "Temporal bone", "Sphenoid bone", "Zygomatic bone", "Maxilla", "Mandible", "Nasal bone", "Epicranial aponeurosis", "Frontalis muscle", "Occipitalis muscle", "Temporoparietalis muscle"]},
+  "labels": [["Frontal belly", "Frontalis muscle", "frontal"], ["Aponeurosis", "Epicranial aponeurosis", "aponeurosis"], ["Occipital belly", "Occipitalis muscle", "occipital"]]},
+ {"id": "vessels", "title": "Blood supply", "say": "The superficial temporal, posterior auricular and occipital arteries come from the external carotid. The supratrochlear and supraorbital arteries come from the internal carotid. They all join richly.",
+  "v": {"t": "3d", "show": ["Frontal bone", "Parietal bone", "Occipital bone", "Temporal bone", "Sphenoid bone", "Zygomatic bone", "Maxilla", "Mandible", "Nasal bone", "Superficial temporal artery", "Frontal branch of superficial temporal artery", "Supratrochlear artery", "Supra-orbital artery", "Occipital artery"]},
+  "labels": [["Superficial temporal", "Superficial temporal artery", "superficial temporal"], ["Occipital", "Occipital artery", "occipital arteries"], ["Supraorbital", "Supra-orbital artery", "supraorbital"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "When you reflect the scalp, the skin, connective tissue and aponeurosis come off as one flap, sliding easily off the pericranium through the loose layer.",
+  "v": {"t": "plate", "plate": "Gray378", "zoom": 1.05},
+  "labels": [["Occipitofrontalis", null, "aponeurosis"], ["One flap", null, "flap"]]},
+ {"id": "clinic", "say": "Scalp wounds bleed heavily, because the vessels are held open by the dense tissue. The loose layer is the danger area: emissary veins can carry infection into the skull.",
+  "v": {"t": "3d", "show": ["Frontal bone", "Parietal bone", "Occipital bone", "Temporal bone", "Sphenoid bone", "Zygomatic bone", "Maxilla", "Mandible", "Nasal bone", "Superficial temporal artery", "Superficial temporal veins", "Superior sagittal sinus"]},
+  "labels": [["Bleeds heavily", "Superficial temporal artery", "bleed"], ["Into the sinuses", "Superior sagittal sinus", "skull"]]},
+ {"id": "quiz", "say": "Quick check. Which layer of the scalp is the danger area?", "v": {"t": "quiz", "q": "Which layer of the scalp is called the danger area?"}},
+ {"id": "answer", "say": "The loose areolar tissue.", "v": {"t": "card", "text": "The loose areolar tissue (4th layer)."}}
+]}
