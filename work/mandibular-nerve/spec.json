@@ -1,0 +1,232 @@
+{
+ "title": "Mandibular nerve (V3)",
+ "oneSide": false,
+ "view": [
+  1,
+  0.1,
+  0.45
+ ],
+ "frame": [
+  "Mandible",
+  "Trigeminal nerve (V)",
+  "Lingual nerve"
+ ],
+ "scenes": [
+  {
+   "id": "where",
+   "say": "The mandibular nerve, V three, is the largest trigeminal branch, and the only one with motor fibres.",
+   "sub": "The mandibular nerve, V3, is the largest trigeminal branch, and the only one with motor fibres.",
+   "v": {
+    "t": "3d",
+    "wide": true,
+    "show": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone",
+     "Zygomatic bone",
+     "Maxilla",
+     "Mandible",
+     "Nasal bone",
+     "Trigeminal nerve (V)",
+     "Anterior division of mandibular nerve",
+     "Posterior division of mandibular nerve",
+     "Lingual nerve",
+     "Inferior alveolar nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Mandibular nerve",
+     "Posterior division of mandibular nerve",
+     "mandibular"
+    ]
+   ]
+  },
+  {
+   "id": "route",
+   "title": "Through the foramen ovale",
+   "say": "V three drops through the foramen ovale into the infratemporal fossa. The motor root joins it there. It splits into a small anterior division, mostly motor, and a large posterior division, mostly sensory.",
+   "sub": "V3 drops through the foramen ovale into the infratemporal fossa. The motor root joins it there. It splits into a small anterior division, mostly motor, and a large posterior division, mostly sensory.",
+   "v": {
+    "t": "3d",
+    "frame": [
+     "Trigeminal nerve (V)",
+     "Anterior division of mandibular nerve",
+     "Posterior division of mandibular nerve"
+    ],
+    "show": [
+     "Temporal bone",
+     "Sphenoid bone",
+     "Trigeminal nerve (V)",
+     "Motor root of trigeminal nerve",
+     "Anterior division of mandibular nerve",
+     "Posterior division of mandibular nerve",
+     "Middle meningeal artery"
+    ]
+   },
+   "labels": [
+    [
+     "Motor root",
+     "Motor root of trigeminal nerve",
+     "motor root"
+    ],
+    [
+     "Anterior division",
+     "Anterior division of mandibular nerve",
+     "anterior division"
+    ],
+    [
+     "Posterior division",
+     "Posterior division of mandibular nerve",
+     "posterior division"
+    ]
+   ]
+  },
+  {
+   "id": "posterior",
+   "title": "Posterior division",
+   "say": "The posterior division gives three nerves. Auriculotemporal to the temple and ear. Lingual to the front of the tongue, joined by the chorda tympani for taste. And inferior alveolar into the mandible to all lower teeth, ending as the mental nerve.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Mandible",
+     "Temporal bone",
+     "Posterior division of mandibular nerve",
+     "Auriculotemporal nerve",
+     "Lingual nerve",
+     "Chorda tympani",
+     "Inferior alveolar nerve",
+     "Mental nerve",
+     "Nerve to mylohyoid muscle"
+    ]
+   },
+   "labels": [
+    [
+     "Auriculotemporal",
+     "Auriculotemporal nerve",
+     "Auriculotemporal"
+    ],
+    [
+     "Lingual + chorda tympani",
+     "Lingual nerve",
+     "Lingual"
+    ],
+    [
+     "Inferior alveolar",
+     "Inferior alveolar nerve",
+     "inferior alveolar"
+    ],
+    [
+     "Mental nerve",
+     "Mental nerve",
+     "mental"
+    ]
+   ]
+  },
+  {
+   "id": "dissect",
+   "title": "In the dissection room",
+   "say": "In the infratemporal fossa, Gray's figure shows the sensory and motor roots, and the auriculotemporal, lingual and inferior alveolar nerves.",
+   "v": {
+    "t": "plate",
+    "plate": "Gray778",
+    "zoom": 1.05
+   },
+   "labels": [
+    [
+     "Lingual nerve",
+     null,
+     "lingual"
+    ],
+    [
+     "Inferior alveolar",
+     null,
+     "inferior alveolar"
+    ],
+    [
+     "Auriculotemporal",
+     null,
+     "auriculotemporal"
+    ]
+   ]
+  },
+  {
+   "id": "motor",
+   "title": "Its muscles",
+   "say": "The anterior division moves masseter, temporalis and the pterygoids. Its buccal nerve is sensory only.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Mandible",
+     "Temporal bone",
+     "Superficial part of masseter",
+     "Temporalis muscle",
+     "Anterior division of mandibular nerve",
+     "Buccal nerve"
+    ]
+   },
+   "labels": [
+    [
+     "Masseter",
+     "Superficial part of masseter",
+     "masseter"
+    ],
+    [
+     "Temporalis",
+     "Temporalis muscle",
+     "temporalis"
+    ],
+    [
+     "Buccal nerve \u2013 sensory",
+     "Buccal nerve",
+     "buccal"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "say": "An inferior alveolar block numbs the lower teeth, lip and chin, and usually half the tongue too, because the lingual nerve lies close by.",
+   "v": {
+    "t": "3d",
+    "show": [
+     "Mandible",
+     "Inferior alveolar nerve",
+     "Lingual nerve",
+     "Mental nerve",
+     "Lower first molar tooth",
+     "Lower canine"
+    ]
+   },
+   "labels": [
+    [
+     "Inferior alveolar block",
+     "Inferior alveolar nerve",
+     "block"
+    ],
+    [
+     "Lingual nerve nearby",
+     "Lingual nerve",
+     "tongue"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "say": "Quick check. Which nerve brings taste to the front two thirds of the tongue?",
+   "v": {
+    "t": "quiz",
+    "q": "Which nerve brings taste from the front 2/3 of the tongue (riding on the lingual nerve)?"
+   }
+  },
+  {
+   "id": "answer",
+   "say": "The chorda tympani, from the facial nerve.",
+   "v": {
+    "t": "card",
+    "text": "The chorda tympani (VII)."
+   }
+  }
+ ]
+}
