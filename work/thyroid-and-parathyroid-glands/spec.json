@@ -1,0 +1,23 @@
+{"title": "Thyroid and parathyroid glands", "plural": true, "oneSide": false, "view": [0.4, 0.1, 1], "frame": ["Thyroid gland", "Thyroid cartilage", "Trachea"],
+ "scenes": [
+ {"id": "where", "say": "The thyroid is a butterfly-shaped gland wrapped around the front of the trachea, just below the larynx. Four small parathyroid glands sit on its back.",
+  "v": {"t": "3d", "wide": true, "show": ["Thyroid gland", "Thyroid cartilage", "Cricoid cartilage", "Trachea"]},
+  "labels": [["Thyroid gland", "Thyroid gland", "butterfly"], ["Trachea", "Trachea", "trachea"]]},
+ {"id": "feel", "say": "Put your fingers below your Adam's apple and swallow. The thyroid moves up, because it is wrapped in the pretracheal fascia attached to the larynx.",
+  "v": {"t": "3d", "show": ["Thyroid gland", "Thyroid cartilage", "Cricoid cartilage", "Trachea"]},
+  "labels": [["Moves on swallowing", "Thyroid gland", "moves"], ["Thyroid cartilage", "Thyroid cartilage", "Adam's"]]},
+ {"id": "shape", "title": "Lobes and isthmus", "say": "Two lobes lie beside the larynx and trachea. The isthmus joins them in front of the second to fourth tracheal rings.",
+  "v": {"t": "3d", "show": ["Thyroid gland", "Thyroid cartilage", "Cricoid cartilage", "Trachea", "Right common carotid artery", "Left common carotid artery", "Internal jugular vein"]},
+  "labels": [["Lobe", "Thyroid gland", "lobes"], ["Isthmus – rings 2–4", "Trachea", "isthmus"], ["Carotid sheath at the side", "Right common carotid artery", "carotid"]]},
+ {"id": "vessels", "title": "Arteries and nerves", "say": "The superior thyroid artery enters the upper pole with the external laryngeal nerve. The inferior thyroid artery enters from behind and crosses the recurrent laryngeal nerve. It also supplies the parathyroids.",
+  "v": {"t": "3d", "view": [0.6, 0.1, -0.7], "show": ["Thyroid gland", "Thyroid cartilage", "Trachea", "Inferior thyroid artery", "Superior thyroid artery", "Recurrent laryngeal nerve", "Superior laryngeal nerve", "Superior parathyroid gland", "Inferior parathyroid gland"]},
+  "labels": [["Superior thyroid artery", "Superior thyroid artery", "superior thyroid"], ["Inferior thyroid artery", "Inferior thyroid artery", "inferior thyroid"], ["Recurrent laryngeal", "Recurrent laryngeal nerve", "recurrent"], ["Parathyroids", "Inferior parathyroid gland", "parathyroids"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "Remove the strap muscles. Gray's figure shows the thyroid with its arteries and veins in front of the trachea.",
+  "v": {"t": "plate", "plate": "Gray1174", "zoom": 1.05},
+  "labels": [["Thyroid gland", null, "thyroid"], ["Thyroid arteries + veins", null, "arteries"]]},
+ {"id": "clinic", "say": "In thyroid surgery, cutting the recurrent laryngeal nerve gives a hoarse voice. Damaging the parathyroids drops the calcium: tingling around the mouth and cramps.",
+  "v": {"t": "3d", "view": [0.6, 0.1, -0.7], "show": ["Thyroid gland", "Trachea", "Recurrent laryngeal nerve", "Superior parathyroid gland", "Inferior parathyroid gland"]},
+  "labels": [["Recurrent laryngeal → hoarse", "Recurrent laryngeal nerve", "hoarse"], ["Parathyroids → low calcium", "Superior parathyroid gland", "calcium"]]},
+ {"id": "quiz", "say": "Quick check. In front of which tracheal rings lies the isthmus?", "v": {"t": "quiz", "q": "In front of which tracheal rings lies the thyroid isthmus?"}},
+ {"id": "answer", "say": "The second to fourth rings.", "v": {"t": "card", "text": "The 2nd to 4th rings."}}
+]}
