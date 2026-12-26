@@ -1,0 +1,22 @@
+{"title": "Shoulder joint", "view": [0.7, 0.2, 1], "frame": ["Scapula", "Clavicle", "Humerus"],
+ "scenes": [
+ {"id": "where", "say": "The shoulder is the most mobile joint in the body. Its ball is big and its socket very shallow, like a golf ball on a tee.",
+  "v": {"t": "3d", "wide": true, "show": ["Clavicle", "Scapula", "Humerus"]}, "labels": [["Glenohumeral joint", "Humerus", "ball", "top"], ["Clavicle", "Clavicle", "shoulder"]]},
+ {"id": "girdle", "title": "Girdle joints", "say": "Feel the joint at the inner end of your clavicle: the sternoclavicular joint, with a disc inside and the strong costoclavicular ligament. At the outer end, the acromioclavicular joint is held by the coracoclavicular ligament, conoid and trapezoid.",
+  "v": {"t": "3d", "frame": ["Clavicle", "Scapula"], "show": ["Clavicle", "Scapula", "Humerus", "Articular capsule of sternoclavicular joint", "Costoclavicular ligament", "Acromioclavicular ligament", "Conoid ligament", "Trapezoid ligament"]},
+  "labels": [["Sternoclavicular joint", "Articular capsule of sternoclavicular joint", "sternoclavicular"], ["Costoclavicular", "Costoclavicular ligament", "costoclavicular"], ["Conoid + trapezoid", "Conoid ligament", "conoid"]]},
+ {"id": "joint", "title": "Glenohumeral joint", "say": "The glenoid labrum deepens the socket. The capsule is loose, especially below. The long head of biceps runs inside it. The glenohumeral ligaments thicken the front of the capsule.",
+  "v": {"t": "3d", "frame": ["Articular capsule of glenohumeral joint", "Glenoid labrum"], "show": ["Scapula", "Humerus", "Glenoid labrum", "Articular capsule of glenohumeral joint", "Long head of biceps brachii", "Superior glenohumeral ligament", "Middle glenohumeral ligament", "Inferior glenohumeral ligament"]},
+  "labels": [["Glenoid labrum", "Glenoid labrum", "labrum"], ["Capsule", "Articular capsule of glenohumeral joint", "capsule"], ["Long head of biceps", "Long head of biceps brachii", "biceps"]]},
+ {"id": "arch", "title": "Coraco-acromial arch", "say": "Above, the acromion, coracoid and coraco-acromial ligament form an arch that stops the head moving up. The subacromial bursa lets supraspinatus glide under it.",
+  "v": {"t": "3d", "frame": ["Scapula", "Humerus"], "show": ["Clavicle", "Scapula", "Humerus", "Coraco-acromial ligament", "Coracohumeral ligament", "Subacromial bursa"]},
+  "labels": [["Coraco-acromial ligament", "Coraco-acromial ligament", "coraco-acromial"], ["Subacromial bursa", "Subacromial bursa", "bursa"]]},
+ {"id": "dissect", "title": "In the dissection room", "say": "Gray's figure shows the shoulder ligaments and the acromioclavicular joint from the front.",
+  "v": {"t": "plate", "plate": "Gray326", "zoom": 1.05},
+  "labels": [["Capsule + ligaments", null, "ligaments"], ["AC joint", null, "acromioclavicular"]]},
+ {"id": "clinic", "say": "The rotator cuff is weakest below, so the shoulder usually dislocates forwards and downwards. Check the axillary nerve: numb skin over the lower deltoid.",
+  "v": {"t": "3d", "show": ["Clavicle", "Scapula", "Humerus", "Articular capsule of glenohumeral joint"]},
+  "labels": [["Anterior-inferior dislocation", "Humerus", "dislocates", "top"], ["Axillary nerve at risk", null, "axillary"]]},
+ {"id": "quiz", "say": "Quick check. Which ligament gives the AC joint most of its strength?", "v": {"t": "quiz", "q": "Which ligament gives the acromioclavicular joint most of its strength?"}},
+ {"id": "answer", "say": "The coracoclavicular ligament.", "v": {"t": "card", "text": "The coracoclavicular ligament (conoid + trapezoid)."}}
+]}

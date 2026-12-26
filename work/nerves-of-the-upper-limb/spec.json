@@ -1,0 +1,23 @@
+{"title": "Nerves of the upper limb", "plural": true, "view": [0.6, 0, 1], "frame": ["Humerus", "Radius", "Ulna", "Clavicle"],
+ "scenes": [
+ {"id": "where", "say": "Five terminal nerves from the brachial plexus supply the whole arm. If you know where each one runs, you can predict what goes wrong after an injury.",
+  "v": {"t": "3d", "wide": true, "show": ["Humerus", "Radius", "Ulna", "Clavicle", "Scapula", "Musculocutaneous nerve", "Axillary nerve", "Radial nerve", "Median nerve", "Ulnar nerve"]},
+  "labels": [["Musculocutaneous", "Musculocutaneous nerve", "Five"], ["Median", "Median nerve", "arm"], ["Ulnar", "Ulnar nerve", "predict"]]},
+ {"id": "funny", "title": "Find it on yourself", "say": "Tap behind the medial epicondyle of your elbow. That tingle into the little finger is the ulnar nerve, the funny bone.",
+  "v": {"t": "3d", "show": ["Humerus", "Radius", "Ulna", "Clavicle", "Scapula", "Ulnar nerve"]},
+  "labels": [["Ulnar nerve – funny bone", "Ulnar nerve", "Tap"]]},
+ {"id": "back", "title": "Axillary and radial", "say": "The axillary nerve winds around the surgical neck to deltoid and teres minor. The radial nerve spirals in the radial groove, then splits at the elbow into a superficial sensory branch, and a deep branch that becomes the posterior interosseous nerve to the extensors.",
+  "v": {"t": "3d", "show": ["Humerus", "Radius", "Ulna", "Clavicle", "Scapula", "Axillary nerve", "Radial nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm"]},
+  "labels": [["Axillary", "Axillary nerve", "axillary"], ["Radial", "Radial nerve", "radial nerve"], ["Superficial branch", "Superficial branch of radial nerve", "superficial"], ["Posterior interosseous", "Posterior interosseous nerve of forearm", "posterior interosseous"]]},
+ {"id": "front", "title": "Median and ulnar", "say": "The median and ulnar nerves give no branches in the arm. The median runs through the cubital fossa and the carpal tunnel, and gives the anterior interosseous nerve. The ulnar passes behind the medial epicondyle and through Guyon's canal into the hand.",
+  "v": {"t": "3d", "show": ["Humerus", "Radius", "Ulna", "Clavicle", "Scapula", "Median nerve", "Ulnar nerve", "Anterior interosseous nerve of forearm", "Deep branch of ulnar nerve", "Musculocutaneous nerve"]},
+  "labels": [["Median", "Median nerve", "median runs"], ["Anterior interosseous", "Anterior interosseous nerve of forearm", "anterior interosseous"], ["Ulnar", "Ulnar nerve", "ulnar passes"]]},
+ {"id": "dissect", "title": "In the palm", "say": "In Gray's figure of the palm, the median nerve supplies the thumb side, and the ulnar nerve the little finger side.",
+  "v": {"t": "plate", "plate": "Gray815", "zoom": 1.05},
+  "labels": [["Median – lateral 3½ fingers", null, "median"], ["Ulnar – medial 1½ fingers", null, "ulnar"]]},
+ {"id": "clinic", "say": "Remember the classic signs. Radial injury gives wrist drop. Ulnar injury gives a claw hand. Median injury at the wrist gives thenar wasting, the ape hand.",
+  "v": {"t": "3d", "show": ["Humerus", "Radius", "Ulna", "Clavicle", "Scapula", "Radial nerve", "Median nerve", "Ulnar nerve"]},
+  "labels": [["Radial → wrist drop", "Radial nerve", "wrist drop"], ["Ulnar → claw hand", "Ulnar nerve", "claw"], ["Median → ape hand", "Median nerve", "ape"]]},
+ {"id": "quiz", "say": "Quick check. Which two nerves have no branches in the arm?", "v": {"t": "quiz", "q": "Which two nerves have no branches in the arm?"}},
+ {"id": "answer", "say": "The median and ulnar nerves.", "v": {"t": "card", "text": "The median and ulnar nerves."}}
+]}
