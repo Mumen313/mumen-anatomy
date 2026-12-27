@@ -1,0 +1,149 @@
+{
+ "title": "Muscle Physiology",
+ "crf": 30,
+ "caption": "The whole lecture \"Muscle Physiology\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture seven. Muscle, from the nerve impulse to force.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 7",
+    "text": "Muscle Physiology",
+    "foot": "Colloquium 1 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "A nerve impulse lasts about one millisecond. How does it make a muscle contract, and how can the very same muscle lift a feather or a heavy box?",
+   "v": {
+    "t": "card",
+    "text": "A nerve impulse lasts 1 ms. How does it make a muscle contract – and how can the same muscle lift a feather or a heavy box?"
+   }
+  },
+  {
+   "id": "nmj",
+   "title": "The neuromuscular junction",
+   "say": "It starts at the neuromuscular junction. The nerve impulse lets calcium in and acetylcholine is released. It opens nicotinic receptors, and the end plate potential is so big that it always reaches threshold. Acetylcholinesterase removes it within milliseconds. In myasthenia gravis, antibodies destroy the receptors, so weakness gets worse with use.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "AP → Ca²⁺ in → ACh released",
+      ""
+     ],
+     [
+      "ACh opens nicotinic receptors → end plate potential – always above threshold",
+      "end plate"
+     ],
+     [
+      "AChE removes ACh in milliseconds",
+      "removes"
+     ],
+     [
+      "Myasthenia gravis: antibodies destroy the receptors – weakness worsens with use",
+      "myasthenia"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "ecc",
+   "title": "Excitation–contraction coupling",
+   "say": "Now the action potential runs along the fibre and down the T tubules. There the D H P receptor is mechanically linked to the ryanodine receptor of the sarcoplasmic reticulum. It opens, and calcium floods out. Calcium binds troponin C, tropomyosin moves aside, and the binding sites on actin are free. In skeletal muscle all this calcium comes from inside, so it does not need calcium from outside.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l7_ecc.png"
+   }
+  },
+  {
+   "id": "xb",
+   "title": "The cross-bridge cycle",
+   "say": "Then the cross bridges work. Myosin binds actin and makes the power stroke, pulling the thin filaments toward the centre. A T P binds and the head lets go. A T P is split, and the head is cocked again, ready for the next stroke. So A T P is needed to let go: without it, the heads stay locked, which is rigor mortis. Relaxation also needs A T P, for the pump that returns calcium.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l7_xb.png"
+   }
+  },
+  {
+   "id": "lt",
+   "title": "Length and tension",
+   "say": "Force depends on length. At about two to two point two micrometres, every myosin head can reach actin, so force is maximal. If the muscle is overstretched, few heads find actin. If it is too short, the filaments collide. This is the length tension relationship.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/length_tension.png"
+   }
+  },
+  {
+   "id": "tet",
+   "title": "Summation and tetanus",
+   "say": "One action potential gives one twitch. But the skeletal action potential is much shorter than the twitch, so if a new one arrives before relaxation, the twitches add up. At high frequency they fuse into a smooth, strong contraction, complete tetanus. The heart cannot do this, because its refractory period is as long as its contraction.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/tetanus.png"
+   }
+  },
+  {
+   "id": "grade",
+   "title": "From a feather to a box",
+   "say": "A motor unit is one motor neuron with all its muscle fibres. To lift a feather, only small motor units fire. For a heavy box, the nervous system recruits more and bigger units, and fires them faster. Small units are recruited first because they reach threshold more easily, that is the size principle.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Motor unit = one motor neuron + all its fibres",
+      ""
+     ],
+     [
+      "Size principle: small units first, big units later",
+      "size principle"
+     ],
+     [
+      "More force: recruit more units and fire them faster",
+      "recruit"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "smooth",
+   "title": "Smooth muscle is different",
+   "say": "Smooth muscle has no troponin. Calcium, from the reticulum and from outside, binds calmodulin, which activates myosin light chain kinase. Smooth muscle is controlled by autonomic nerves, hormones and stretch. In the latch state it holds tension for hours with very little energy, and stress relaxation lets a filling bladder stay at low pressure.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l7_smooth.png"
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember: calcium is the key that unlocks actin, and A T P is the hand that lets go. No A T P, and the hand stays clenched forever, which is rigor mortis.",
+   "v": {
+    "t": "card",
+    "text": "Calcium is the key that unlocks actin; ATP is the hand that lets go. No ATP = the hand stays clenched (rigor mortis)."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Why can skeletal muscle be tetanized, but the heart cannot?",
+   "v": {
+    "t": "quiz",
+    "q": "Why can skeletal muscle be tetanized, but the heart cannot?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "The skeletal action potential is far shorter than the twitch, so twitches add up. In the heart, the refractory period lasts almost as long as the contraction.",
+   "v": {
+    "t": "card",
+    "text": "Skeletal AP (1–2 ms) is far shorter than the twitch, so twitches summate. The cardiac refractory period lasts almost the whole contraction."
+   }
+  }
+ ]
+}

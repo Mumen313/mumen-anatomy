@@ -1,0 +1,186 @@
+{
+ "title": "Regulation of Arterial Blood Pressure",
+ "crf": 30,
+ "caption": "The whole lecture \"Regulation of Arterial Blood Pressure\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture fourteen. How the body measures and controls its blood pressure.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 14",
+    "text": "Regulation of Arterial Blood Pressure",
+    "foot": "Colloquium 2 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "When you jump out of bed, about half a litre of blood falls into your legs, and yet you do not faint. How does the body measure its blood pressure, and how does it correct it, within seconds, within hours, and over weeks?",
+   "v": {
+    "t": "card",
+    "text": "You jump out of bed and half a litre of blood falls into your legs – yet you don’t faint. How does the body measure its pressure and fix it, in seconds, hours and weeks?"
+   }
+  },
+  {
+   "id": "time",
+   "title": "One formula, three time scales",
+   "say": "Everything starts from one formula: mean arterial pressure equals cardiac output times total peripheral resistance. The body adjusts these on three time scales. In seconds, nerves change heart rate, force and vessel tone. Over minutes to hours, fluid shifts and hormones help. Over days and weeks, the kidney sets the blood volume.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/timescales.png"
+   }
+  },
+  {
+   "id": "centre",
+   "title": "The cardiovascular centre",
+   "say": "The control centre sits in the medulla. The nucleus of the solitary tract, N T S, receives the information. The vagal nuclei slow the heart. The rostral ventrolateral medulla, R V L M, drives the sympathetic nerves all the time. And the caudal part, C V L M, inhibits the R V L M.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "NTS: receives the sensory input",
+      ""
+     ],
+     [
+      "Nucleus ambiguus and dorsal motor nucleus: vagus to the heart",
+      "vagal nuclei"
+     ],
+     [
+      "RVLM: tonic sympathetic drive (vasomotor centre)",
+      "rostral"
+     ],
+     [
+      "CVLM: inhibits the RVLM",
+      "caudal"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "baro",
+   "title": "The baroreceptor reflex",
+   "say": "Stretch receptors in the carotid sinus, with the glossopharyngeal nerve, and in the aortic arch, with the vagus, measure pressure every second. When pressure rises, they fire more. The N T S raises vagal activity and lowers sympathetic activity, so heart rate, force, resistance and venous tone all fall, and pressure comes back down. When you stand up, the opposite happens, and you do not faint.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l14_baro.png"
+   }
+  },
+  {
+   "id": "reset",
+   "title": "Strong but short",
+   "say": "The baroreflex is fast and smooths out every swing. But within one or two days it resets to the new pressure, so it cannot control pressure in the long run. When it is weak, you feel dizzy on standing, which is orthostatic hypotension. Volume receptors in the atria and great veins help: more volume means less A D H and renin, and more A N P.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Fast and buffers swings – but resets within 1 – 2 days",
+      ""
+     ],
+     [
+      "Weak reflex → orthostatic hypotension",
+      "orthostatic"
+     ],
+     [
+      "Cardiopulmonary volume receptors: more volume → less ADH, renin; more ANP",
+      "volume receptors"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "emerg",
+   "title": "Emergency reflexes",
+   "say": "In emergencies other reflexes join in. When the brain itself gets too little blood, the C N S ischaemic response drives the sympathetic system as hard as it can. In the Cushing reflex, high pressure inside the skull raises blood pressure and slows the heart. And in a vasovagal faint, a sudden vagal burst slows the heart and widens the vessels.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "CNS ischaemic response: MAP < 60 → massive sympathetic drive",
+      ""
+     ],
+     [
+      "Cushing reflex: high intracranial pressure → BP ↑, HR ↓",
+      "cushing"
+     ],
+     [
+      "Vasovagal syncope: vagus ↑, sympathetic ↓ → fainting",
+      "vasovagal"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "raas",
+   "title": "The renin–angiotensin–aldosterone system",
+   "say": "When kidney perfusion falls, the kidney releases renin. Renin turns angiotensinogen into angiotensin one, and the angiotensin converting enzyme in the lung makes angiotensin two. Angiotensin two constricts vessels, releases aldosterone to keep salt, releases A D H to keep water, and makes you thirsty. Pressure rises. That is why A C E inhibitors lower blood pressure.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l14_raas.png"
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "The kidney has the last word",
+   "say": "In the long run, the kidney has the last word. When pressure rises, it excretes more salt and water. This is pressure diuresis and natriuresis. Blood volume falls until the pressure is normal again. This is the only control that corrects blood pressure completely and for good.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Pressure diuresis and natriuresis: BP ↑ → more salt and water lost",
+      ""
+     ],
+     [
+      "Blood volume falls until BP is normal again",
+      "volume falls"
+     ],
+     [
+      "The only complete long-term control of blood pressure",
+      "only"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hem",
+   "title": "Putting it together: haemorrhage",
+   "say": "Watch all of them after a haemorrhage. In seconds the baroreflex raises heart rate, force, resistance and venous tone. Over minutes to hours, fluid moves from the tissues into the capillaries. Over hours and days, the renin angiotensin system, A D H and thirst keep salt and water. And over weeks the kidney and the bone marrow restore the volume and the red cells.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l14_hem.png"
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember: the baroreceptors are a smoke alarm. They react instantly, but they get used to a constant noise. The kidney is the builder, slow, but he fixes the house for good.",
+   "v": {
+    "t": "card",
+    "text": "Baroreceptors are the smoke alarm (instant, but get used to it). The kidney is the builder who slowly fixes the house for good."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Why can the baroreceptor reflex not control blood pressure in the long term?",
+   "v": {
+    "t": "quiz",
+    "q": "Why can’t the baroreceptor reflex control blood pressure in the long term?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "Because the baroreceptors reset to the new pressure within one or two days. Long term control is the job of the kidney.",
+   "v": {
+    "t": "card",
+    "text": "The baroreceptors reset to the new pressure within 1–2 days. Long-term control is the kidney’s job."
+   }
+  }
+ ]
+}

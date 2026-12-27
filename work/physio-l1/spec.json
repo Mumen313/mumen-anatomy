@@ -1,0 +1,159 @@
+{
+ "title": "Homeostasis and Control Systems",
+ "crf": 30,
+ "caption": "The whole lecture \"Homeostasis and Control Systems\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture one. Homeostasis and control systems. This is the idea that holds all of physiology together, so let us build it step by step.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 1",
+    "text": "Homeostasis and Control Systems",
+    "foot": "Colloquium 1 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "Outside it can be freezing or burning hot, you can eat a lot or nothing at all. And still your blood stays at thirty seven degrees, at a pH of seven point four, with almost the same salt every day. Who keeps it so constant?",
+   "v": {
+    "t": "card",
+    "text": "Outside it can be minus ten or plus forty degrees – why does your blood stay at 37 °C, pH 7.4 and the same salt level?"
+   }
+  },
+  {
+   "id": "fluids",
+   "title": "Where the cells live",
+   "say": "Start with the water. About sixty percent of your body weight is water. Two thirds of it sit inside the cells, rich in potassium and proteins. One third is outside, rich in sodium, chloride and bicarbonate. This extracellular fluid is the internal environment. The cells live in it, so it is exactly this fluid that the body must keep constant.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/fluids.png"
+   }
+  },
+  {
+   "id": "def",
+   "title": "Homeostasis",
+   "say": "Homeostasis means a constant internal environment. It is a dynamic balance, values wobble a little around a normal point all the time. Every organ helps: the lungs bring oxygen, the kidneys clean the blood, the gut brings food and the heart moves everything. When homeostasis fails, we call it disease.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "A constant internal environment – a dynamic balance, not a frozen state",
+      ""
+     ],
+     [
+      "Every organ helps: lungs, kidneys, gut, liver, heart",
+      "every organ"
+     ],
+     [
+      "Failure of homeostasis = disease; total failure = death",
+      "disease"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "loop",
+   "title": "The control loop",
+   "say": "Every control system has the same parts. A stimulus changes a variable. A sensor notices it. A control centre compares it with the set point. An effector then makes a response, and in negative feedback this response is opposite to the change. So when the variable is back at the set point, the stimulus is gone and the loop switches itself off.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l1_loop.png"
+   }
+  },
+  {
+   "id": "ex",
+   "title": "Two loops you use every day",
+   "say": "Two examples. When blood pressure rises, the baroreceptors fire more, the brain slows the heart and widens the vessels, and the pressure falls again. When you are too warm, the hypothalamus makes you sweat and opens the skin vessels, so you cool down. And fever is not a broken loop: the set point itself is raised, so you shiver until you reach the new value.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Blood pressure rises → baroreceptors fire more → heart slows, vessels widen → pressure falls",
+      ""
+     ],
+     [
+      "Too warm → hypothalamus → sweating, skin vessels dilate → you cool down",
+      "too warm"
+     ],
+     [
+      "Fever: the set point itself is raised – the loop still works",
+      "fever"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "fb",
+   "title": "Negative versus positive feedback",
+   "say": "Negative feedback opposes the change and brings stability, so almost all control in the body is negative. Positive feedback does the opposite, it amplifies the change. That is only useful when the process has a natural end, like childbirth, blood clotting or the surge of luteinizing hormone. Without an end it becomes a vicious cycle, for example after severe bleeding, when a weak heart lowers the pressure even more.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l1_fb.png"
+   }
+  },
+  {
+   "id": "gain",
+   "title": "How good is a control system?",
+   "say": "How good a loop is, we measure with the gain. A transfusion would raise mean pressure from one hundred to one hundred seventy five without control, but it only reaches one hundred twenty five. The correction is minus fifty, the error left is plus twenty five, so the gain is minus two. The minus means negative feedback, and the bigger the number, the better. Temperature control has a gain of about minus thirty three.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/gain.png"
+   }
+  },
+  {
+   "id": "ff",
+   "title": "Feed-forward and adaptive control",
+   "say": "But feedback always acts after an error has happened. For very fast actions there is no time for that. So the brain uses feed forward control and acts in advance, and with adaptive control the cerebellum learns from each attempt and corrects the next one.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Feedback always acts after an error",
+      ""
+     ],
+     [
+      "Feed-forward acts in advance – fast movements",
+      "in advance"
+     ],
+     [
+      "Adaptive control: the cerebellum learns and corrects the next try",
+      "cerebellum"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember it like a thermostat at home. A sensor, a set point and a heater. Negative feedback switches the heater off when the room is warm. Positive feedback is a fire that feeds itself until the wood is gone.",
+   "v": {
+    "t": "card",
+    "text": "Homeostasis is a thermostat: sensor, set point, heater. Negative feedback switches the heater off – positive feedback is a fire that feeds itself."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Without control, mean pressure would rise to one hundred sixty, with control it only rises to one hundred twenty. Normal is one hundred. What is the gain?",
+   "v": {
+    "t": "quiz",
+    "q": "Without control, MAP would rise to 160 mmHg; with control it rises to 120 (normal 100). What is the gain?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "The correction is minus forty, the error left is plus twenty, so the gain is minus two. Negative feedback, working well.",
+   "v": {
+    "t": "card",
+    "text": "Correction = 120 − 160 = −40; error = 120 − 100 = +20. Gain = −40 / 20 = −2."
+   }
+  }
+ ]
+}

@@ -2698,3 +2698,13 @@ nav.main .nav-menu a:hover,nav.main .nav-menu a[aria-current="page"]{background:
   .aa .ak-actions:has(.aa-dk){position:static}
   .aa-regs{grid-template-columns:minmax(0,1fr)}.aa-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.aa-tabs button{font-size:.88rem;padding:4px 2px}.aa .ak-row label{flex:1 1 100%}.aa .ak-row input,.aa .ak-row select{width:100%}.aa-q{font-size:1.18rem}.aa-leg{grid-template-columns:minmax(0,1fr)}
 }
+/* physiology lecture video */
+.lecture-summary .lec-video,.lec-video{margin:0 0 1.6rem;padding:1rem 1.1rem 1.2rem;border:1px solid var(--line,#e5e0d6);border-radius:14px;background:linear-gradient(180deg,rgba(224,177,0,.08),transparent 60%)}
+.lec-video h2{margin:.1rem 0 .3rem;font-size:1.35rem}
+.lec-video p{margin:0 0 .8rem;color:var(--muted,#6b6b6b)}
+.lec-video figure{margin:0}
+.lec-video-link{display:flex;gap:.75rem;align-items:center;margin:.4rem 0 1.2rem;padding:.7rem .95rem;border:1px solid rgba(224,177,0,.55);border-radius:12px;background:rgba(224,177,0,.08);text-decoration:none;color:inherit;max-width:560px}
+.lec-video-link>span:first-child{font-size:1.6rem}
+.lec-video-link b{display:block}
+.lec-video-link em{font-style:normal;font-size:.9rem;color:var(--muted,#6b6b6b)}
+.lec-video-link:hover{border-color:#e0b100;background:rgba(224,177,0,.15)}

@@ -1,0 +1,154 @@
+{
+ "title": "Membrane Potentials and Action Potentials",
+ "crf": 30,
+ "caption": "The whole lecture \"Membrane Potentials and Action Potentials\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture three. Membrane potentials and the action potential, the electricity of life.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 3",
+    "text": "Membrane Potentials and Action Potentials",
+    "foot": "Colloquium 1 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "Every cell is a tiny battery, about minus seventy millivolts inside. Where does this voltage come from, and how does a nerve turn it into a signal that races along at up to one hundred twenty metres per second?",
+   "v": {
+    "t": "card",
+    "text": "Every cell is a tiny battery, about −70 mV inside. Where does the voltage come from – and how does a nerve turn it into a signal that travels up to 120 m/s?"
+   }
+  },
+  {
+   "id": "basis",
+   "title": "Two conditions make a voltage",
+   "say": "Two things create a membrane potential. First, unequal ions: potassium is high inside, sodium is high outside. Second, a membrane that at rest lets mainly potassium through. The Nernst equation gives the voltage at which each ion stops moving: about minus ninety four millivolts for potassium and plus sixty one for sodium.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Unequal ions: K⁺ high inside, Na⁺ high outside",
+      ""
+     ],
+     [
+      "A membrane that lets mainly K⁺ through at rest",
+      "mainly"
+     ],
+     [
+      "Nernst: E_K ≈ −94 mV, E_Na ≈ +61 mV",
+      "nernst"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "rmp",
+   "title": "The resting potential",
+   "say": "The pump builds the gradients. Then potassium leaks out through leak channels, but the big negative proteins must stay inside. So the inside becomes negative, about minus seventy millivolts. Because potassium is the most permeable ion, the resting potential sits close to the potassium potential. If blood potassium rises, the cell depolarizes, which is why hyperkalemia is dangerous for the heart.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l3_rmp.png"
+   }
+  },
+  {
+   "id": "ap",
+   "title": "The action potential",
+   "say": "A small stimulus only makes a graded potential that fades. But if the membrane reaches threshold, about minus fifty five, voltage gated sodium channels open. Sodium rushes in, which opens even more channels, and the membrane flips to about plus forty. Then the sodium channels inactivate and potassium channels open, potassium goes out, and the membrane repolarizes and even overshoots below rest for a moment.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/ap_nerve.png"
+   }
+  },
+  {
+   "id": "rules",
+   "title": "Rules of the action potential",
+   "say": "Remember the rules. The action potential is all or none, it is either full size or nothing. So the strength of a stimulus is coded by the frequency of firing. During the absolute refractory period the sodium channels are inactivated and no new spike is possible. In the relative refractory period only a stronger stimulus works. This keeps the signal one way.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "All or none: full size or nothing",
+      ""
+     ],
+     [
+      "Strength is coded by frequency, not by size",
+      "frequency"
+     ],
+     [
+      "Absolute refractory period: Na⁺ channels inactivated – no new AP",
+      "absolute"
+     ],
+     [
+      "Relative refractory period: only a stronger stimulus works",
+      "relative"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "exc",
+   "title": "What changes excitability",
+   "say": "Some things change excitability. Low blood calcium makes nerves more excitable, so muscles cramp, which is tetany. Local anaesthetics and the puffer fish toxin block sodium channels, so no signal is sent. And a very slow depolarization lets sodium channels inactivate first, so no spike appears, which is accommodation.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Low Ca²⁺ → nerves more excitable → tetany",
+      ""
+     ],
+     [
+      "Local anaesthetics, tetrodotoxin block Na⁺ channels",
+      "anaesthetics"
+     ],
+     [
+      "Slow depolarization → accommodation, no AP",
+      "accommodation"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "cond",
+   "title": "Conduction: walking or jumping",
+   "say": "Local currents spread the spike to the next patch of membrane. In an unmyelinated fibre every patch must fire, so the signal walks at up to two metres per second. Myelin insulates the axon, so the signal jumps from node to node, up to one hundred twenty metres per second, and it saves energy. Thicker and warmer fibres conduct faster. When myelin is lost, as in multiple sclerosis in the brain or Guillain Barré in the nerves, conduction slows or fails.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l3_cond.png"
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember: sodium is the accelerator, it goes in and pushes the voltage up. Potassium is the brake, it goes out and brings it down. And myelin turns a slow walk into a jump from stone to stone.",
+   "v": {
+    "t": "card",
+    "text": "Sodium is the accelerator (in, up), potassium is the brake (out, down). Myelin turns a walk into a jump from stone to stone."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Why does high blood potassium depolarize the resting membrane?",
+   "v": {
+    "t": "quiz",
+    "q": "Why does a high blood K⁺ (hyperkalaemia) depolarize the resting membrane?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "With more potassium outside, the gradient is smaller and less potassium leaves. The potassium potential becomes less negative, and the resting potential follows it.",
+   "v": {
+    "t": "card",
+    "text": "Less K⁺ gradient → less K⁺ leaves → E_K becomes less negative, and the RMP follows E_K."
+   }
+  }
+ ]
+}

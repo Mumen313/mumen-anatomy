@@ -1,0 +1,163 @@
+{
+ "title": "Regulation of Blood Flow and the Coronary Circulation",
+ "crf": 30,
+ "caption": "The whole lecture \"Regulation of Blood Flow and the Coronary Circulation\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture thirteen. How blood flow is sent where it is needed, and the circulation of the heart itself.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 13",
+    "text": "Regulation of Blood Flow and the Coronary Circulation",
+    "foot": "Colloquium 2 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "When you start running, blood flow to your leg muscles rises up to twenty times, flow to your gut and kidneys falls, and your brain gets exactly the same as before. Who sends the blood where it is needed?",
+   "v": {
+    "t": "card",
+    "text": "When you run, muscle flow rises 20 ×, gut and kidney flow falls, and the brain gets exactly the same. Who sends the blood where it is needed?"
+   }
+  },
+  {
+   "id": "tone",
+   "title": "Vascular tone",
+   "say": "Arterioles are never fully relaxed. Their smooth muscle is always partly contracted, which we call vascular tone. Two kinds of control set this tone. Local control comes from the tissue itself: its metabolism, stretch, the endothelium and local hormones. Systemic control comes from the sympathetic nerves and hormones in the blood.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Arterioles are always partly contracted = vascular tone",
+      ""
+     ],
+     [
+      "Local control: metabolism, stretch, endothelium, autacoids",
+      "local"
+     ],
+     [
+      "Systemic control: sympathetic nerves and hormones",
+      "systemic"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "meta",
+   "title": "Metabolic control",
+   "say": "Metabolic control is the most important local mechanism. A working muscle uses oxygen and produces carbon dioxide, hydrogen ions, potassium, lactate and adenosine. These substances dilate its arterioles, so flow rises until the metabolites are washed out. This is active hyperaemia. After a blocked artery is opened again, flow overshoots, which is reactive hyperaemia.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l13_meta.png"
+   }
+  },
+  {
+   "id": "auto",
+   "title": "Autoregulation",
+   "say": "Some organs keep their flow constant even when blood pressure changes, between about sixty and one hundred sixty millimetres of mercury. This is autoregulation, and it is best in the brain, heart and kidney. In the myogenic mechanism, stretch makes the vessel contract. In the metabolic mechanism, a higher flow washes out the dilators, so the vessel narrows again.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/autoreg.png"
+   }
+  },
+  {
+   "id": "endo",
+   "title": "Dilators and constrictors",
+   "say": "The endothelium releases nitric oxide, triggered by the shear stress of flowing blood. Through cyclic G M P it dilates vessels and also stops clotting and inflammation. Endothelin one is the strongest constrictor. Bradykinin, histamine and adenosine dilate, thromboxane constricts. Sympathetic nerves constrict through alpha one receptors, and angiotensin two and A D H constrict too, while A N P dilates.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l13_endo.png"
+   }
+  },
+  {
+   "id": "ex",
+   "title": "Redistribution in exercise",
+   "say": "Now put it together in exercise. In working muscle and in the heart, local metabolites win and flow rises enormously. Skin flow rises later, to lose heat. In the gut and kidney, sympathetic constriction wins and flow falls. And the brain keeps a constant flow by autoregulation.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l13_ex.png"
+   }
+  },
+  {
+   "id": "cor",
+   "title": "The coronary circulation",
+   "say": "The heart feeds itself through the coronary arteries, with four to five percent of cardiac output. Even at rest it extracts seventy to eighty percent of the oxygen, so it can only get more oxygen by more flow, and adenosine is the key dilator. The left ventricle squeezes its own vessels in systole, so it is perfused mainly in diastole. A fast heart shortens diastole, and the inner layer, the subendocardium, is most at risk.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "4 – 5 % of cardiac output; O₂ extraction already 70 – 80 % at rest",
+      ""
+     ],
+     [
+      "More O₂ only by more flow – adenosine is the key dilator",
+      "adenosine"
+     ],
+     [
+      "Left ventricle is perfused mainly in diastole",
+      "diastole"
+     ],
+     [
+      "Subendocardium is most at risk",
+      "subendocardium"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "angina",
+   "title": "When the coronaries narrow",
+   "say": "When atherosclerosis narrows a coronary artery, oxygen supply falls below demand, and that is ischaemia. The patient feels angina, a chest pain on effort that is relieved by rest or by nitroglycerin, a nitric oxide donor. On the ECG, ischaemia shows as S T depression.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Atherosclerosis → O₂ supply < demand = ischaemia",
+      ""
+     ],
+     [
+      "Angina: chest pain on effort, relieved by rest or nitroglycerin",
+      "angina"
+     ],
+     [
+      "ECG: ST depression in ischaemia",
+      "depression"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember: every tissue votes for blood with its own metabolites. The sympathetic system is the government that cuts the budget of the gut and kidney. And the brain has a fixed budget nobody can touch.",
+   "v": {
+    "t": "card",
+    "text": "Each tissue votes with its metabolites; the sympathetic system is the government that constricts the rest. The brain gets a fixed budget."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Why is the left ventricle perfused mainly during diastole?",
+   "v": {
+    "t": "quiz",
+    "q": "Why is the left ventricle perfused mainly during diastole?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "Because in systole the contracting muscle squeezes its own coronary vessels shut.",
+   "v": {
+    "t": "card",
+    "text": "In systole the contracting muscle squeezes its own intramural coronary vessels."
+   }
+  }
+ ]
+}

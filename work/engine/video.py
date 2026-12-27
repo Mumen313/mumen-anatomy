@@ -30,7 +30,7 @@ def spec(slug):
     if 'quiz' in ids and 'answer' in ids:
         pass
     if not any(x['v']['t'] == 'end' for x in s['scenes']):
-        s['scenes'].append({'id': 'end', 'say': 'More in the chapter, the flashcards and the quiz, on Mumen Anatomy.',
+        s['scenes'].append({'id': 'end', 'say': s.get('end_say', 'More in the chapter, the flashcards and the quiz, on Mumen Anatomy.'),
                             'sub': 'More in the chapter, the flashcards and the quiz – on Mumen Anatomy.', 'v': {'t': 'end'}})
     return s
 
@@ -115,7 +115,7 @@ def _render(slugs, S, m, T, sync_playwright):
 def make(slug, stills=None):
     import cv2, cairo
     sp = spec(slug); D = json.load(open(f'{WORK}/{slug}/durs.json'))
-    S, m = index()
+    S, m = index() if any(sc['v']['t'] == '3d' or sc.get('labels') for sc in sp['scenes']) else ([], {})
     ext = json.load(open(f'{WORK}/{slug}/r/ext.json')) if os.path.exists(f'{WORK}/{slug}/r/ext.json') else {}
     PX, PW = 20, 720
     load = lambda p: cv2.cvtColor(cv2.imread(p, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
@@ -188,7 +188,7 @@ def make(slug, stills=None):
     ff = None
     if stills is None:
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-pix_fmt', 'yuv420p', f'{WORK}/{slug}/silent.mp4'], stdin=subprocess.PIPE)
+                               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(sp.get('crf', 28)), '-pix_fmt', 'yuv420p', f'{WORK}/{slug}/silent.mp4'], stdin=subprocess.PIPE)
     timeline = []; T0 = 0
     for sc in sp['scenes']:
         v = sc['v']; sid = sc['id']

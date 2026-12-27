@@ -1,0 +1,177 @@
+{
+ "title": "Microcirculation and the Lymphatic System",
+ "crf": 30,
+ "caption": "The whole lecture \"Microcirculation and the Lymphatic System\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture twelve. The microcirculation and the lymphatic system, where blood finally meets the cells.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 12",
+    "text": "Microcirculation and the Lymphatic System",
+    "foot": "Colloquium 2 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "Every day about twenty litres of fluid leave your capillaries and enter the tissues. Why do you not swell up like a balloon, and what happens when you do?",
+   "v": {
+    "t": "card",
+    "text": "Every day 20 litres of fluid leave your capillaries. Why don’t you swell up like a balloon – and what happens when you do?"
+   }
+  },
+  {
+   "id": "unit",
+   "title": "The microcirculatory unit",
+   "say": "Blood reaches the cells through a microcirculatory unit: an arteriole, a metarteriole, a network of capillaries and a venule. Small precapillary sphincters open and close the capillary beds. Capillaries have by far the largest total cross section, so blood flows slowest here, and there is time for exchange.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Arteriole → metarteriole → capillaries → venule",
+      ""
+     ],
+     [
+      "Precapillary sphincters open and close the beds",
+      "sphincters"
+     ],
+     [
+      "Huge total area, slowest flow – time for exchange",
+      "slowest"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "cap",
+   "title": "Three kinds of capillaries",
+   "say": "There are three kinds of capillaries. Continuous capillaries have a tight wall, in muscle, skin, lung and brain. Fenestrated capillaries have little windows for fast fluid exchange, in the kidney, gut and glands. Sinusoids have big gaps, so even cells and proteins pass, in the liver, spleen and bone marrow.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l12_cap.png"
+   }
+  },
+  {
+   "id": "ex",
+   "title": "Three ways of exchange",
+   "say": "Substances cross in three ways. Diffusion is the most important: oxygen and carbon dioxide go straight through the cells, glucose and ions go through the water filled pores. Big molecules can be carried across in vesicles. And bulk flow moves fluid out and in, driven by pressure.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Diffusion – the most important: O₂, CO₂ through the cells; glucose, ions through the pores",
+      ""
+     ],
+     [
+      "Vesicles – transcytosis of big molecules",
+      "vesicles"
+     ],
+     [
+      "Bulk flow – filtration and reabsorption of fluid",
+      "bulk flow"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "starling",
+   "title": "Starling forces",
+   "say": "Bulk flow follows the Starling forces. Capillary blood pressure pushes fluid out, from about thirty five at the arterial end to seventeen at the venous end. Plasma proteins pull fluid in with an oncotic pressure of about twenty five. So at the arterial end the net pressure is about plus ten and fluid leaves, and at the venous end it is about minus eight and fluid returns. Twenty litres go out, about seventeen come back, and three litres a day are left over.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/capillary.png"
+   }
+  },
+  {
+   "id": "lymph",
+   "title": "The lymphatic drain",
+   "say": "These three litres, with the proteins that escaped, are collected by the lymph capillaries. Their flap valves let fluid in but not out. Lymph is filtered in the lymph nodes, flows through the thoracic duct, and returns to the blood at the left venous angle. Lymph also carries fat from the gut and brings immune cells to the nodes.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l12_lymph.png"
+   }
+  },
+  {
+   "id": "oedema",
+   "title": "Four causes of oedema",
+   "say": "When this balance fails, fluid collects in the tissues, and that is oedema. There are four causes. Higher capillary pressure, as in heart failure. Fewer plasma proteins, as in liver or kidney disease. Leaky capillaries, as in inflammation and burns. Or blocked lymph vessels, after a tumour or surgery.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Capillary pressure ↑: heart failure, venous thrombosis",
+      ""
+     ],
+     [
+      "Plasma proteins ↓: liver disease, kidney loss, hunger",
+      "proteins"
+     ],
+     [
+      "Capillaries leak: inflammation, allergy, burns",
+      "inflammation"
+     ],
+     [
+      "Lymph blocked: tumour, surgery, filariasis",
+      "blocked"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "organs",
+   "title": "Lymphoid organs",
+   "say": "The lymphatic system also has organs. Lymph nodes filter lymph. The spleen filters blood and removes old red cells. The thymus trains the T cells, and the lymphoid tissue of the mucosa guards the gut and airways.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Lymph nodes filter lymph",
+      ""
+     ],
+     [
+      "Spleen filters blood and removes old red cells",
+      "spleen"
+     ],
+     [
+      "Thymus trains T cells; MALT guards the mucosa",
+      "thymus"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Picture a leaky garden hose lying in a lawn. Water seeps out along its length, most of it soaks back in further along, and drain pipes under the lawn take the rest away. Those drain pipes are your lymph vessels.",
+   "v": {
+    "t": "card",
+    "text": "A leaky garden hose in a lawn: water seeps out along the hose, the soil soaks most of it back – and drain pipes (lymph) take the rest."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Why does a low plasma albumin cause oedema?",
+   "v": {
+    "t": "quiz",
+    "q": "Why does a low plasma albumin cause oedema?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "With less albumin the oncotic pressure falls, so more fluid is filtered and less is reabsorbed, and it stays in the tissues.",
+   "v": {
+    "t": "card",
+    "text": "Lower oncotic pressure → more filtration, less reabsorption → fluid stays in the tissues."
+   }
+  }
+ ]
+}

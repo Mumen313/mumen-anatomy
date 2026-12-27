@@ -80,9 +80,22 @@ export async function build({ client, outDir = path.join(ROOT, 'dist'), base = p
       let cap = '';
       try { cap = (await readFile(path.join(ROOT, 'videos', slug + '.txt'), 'utf8')).trim(); } catch {}
       stats.videos++;
-      return `<figure class="video"><video controls preload="metadata" playsinline src="${base}videos/${slug}${ext}"></video>${cap ? `<figcaption>${cap.replace(/</g, '&lt;')}</figcaption>` : ''}</figure>`;
+      let poster = '';
+      try { await access(path.join(ROOT, 'videos', slug + '.jpg')); await copyFile(path.join(ROOT, 'videos', slug + '.jpg'), path.join(outDir, 'videos', slug + '.jpg')); poster = ` poster="${base}videos/${slug}.jpg"`; } catch {}
+      return `<figure class="video"><video controls preload="metadata" playsinline${poster} src="${base}videos/${slug}${ext}"></video>${cap ? `<figcaption>${cap.replace(/</g, '&lt;')}</figcaption>` : ''}</figure>`;
     }
     return '';
+  }
+
+  // length of an mp4 in whole minutes (reads the mvhd box; videos are written with +faststart)
+  async function mp4Minutes(file) {
+    try {
+      const b = await readFile(file); const i = b.indexOf('mvhd');
+      if (i < 0) return 0;
+      const v = b[i + 4]; const ts = v === 1 ? b.readUInt32BE(i + 24) : b.readUInt32BE(i + 16);
+      const du = v === 1 ? Number(b.readBigUInt64BE(i + 28)) : b.readUInt32BE(i + 20);
+      return Math.max(1, Math.round(du / ts / 60));
+    } catch { return 0; }
   }
 
   // ---- interactive quiz stored in the repository: quizzes/<slug>.json ----
@@ -398,6 +411,12 @@ ${qs}
       }
       const intro = await renderBlocks((all.intro || []).filter((b) => b.type === 'callout' && /^(❓|🌍)/u.test(b.callout.icon?.emoji || '')), ctx);
       const base = `${S.key}/${lec.slug}/`;
+      // lecture video (whole lecture in one story): videos/physio-l<no>.mp4
+      if (S.key === 'physiology' && lec.no != null) {
+        const vslug = `physio-l${lec.no}`;
+        const html = await localVideo(vslug);
+        if (html) lec.video = { html, min: await mp4Minutes(path.join(ROOT, 'videos', vslug + '.mp4')) };
+      }
       const crumbs = [{ label: S.label, href: `${S.key}/` }, { label: lec.block, href: `${S.key}/#${slugify(lec.block)}` }];
       const chips = [lec.no != null && `Lecture ${lec.no}`, lec.block, lec.midterm, lec.book && `Lippincott ${lec.book}`];
       await write(`${base}index.html`, layout({ site, title: lec.name, active: S.key, description: `${lec.name} – short summary, ${S.label.toLowerCase()} explained simply.`, body: physLecturePage({ site, lec, crumbs, chips, intro, own, wrap, parts, base, exam: S.exam(base), feelKey: `${S.key}/${lec.slug}`, subj: S }) }));

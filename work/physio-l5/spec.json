@@ -1,0 +1,181 @@
+{
+ "title": "Neurotransmitters, Neuronal Circuits and Reflexes",
+ "crf": 30,
+ "caption": "The whole lecture \"Neurotransmitters, Neuronal Circuits and Reflexes\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture five. Neurotransmitters, neuronal circuits and reflexes.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 5",
+    "text": "Neurotransmitters, Neuronal Circuits and Reflexes",
+    "foot": "Colloquium 1 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "Which chemical messengers do neurons use, how are they wired into circuits, and how does one simple circuit make your leg kick when the doctor taps your knee?",
+   "v": {
+    "t": "card",
+    "text": "Which messengers do neurons use, how are they wired into circuits – and how does a simple circuit make your leg kick when the doctor taps your knee?"
+   }
+  },
+  {
+   "id": "nt",
+   "title": "The messengers",
+   "say": "Neurons use about fifty transmitters. Glutamate is the main exciter of the brain, and too much of it kills neurons. GABA is the main inhibitor of the brain, and glycine the main inhibitor of the spinal cord. Acetylcholine works at the muscle and in the autonomic system. Neuropeptides like substance P or the opioids act slowly and modulate.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l5_nt.png"
+   }
+  },
+  {
+   "id": "mono",
+   "title": "Acetylcholine and the monoamines",
+   "say": "Acetylcholine is made from choline and split by acetylcholinesterase. It acts on fast nicotinic and slow muscarinic receptors. The monoamines come from amino acids. Dopamine controls movement and reward, it is lost in Parkinson’s disease. Noradrenaline drives attention and the sympathetic system, and serotonin shapes mood and sleep.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "ACh: made from choline, split by AChE; nicotinic and muscarinic receptors",
+      ""
+     ],
+     [
+      "Dopamine: movement and reward – Parkinson’s, schizophrenia",
+      "dopamine"
+     ],
+     [
+      "Noradrenaline: attention, sympathetic system",
+      "noradrenaline"
+     ],
+     [
+      "Serotonin: mood, sleep",
+      "serotonin"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "glia",
+   "title": "The helpers: glial cells",
+   "say": "Neurons are not alone. Astrocytes buffer potassium, build the blood brain barrier and recycle glutamate. Oligodendrocytes in the brain and Schwann cells in the nerves make myelin. Microglia are the cleaners that eat debris, and ependymal cells line the ventricles.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Astrocytes: K⁺ buffer, blood–brain barrier, recycle glutamate",
+      ""
+     ],
+     [
+      "Oligodendrocytes (CNS) and Schwann cells (PNS) make myelin",
+      "myelin"
+     ],
+     [
+      "Microglia eat debris; ependymal cells line the ventricles",
+      "microglia"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "circ",
+   "title": "Neuronal circuits",
+   "say": "Neurons form circuits. In divergence one neuron spreads the signal to many. In convergence many neurons talk to one, so their inputs add up. A reverberating circuit is a closed loop that keeps itself firing, like a short term memory. And inhibitory circuits keep order: the Renshaw cell gives feedback inhibition, and reciprocal inhibition relaxes the opposing muscle.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Divergence: one → many (amplification)",
+      ""
+     ],
+     [
+      "Convergence: many → one (summation)",
+      "convergence"
+     ],
+     [
+      "Reverberating: a closed loop that keeps firing – short-term memory",
+      "reverberating"
+     ],
+     [
+      "Inhibitory: feedback (Renshaw cell), reciprocal, lateral",
+      "renshaw"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "arc",
+   "title": "The reflex arc",
+   "say": "The simplest circuit is the reflex arc: a receptor, an afferent fibre, a centre, an efferent fibre and an effector. In the knee jerk, the tap stretches the muscle spindle. Ia fibres carry the signal to the spinal cord, where they excite the alpha motor neuron directly, with one single synapse. The quadriceps contracts, in only twenty to forty milliseconds.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l5_arc.png"
+   }
+  },
+  {
+   "id": "three",
+   "title": "Three reflexes to compare",
+   "say": "Compare three reflexes. The stretch reflex makes the stretched muscle contract and keeps posture, while reciprocal inhibition relaxes the antagonist. The Golgi tendon reflex senses high tension and relaxes the muscle to protect it. The withdrawal reflex pulls your foot away from pain, it is polysynaptic, and the crossed extensor reflex straightens the other leg so you do not fall.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Stretch reflex: spindle → same muscle contracts, antagonist relaxes",
+      ""
+     ],
+     [
+      "Golgi tendon reflex: high tension → the muscle relaxes (protection)",
+      "golgi"
+     ],
+     [
+      "Withdrawal reflex: pain → flexors contract, other leg extends (crossed extensor)",
+      "withdrawal"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "lesion",
+   "title": "Upper or lower motor neuron?",
+   "say": "Reflexes help locate a lesion. If the lower motor neuron is damaged, the arc is broken: the muscle is flaccid, reflexes are weak and the muscle wastes. If the upper motor neuron is damaged, the brain no longer calms the arc: the muscle is spastic, reflexes are brisk, and the Babinski sign is positive.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l5_lesion.png"
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "The knee jerk is a doorbell with one wire. You press the button, one wire carries it, the bell rings. Cut the wire and nothing rings, that is a lower motor neuron lesion. Lose the house rules from the brain, and the bell rings far too loudly, that is an upper motor neuron lesion.",
+   "v": {
+    "t": "card",
+    "text": "The knee jerk is a doorbell with one wire: press (stretch), one wire (Ia → α), ring (contraction). Cut the wire = no ring (LMN). Lose the house rules = it rings too loud (UMN)."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. A patient has spastic legs, brisk knee jerks and a positive Babinski sign. Upper or lower motor neuron lesion?",
+   "v": {
+    "t": "quiz",
+    "q": "A patient has spastic legs, brisk knee jerks and a positive Babinski sign. Upper or lower motor neuron lesion?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "An upper motor neuron lesion. The reflex arc is intact, but it has lost the calming control of the brain.",
+   "v": {
+    "t": "card",
+    "text": "Upper motor neuron lesion: the reflex arc is intact but has lost the brain’s inhibition."
+   }
+  }
+ ]
+}

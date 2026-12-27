@@ -1,0 +1,149 @@
+{
+ "title": "The Cardiac Cycle and Haemodynamics",
+ "crf": 30,
+ "caption": "The whole lecture \"The Cardiac Cycle and Haemodynamics\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture ten. The cardiac cycle, and how blood flows through the vessels.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 10",
+    "text": "The Cardiac Cycle and Haemodynamics",
+    "foot": "Colloquium 2 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "The heart has no brain and no eyes. So how does it open and close its four valves at exactly the right moment, a hundred thousand times a day? Where does the lub dub come from? And what decides your blood pressure?",
+   "v": {
+    "t": "card",
+    "text": "The heart has no eyes – how does it open and close its four valves at exactly the right moment? Where does “lub-dub” come from – and what decides the blood pressure?"
+   }
+  },
+  {
+   "id": "rules",
+   "title": "Two rules",
+   "say": "Two rules explain the whole cycle. First, the electrical event always comes before the mechanical one. Second, blood flows from high to low pressure, and the valves are passive doors, pushed open and shut by pressure. At seventy five beats per minute one cycle lasts zero point eight seconds: zero point three of systole and zero point five of diastole.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Electrical comes first, mechanical follows",
+      ""
+     ],
+     [
+      "Blood flows from high to low pressure; valves are passive doors",
+      "passive"
+     ],
+     [
+      "At 75 /min: 0.8 s = 0.3 s systole + 0.5 s diastole",
+      "systole"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "wig",
+   "title": "Four phases",
+   "say": "Follow the left ventricle. One: it contracts with all valves closed, the mitral valve has just shut with the first heart sound, so pressure rises but volume stays the same. Two: when its pressure passes the aorta at about eighty, the aortic valve opens and about seventy millilitres are ejected, with a peak of one hundred twenty. Three: when it falls below the aorta, the aortic valve closes, the second heart sound, and it relaxes with all valves closed. Four: the mitral valve opens and the ventricle fills.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/wiggers.png"
+   }
+  },
+  {
+   "id": "vol",
+   "title": "Volumes to know",
+   "say": "At the end of diastole the ventricle holds about one hundred twenty millilitres, the end diastolic volume. After ejection about fifty stay behind, the end systolic volume. So the stroke volume is seventy, and the ejection fraction is about fifty five to sixty percent. Most filling happens early and passively. The atrial kick adds only ten to fifteen percent at rest, but more at high heart rates.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l10_vol.png"
+   }
+  },
+  {
+   "id": "sounds",
+   "title": "Heart sounds and murmurs",
+   "say": "The first heart sound is the closing of the atrioventricular valves at the start of systole. The second is the closing of the aortic and pulmonary valves at its end. A third sound comes from rapid filling and is normal in young people, a fourth means a stiff ventricle. A murmur is turbulent flow, through a narrow valve or one that leaks.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "S1: AV valves close – start of systole",
+      ""
+     ],
+     [
+      "S2: aortic and pulmonary valves close – end of systole",
+      "second"
+     ],
+     [
+      "S3: rapid filling (normal in the young), S4: stiff ventricle",
+      "third"
+     ],
+     [
+      "Murmur = turbulence: stenosis or insufficiency",
+      "murmur"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "pv",
+   "title": "The pressure–volume loop",
+   "say": "Draw pressure against volume and one beat becomes a loop. Filling along the bottom, isovolumetric contraction straight up, ejection across the top, and isovolumetric relaxation straight down. The width of the loop is the stroke volume, and the area is the stroke work. Pressure work costs the heart much more oxygen than volume work, which is why high blood pressure is so tiring for it.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/pvloop.png"
+   }
+  },
+  {
+   "id": "res",
+   "title": "Flow and resistance",
+   "say": "Out in the vessels, flow equals pressure difference divided by resistance. For the whole body: cardiac output times total peripheral resistance gives the mean arterial pressure. Resistance follows Poiseuille’s law and depends on the radius to the fourth power. Halve the radius, and resistance rises sixteen times. That is why the small arterioles control the resistance, and the blood pressure.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l10_res.png"
+   }
+  },
+  {
+   "id": "bp",
+   "title": "Arterial pressure",
+   "say": "The elastic aorta stores energy in systole and recoils in diastole, so pressure stays between one hundred twenty and eighty. The pulse pressure is forty, and the mean pressure is diastolic plus one third of the pulse pressure, about ninety three. The steepest fall is in the arterioles. With a cuff, the first Korotkoff sound marks systolic pressure, and the sound disappears at diastolic pressure.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/bp_profile.png"
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember: the valves are doors that only obey pressure, never a brain. Lub is the slam of the atrioventricular doors. Dub is the slam of the outflow doors.",
+   "v": {
+    "t": "card",
+    "text": "Valves are doors that only obey pressure. Lub = the AV doors slam (S1), dub = the outflow doors slam (S2)."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. End diastolic volume is one hundred forty, end systolic volume is seventy. What are the stroke volume and the ejection fraction?",
+   "v": {
+    "t": "quiz",
+    "q": "EDV is 140 ml and ESV is 70 ml. What are the stroke volume and the ejection fraction?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "The stroke volume is seventy millilitres, and the ejection fraction is seventy divided by one hundred forty, fifty percent.",
+   "v": {
+    "t": "card",
+    "text": "SV = 140 − 70 = 70 ml; EF = 70 ÷ 140 = 50 %."
+   }
+  }
+ ]
+}

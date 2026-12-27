@@ -1,0 +1,145 @@
+{
+ "title": "Cardiac Output",
+ "crf": 30,
+ "caption": "The whole lecture \"Cardiac Output\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture eleven. Cardiac output, how much blood the heart pumps, and how it adapts.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 11",
+    "text": "Cardiac Output",
+    "foot": "Colloquium 2 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "At rest your heart pumps about five litres of blood a minute. In a sprint it can pump twenty five. Where do these extra litres come from, and why do the two ventricles always pump exactly the same amount?",
+   "v": {
+    "t": "card",
+    "text": "At rest the heart pumps 5 litres a minute; in a sprint up to 25. Where do the extra litres come from – and why do both ventricles always pump the same?"
+   }
+  },
+  {
+   "id": "co",
+   "title": "The formula",
+   "say": "Cardiac output is heart rate times stroke volume. Seventy beats times seventy millilitres is about five litres per minute. Divided by body surface area it becomes the cardiac index. So there are only two ways to raise output: beat faster, or eject more with every beat.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l11_co.png"
+   }
+  },
+  {
+   "id": "hr",
+   "title": "Heart rate",
+   "say": "Heart rate is set by the autonomic nerves: sympathetic nerves speed it up, the vagus slows it down. Adrenaline, thyroid hormone and a higher temperature raise it too. But above about one hundred eighty beats per minute, diastole becomes too short to fill the ventricles, and output falls again.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Sympathetic ↑ (β1), vagus ↓ (M2)",
+      ""
+     ],
+     [
+      "Also adrenaline, thyroid hormone, temperature",
+      "thyroid"
+     ],
+     [
+      "Above ≈ 180 /min diastole is too short → output falls",
+      "eighty beats"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "sv",
+   "title": "Three things set the stroke volume",
+   "say": "Stroke volume depends on three things. Preload is the stretch of the ventricle before it contracts, its end diastolic volume. Contractility is the force at the same stretch, raised by sympathetic nerves, adrenaline and calcium. Afterload is the pressure the ventricle must overcome to open the aortic valve. More preload and more contractility raise stroke volume, more afterload lowers it.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l11_sv.png"
+   }
+  },
+  {
+   "id": "fs",
+   "title": "The Frank–Starling law",
+   "say": "The Frank Starling law says: the more the heart is filled, the stronger it contracts. More stretch brings the filaments to a better overlap and makes them more sensitive to calcium. This law balances the two ventricles beat by beat. If the right ventricle pumps a little more, the left one is filled more and simply pumps the extra blood out. A sympathetic drive lifts the whole curve, and a failing heart has a flat one.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/starling.png"
+   }
+  },
+  {
+   "id": "pvv",
+   "title": "Seen on the loop",
+   "say": "On the pressure volume loop you can see all three. More preload makes the loop wider, so stroke volume rises. More afterload makes the ventricle stop earlier, the end systolic volume rises and stroke volume falls. More contractility lets it empty further, the end systolic volume falls and stroke volume rises.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/pv_variants.png"
+   }
+  },
+  {
+   "id": "vr",
+   "title": "What brings the blood back",
+   "say": "In the long run the heart can only pump what comes back to it, so cardiac output equals venous return. The skeletal muscle pump squeezes the veins, and the valves keep the blood moving toward the heart. Breathing helps, because pressure in the chest falls with every inspiration. And sympathetic tone tightens the veins. More return means more preload, and more output.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l11_vr.png"
+   }
+  },
+  {
+   "id": "meas",
+   "title": "Measuring and changing it",
+   "say": "We can measure output with the Fick principle: oxygen uptake divided by the difference between arterial and venous oxygen. Output rises in exercise, pregnancy, anaemia and hyperthyroidism. It falls in heart failure, after blood loss, and for a moment when you stand up suddenly and blood pools in your legs.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Fick: CO = O₂ uptake ÷ (arterial − venous O₂)",
+      ""
+     ],
+     [
+      "Up: exercise, pregnancy, anaemia, hyperthyroidism",
+      "exercise"
+     ],
+     [
+      "Down: heart failure, blood loss, standing up suddenly",
+      "heart failure"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember the heart as an obedient pump: whatever comes back, goes out. Like a balloon, the more you fill it, the harder it shoots the air back. That is Frank Starling.",
+   "v": {
+    "t": "card",
+    "text": "The heart is an obedient pump: what comes back, goes out. Fill the balloon more, and it shoots back harder (Frank–Starling)."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. A transplanted heart has no nerves at all. How can it still raise its output during exercise?",
+   "v": {
+    "t": "quiz",
+    "q": "A transplanted heart has no nerves. How can it still raise its output in exercise?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "More venous return stretches it, so Frank Starling raises the stroke volume, and adrenaline from the blood acts on its beta one receptors.",
+   "v": {
+    "t": "card",
+    "text": "More venous return stretches it (Frank–Starling), and circulating adrenaline acts on its β1 receptors."
+   }
+  }
+ ]
+}

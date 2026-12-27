@@ -139,6 +139,16 @@ const { readFile } = await import('node:fs/promises');
 const co = await readFile(path.join(here, 'out', 'physiology', 'cardiac-output', 'index.html'), 'utf8');
 if (!co.includes('/mumen-anatomy/pdfs/physiology/cardiac-output.pdf') || !co.includes('Mumen-Uthman_L11_cardiac-output.pdf')) throw new Error('repo PDF fallback missing');
 const html = await readFile(path.join(here, 'out', 'physiology', 'homeostasis-and-control-systems', 'index.html'), 'utf8');
+{ // physiology lecture video (videos/physio-l1.mp4): top of the lecture page + link on every chapter page
+  const { existsSync } = await import('node:fs');
+  if (existsSync(path.join(here, '..', 'videos', 'physio-l1.mp4'))) {
+    if (!html.includes('id="lecture-video"') || !/The lecture in \d+ minutes/.test(html) || !html.includes('videos/physio-l1.mp4')) throw new Error('lecture video missing on the lecture page');
+    const { readdir } = await import('node:fs/promises');
+    const sub = (await readdir(path.join(here, 'out', 'physiology', 'homeostasis-and-control-systems'), { withFileTypes: true })).find((d) => d.isDirectory());
+    const ch = await readFile(path.join(here, 'out', 'physiology', 'homeostasis-and-control-systems', sub.name, 'index.html'), 'utf8');
+    if (!ch.includes('lec-video-link') || !ch.includes('#lecture-video')) throw new Error('lecture video link missing on a chapter page');
+  }
+}
 const must = ['Summary sheet (PDF)', 'Mumen-Uthman_L01_homeostasis-and-control-systems.pdf', 'What physiology is', 'Negative feedback', 'Read more', 'sum-card', 'Open exam questions', 'The big question', 'class="feel"', 'Lecture 1'];
 const deep = await readFile(path.join(here, 'out', 'physiology', 'homeostasis-and-control-systems', 'negative-feedback', 'index.html'), 'utf8');
 for (const m of ['Fox calls this dynamic constancy', 'Back to the summary']) if (!deep.includes(m)) throw new Error('deep page missing ' + m);

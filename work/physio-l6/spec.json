@@ -1,0 +1,164 @@
+{
+ "title": "The Autonomic Nervous System",
+ "crf": 30,
+ "caption": "The whole lecture \"The Autonomic Nervous System\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture six. The autonomic nervous system, the automatic pilot of your organs.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 6",
+    "text": "The Autonomic Nervous System",
+    "foot": "Colloquium 1 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "Your heart, your pupils, your gut and your glands change all day long without you deciding anything. Who controls them? And why can one single drug dry your mouth and speed up your heart at the same time?",
+   "v": {
+    "t": "card",
+    "text": "Your heart, pupils, gut and glands change all day without you deciding anything. Who controls them – and why can one drug dry your mouth and speed your heart at the same time?"
+   }
+  },
+  {
+   "id": "plan",
+   "title": "The basic plan",
+   "say": "The autonomic system always uses two neurons in a row: a preganglionic neuron from the brainstem or spinal cord, a ganglion, and a postganglionic neuron to the organ. The control centres are the hypothalamus, the brainstem and the spinal cord. Most organs get both divisions, and they usually act in opposite directions.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Two neurons: preganglionic → ganglion → postganglionic → organ",
+      ""
+     ],
+     [
+      "Centres: hypothalamus, brainstem, spinal cord",
+      "hypothalamus"
+     ],
+     [
+      "Most organs get both systems – they usually act opposite",
+      "both"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "two",
+   "title": "Sympathetic and parasympathetic",
+   "say": "The sympathetic division leaves the thoracic and upper lumbar cord. Its ganglia lie close to the cord in the chain, so short preganglionic and long postganglionic fibres. It uses acetylcholine in the ganglion and noradrenaline at the organ, except the sweat glands. The parasympathetic leaves with cranial nerves three, seven, nine and ten, and the sacral segments two to four. Its ganglia lie in the organ, and it uses acetylcholine at both synapses.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l6_ans.png"
+   }
+  },
+  {
+   "id": "effects",
+   "title": "Fight or flight versus rest and digest",
+   "say": "The sympathetic system prepares you for fight or flight: a fast and strong heart, wide pupils, open airways, more blood sugar and a quiet gut. The parasympathetic system is rest and digest: a slow heart, small pupils, saliva, a working gut and an emptying bladder. Most blood vessels get only sympathetic fibres, so they are controlled by more or less sympathetic tone.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Sympathetic: fast strong heart, wide pupils, open bronchi, sugar up, gut slow",
+      ""
+     ],
+     [
+      "Parasympathetic: slow heart, small pupils, saliva, gut moves, bladder empties",
+      "slow heart"
+     ],
+     [
+      "Exception: vessels are mostly sympathetic only – controlled by tone",
+      "vessels"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "rec",
+   "title": "Receptors decide the effect",
+   "say": "The effect depends on the receptor. Alpha one constricts vessels and widens the pupil. Beta one makes the heart faster and stronger and releases renin. Beta two relaxes the bronchi and the vessels of muscle. Muscarinic receptors slow the heart and drive glands and gut. That is why atropine, which blocks muscarinic receptors, gives a dry mouth, wide pupils and a fast heart all at once.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l6_rec.png"
+   }
+  },
+  {
+   "id": "adrenal",
+   "title": "The adrenal medulla",
+   "say": "The adrenal medulla is a modified sympathetic ganglion. Preganglionic fibres release acetylcholine on its nicotinic receptors, and instead of sending axons, its cells release adrenaline, about eighty percent, and noradrenaline into the blood. Together with the divergence in the chain, this activates the whole body at once.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "A modified sympathetic ganglion – no postganglionic axon",
+      ""
+     ],
+     [
+      "Preganglionic ACh → nicotinic receptors → adrenaline 80 %, noradrenaline 20 % into the blood",
+      "adrenaline"
+     ],
+     [
+      "Mass activation of the whole body",
+      "divergence"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "drugs",
+   "title": "Drugs and poisons",
+   "say": "Organophosphate poisons block acetylcholinesterase. Acetylcholine piles up everywhere, so the patient sweats, salivates, has tiny pupils and a slow heart, and the muscles twitch. The antidote is atropine with pralidoxime. And when an autonomic nerve is cut, the organ adds receptors and becomes supersensitive.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Organophosphates block AChE → too much ACh: sweating, saliva, small pupils, slow heart",
+      ""
+     ],
+     [
+      "Antidote: atropine + pralidoxime",
+      "antidote"
+     ],
+     [
+      "Denervation supersensitivity: cut nerve → more receptors",
+      "is cut"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember it with two scenes. Sympathetic: a lion is chasing you. Your heart races, your pupils open and digestion stops. Parasympathetic: you lie on the sofa after a big family dinner, your heart is slow and your gut is busy.",
+   "v": {
+    "t": "card",
+    "text": "Sympathetic = a lion is chasing you. Parasympathetic = after a big family dinner on the sofa."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Why does atropine cause a dry mouth, wide pupils and a fast heart?",
+   "v": {
+    "t": "quiz",
+    "q": "Why does atropine cause a dry mouth, wide pupils and tachycardia?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "It blocks muscarinic receptors. The parasympathetic effects disappear: no saliva, no pupil constriction, and no vagal brake on the heart.",
+   "v": {
+    "t": "card",
+    "text": "It blocks muscarinic receptors, so the parasympathetic effects vanish: no saliva, no pupil constriction, no vagal brake on the SA node."
+   }
+  }
+ ]
+}

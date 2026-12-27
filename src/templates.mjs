@@ -354,6 +354,7 @@ ${feelWidget(feelKey, lec.name, `${K}/${lec.slug}/`)}
 <div class="topic">
   <nav class="toc" aria-label="Read more"><span class="eyebrow">Deep in your knowledge</span>${readProgress([...topics, ...labs, ...practice].map(rk))}<ol>${deep}</ol>${labs.map((s) => `<a class="toc-extra toc-lab" href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">🔬 ${esc(s.title.replace(/\s*[—–-].*$/, ''))}</a>`).join('')}${practice.map((s) => `<a class="toc-extra" href="${u(base + s.id + '/')}" data-read="${esc(rk(s))}">${s.icon || (s.kind === 'exam' ? '📝' : '🃏')} ${esc(s.title)}</a>`).join('')}</nav>
   <article class="lecture-summary">
+    ${lec.video ? `<section class="lec-video" id="lecture-video"><h2>🎬 The lecture in ${lec.video.min ? lec.video.min + ' minutes' : 'one story'}</h2><p>Every chapter of this lecture in order, explained with diagrams – with a quick check at the end. Watch it first, then read the chapters below.</p>${lec.video.html}</section>` : ''}
     ${pdfBox(lec)}
     ${K === 'physiology' ? heartGamePromo(lec.slug) : biochemGamePromo(site, lec)}
     ${cvExamBox(site, exam, lec)}
@@ -377,6 +378,7 @@ export function physSectionPage({ site, lec, crumbs, s, prev, next, base, exam =
 <h1>${esc(s.title)}</h1>
 <p><a href="${u(base)}">← Back to the summary</a></p>
 ${cvExamBadge(site, exam)}
+${lec.video ? `<a class="lec-video-link" href="${u(base)}#lecture-video"><span aria-hidden="true">🎬</span><span><b>Watch the whole lecture${lec.video.min ? ' in ' + lec.video.min + ' minutes' : ''}</b><em>This chapter and all the others, as one story with diagrams</em></span></a>` : ''}
 <article class="deep-page"><section id="${s.id}">${s.html}</section></article>
 ${readBtn(`${subj.key}/${lec.slug}/${s.id}`, next ? u(base + next.id + '/') : u(base))}
 <nav class="btns deep-nav">${link(prev, 'prev')} <a class="btn" href="${u(base)}">Summary</a> ${link(next, 'next')}</nav>`;

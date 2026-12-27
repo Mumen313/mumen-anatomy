@@ -1,0 +1,144 @@
+{
+ "title": "Cardiac Muscle and the Conduction System",
+ "crf": 30,
+ "caption": "The whole lecture \"Cardiac Muscle and the Conduction System\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture eight. Cardiac muscle and the conduction system, the electrical life of the heart.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 8",
+    "text": "Cardiac Muscle and the Conduction System",
+    "foot": "Colloquium 2 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "Your heart beats about one hundred thousand times a day, and nobody tells it to. Where does each beat start, how does it spread in exactly the right order, and why can the heart never cramp like a skeletal muscle?",
+   "v": {
+    "t": "card",
+    "text": "Your heart beats 100,000 times a day without being told. Where does each beat start, how does it spread in the right order – and why can the heart never cramp?"
+   }
+  },
+  {
+   "id": "muscle",
+   "title": "A special muscle",
+   "say": "Cardiac muscle is striated like skeletal muscle, but each cell has one nucleus and very many mitochondria. Cells are joined by intercalated discs: desmosomes hold them together and gap junctions pass the current. So the atria, and the ventricles, each contract as one unit, a functional syncytium. Most cells contract, and about one percent are autorhythmic and make the rhythm.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Striated, one nucleus, many mitochondria",
+      ""
+     ],
+     [
+      "Intercalated discs: desmosomes hold, gap junctions conduct",
+      "intercalated"
+     ],
+     [
+      "Functional syncytium: atria and ventricles each contract as one",
+      "syncytium"
+     ],
+     [
+      "99 % contractile cells, 1 % autorhythmic cells",
+      "autorhythmic"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "cond",
+   "title": "The conduction system",
+   "say": "The beat starts in the sinoatrial node, about one hundred times a minute. It spreads through the atria and reaches the atrioventricular node, where it is delayed by about a tenth of a second, so the ventricles can fill. Then it races through the bundle of His, the bundle branches and the Purkinje fibres, so all ventricular cells contract together. The fastest pacemaker wins, and this is sinus rhythm.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l8_cond.png"
+   }
+  },
+  {
+   "id": "aps",
+   "title": "Two kinds of action potential",
+   "say": "Ventricular cells rest at minus ninety. Sodium rushes in for the upstroke. Then comes the plateau, where calcium flows in while potassium flows out, and finally potassium repolarizes the cell. Pacemaker cells have no stable rest. The funny current, a sodium current that opens when the cell is negative, and T type calcium channels slowly raise the voltage to threshold, and L type calcium channels make the upstroke. The steeper this slope, the faster the heart.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/ap_cardiac.png"
+   }
+  },
+  {
+   "id": "refr",
+   "title": "Why the heart never cramps",
+   "say": "Because of the plateau, the cardiac action potential lasts two hundred fifty to three hundred milliseconds. The absolute refractory period lasts about as long as the contraction itself. So a new beat cannot start before the heart relaxes, there is no summation and no tetanus, and the heart always has time to fill. An extra stimulus in diastole gives an extrasystole followed by a compensatory pause.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "The plateau makes the AP last 250 – 300 ms",
+      ""
+     ],
+     [
+      "Absolute refractory period ≈ the whole contraction",
+      "absolute"
+     ],
+     [
+      "No summation, no tetanus – it must relax and fill",
+      "tetanus"
+     ],
+     [
+      "Extra beat in diastole → extrasystole + compensatory pause",
+      "extrasystole"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "ecc",
+   "title": "Calcium makes the beat",
+   "say": "Contraction starts with a little calcium entering through L type channels. This calcium opens the ryanodine receptors and releases much more calcium from the reticulum. That is calcium induced calcium release. Calcium binds troponin C and the cell contracts. For relaxation, the SERCA pump and the sodium calcium exchanger remove it. Since the heart cannot recruit or tetanize, its force depends on how much calcium is inside.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l8_ecc.png"
+   }
+  },
+  {
+   "id": "ans",
+   "title": "Nerves change rate and force",
+   "say": "Sympathetic nerves release noradrenaline on beta one receptors. Cyclic A M P rises, the pacemaker slope gets steeper, more calcium enters, and the heart beats faster and stronger. The vagus releases acetylcholine on M two receptors, opens potassium channels and flattens the slope, so the heart slows. At rest the vagus dominates. Without any nerves, the heart would beat about one hundred times a minute.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l8_ans.png"
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Picture an orchestra. The sinoatrial node is the conductor. The atrioventricular node is a traffic light that makes everyone pause, and the His Purkinje system is the motorway to the ventricles. The long plateau is a lock that never lets the heart cramp.",
+   "v": {
+    "t": "card",
+    "text": "SA node = the conductor, AV node = the traffic light that pauses, His–Purkinje = the motorway. The plateau is a lock that stops the heart from cramping."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Why is the delay in the atrioventricular node useful?",
+   "v": {
+    "t": "quiz",
+    "q": "Why is the delay in the AV node useful?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "It lets the atria contract first and finish filling the ventricles, before the ventricles contract.",
+   "v": {
+    "t": "card",
+    "text": "The atria contract first and fill the ventricles before the ventricles contract."
+   }
+  }
+ ]
+}

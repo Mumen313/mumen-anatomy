@@ -1,0 +1,154 @@
+{
+ "title": "Synaptic Transmission",
+ "crf": 30,
+ "caption": "The whole lecture \"Synaptic Transmission\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture four. The synapse, where one neuron talks to the next.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 4",
+    "text": "Synaptic Transmission",
+    "foot": "Colloquium 1 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "An action potential cannot jump across the gap between two neurons. So how does the message get over, and how does one neuron, with thousands of inputs, decide whether to fire?",
+   "v": {
+    "t": "card",
+    "text": "An action potential cannot jump across the gap between two neurons. How does the message get over – and how does a neuron decide whether to fire?"
+   }
+  },
+  {
+   "id": "types",
+   "title": "Two kinds of synapse",
+   "say": "There are two kinds of synapse. Electrical synapses are gap junctions, instant and two way, as in heart and smooth muscle. Most synapses are chemical. They use a transmitter, they have a short delay, and they work only one way, because the vesicles sit only in the presynaptic terminal and the receptors only on the postsynaptic membrane.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Electrical: gap junctions, instant, two-way (heart, smooth muscle)",
+      ""
+     ],
+     [
+      "Chemical: transmitter, a short delay, one-way – most synapses",
+      "chemical"
+     ],
+     [
+      "One-way because vesicles are only presynaptic, receptors only postsynaptic",
+      "one way"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "steps",
+   "title": "Six steps across the cleft",
+   "say": "Here is the chain. The action potential reaches the terminal and opens voltage gated calcium channels. Calcium flows in and makes the vesicles fuse with the membrane, with the help of SNARE proteins. The transmitter crosses the cleft and binds its receptors, which opens ion channels and makes a small potential. Finally the transmitter is removed, by an enzyme like acetylcholinesterase, or by reuptake.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l4_syn.png"
+   }
+  },
+  {
+   "id": "psp",
+   "title": "Excite or inhibit",
+   "say": "If sodium flows in, the membrane depolarizes a little. That is an excitatory postsynaptic potential, about one millivolt. If chloride flows in or potassium flows out, the membrane hyperpolarizes. That is an inhibitory potential, and it moves the cell away from threshold. Glutamate usually excites, GABA and glycine inhibit.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l4_epsp.png"
+   }
+  },
+  {
+   "id": "sum",
+   "title": "Summation decides",
+   "say": "One excitatory potential is far too small to reach threshold. So the potentials must add up. In temporal summation one input fires again and again very quickly. In spatial summation many inputs fire at the same time. Everything is added at the axon hillock, the trigger zone with the most sodium channels. If the sum reaches threshold, the neuron fires.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/summation.png"
+   }
+  },
+  {
+   "id": "inh",
+   "title": "Smart inhibition",
+   "say": "Inhibition can be smart. Postsynaptic inhibition acts on the neuron itself, so every input becomes weaker. Presynaptic inhibition acts on one terminal only, letting less calcium in there, so just that one input is turned down. Strychnine blocks the inhibitory glycine receptors in the spinal cord, and the result is violent convulsions.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Postsynaptic inhibition: IPSPs on the neuron itself – all inputs weaker",
+      ""
+     ],
+     [
+      "Presynaptic inhibition: axo-axonic, less Ca²⁺ in one terminal – one input weaker",
+      "presynaptic"
+     ],
+     [
+      "Strychnine blocks glycine → convulsions",
+      "strychnine"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "prop",
+   "title": "Properties of synapses",
+   "say": "Synapses have their own personality. Each one adds a delay of about half a millisecond. Very fast firing tires them out. Repeated use can facilitate them, and long term potentiation is the basis of memory. And pH matters: alkalosis makes neurons more excitable, acidosis depresses them.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Synaptic delay ≈ 0.5 ms",
+      ""
+     ],
+     [
+      "Fatigue after very fast firing",
+      "tires"
+     ],
+     [
+      "Facilitation and long-term potentiation – the basis of memory",
+      "facilitate"
+     ],
+     [
+      "Alkalosis increases excitability, acidosis depresses it",
+      "alkalosis"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Think of a neuron as a judge in a big hall. Thousands of voters call out. Excitatory potentials say yes, inhibitory potentials say no. The axon hillock counts all the votes, and only a clear majority fires the action potential.",
+   "v": {
+    "t": "card",
+    "text": "A neuron is a judge listening to thousands of votes: EPSPs say yes, IPSPs say no – the axon hillock counts them and calls the result."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. Why does presynaptic inhibition weaken only one input, while postsynaptic inhibition weakens all of them?",
+   "v": {
+    "t": "quiz",
+    "q": "Why does presynaptic inhibition weaken only one input, while postsynaptic inhibition weakens all of them?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "Presynaptic inhibition lowers calcium entry and transmitter release in one terminal only. Postsynaptic inhibition hyperpolarizes the neuron itself, so every input is further from threshold.",
+   "v": {
+    "t": "card",
+    "text": "Presynaptic: less Ca²⁺ → less transmitter from one terminal. Postsynaptic: the neuron itself is hyperpolarized, so every input is further from threshold."
+   }
+  }
+ ]
+}

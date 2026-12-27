@@ -1,0 +1,181 @@
+{
+ "title": "The Electrocardiogram",
+ "crf": 30,
+ "caption": "The whole lecture \"The Electrocardiogram\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture nine. The electrocardiogram, reading the heart from the skin.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 9",
+    "text": "The Electrocardiogram",
+    "foot": "Colloquium 2 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "A doctor puts a few sticky electrodes on your skin, and seconds later she prints a wavy line. From it she can tell your heart rate, your rhythm, whether a signal is blocked, and even whether you are having a heart attack. How is that possible?",
+   "v": {
+    "t": "card",
+    "text": "A few sticky electrodes and a wavy line tell a doctor the heart rate, the rhythm, a block – even a heart attack. How is that possible?"
+   }
+  },
+  {
+   "id": "what",
+   "title": "What the ECG records",
+   "say": "The ECG records the sum of all the electrical activity of the heart, carried through the body fluids to the skin. It is tiny, about one millivolt, compared with the hundred millivolts of a single cell. Remember the words: a segment is the flat line between waves, and an interval is a wave plus a segment.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "The sum of all cardiac potentials, seen from the skin",
+      ""
+     ],
+     [
+      "About 1 mV instead of 100 mV",
+      "tiny"
+     ],
+     [
+      "Segment = flat line between waves; interval = wave + segment",
+      "segment"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "waves",
+   "title": "Every wave has a meaning",
+   "say": "The P wave is the depolarization of the atria. The P R interval shows the delay in the A V node, normally zero point one two to zero point two seconds. The Q R S complex is the depolarization of the ventricles, shorter than zero point one second. The S T segment is the plateau, so it is flat. The T wave is ventricular repolarization, and Q T covers the whole ventricular action potential.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/ecg.png"
+   }
+  },
+  {
+   "id": "leads",
+   "title": "Twelve leads, twelve viewpoints",
+   "say": "Twelve leads look at the heart from twelve directions. Six limb leads look in the frontal plane. Einthoven’s triangle gives lead one from right arm to left arm, lead two from right arm to left leg, lead three from left arm to left leg. Six chest leads look in the horizontal plane. The rule: when the current moves toward the positive electrode, the wave goes up.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "6 limb leads (I, II, III, aVR, aVL, aVF) – frontal plane",
+      ""
+     ],
+     [
+      "Einthoven: I = RA→LA, II = RA→LL, III = LA→LL; II = I + III",
+      "einthoven"
+     ],
+     [
+      "6 chest leads V1 – V6 – horizontal plane",
+      "chest"
+     ],
+     [
+      "Toward the positive pole → upward wave",
+      "toward"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "rate",
+   "title": "Reading the paper",
+   "say": "The paper runs at twenty five millimetres per second. One small box is zero point zero four seconds, one big box is zero point two seconds. To get the heart rate, divide three hundred by the number of big boxes between two R waves. Four big boxes means seventy five beats per minute.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l9_rate.png"
+   }
+  },
+  {
+   "id": "axis",
+   "title": "Rhythm and axis",
+   "say": "Sinus rhythm means a P wave before every Q R S and a rate of sixty to one hundred. The axis is the main direction of ventricular depolarization, normally between minus thirty and plus ninety degrees. A quick test: if lead one and lead a V F are both positive, the axis is normal.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Sinus rhythm: P before every QRS, 60 – 100 /min",
+      ""
+     ],
+     [
+      "Normal axis −30° to +90°",
+      "axis"
+     ],
+     [
+      "Quick test: lead I and aVF both positive → normal",
+      "quick"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "arr",
+   "title": "When something goes wrong",
+   "say": "Now the abnormal. A premature ventricular beat has no P wave and a wide, bizarre Q R S. Atrial fibrillation has no P waves and an irregularly irregular rhythm. In first degree block the P R interval is longer than zero point two seconds. In Mobitz two, P R stays the same and suddenly a Q R S drops. In third degree block, atria and ventricles beat independently. And infarction evolves from S T elevation to Q waves and T inversion.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l9_arr.png"
+   }
+  },
+  {
+   "id": "mi",
+   "title": "Ischaemia, injury, necrosis",
+   "say": "Remember three stages of damage. Ischaemia gives S T depression. Injury gives S T elevation. Necrosis leaves a pathological Q wave, wider than zero point zero four seconds. And potassium shows on the T wave: high potassium makes it peaked, low potassium makes it flat.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Ischaemia → ST depression or T inversion",
+      ""
+     ],
+     [
+      "Injury → ST elevation",
+      "injury"
+     ],
+     [
+      "Necrosis → pathological Q wave (> 0.04 s)",
+      "necrosis"
+     ],
+     [
+      "Potassium: high → peaked T, low → flat T",
+      "potassium"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Remember it as a clapping game. P, the atria clap. Q R S, the ventricles clap loudly. T, the ventricles take a rest. And the P R interval is the A V node holding its breath in between.",
+   "v": {
+    "t": "card",
+    "text": "P = the atria clap, QRS = the ventricles clap, T = the ventricles rest. The PR interval is the AV node holding its breath."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. There are five big boxes between two R waves. What is the heart rate?",
+   "v": {
+    "t": "quiz",
+    "q": "An ECG shows 5 big boxes between two R waves. What is the heart rate?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "Three hundred divided by five: sixty beats per minute.",
+   "v": {
+    "t": "card",
+    "text": "300 ÷ 5 = 60 beats per minute."
+   }
+  }
+ ]
+}

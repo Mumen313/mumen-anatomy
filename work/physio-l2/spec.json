@@ -1,0 +1,163 @@
+{
+ "title": "Cell Membrane and Membrane Transport",
+ "crf": 30,
+ "caption": "The whole lecture \"Cell Membrane and Membrane Transport\" in one short story: every chapter in order, with diagrams and a quick check at the end. Diagrams: Mumen Anatomy.",
+ "end_say": "Now open the chapters, mark them as read, and train the cards in Physio Anki, on Mumen Anatomy.",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": "Lecture two. The cell membrane, and how things get across it.",
+   "v": {
+    "t": "title",
+    "kicker": "Physiology · Lecture 2",
+    "text": "Cell Membrane and Membrane Transport",
+    "foot": "Colloquium 1 · the whole lecture in one story"
+   }
+  },
+  {
+   "id": "bq",
+   "title": "The big question",
+   "say": "The cell membrane is only a thin wall of fat. So how do water, ions, glucose and even whole bacteria get through it? And why does a cell spend up to thirty percent of its energy pumping ions uphill?",
+   "v": {
+    "t": "card",
+    "text": "The membrane is a thin wall of fat. How do water, ions, glucose and even bacteria get through – and why does the cell spend up to 30 % of its energy pumping ions uphill?"
+   }
+  },
+  {
+   "id": "model",
+   "title": "The fluid mosaic model",
+   "say": "The membrane is a fluid mosaic. A phospholipid bilayer, about seven to ten nanometres thick, with proteins floating in it like boats: channels, carriers and receptors. Cholesterol stabilizes it, and sugars on the outside form the glycocalyx, the identity card of the cell. Between cells, gap junctions connect them electrically, and tight junctions seal them.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Phospholipid bilayer, 7.5 – 10 nm thick",
+      ""
+     ],
+     [
+      "Proteins float in it: channels, carriers, receptors",
+      "proteins"
+     ],
+     [
+      "Cholesterol stabilizes, the glycocalyx outside is the cell’s ID card",
+      "cholesterol"
+     ],
+     [
+      "Gap junctions join cells electrically, tight junctions seal them",
+      "gap junctions"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "ways",
+   "title": "Five ways across",
+   "say": "The fat core lets only small, uncharged, fat soluble molecules through by simple diffusion, like oxygen, carbon dioxide and steroids. Water and ions need channels, which are fast and gated. Glucose needs a carrier. Moving uphill needs a pump that burns A T P. And very big things travel in vesicles.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l2_ways.png"
+   }
+  },
+  {
+   "id": "fick",
+   "title": "Simple diffusion – Fick’s law",
+   "say": "Simple diffusion always goes from high to low concentration and costs no energy. Fick’s law tells us it is faster with a bigger gradient and a bigger area, and slower with a thicker membrane or bigger molecules. That is why a thickened lung membrane makes breathing hard.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "From high to low concentration, no energy",
+      ""
+     ],
+     [
+      "Faster with a bigger gradient and a bigger area",
+      "bigger gradient"
+     ],
+     [
+      "Slower with a thicker membrane and bigger molecules",
+      "thicker"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "kin",
+   "title": "Carriers can saturate",
+   "say": "Facilitated diffusion uses a carrier, like the glucose transporter GLUT. It is still downhill and needs no A T P. But there are only so many carriers. When all of them are busy, the rate stops rising and reaches a maximum, V max. Carriers also show specificity and competition. Simple diffusion, in blue, just keeps rising.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/kinetics.png"
+   }
+  },
+  {
+   "id": "osm",
+   "title": "Osmosis and tonicity",
+   "say": "Osmosis is the diffusion of water, and the rule is simple: water follows particles. Body fluids have about two hundred ninety milliosmoles per litre. In an isotonic solution, like zero point nine percent saline, a red cell stays normal. In a hypotonic solution water rushes in, the cell swells and can burst. In a hypertonic solution water leaves and the cell shrinks.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l2_tonic.png"
+   }
+  },
+  {
+   "id": "pump",
+   "title": "The sodium–potassium pump",
+   "say": "Now the pump. For every A T P, the sodium potassium pump throws three sodium ions out and brings two potassium ions in. This keeps sodium low inside the cell, like a compressed spring. Secondary active transport uses that spring: in the gut, sodium flows into the cell through S G L T and drags glucose uphill with it. Glucose then leaves on the other side through GLUT. Block the pump, and secondary transport stops too.",
+   "v": {
+    "t": "fig",
+    "img": "work/phys/png/l2_pump.png"
+   }
+  },
+  {
+   "id": "ves",
+   "title": "Vesicles for the big things",
+   "say": "Big molecules travel in vesicles. Endocytosis brings things in: drinking by pinocytosis, receptor mediated uptake of L D L, or eating whole bacteria by phagocytosis. Exocytosis sends things out and needs A T P and calcium. And transcytosis carries material straight through a cell, as in capillary walls.",
+   "v": {
+    "t": "list",
+    "items": [
+     [
+      "Endocytosis: pinocytosis, receptor-mediated (LDL), phagocytosis",
+      ""
+     ],
+     [
+      "Exocytosis needs ATP and calcium",
+      "exocytosis"
+     ],
+     [
+      "Transcytosis: straight through a cell, as in capillaries",
+      "transcytosis"
+     ]
+    ],
+    "size": 33
+   }
+  },
+  {
+   "id": "hook",
+   "title": "Remember it like this",
+   "say": "Picture a castle wall. Fat bricks stop most visitors. Channels are doors, carriers are lifts, the pump room pays with A T P to carry things uphill, and big gates open for the trucks, the vesicles.",
+   "v": {
+    "t": "card",
+    "text": "The membrane is a castle wall: fat bricks, doors (channels), lifts (carriers), a pump room that pays with ATP – and big gates for the trucks (vesicles)."
+   }
+  },
+  {
+   "id": "quiz",
+   "title": "Quick check",
+   "say": "Quick check. You block the sodium potassium pump. What happens to glucose uptake through S G L T in the gut?",
+   "v": {
+    "t": "quiz",
+    "q": "You block the Na⁺/K⁺ pump with ouabain. What happens to glucose uptake by SGLT in the gut?"
+   }
+  },
+  {
+   "id": "answer",
+   "title": "Answer",
+   "say": "It falls. Without the pump the sodium gradient runs down, and S G L T loses the spring that dragged glucose uphill.",
+   "v": {
+    "t": "card",
+    "text": "It falls: without the pump the Na⁺ gradient runs down, and SGLT has no “spring” to drag glucose uphill."
+   }
+  }
+ ]
+}
