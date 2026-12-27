@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="module">
+// Render helper of the Anatomy Anki game (only used by render_anatomy_anki.py, never published).
+import * as THREE from '/mumen-anatomy/assets/vendor/three.module.min.js';
+const D='/mumen-anatomy/explore/data/';
+const IX=await (await fetch(D+'index.json')).json();
+const cx=[(IX.gbox[0]+IX.gbox[3])/2,(IX.gbox[1]+IX.gbox[4])/2,(IX.gbox[2]+IX.gbox[5])/2];
+const G=IX.gbox,span=[G[3]-G[0],G[4]-G[1],G[5]-G[2]];
+const M=[];const buf={};
+for(const l of IX.layers){buf[l.name]=await (await fetch(D+l.name+'.bin')).arrayBuffer();for(const m of l.meshes)M.push({l:l.name,off:m[0],si:m[1],side:m[2]})}
+function geo(m){if(m.g)return m.g;const b=buf[m.l],dv=new DataView(b,m.off),nv=dv.getUint32(0,true),ni=dv.getUint32(4,true),big=dv.getUint32(8,true),q=new Int16Array(b,m.off+12,nv*3),p=new Float32Array(nv*3);
+ for(let i=0;i<nv;i++){const x=G[0]+((q[i*3]+32767)/65534)*span[0],y=G[1]+((q[i*3+1]+32767)/65534)*span[1],z=G[2]+((q[i*3+2]+32767)/65534)*span[2];p[i*3]=x-cx[0];p[i*3+1]=z-cx[2];p[i*3+2]=-(y-cx[1])}
+ const io=m.off+12+nv*6,idx=big?new Uint32Array(b.slice(io,io+ni*4)):new Uint16Array(b.slice(io,io+ni*2));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();g.computeBoundingBox();return m.g=g}
+const COL={bone:0xe9dfc9,cartilage:0xb9d2e2,tooth:0xf6f2e6,muscle:0xb04a41,tendon:0xe6dccb,ligament:0xcfd9e3,capsule:0xbdd0e0,disc:0x8fb3cf,artery:0xe0352d,vein:0x4478e0,heart:0xb84440,nerve:0xf3d13e,cns:0xe2bfae,sense:0xd9e4ee,meninges:0xc9b6a6,gut:0xdb9780,liver:0x8f3828,bile:0x5e9e4c,pancreas:0xe3bb83,gland:0xe6b98f,lung:0xe39a9d,airway:0xd9d2bf,kidney:0x9a4032,urinary:0xe8c35a,genital:0xc77b8b,endocrine:0xa578d0,spleen:0x7d3049,lymphoid:0x7aa65a,peritoneum:0xf0d9a0,node:0x6fbf73,fascia:0xeeeeee,bursa:0x7fb6e0,sheath:0x9fc7e6};
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(1);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,.01,60);
+S.add(new THREE.HemisphereLight(0xfff8f0,0x2a2030,1.35));const k=new THREE.DirectionalLight(0xffffff,2.1);k.position.set(-1.2,1.6,2);cam.add(k);const f=new THREE.DirectionalLight(0xffe6cc,.5);f.position.set(2,-.6,.5);cam.add(f);S.add(cam);
+const hsl={h:0,s:0,l:0};
+window.IX=IX;
+// spec: {vis:[si], ghost:[si], ids:{si:id}, fit:[si], side, view, w, h, pad, clip}
+window.shot=(o,pass)=>{ // pass 'base' | 'all' (every opaque structure its own colour) | 'map'
+ for(let i=S.children.length-1;i>=0;i--)if(S.children[i].isMesh){S.children[i].material.dispose();S.remove(S.children[i])}
+ const V=new Set(o.vis),Gh=new Set(o.ghost),box=new THREE.Box3(),fit=new Set(o.fit);const c=new THREE.Vector3();
+ for(const m of M){const gh=Gh.has(m.si)&&!V.has(m.si);if(!V.has(m.si)&&!gh)continue;const g=geo(m);g.boundingBox.getCenter(c);
+  if(o.side==='R'&&(m.side===1||(!m.side&&c.x>.09)))continue;if(o.side==='L'&&(m.side===2||(!m.side&&c.x<-.09)))continue;
+  const hf=o.half[m.si];if(hf==='R'&&m.side===1||hf==='L'&&m.side===2)continue;
+  if(o.clip&&(c.x<o.clip[0]||c.x>o.clip[1]))continue;
+  const bb=g.boundingBox;if(fit.has(m.si)&&!(o.side!=='B'&&!m.side&&bb.max.x-bb.min.x>.18))box.union(bb);
+  if(gh&&pass!=='base')continue;
+  const kd=IX.structs[m.si].kind;let mat;
+  if(pass==='base'){const nm=IX.structs[m.si].en,col=new THREE.Color(/pulmonary (trunk|artery)|(segmental|lobar|lingular) artery .*lung/i.test(nm)?COL.vein:/pulmonary vein$|vein of (left|right) lung/i.test(nm)?COL.artery:COL[kd]||0xb04a41);if(!gh&&['muscle','cns','gut','bone','liver'].includes(kd)){col.getHSL(hsl);const j=((m.si*7919)%17)/17-.5;col.setHSL((hsl.h+j*.022+1)%1,hsl.s,Math.min(.95,hsl.l*(1+j*(kd==='bone'?.07:.2))))}
+   mat=new THREE.MeshStandardMaterial({color:col,roughness:kd==='bone'?.8:.55,side:THREE.DoubleSide});if(gh){mat.transparent=true;mat.opacity=.17;mat.depthWrite=false}
+   if(!gh&&Gh.size){mat.transparent=true}if(['artery','vein','nerve'].includes(kd)){mat.emissive=col.clone().multiplyScalar(Gh.size?.4:.22)}}
+  else{const id=pass==='all'?m.si+1:(o.ids[m.si]||0);mat=new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Vector3((id&255)/255,((id>>8)&255)/255,1)}},vertexShader:'\n#include <clipping_planes_pars_vertex>\nvoid main(){vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}',clipping:true,fragmentShader:'\n#include <clipping_planes_pars_fragment>\nuniform vec3 c;void main(){\n#include <clipping_planes_fragment>\ngl_FragColor=vec4(c,1.);}',side:THREE.DoubleSide})}
+  let gg=g;if(['nerve','artery','vein'].includes(kd)&&o.grow){gg=m.gg&&m.gr===o.grow?m.gg:null;if(!gg){gg=g.clone();const P=gg.attributes.position,N=g.attributes.normal;for(let i=0;i<P.count;i++)P.setXYZ(i,P.getX(i)+N.getX(i)*o.grow,P.getY(i)+N.getY(i)*o.grow,P.getZ(i)+N.getZ(i)*o.grow);m.gg=gg;m.gr=o.grow}}
+  const me=new THREE.Mesh(gg,mat);me.renderOrder=gh?2:5;S.add(me)}
+ if(box.isEmpty())return null;
+ const ss=pass==='base'?2:1;R.setSize(o.w*ss,o.h*ss,false);cam.aspect=o.w/o.h;cam.updateProjectionMatrix();
+ const ce=box.getCenter(new THREE.Vector3()),d=new THREE.Vector3(...o.view).normalize();
+ // tight fit: project the box corners
+ cam.position.copy(ce).add(d.clone().multiplyScalar(5));cam.up.set(0,1,0);if(Math.abs(d.y)>.8)cam.up.set(0,0,1);cam.lookAt(ce);cam.updateMatrixWorld();
+ const inv=cam.matrixWorldInverse;let mx=0,my=0,mz=0;for(let i=0;i<8;i++){const p=new THREE.Vector3(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).applyMatrix4(inv);mx=Math.max(mx,Math.abs(p.x));my=Math.max(my,Math.abs(p.y));mz=Math.max(mz,p.z+5)}
+ const t=Math.tan(cam.fov*Math.PI/360),dist=Math.max(my/t,mx/(t*cam.aspect))*o.pad*1.04+mz*.6;
+ cam.position.copy(ce).add(d.multiplyScalar(dist));cam.lookAt(ce);cam.updateMatrixWorld();
+ R.clippingPlanes=o.cut!=null?[new THREE.Plane(new THREE.Vector3(0,-1,0),o.cut)]:[];R.setClearColor(0,0);if(pass==='base'){R.render(S,cam);return document.getElementById('c').toDataURL('image/png')}
+ // structure numbers: rendered without any antialiasing, otherwise the edges would carry wrong numbers
+ const rt=new THREE.WebGLRenderTarget(o.w,o.h,{samples:0,magFilter:THREE.NearestFilter,minFilter:THREE.NearestFilter});R.setRenderTarget(rt);R.clear();R.render(S,cam);const px=new Uint8Array(o.w*o.h*4);R.readRenderTargetPixels(rt,0,0,o.w,o.h,px);R.setRenderTarget(null);rt.dispose();
+ const c2=document.createElement('canvas');c2.width=o.w;c2.height=o.h;const g2=c2.getContext('2d'),im=g2.createImageData(o.w,o.h);for(let y=0;y<o.h;y++)im.data.set(px.subarray((o.h-1-y)*o.w*4,(o.h-y)*o.w*4),y*o.w*4);g2.putImageData(im,0,0);return c2.toDataURL('image/png')};
+window.ready=1;
+</script>

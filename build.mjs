@@ -15,7 +15,7 @@ import { CHAPTERS as EMBRYO_CHAPTERS } from './embryology/chapters.mjs';
 import { FILES as EMBRYO_FILES } from './embryology/real.mjs';
 import { cytoPlanPage } from './cytology/plan-page.mjs';
 import { embryologyIndexPage, embryologyChapterPage, embryoGamePage } from './src/templates.mjs';
-import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, partnerPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage, physioAnkiPage, physicsIndexPage, physicsChapterPage, physicsAnkiPage } from './src/templates.mjs';
+import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, partnerPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, anatomyAnkiPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage, physioAnkiPage, physicsIndexPage, physicsChapterPage, physicsAnkiPage } from './src/templates.mjs';
 import { CHAPTERS as CYTO_CHAPTERS } from './cytology/index.mjs';
 import { FIGS as CYTO_FIGS } from './cytology/figs.mjs';
 import { CHAPTERS as PHYSICS_CHAPTERS } from './physics/index.mjs';
@@ -562,6 +562,16 @@ ${qs}
     try { // Cyto Exam Arena: locked picture pack (real past-exam pictures), AES-GCM encrypted, unlocked in the browser
       await cp(path.join(ROOT, 'games', 'cyto', 'pack'), path.join(outDir, 'games', 'cyto-exam', 'pack'), { recursive: true });
     } catch (e) { stats.warnings.push('cyto pack skipped: ' + e.message); }
+    let anki = null;
+    try { // Anatomy Anki: pictures + maps rendered from the 3D body (games/tools/render_anatomy_anki.py), cards from games/anatomy-anki/data.json
+      const src = path.join(ROOT, 'games', 'anatomy-anki'), dst = path.join(outDir, 'games', 'anatomy-anki'), raw = await readFile(path.join(src, 'data.json'), 'utf8'), D = JSON.parse(raw);
+      const v = createHash('md5').update(raw).update(await readFile(path.join(ROOT, 'assets', 'anatomy-anki.js'))).digest('hex').slice(0, 8);
+      await mkdir(dst, { recursive: true }); await copyFile(path.join(src, 'data.json'), path.join(dst, 'data.json')); await cp(path.join(src, 'img'), path.join(dst, 'img'), { recursive: true });
+      const st = Object.values(D.st);
+      anki = { cards: st.length + 2 * st.filter((s) => s.n).length + D.cards.length, structures: st.length, pictures: Object.values(D.scenes).filter((s) => s.d !== '_body').length };
+      await write('games/anatomy-anki/index.html', layout({ site, title: 'Anatomy Anki – learn the whole body with pictures and spaced repetition', active: 'games', description: `Spaced-repetition flashcards for the anatomy final exam, also for beginners: ${anki.structures} structures in ${anki.pictures} 3D pictures, short answers that explain why, mock exam and statistics.`, body: anatomyAnkiPage({ v, topics: topics.map((t) => t.slug) }) }));
+      log(`  ✓ Anatomy Anki: ${anki.cards} cards, ${anki.pictures} pictures`);
+    } catch (e) { anki = null; stats.warnings.push('anatomy anki skipped: ' + e.message); }
     try { // Physio Anki: hand-written cards (core.json) + Notion cards (notion.json, written above)
       await mkdir(path.join(outDir, 'games', 'physio-anki'), { recursive: true });
       await copyFile(path.join(ROOT, 'games', 'physio-anki', 'core.json'), path.join(outDir, 'games', 'physio-anki', 'core.json'));
@@ -587,7 +597,7 @@ ${qs}
       { name: 'Name it!', href: 'games/name-it/', subject: 'anatomy', year: 1, ids: decks.map((d) => d.id) },
       { name: 'Real cadaver clip test', href: 'games/cadaver-clip-test/', subject: 'anatomy', year: 2, ids: cadaver.map((p) => p.id).filter(Boolean) },
     ].filter((q) => q.ids.length);
-    await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d: m3d.filter((r) => !r.hidden), plexus, cranial, clipcoach, arteries, veins, nervemaster, clipwords, heart: true }) }));
+    await write('games/index.html', layout({ site, title: 'Games', active: 'games', description: gdesc, body: gamesHubPage({ site, decks, plates, cadaver, m3d: m3d.filter((r) => !r.hidden), plexus, cranial, clipcoach, arteries, veins, nervemaster, clipwords, heart: true, anki }) }));
     await write('games/name-it/index.html', layout({ site, title: 'Name it! – anatomy spelling game', active: 'games', description: 'Read the clue, type the anatomical term.', body: nameItPage({ site, decks }) }));
     await write('games/pin-test/index.html', layout({ site, title: 'Pin test – clip-test practice', active: 'games', description: 'Name the pinned muscle – practise for the anatomy clip test.', body: pinTestPage({ site, plates }) }));
     // ---- private Cadaver Atlas: encrypted files in games/atlas (AES-GCM, unlocked in the browser by password) ----
@@ -641,7 +651,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', ...(site.members ? ['membership/', 'study-partner/'] : []), 'explore/', 'games/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'impressum/', 'privacy/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', 'cytology/', 'cytology/exam-plan/', ...CYTO_CHAPTERS.map((c) => `cytology/${c.slug}/`), 'games/embryo-journey/', 'embryology/', ...EMBRYO_CHAPTERS.map((c) => `embryology/${c.slug}/`), 'games/physics-anki/', 'physics/', ...PHYSICS_CHAPTERS.map((c) => `physics/${c.slug}/`), ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
+    const urls = ['', ...(site.members ? ['membership/', 'study-partner/'] : []), 'explore/', 'games/', 'games/anatomy-anki/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'impressum/', 'privacy/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', 'cytology/', 'cytology/exam-plan/', ...CYTO_CHAPTERS.map((c) => `cytology/${c.slug}/`), 'games/embryo-journey/', 'embryology/', ...EMBRYO_CHAPTERS.map((c) => `embryology/${c.slug}/`), 'games/physics-anki/', 'physics/', ...PHYSICS_CHAPTERS.map((c) => `physics/${c.slug}/`), ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

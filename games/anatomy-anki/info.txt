@@ -1,0 +1,300 @@
+# One line per structure: English name | what it is or does (one short sentence) | memory hook | Latin name | action (muscles) | nerve (muscles) – everything after the first two is optional and overrides the 3D model
+Clavicle | The strut that holds your shoulder away from your chest. | The only bone that ties the arm to the trunk. |
+Scapula | Flat bone that slides on the ribs, so your arm can reach far. | Mostly held by muscles, that is why it can "wing" when one fails. |
+Humerus | The one bone of the upper arm. Three nerves lie directly on it. | Top to bottom: Axillary, Radial, Ulnar = A-R-U. |
+Radius | Forearm bone on the thumb side. It rolls around the ulna when you turn your palm. | Radius = thumb side, where you feel the radial pulse. |
+Ulna | Forearm bone on the little finger side. Its hook grips the humerus: the elbow hinge. | The tip of your elbow is the ulna. |
+Hip bone | Ilium, ischium and pubis, fused in the hip socket. | You sit on the ischium, rest your hands on the ilium. |
+Sacrum | Five fused vertebrae that pass your body weight from the spine to the pelvis. | |
+Femur | Longest, strongest bone. Carries your body from hip to knee. | |
+Patella | Bone inside the quadriceps tendon. It works as a pulley, so the knee extends with less force. | Largest sesamoid bone. |
+Tibia | The weight-bearing bone of the lower leg. You feel it as the shin. | Tibia = Thick. |
+Fibula | Thin outer bone. Carries little weight, but forms the outer ankle. | FibuLa = Lateral. |
+Sternum | Breastbone. Shield of the heart and front anchor of the ribs. | | Sternum
+Mandible | Lower jaw, the bone you move when you chew and speak. | |
+Heart | Muscle pump: right side to the lungs, left side to the body. | Right = lungs, Left = Life for the whole body. |
+Lungs | Where blood meets air. Right has 3 lobes, left has 2 to leave room for the heart. | | Pulmones
+Liver | Largest gland, right under the diaphragm. Filters everything the gut absorbs. | | Hepar
+Stomach | J-shaped bag on the left. Stores food and mixes it with acid. | |
+Large intestine | The frame around the small intestine. Takes back water. | |
+Small intestine | Coiled in the middle. This is where food is absorbed. | |
+Urinary bladder | Stretchy bag behind the pubic bone. | |
+Trachea | Windpipe. C-shaped rings keep it open; the soft back lets food pass in the oesophagus. | Starts at C6, splits at T4/T5. |
+Spleen | Blood filter, hidden under left ribs 9 to 11. | 9-10-11 are its ribs. Broken left ribs: think spleen. |
+Frontal bone | Forehead and roof of the orbits. | |
+Parietal bone | Side wall and roof of the skull. The two meet in the midline. | Paries = wall. |
+Temporal bone | Houses the ear. You feel its mastoid process behind your ear. | |
+Occipital bone | Back of the skull, with the big hole for the spinal cord. | |
+Sphenoid bone | The butterfly in the middle: it touches almost every other skull bone. | |
+Ethmoid bone | Light, spongy bone between the eyes. The smell fibres pass through its roof. | Ethmos = sieve. |
+Maxilla | Upper jaw: holds the upper teeth and contains the largest sinus. | |
+Zygomatic bone | Cheekbone. | |
+Nasal bone | Bridge of the nose, the most often broken bone of the face. | |
+Lacrimal bone | Tiny bone at the inner corner of the eye. Tears drain past it into the nose. | Lacrima = tear. |
+Vomer | Lower back part of the nasal septum. | Vomer = ploughshare, its shape. |
+Inferior nasal concha | A shelf in the nose that warms and moistens air. The only concha that is its own bone. | |
+Foramen magnum | The big hole: the medulla continues here as the spinal cord. | Swollen brain gets pushed down here: respiration can stop. |
+Foramen ovale | Exit of V3 (mandibular nerve) to the chewing muscles. | Oval mouth: chewing nerve. |
+Foramen spinosum | Entry of the middle meningeal artery. | Just behind the ovale. Torn artery = epidural haematoma. |
+Foramen lacerum | Closed by cartilage in life. The internal carotid artery passes above it. | |
+Optic canal | Optic nerve (II) and ophthalmic artery go to the eye. | |
+Internal acoustic meatus | VII and VIII leave together: face and hearing. | One tumour here gives both: deaf ear and weak face. |
+Jugular foramen | IX, X, XI and the internal jugular vein. | 9, 10, 11 share one door. |
+Hypoglossal canal | Private exit of XII, the tongue nerve. | |
+Cribriform plate | Sieve for the smell fibres (I). | Break it: no smell, and brain fluid drips from the nose. |
+Sella turcica | The Turkish saddle: the pituitary gland sits in it. | |
+Precentral gyrus | Primary motor cortex: orders movement of the opposite side. | PRE = you must order BEFORE you feel. In front = motor. |
+Postcentral gyrus | Primary sensory cortex: feels touch of the opposite side. | Behind the central sulcus = sensory. |
+Superior temporal gyrus | Hearing. At its back lies Wernicke's area: understanding speech. | | Gyrus temporalis superior
+Middle temporal gyrus | Part of the network for word meaning and recognising objects. | |
+Inferior temporal gyrus | Helps recognise what you see: objects and faces. | |
+Middle frontal gyrus | Planning, working memory and the frontal eye field. | |
+Superior frontal gyrus | Planning and starting movement. | |
+Supramarginal gyrus | Helps link sounds, touch and language. | |
+Angular gyrus | Reading, writing, calculating. | |
+Opercular part of inferior frontal gyrus | With the triangular part: Broca's area, which produces speech (usually left). | Broca = broken speech. |
+Triangular part of inferior frontal gyrus | With the opercular part: Broca's area, which produces speech (usually left). | Broca = broken speech. |
+Cerebellum | Fine-tunes movement and balance. | Alcohol hits it: drunk walk. | Cerebellum
+Thalamus | Relay station: almost all senses stop here before the cortex. Not smell. | The secretary of the cortex. |
+Hypothalamus | Keeps you alive: hunger, thirst, temperature, hormones. | H = Homeostasis. |
+Midbrain | Top of the brainstem: III and IV start here. | 3 and 4 from the top floor. |
+Pons | Bridge to the cerebellum. V leaves here, VI, VII, VIII at its lower border. | Pons = bridge. |
+Medulla oblongata | Breathing and heartbeat. IX, X and XII leave here. | |
+Corpus callosum | Big cable between left and right hemisphere. | |
+Fornix | Main output cable of the hippocampus, for memory. | |
+Inferior colliculus | Station of the hearing pathway. | Inferior = I hear. |
+Pituitary gland | Hormone master gland, hanging below the optic chiasm. | It grows, it presses the chiasm: side vision is lost. |
+Caudate nucleus | C-shaped nucleus along the lateral ventricle: starts and selects movement. | Cauda = tail. It shrinks in Huntington disease. |
+Putamen | Outer part of the lentiform nucleus. Learned movement. | Caudate + putamen = striatum. |
+Hippocampus | Makes new memories. | You need it for this very game. |
+Amygdaloid body | Fear and emotion, in front of the hippocampus. | Amygdala = almond = alarm. |
+Lateral ventricle | Fluid space inside each hemisphere. | |
+Third ventricle | Thin slit between the two thalami. | |
+Aqueduct of midbrain | Narrow pipe from the 3rd to the 4th ventricle. | Narrowest point: when blocked, a hydrocephalus follows. |
+Fourth ventricle | Between brainstem and cerebellum. Fluid leaves here to the outside of the brain. | |
+Middle cerebral artery | Side of the brain: face, arm and speech. The most common stroke artery. | Middle = Mouth and hand. | Arteria cerebri media
+Anterior cerebral artery | Inner side of the frontal and parietal lobe: the leg area. | Anterior = you walk forward: leg. |
+Posterior cerebral artery | Occipital lobe: vision. | Eyes in the back of your head. |
+Anterior communicating artery | Short bridge between the two anterior cerebral arteries. | Most common site of brain aneurysms. |
+Posterior communicating artery | Links the carotid system with the vertebral system. | Aneurysm here presses on III: dilated pupil. |
+Superior cerebellar artery | Upper cerebellum. | |
+Anterior inferior cerebellar artery | Front lower cerebellum, close to VII and VIII. | |
+Posterior inferior cerebellar artery | Lower cerebellum and side of the medulla. | Don't PICA horse: hoarse voice and trouble swallowing. |
+Basilar artery | Both vertebral arteries join and run up the pons. | Basis of the brainstem. |
+Vertebral artery | Climbs through the holes of the cervical vertebrae to the brain. | |
+Internal carotid artery | Feeds brain and eye. Gives no branches in the neck. | Internal = only for inside. |
+External carotid artery | Feeds the outside: face, scalp, neck, tongue. | External = outside. |
+Common carotid artery | Divides at about C4 into internal and external carotid. | |
+Middle meningeal artery | Runs inside the skull under the thin temple. | Blow to the temple: epidural haematoma. |
+Median thyrohyoid ligament | Middle of the sheet between hyoid and thyroid cartilage. | |
+Median cricothyroid ligament | Soft gap below the Adam's apple. | Emergency airway: cut here. |
+Cricoid cartilage | The only complete ring of the airway, at C6. | Cricoid = signet ring. |
+Hyoid bone | Floating bone at C3: anchor of the tongue. | |
+Costal cartilages | Elastic front ends of the ribs. They let the chest expand. | | Cartilagines costales
+Second rib | Meets the sternum at the sternal angle. | Feel the bump, find rib 2, count from there. |
+Eleventh rib | Floating rib, ends free. | |
+Twelfth rib | Floating rib, lies behind the kidney. | |
+Pulmonary trunk | Carries oxygen-POOR blood from the right ventricle to the lungs. | Arteries go Away from the heart, whatever is inside. | Truncus pulmonalis
+Pulmonary veins | Bring oxygen-RICH blood from the lungs to the left atrium. Usually four. | The exception: veins with red blood. | Venae pulmonales
+Right atrium | Collects used blood from the body. The SA node, your pacemaker, is in its wall. | |
+Left atrium | Collects fresh blood from the lungs. Forms the back of the heart, next to the oesophagus. | A big left atrium presses the oesophagus: trouble swallowing. |
+Right ventricle | Pumps to the lungs. Thin wall, because the way is short. Most of the front of the heart. | |
+Left ventricle | Pumps to the whole body. Wall about three times thicker. | |
+Left anterior descending artery (LAD) | Runs down the front groove: front wall and most of the septum. | The widow maker. | Ramus interventricularis anterior (LAD)
+Interventricular septum | Wall between the ventricles. Moves mostly with the left one. | |
+Tricuspid valve | Right atrium to right ventricle, three leaflets. | Tri before you Bi: right side first. |
+Mitral valve | Left atrium to left ventricle, two leaflets. | Mitral looks like a bishop's hat (mitre). |
+Right bundle branch | Carries the signal to the right ventricle. | |
+Left bundle branch | Carries the signal to the left ventricle, with two main divisions. | |
+Purkinje fibres | Fast network at the end: both ventricles squeeze almost at the same moment. | |
+Bundle of His (AV bundle) | The only normal electrical bridge from atria to ventricles. | |
+AV node | Slows the signal, so the ventricles can fill first. | The traffic light. |
+SA node | Natural pacemaker, 60 to 100 beats per minute. | Sits high in the right atrium, near the superior vena cava. |
+Left superior lobar bronchus | To the upper lobe of the left lung, including the lingula. | |
+Left inferior lobar bronchus | To the lower lobe of the left lung. | |
+Right main bronchus | Wider, shorter, steeper than the left. | Swallowed peanuts fall to the right. |
+Triquetrum bone | Three-cornered bone behind the pisiform. | |
+Trapezoid bone | Small wedge at the base of the index finger. | TrapeziUM supports the thUMb, trapezoid is inside. |
+Capitate bone | Largest carpal bone, in the centre of the hand. | |
+Cervical spine | 7 vertebrae with a hole in each side for the vertebral artery. | Breakfast at 7. | Vertebrae cervicales C1–C7
+Thoracic spine | 12 vertebrae, each carries ribs. | Lunch at 12. | Vertebrae thoracicae T1–T12
+Lumbar spine | 5 big vertebrae for body weight. | Dinner at 5. | Vertebrae lumbales L1–L5
+Cuboid bone | Outer side of the foot, in front of the heel bone. | |
+Medial cuneiform bone | Wedge behind the big toe. | |
+Intermediate cuneiform bone | Smallest wedge, behind the second toe. | |
+Lateral cuneiform bone | Wedge behind the third toe. | |
+First metatarsal bone | Short and thick: it takes the push-off when you walk. | |
+Iliofemoral ligament | Strongest ligament of the body. Stops the hip from bending backwards. | Shape of an upside-down Y. |
+Pubofemoral ligament | Stops the hip from spreading too far. | |
+Deep femoral artery | Main supply of the thigh muscles. | |
+Fibular artery | Side branch of the posterior tibial, for the outer leg. | |
+Deep femoral vein | Drains the deep thigh into the femoral vein. | |
+Tibial collateral ligament | Inner knee ligament. Fused with the medial meniscus. | Fused, so both tear together. |
+Fibular collateral ligament | Outer knee ligament, a round cord. Not fused with the meniscus. | |
+Radial collateral ligament | Stops the elbow from gapping on the outer side. | |
+Annular ligament of radius | Ring that holds the head of the radius while it spins. | Pull a toddler's arm: the head slips out. |
+Coracohumeral ligament | Strengthens the top of the shoulder capsule. | |
+Glenohumeral ligaments | Three bands that strengthen the front of the shoulder capsule. | | Ligamenta glenohumeralia
+Transverse humeral ligament | Bridge that keeps the long biceps tendon in its groove. | |
+Superior trunk | C5 + C6. Torn when head and shoulder are pulled apart. | Erb palsy: waiter's tip. |
+Middle trunk | C7 alone. | 7 stays single. |
+Inferior trunk | C8 + T1. Torn when the arm is pulled up. | Klumpke palsy: claw hand. |
+Lateral cord | Gives the musculocutaneous nerve and half of the median. | Named by its side of the axillary artery. |
+Posterior cord | Gives axillary and radial nerve: all the extensors. | Posterior = back = stretch. |
+Medial cord | Gives the ulnar nerve and half of the median. | |
+Medial cutaneous nerves of arm and forearm | Feeling on the inner side of arm and forearm. | |
+Musculocutaneous nerve | Front of the upper arm: bends the elbow. | BBC: Biceps, Brachialis, Coracobrachialis. |
+Axillary nerve | Deltoid and teres minor, feeling over the shoulder. | Wraps the surgical neck of the humerus. |
+Radial nerve | All extensors of arm and forearm. | Radial = Raise the wrist. Lesion: wrist drop. |
+Median nerve | Most forearm flexors and the thumb pad muscles. | Runs through the carpal tunnel. |
+Ulnar nerve | Fine hand muscles and the little finger. | The funny bone nerve. |
+Suprascapular nerve | Supraspinatus and infraspinatus. | |
+Dorsal scapular nerve | Rhomboids and levator scapulae: pulls the scapula back. | |
+Long thoracic nerve | Serratus anterior: holds the scapula to the ribs. | C5, 6, 7 raise your wings to heaven. |
+Thoracodorsal nerve | Latissimus dorsi. | |
+Olfactory nerve (I) | Smell. | |
+Optic nerve (II) | Sight. Really a piece of brain, so it cannot regrow. | Nerve II, two eyes. |
+Oculomotor nerve (III) | Moves the eye, lifts the lid, makes the pupil small. | Lesion: down and out, big pupil. |
+Trochlear nerve (IV) | Superior oblique: lets you look down and in. The only one leaving at the back. | SO4. Trouble on the stairs. |
+Trigeminal nerve (V) | Feeling of the face, and chewing. | Tri = three branches. |
+Abducens nerve (VI) | Lateral rectus: turns the eye outwards. | ABducens ABducts. LR6. |
+Facial nerve (VII) | Face expression, taste of the front of the tongue, tears and saliva. | |
+Vestibulocochlear nerve (VIII) | Hearing and balance. | |
+Glossopharyngeal nerve (IX) | Feeling and taste at the back of the tongue, swallowing, parotid gland. | |
+Vagus nerve (X) | Voice, swallowing, and the calm nerve of heart and gut. | Vagus = wanderer. |
+Accessory nerve (XI) | Trapezius and sternocleidomastoid: shrug and turn the head. | |
+Hypoglossal nerve (XII) | Moves the tongue. | The tongue licks its wound: it points to the weak side. |
+Ophthalmic nerve (V1) | Feeling of forehead, eye and nose. | V1 = eye level. |
+Maxillary nerve (V2) | Feeling of the cheek, upper lip and upper teeth. | V2 = upper jaw. |
+Mandibular nerve (V3) | Feeling of the lower jaw, and all chewing muscles. | Only V3 can move muscles. | Nervus mandibularis (V3)
+Lingual nerve | Feeling of the front two thirds of the tongue. | Lingua = tongue. |
+Phrenic nerve | Motor nerve of the diaphragm. | C3, 4, 5 keeps the diaphragm alive. |
+Internal jugular vein | Main vein from brain and face. Lies lateral to the carotid artery. | |
+External jugular vein | The neck vein you can see, on top of the sternocleidomastoid. | |
+Superior vena cava | Brings blood from head, neck and arms into the right atrium. | |
+Inferior vena cava | Brings blood from legs and belly to the right atrium. Lies to the right of the aorta. | | Vena cava inferior
+Aortic arch | Gives three big branches for head and arms. | ABCS: Aortic arch, Brachiocephalic, left Common carotid, left Subclavian. |
+Brachiocephalic trunk | First branch of the arch, only on the right: right arm and right head. | |
+Ascending aorta | First part of the aorta. Its only branches feed the heart itself. | The heart serves itself first. |
+Thoracic aorta | Runs down left of the spine, leaves the chest at T12. | |
+Oesophagus | Muscular food pipe behind the trachea, through the diaphragm at T10. | OESOPHAGUS has 10 letters: T10. |
+Azygos vein | Side road on the right of the spine: drains the chest wall into the superior vena cava. | A bypass when a vena cava is blocked. |
+Coronary sinus | Collects the veins of the heart wall and opens into the right atrium. | |
+Common iliac artery | The aorta divides into two at L4, near your belly button. | |
+External iliac artery | Becomes the femoral artery under the inguinal ligament. | External = to the leg. |
+Internal iliac artery | Feeds the pelvis and the buttock. | Internal = stays inside. |
+Obturator artery | Through the obturator canal to the inner thigh. | |
+Internal pudendal artery | Perineum and external genitals. | |
+Superior gluteal artery | Leaves the pelvis above the piriformis. | |
+Inferior gluteal artery | Leaves the pelvis below the piriformis. | |
+Coeliac trunk | First big front branch, T12: stomach, liver, spleen. | Left Hand Side: Left gastric, Hepatic, Splenic. |
+Superior mesenteric artery | L1: small intestine and first half of the colon. | |
+Inferior mesenteric artery | L3: last part of the colon down to the rectum. | |
+Renal artery | To the kidney, at L1 to L2. | | Arteria renalis
+Gonadal artery | To the testis or ovary. Starts high, because the gonads started near the kidney. | | Arteria testicularis / ovarica
+Splenic artery | Winds along the upper border of the pancreas to the spleen. | |
+Common hepatic artery | To the liver, and with a branch behind the duodenum. | |
+Hepatic portal vein | Brings food-rich blood from the gut to the liver first. | Splenic vein + superior mesenteric vein, behind the neck of the pancreas. |
+Splenic vein | From the spleen, behind the pancreas. | |
+Superior mesenteric vein | From the small intestine and right colon. | |
+Inferior mesenteric vein | From the left colon and rectum, usually into the splenic vein. | |
+Gallbladder | Stores and thickens bile. Hangs under the liver. | |
+Duodenum | C-shaped start of the small intestine, wrapped around the head of the pancreas. | 12 fingers long. |
+Pancreas | Digestive juice and insulin. Lies behind the stomach. | Head in the C of the duodenum, tail touches the spleen. |
+Kidney | Filters blood, high at the back. The right one is lower because of the liver. | |
+Suprarenal gland | Hat on the kidney: cortisol, aldosterone, adrenaline. | |
+Ureter | Carries urine from kidney to bladder. | Water under the bridge: passes under the uterine artery or the ductus deferens. |
+Ascending colon | Goes up on the right. Fixed to the back wall. | |
+Transverse colon | Hangs across, free to move on its mesentery. | |
+Descending colon | Goes down on the left. Fixed to the back wall. | |
+Sigmoid colon | S-shaped, free to move, so it can twist. | |
+Prostate | Under the bladder, around the urethra. | It grows, the stream gets weak. |
+Seminal gland | Behind the bladder. Makes most of the fluid of semen. | |
+Ductus deferens | Carries sperm from the epididymis over the ureter to the urethra. | |
+Testis | Makes sperm and testosterone. Hangs outside because sperm like it cool. | |
+Epididymis | Where sperm mature and wait. | |
+Coccyx | Tail bone, 3 to 5 small fused vertebrae. | |
+Pubic symphysis | Cartilage joint between the two pubic bones. Softer in pregnancy. | |
+Sacrospinous ligament | Sacrum to ischial spine. Turns the notch into the greater sciatic foramen. | |
+Sacrotuberous ligament | Sacrum to ischial tuberosity. | |
+Pubococcygeus muscle | Front part of the levator ani: carries bladder and bowel. | |
+Iliococcygeus muscle | Thin side part of the levator ani. | |
+Atlas (C1) | Ring without a body: carries the skull. You nod here: yes. | Atlas carries the world. |
+Axis (C2) | Has a tooth, the dens. The atlas turns around it: no. | Atlas = yes, Axis = no. |
+Vertebra C7 | Vertebra prominens: the bump at the base of your neck. | Start counting here. |
+Vertebra L5 | Last free vertebra, takes the most weight. | |
+Calcaneus | Heel bone. The Achilles tendon pulls here. | |
+Talus | Sits between leg and heel. No muscle attaches to it. | |
+Navicular bone | Top stone of the inner arch of the foot. | Navicular = little boat. |
+Fifth metatarsal bone | Outer edge of the foot. The fibularis brevis pulls at its base. | Twisted ankle: feel its base for a fracture. |
+Anterior cruciate ligament | Stops the tibia from sliding forward. | Tears when you twist on a fixed foot. |
+Posterior cruciate ligament | Stops the tibia from sliding backwards. | Dashboard injury. |
+Medial meniscus | C-shaped cushion, fused with the inner ligament. Less mobile, so it tears more. | |
+Lateral meniscus | Rounder and more mobile, so it tears less. | |
+Anterior talofibular ligament | Weakest outer ankle ligament. | Always Tears First: ATF. |
+Calcaneofibular ligament | From the outer ankle to the heel bone. | |
+Sciatic nerve | Thickest nerve of the body. Back of the thigh and everything below the knee. | Leaves below the piriformis. |
+Tibial nerve | Back of the leg and sole: stand on tiptoe. | TIP: Tibial Inverts and Plantarflexes. |
+Common fibular nerve | Winds around the neck of the fibula, just under the skin. | Crossed legs or a tight cast: foot drop. |
+Sural nerve | Feeling of the outer foot. Often used as a nerve graft. | |
+Femoral nerve | Front of the thigh: extends the knee. | Lesion: the knee gives way. |
+Obturator nerve | Inner thigh: adductors. | |
+Saphenous nerve | Feeling of the inner lower leg, the end of the femoral nerve. | |
+Deep fibular nerve | Lifts the foot. Feeling only between toe 1 and 2. | DEEP between the first two toes. |
+Superficial fibular nerve | Turns the foot outwards. Feeling on the back of the foot. | |
+Lateral femoral cutaneous nerve | Feeling of the outer thigh. | Tight belt: burning outer thigh. |
+Ilio-inguinal nerve | Through the inguinal canal: skin of groin and front of the genitals. | |
+Femoral artery | Pulse in the middle of the groin. Main artery of the leg. | From lateral: Nerve, Artery, Vein, Empty, Lymph = NAVEL. |
+Popliteal artery | Behind the knee, deepest structure there. | |
+Anterior tibial artery | Front of the leg, becomes the dorsal foot artery. | |
+Posterior tibial artery | Pulse behind the inner ankle. | |
+Dorsalis pedis artery | Pulse on the back of the foot, next to the tendon of the big toe. | |
+Great saphenous vein | Longest vein: in front of the inner ankle up to the groin. | Used for bypass surgery. Varicose veins. |
+Femoral vein | Main deep vein of the thigh, medial to the artery. | |
+Popliteal vein | Deep vein behind the knee. | |
+Axillary artery | Subclavian artery after the first rib. The cords of the plexus surround it. | |
+Brachial artery | Inner upper arm: here you measure blood pressure. | |
+Radial artery | Pulse at the wrist, thumb side. | |
+Ulnar artery | Little finger side of the forearm, forms the superficial palm arch. | |
+Deep brachial artery | Runs with the radial nerve around the back of the humerus. | |
+Calcaneal tendon | Achilles tendon: calf muscles to the heel. Strongest tendon. | |
+Scaphoid bone | In the snuffbox. Its blood enters at the far end, so a fracture heals badly. | Snuffbox pain = scaphoid fracture until proven otherwise. |
+Lunate bone | Moon-shaped, in the middle of the first row. The carpal bone that dislocates most. | |
+Pisiform bone | Pea in front of the triquetrum, inside a tendon. | |
+Trapezium bone | Saddle joint of the thumb. | TrapeziUM for the thUMb. |
+Hamate bone | Has a hook you can feel in the palm. | Hamus = hook. |
+First metacarpal bone | Base of the thumb, very mobile. | |
+Pudendal nerve | Perineum: feeling, and the outer sphincters of bladder and bowel. | S2, 3, 4 keeps the feces off the floor. |
+Facial artery | Crosses the lower jaw in front of the masseter and climbs to the inner eye. | You can feel its pulse on the edge of the jaw. |
+Coraco-acromial ligament | Roof of the shoulder: stops the humerus from sliding up. | The supraspinatus tendon gets squeezed under it. |
+Superior lobe of right lung | Upper lobe, mostly in front. Its tip rises above the clavicle. | Listen in front for the upper lobes. |
+Middle lobe of right lung | Small wedge in front, between two fissures. Only the right lung has it. | |
+Inferior lobe of right lung | Lower lobe, mostly at the back. | Listen on the back for the lower lobes. |
+Superior lobe of left lung | Upper lobe with the lingula, the little tongue next to the heart. | |
+Inferior lobe of left lung | Lower lobe, mostly at the back. | Listen on the back for the lower lobes. |
+Right common carotid artery | Comes from the brachiocephalic trunk. | Right side = shared trunk first. |
+Left common carotid artery | Second branch of the arch, comes directly from the aorta. | |
+Right subclavian artery | Comes from the brachiocephalic trunk, runs to the right arm. | Its branches: VITamin C and D. |
+Left subclavian artery | Third branch of the arch, comes directly from the aorta. | |
+Subclavian artery | Artery to the arm, passes behind the scalenus anterior. | The vein passes in front. |
+Conoid ligament | Inner part of the coracoclavicular ligament: ties the clavicle down to the scapula. | |
+Trapezoid ligament | Outer part of the coracoclavicular ligament: ties the clavicle down to the scapula. | |
+Ulnar collateral ligament | Stops the elbow from gapping on the inner side. | Throwers tear it. |
+Occipital artery | Back of the scalp. | |
+Maxillary artery | Deep face: teeth, chewing muscles, nose, and the dura through the middle meningeal artery. | |
+Superficial temporal artery | Scalp of the temple. You feel its pulse in front of the ear. | |
+Ophthalmic artery | First branch of the internal carotid, through the optic canal to the eye. | Its branch to the retina is an end artery: blocked = blind. |
+Middle cardiac vein | Runs in the back groove between the ventricles to the coronary sinus. | |
+Circumflex artery | Bends around the left side to the back of the heart. | Circumflex = bends around. | Ramus circumflexus
+Right coronary artery | Right heart, the lower wall and usually both nodes. | Block it: slow pulse. |
+Xiphoid process | Small tip of the sternum. Not a place to press in CPR. | |
+Manubrium of sternum | Handle of the sternum, with the notch you feel above it. | Manubrium = handle. |
+Body of sternum | Middle part. Its lower half is where you press in CPR. | |
+First rib | Short, flat, hidden behind the clavicle. The subclavian vessels cross it. | Vein in front, artery behind the scalenus anterior. |
+Abdominal aorta | From T12 to L4, in front of the spine, left of the vena cava. | |
+Superficial palmar arch | Mostly from the ulnar artery, feeds the fingers. | Superficial = ulnar, deep = radial. |
+Iliopsoas | | | Musculus iliopsoas | Strongest hip flexor. | Femoral nerve (iliacus) and direct branches of L1–L3 (psoas)
+Scalene muscles | | | Musculi scaleni | Lift the first two ribs and bend the neck to the side. | Rr. anteriores of the cervical nerves (about C3–C8)
+Iliocostalis | | Outer column of the erector spinae. | Musculus iliocostalis | Extends the spine, one side alone bends it to the same side. | Rr. posteriores nn. spinalium
+Longissimus | | Middle column of the erector spinae, the longest. | Musculus longissimus | Extends the spine and head, one side alone bends to the same side. | Rr. posteriores nn. spinalium
+Spinalis | | Inner column, on the spinous processes. | Musculus spinalis | Extends the spine. | Rr. posteriores nn. spinalium

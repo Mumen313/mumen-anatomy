@@ -1,0 +1,5741 @@
+[
+{
+"id": "skeleton",
+"deck": "start",
+"title": "Skeleton from the front",
+"w": 640,
+"h": 1240,
+"slug": "",
+"t": [
+{
+"n": 1,
+"en": "Clavicle",
+"lv": 1,
+"px": 1925,
+"la": "Clavicula",
+"kind": "bone",
+"src": "Clavicle"
+},
+{
+"n": 2,
+"en": "Scapula",
+"lv": 1,
+"px": 3974,
+"la": "Scapula",
+"kind": "bone",
+"src": "Scapula"
+},
+{
+"n": 3,
+"en": "Humerus",
+"lv": 1,
+"px": 9146,
+"la": "Humerus",
+"kind": "bone",
+"src": "Humerus"
+},
+{
+"n": 4,
+"en": "Radius",
+"lv": 1,
+"px": 4038,
+"la": "Radius",
+"kind": "bone",
+"src": "Radius"
+},
+{
+"n": 5,
+"en": "Ulna",
+"lv": 1,
+"px": 3064,
+"la": "Ulna",
+"kind": "bone",
+"src": "Ulna"
+},
+{
+"n": 6,
+"en": "Hip bone",
+"lv": 1,
+"px": 10857,
+"la": "Os coxae",
+"kind": "bone",
+"src": "Hip bone"
+},
+{
+"n": 7,
+"en": "Sacrum",
+"lv": 1,
+"px": 3871,
+"la": "Os sacrum",
+"kind": "bone",
+"src": "Sacrum"
+},
+{
+"n": 8,
+"en": "Femur",
+"lv": 1,
+"px": 16456,
+"la": "Os femoris",
+"kind": "bone",
+"src": "Femur"
+},
+{
+"n": 9,
+"en": "Patella",
+"lv": 1,
+"px": 1170,
+"la": "Patella",
+"kind": "bone",
+"src": "Patella"
+},
+{
+"n": 10,
+"en": "Tibia",
+"lv": 1,
+"px": 10370,
+"la": "Tibia",
+"kind": "bone",
+"src": "Tibia"
+},
+{
+"n": 11,
+"en": "Fibula",
+"lv": 1,
+"px": 3864,
+"la": "Fibula",
+"kind": "bone",
+"src": "Fibula"
+},
+{
+"n": 12,
+"en": "Sternum",
+"lv": 1,
+"px": 3261,
+"la": "Corpus sterni",
+"kind": "bone",
+"src": "Body of sternum"
+},
+{
+"n": 13,
+"en": "Mandible",
+"lv": 1,
+"px": 1092,
+"la": "Mandibula",
+"kind": "bone",
+"src": "Mandible"
+}
+]
+},
+{
+"id": "torso-organs",
+"deck": "start",
+"title": "The big organs",
+"w": 760,
+"h": 1000,
+"slug": "",
+"t": [
+{
+"n": 1,
+"en": "Heart",
+"lv": 1,
+"px": 10587,
+"la": "Cor",
+"kind": "heart",
+"src": "Heart"
+},
+{
+"n": 2,
+"en": "Lungs",
+"lv": 1,
+"px": 116284,
+"la": "Lobus inferior pulmonis sinistri",
+"kind": "lung",
+"src": "Inferior lobe of left lung"
+},
+{
+"n": 3,
+"en": "Liver",
+"lv": 1,
+"px": 53495,
+"la": "Segmentum anterius laterale dextrum [VI]",
+"kind": "liver",
+"src": "Anterior lateral segment of liver (VI)"
+},
+{
+"n": 4,
+"en": "Stomach",
+"lv": 1,
+"px": 20124,
+"la": "Gaster",
+"kind": "gut",
+"src": "Stomach"
+},
+{
+"n": 5,
+"en": "Large intestine",
+"lv": 1,
+"px": 54891,
+"la": "Intestinum crassum",
+"kind": "gut",
+"src": "Large intestine"
+},
+{
+"n": 6,
+"en": "Small intestine",
+"lv": 1,
+"px": 72056,
+"la": "Intestinum tenue",
+"kind": "gut",
+"src": "Small intestine"
+},
+{
+"n": 7,
+"en": "Urinary bladder",
+"lv": 1,
+"px": 8007,
+"la": "Vesica urinaria",
+"kind": "urinary",
+"src": "Urinary bladder"
+},
+{
+"n": 8,
+"en": "Trachea",
+"lv": 1,
+"px": 4131,
+"la": "Trachea",
+"kind": "airway",
+"src": "Trachea"
+},
+{
+"n": 9,
+"en": "Spleen",
+"lv": 1,
+"px": 1419,
+"la": "Splen",
+"kind": "spleen",
+"src": "Spleen"
+}
+]
+},
+{
+"id": "skull-front",
+"deck": "head",
+"title": "Skull from the front",
+"w": 840,
+"h": 840,
+"slug": "head-osteology",
+"t": [
+{
+"n": 1,
+"en": "Frontal bone",
+"lv": 1,
+"px": 126866,
+"la": "Os frontale",
+"kind": "bone",
+"src": "Frontal bone"
+},
+{
+"n": 2,
+"en": "Maxilla",
+"lv": 1,
+"px": 39886,
+"la": "Maxilla",
+"kind": "bone",
+"src": "Maxilla"
+},
+{
+"n": 3,
+"en": "Mandible",
+"lv": 1,
+"px": 26899,
+"la": "Mandibula",
+"kind": "bone",
+"src": "Mandible"
+},
+{
+"n": 4,
+"en": "Zygomatic bone",
+"lv": 1,
+"px": 23428,
+"la": "Os zygomaticum",
+"kind": "bone",
+"src": "Zygomatic bone"
+},
+{
+"n": 5,
+"en": "Nasal bone",
+"lv": 1,
+"px": 5607,
+"la": "Os nasale",
+"kind": "bone",
+"src": "Nasal bone"
+},
+{
+"n": 6,
+"en": "Lacrimal bone",
+"lv": 2,
+"px": 525,
+"la": "Os lacrimale",
+"kind": "bone",
+"src": "Lacrimal bone"
+},
+{
+"n": 7,
+"en": "Sphenoid bone",
+"lv": 2,
+"px": 16652,
+"la": "Os sphenoideum",
+"kind": "bone",
+"src": "Sphenoid bone"
+},
+{
+"n": 8,
+"en": "Temporal bone",
+"lv": 1,
+"px": 8185,
+"la": "Os temporale",
+"kind": "bone",
+"src": "Temporal bone"
+},
+{
+"n": 9,
+"en": "Vomer",
+"lv": 2,
+"px": 982,
+"la": "Vomer",
+"kind": "bone",
+"src": "Vomer"
+},
+{
+"n": 10,
+"en": "Inferior nasal concha",
+"lv": 2,
+"px": 2658,
+"la": "Concha nasalis inferior",
+"kind": "bone",
+"src": "Inferior nasal concha bone"
+},
+{
+"n": 11,
+"en": "Ethmoid bone",
+"lv": 2,
+"px": 1044,
+"la": "Os ethmoideum",
+"kind": "bone",
+"src": "Ethmoid bone"
+},
+{
+"n": 12,
+"en": "Parietal bone",
+"lv": 1,
+"px": 13521,
+"la": "Os parietale",
+"kind": "bone",
+"src": "Parietal bone"
+}
+]
+},
+{
+"id": "skull-side",
+"deck": "head",
+"title": "Skull from the side",
+"w": 840,
+"h": 840,
+"slug": "head-osteology",
+"t": [
+{
+"n": 1,
+"en": "Frontal bone",
+"lv": 1,
+"px": 54996,
+"la": "Os frontale",
+"kind": "bone",
+"src": "Frontal bone"
+},
+{
+"n": 2,
+"en": "Parietal bone",
+"lv": 1,
+"px": 149993,
+"la": "Os parietale",
+"kind": "bone",
+"src": "Parietal bone"
+},
+{
+"n": 3,
+"en": "Temporal bone",
+"lv": 1,
+"px": 58300,
+"la": "Os temporale",
+"kind": "bone",
+"src": "Temporal bone"
+},
+{
+"n": 4,
+"en": "Occipital bone",
+"lv": 1,
+"px": 22433,
+"la": "Os occipitale",
+"kind": "bone",
+"src": "Occipital bone"
+},
+{
+"n": 5,
+"en": "Sphenoid bone",
+"lv": 1,
+"px": 11134,
+"la": "Os sphenoideum",
+"kind": "bone",
+"src": "Sphenoid bone"
+},
+{
+"n": 6,
+"en": "Zygomatic bone",
+"lv": 1,
+"px": 14571,
+"la": "Os zygomaticum",
+"kind": "bone",
+"src": "Zygomatic bone"
+},
+{
+"n": 7,
+"en": "Maxilla",
+"lv": 1,
+"px": 18471,
+"la": "Maxilla",
+"kind": "bone",
+"src": "Maxilla"
+},
+{
+"n": 8,
+"en": "Mandible",
+"lv": 1,
+"px": 39289,
+"la": "Mandibula",
+"kind": "bone",
+"src": "Mandible"
+},
+{
+"n": 9,
+"en": "Nasal bone",
+"lv": 1,
+"px": 2454,
+"la": "Os nasale",
+"kind": "bone",
+"src": "Nasal bone"
+},
+{
+"n": 10,
+"en": "Lacrimal bone",
+"lv": 2,
+"px": 2911,
+"la": "Os lacrimale",
+"kind": "bone",
+"src": "Lacrimal bone"
+}
+]
+},
+{
+"id": "chewing",
+"deck": "head",
+"title": "Chewing muscles",
+"w": 840,
+"h": 840,
+"slug": "head-muscles",
+"t": [
+{
+"n": 1,
+"en": "Masseter",
+"lv": 1,
+"px": 32768,
+"la": "Musculus masseter",
+"kind": "muscle",
+"src": "Masseter"
+},
+{
+"n": 2,
+"en": "Temporalis muscle",
+"lv": 1,
+"px": 126137,
+"la": "Musculus temporalis",
+"kind": "muscle",
+"src": "Temporalis muscle"
+},
+{
+"n": 3,
+"en": "Buccinator",
+"lv": 2,
+"px": 7978,
+"la": "Musculus buccinator",
+"kind": "muscle",
+"src": "Bucinator"
+}
+]
+},
+{
+"id": "pterygoids",
+"deck": "head",
+"title": "Pterygoid muscles – from behind",
+"w": 840,
+"h": 840,
+"slug": "head-muscles",
+"t": [
+{
+"n": 1,
+"en": "Medial pterygoid muscle",
+"lv": 1,
+"px": 33342,
+"la": "Musculus pterygoideus medialis",
+"kind": "muscle",
+"src": "Medial pterygoid muscle"
+},
+{
+"n": 2,
+"en": "Lateral pterygoid",
+"lv": 1,
+"px": 8491,
+"la": "Musculus pterygoideus lateralis",
+"kind": "muscle",
+"src": "Lateral pterygoid"
+}
+]
+},
+{
+"id": "face",
+"deck": "head",
+"title": "Muscles of facial expression",
+"w": 840,
+"h": 840,
+"slug": "head-muscles",
+"t": [
+{
+"n": 1,
+"en": "Frontalis muscle",
+"lv": 1,
+"px": 92918,
+"la": "Venter frontalis musculi occipitofrontalis",
+"kind": "muscle",
+"src": "Frontalis muscle"
+},
+{
+"n": 2,
+"en": "Orbicularis oculi",
+"lv": 1,
+"px": 46004,
+"la": "Musculus orbicularis oculi",
+"kind": "muscle",
+"src": "Orbicularis oculi"
+},
+{
+"n": 3,
+"en": "Orbicularis oris muscle",
+"lv": 1,
+"px": 24660,
+"la": "Musculus orbicularis oris",
+"kind": "muscle",
+"src": "Orbicularis oris muscle"
+},
+{
+"n": 4,
+"en": "Zygomaticus major muscle",
+"lv": 1,
+"px": 8852,
+"la": "Musculus zygomaticus major",
+"kind": "muscle",
+"src": "Zygomaticus major muscle"
+},
+{
+"n": 5,
+"en": "Zygomaticus minor muscle",
+"lv": 2,
+"px": 5724,
+"la": "Musculus zygomaticus minor",
+"kind": "muscle",
+"src": "Zygomaticus minor muscle"
+},
+{
+"n": 6,
+"en": "Levator labii superioris",
+"lv": 2,
+"px": 3511,
+"la": "Musculus levator labii superioris",
+"kind": "muscle",
+"src": "Levator labii superioris"
+},
+{
+"n": 7,
+"en": "Depressor anguli oris",
+"lv": 2,
+"px": 7311,
+"la": "Musculus depressor anguli oris",
+"kind": "muscle",
+"src": "Depressor anguli oris"
+},
+{
+"n": 8,
+"en": "Depressor labii inferioris",
+"lv": 2,
+"px": 3848,
+"la": "Musculus depressor labii inferioris",
+"kind": "muscle",
+"src": "Depressor labii inferioris"
+},
+{
+"n": 9,
+"en": "Nasalis muscle",
+"lv": 2,
+"px": 7682,
+"la": "Musculus nasalis",
+"kind": "muscle",
+"src": "Nasalis muscle"
+},
+{
+"n": 10,
+"en": "Risorius muscle",
+"lv": 2,
+"px": 5102,
+"la": "Musculus risorius",
+"kind": "muscle",
+"src": "Risorius muscle"
+},
+{
+"n": 11,
+"en": "Mentalis muscle",
+"lv": 2,
+"px": 2092,
+"la": "Musculus mentalis",
+"kind": "muscle",
+"src": "Mentalis muscle"
+}
+]
+},
+{
+"id": "eye-muscles",
+"deck": "head",
+"title": "Muscles that move the right eye",
+"w": 840,
+"h": 840,
+"slug": "head-organs",
+"t": [
+{
+"n": 1,
+"en": "Superior rectus muscle",
+"lv": 1,
+"px": 15393,
+"la": "Musculus rectus superior",
+"kind": "muscle",
+"src": "Superior rectus muscle"
+},
+{
+"n": 2,
+"en": "Lateral rectus muscle",
+"lv": 1,
+"px": 15642,
+"la": "Musculus rectus lateralis",
+"kind": "muscle",
+"src": "Lateral rectus muscle"
+},
+{
+"n": 3,
+"en": "Inferior rectus muscle",
+"lv": 2,
+"px": 2786,
+"la": "Musculus rectus inferior",
+"kind": "muscle",
+"src": "Inferior rectus muscle"
+},
+{
+"n": 4,
+"en": "Medial rectus muscle",
+"lv": 2,
+"px": 827,
+"la": "Musculus rectus medialis",
+"kind": "muscle",
+"src": "Medial rectus muscle"
+},
+{
+"n": 5,
+"en": "Superior oblique muscle",
+"lv": 1,
+"px": 11274,
+"la": "Musculus obliquus superior",
+"kind": "muscle",
+"src": "Superior oblique muscle"
+},
+{
+"n": 6,
+"en": "Inferior oblique muscle",
+"lv": 2,
+"px": 3165,
+"la": "Musculus obliquus inferior",
+"kind": "muscle",
+"src": "Inferior oblique muscle"
+},
+{
+"n": 7,
+"en": "Optic nerve (II)",
+"lv": 1,
+"px": 4331,
+"la": "Nervus opticus (II)",
+"kind": "nerve",
+"src": "Optic nerve (II)"
+}
+]
+},
+{
+"id": "head-arteries",
+"deck": "head",
+"title": "Arteries of the head and neck",
+"w": 840,
+"h": 840,
+"slug": "head-vessels",
+"t": [
+{
+"n": 1,
+"en": "Common carotid artery",
+"lv": 1,
+"px": 2468,
+"la": "Arteria carotis communis dextra",
+"kind": "artery",
+"src": "Right common carotid artery"
+},
+{
+"n": 2,
+"en": "External carotid artery",
+"lv": 1,
+"px": 4292,
+"la": "Arteria carotis externa",
+"kind": "artery",
+"src": "External carotid artery"
+},
+{
+"n": 3,
+"en": "Internal carotid artery",
+"lv": 1,
+"px": 4428,
+"la": "Arteria carotis interna",
+"kind": "artery",
+"src": "Internal carotid artery"
+},
+{
+"n": 4,
+"en": "Facial artery",
+"lv": 1,
+"px": 3598,
+"la": "Arteria facialis",
+"kind": "artery",
+"src": "Facial artery"
+},
+{
+"n": 5,
+"en": "Maxillary artery",
+"lv": 1,
+"px": 4687,
+"la": "Arteria maxillaris",
+"kind": "artery",
+"src": "Maxillary artery"
+},
+{
+"n": 6,
+"en": "Superficial temporal artery",
+"lv": 1,
+"px": 13512,
+"la": "Arteria temporalis superficialis",
+"kind": "artery",
+"src": "Superficial temporal artery"
+},
+{
+"n": 7,
+"en": "Occipital artery",
+"lv": 2,
+"px": 7545,
+"la": "Arteria occipitalis",
+"kind": "artery",
+"src": "Occipital artery"
+},
+{
+"n": 8,
+"en": "Middle meningeal artery",
+"lv": 2,
+"px": 511,
+"la": "Arteria meningea media",
+"kind": "artery",
+"src": "Middle meningeal artery"
+},
+{
+"n": 9,
+"en": "Ophthalmic artery",
+"lv": 2,
+"px": 709,
+"la": "Arteria ophthalmica",
+"kind": "artery",
+"src": "Ophthalmic artery"
+}
+]
+},
+{
+"id": "trigeminal",
+"deck": "head",
+"title": "Trigeminal and facial nerve",
+"w": 840,
+"h": 840,
+"slug": "head-cranial-nerves",
+"t": [
+{
+"n": 1,
+"en": "Ophthalmic nerve (V1)",
+"lv": 1,
+"px": 3880,
+"la": "Nervus ophthalmicus",
+"kind": "nerve",
+"src": "Ophthalmic nerve"
+},
+{
+"n": 2,
+"en": "Maxillary nerve (V2)",
+"lv": 1,
+"px": 3975,
+"la": "Nervus maxillaris",
+"kind": "nerve",
+"src": "Maxillary nerve"
+},
+{
+"n": 3,
+"en": "Mandibular nerve (V3)",
+"lv": 1,
+"px": 10420,
+"la": "Divisio anterior nervi mandibularis",
+"kind": "nerve",
+"src": "Anterior division of mandibular nerve"
+},
+{
+"n": 4,
+"en": "Lingual nerve",
+"lv": 1,
+"px": 1431,
+"la": "Nervus lingualis",
+"kind": "nerve",
+"src": "Lingual nerve"
+},
+{
+"n": 5,
+"en": "Facial nerve (VII)",
+"lv": 1,
+"px": 17183,
+"la": "Nervus facialis (VII)",
+"kind": "nerve",
+"src": "Facial nerve (VII)"
+}
+]
+},
+{
+"id": "brain-side",
+"deck": "brain",
+"title": "Cerebrum from the side",
+"w": 840,
+"h": 840,
+"slug": "",
+"t": [
+{
+"n": 1,
+"en": "Precentral gyrus",
+"lv": 1,
+"px": 24063,
+"la": "Gyrus precentralis",
+"kind": "cns",
+"src": "Precentral gyrus"
+},
+{
+"n": 2,
+"en": "Postcentral gyrus",
+"lv": 1,
+"px": 17407,
+"la": "Gyrus postcentralis",
+"kind": "cns",
+"src": "Postcentral gyrus"
+},
+{
+"n": 3,
+"en": "Superior temporal gyrus",
+"lv": 1,
+"px": 28427,
+"la": "Superior temporal gyrus (Lateral part)",
+"kind": "cns",
+"src": "Superior temporal gyrus (Lateral part)"
+},
+{
+"n": 4,
+"en": "Middle temporal gyrus",
+"lv": 2,
+"px": 35771,
+"la": "Gyrus temporalis medius",
+"kind": "cns",
+"src": "Middle temporal gyrus"
+},
+{
+"n": 5,
+"en": "Inferior temporal gyrus",
+"lv": 2,
+"px": 20378,
+"la": "Gyrus temporalis inferior",
+"kind": "cns",
+"src": "Inferior temporal gyrus"
+},
+{
+"n": 6,
+"en": "Middle frontal gyrus",
+"lv": 1,
+"px": 27716,
+"la": "Gyrus frontalis medius",
+"kind": "cns",
+"src": "Middle frontal gyrus"
+},
+{
+"n": 7,
+"en": "Superior frontal gyrus",
+"lv": 1,
+"px": 9330,
+"la": "Gyrus frontalis superior",
+"kind": "cns",
+"src": "Superior frontal gyrus"
+},
+{
+"n": 8,
+"en": "Supramarginal gyrus",
+"lv": 2,
+"px": 20989,
+"la": "Gyrus supramarginalis",
+"kind": "cns",
+"src": "Supramarginal gyrus"
+},
+{
+"n": 9,
+"en": "Angular gyrus",
+"lv": 2,
+"px": 14261,
+"la": "Gyrus angularis",
+"kind": "cns",
+"src": "Angular gyrus"
+},
+{
+"n": 10,
+"en": "Opercular part of inferior frontal gyrus",
+"lv": 1,
+"px": 8473,
+"la": "Pars opercularis gyri frontalis inferioris",
+"kind": "cns",
+"src": "Opercular part of inferior frontal gyrus"
+},
+{
+"n": 11,
+"en": "Triangular part of inferior frontal gyrus",
+"lv": 1,
+"px": 11345,
+"la": "Pars triangularis gyri frontalis inferioris",
+"kind": "cns",
+"src": "Triangular part of inferior frontal gyrus"
+},
+{
+"n": 12,
+"en": "Cerebellum",
+"lv": 1,
+"px": 28435,
+"la": "Lobulus quadrangularis anterior",
+"kind": "cns",
+"src": "Anterior quadrangular lobule"
+}
+]
+},
+{
+"id": "brainstem",
+"deck": "brain",
+"title": "Brainstem and diencephalon",
+"w": 840,
+"h": 840,
+"slug": "",
+"t": [
+{
+"n": 1,
+"en": "Thalamus",
+"lv": 1,
+"px": 36369,
+"la": "Thalamus",
+"kind": "cns",
+"src": "Thalamus"
+},
+{
+"n": 2,
+"en": "Hypothalamus",
+"lv": 1,
+"px": 6598,
+"la": "Hypothalamus",
+"kind": "cns",
+"src": "Hypothalamus"
+},
+{
+"n": 3,
+"en": "Midbrain",
+"lv": 1,
+"px": 8216,
+"la": "Mesencephalon",
+"kind": "cns",
+"src": "Midbrain"
+},
+{
+"n": 4,
+"en": "Pons",
+"lv": 1,
+"px": 29239,
+"la": "Pons",
+"kind": "cns",
+"src": "Pons"
+},
+{
+"n": 5,
+"en": "Medulla oblongata",
+"lv": 1,
+"px": 18773,
+"la": "Medulla oblongata",
+"kind": "cns",
+"src": "Medulla oblongata"
+},
+{
+"n": 6,
+"en": "Corpus callosum",
+"lv": 1,
+"px": 51699,
+"la": "Corpus callosum",
+"kind": "cns",
+"src": "Corpus callosum"
+},
+{
+"n": 7,
+"en": "Fornix",
+"lv": 1,
+"px": 8566,
+"la": "Fornix",
+"kind": "cns",
+"src": "Fornix"
+},
+{
+"n": 8,
+"en": "Inferior colliculus",
+"lv": 2,
+"px": 787,
+"la": "Colliculus inferior",
+"kind": "cns",
+"src": "Inferior colliculus"
+},
+{
+"n": 9,
+"en": "Pituitary gland",
+"lv": 1,
+"px": 2697,
+"la": "Hypophysis",
+"kind": "endocrine",
+"src": "Pituitary gland"
+}
+]
+},
+{
+"id": "basal-ganglia",
+"deck": "brain",
+"title": "Deep nuclei – basal ganglia",
+"w": 840,
+"h": 840,
+"slug": "",
+"t": [
+{
+"n": 1,
+"en": "Caudate nucleus",
+"lv": 1,
+"px": 42624,
+"la": "Nucleus caudatus",
+"kind": "cns",
+"src": "Caudate nucleus"
+},
+{
+"n": 2,
+"en": "Putamen",
+"lv": 1,
+"px": 47895,
+"la": "Putamen",
+"kind": "cns",
+"src": "Putamen"
+},
+{
+"n": 3,
+"en": "Thalamus",
+"lv": 2,
+"px": 3570,
+"la": "Thalamus",
+"kind": "cns",
+"src": "Thalamus"
+},
+{
+"n": 4,
+"en": "Hippocampus",
+"lv": 1,
+"px": 14010,
+"la": "Hippocampus",
+"kind": "cns",
+"src": "Hippocampus"
+},
+{
+"n": 5,
+"en": "Amygdaloid body",
+"lv": 1,
+"px": 11940,
+"la": "Corpus amygdaloideum",
+"kind": "cns",
+"src": "Amygdaloid body"
+}
+]
+},
+{
+"id": "ventricles",
+"deck": "brain",
+"title": "The ventricles",
+"w": 840,
+"h": 840,
+"slug": "",
+"t": [
+{
+"n": 1,
+"en": "Lateral ventricle",
+"lv": 1,
+"px": 64981,
+"la": "Ventriculus lateralis",
+"kind": "cns",
+"src": "Lateral ventricle"
+},
+{
+"n": 2,
+"en": "Third ventricle",
+"lv": 1,
+"px": 13239,
+"la": "Ventriculus tertius",
+"kind": "cns",
+"src": "Third ventricle"
+},
+{
+"n": 3,
+"en": "Aqueduct of midbrain",
+"lv": 1,
+"px": 492,
+"la": "Aquaeductus mesencephali",
+"kind": "cns",
+"src": "Aqueduct of midbrain"
+},
+{
+"n": 4,
+"en": "Fourth ventricle",
+"lv": 1,
+"px": 9892,
+"la": "Ventriculus quartus",
+"kind": "cns",
+"src": "Fourth ventricle"
+}
+]
+},
+{
+"id": "willis",
+"deck": "brain",
+"title": "Arteries at the base of the brain",
+"w": 840,
+"h": 840,
+"slug": "internal-carotid-artery",
+"t": [
+{
+"n": 1,
+"en": "Internal carotid artery",
+"lv": 1,
+"px": 51572,
+"la": "Arteria carotis interna",
+"kind": "artery",
+"src": "Internal carotid artery"
+},
+{
+"n": 2,
+"en": "Middle cerebral artery",
+"lv": 1,
+"px": 15709,
+"la": "Arteria cerebri media (Pars M1)",
+"kind": "artery",
+"src": "Middle cerebral artery (M1-segment)"
+},
+{
+"n": 3,
+"en": "Anterior cerebral artery",
+"lv": 1,
+"px": 5813,
+"la": "Arteria cerebri anterior",
+"kind": "artery",
+"src": "Anterior cerebral artery"
+},
+{
+"n": 4,
+"en": "Anterior communicating artery",
+"lv": 1,
+"px": 1091,
+"la": "Arteria communicans anterior",
+"kind": "artery",
+"src": "Anterior communicating artery"
+},
+{
+"n": 5,
+"en": "Posterior communicating artery",
+"lv": 1,
+"px": 2215,
+"la": "Arteria communicans posterior",
+"kind": "artery",
+"src": "Posterior communicating artery"
+},
+{
+"n": 6,
+"en": "Posterior cerebral artery",
+"lv": 1,
+"px": 14920,
+"la": "Arteria cerebri posterior",
+"kind": "artery",
+"src": "Posterior cerebral artery"
+},
+{
+"n": 7,
+"en": "Basilar artery",
+"lv": 1,
+"px": 1268,
+"la": "Arteria basilaris",
+"kind": "artery",
+"src": "Basilar artery"
+},
+{
+"n": 8,
+"en": "Vertebral artery",
+"lv": 1,
+"px": 34500,
+"la": "Arteria vertebralis",
+"kind": "artery",
+"src": "Vertebral artery"
+},
+{
+"n": 9,
+"en": "Superior cerebellar artery",
+"lv": 2,
+"px": 11566,
+"la": "Arteria cerebelli superior",
+"kind": "artery",
+"src": "Superior cerebellar artery"
+},
+{
+"n": 10,
+"en": "Anterior inferior cerebellar artery",
+"lv": 2,
+"px": 7928,
+"la": "Arteria cerebelli inferior anterior",
+"kind": "artery",
+"src": "Anterior inferior cerebellar artery"
+},
+{
+"n": 11,
+"en": "Posterior inferior cerebellar artery",
+"lv": 2,
+"px": 15691,
+"la": "Arteria cerebelli inferior posterior",
+"kind": "artery",
+"src": "Posterior inferior cerebellar artery"
+}
+]
+},
+{
+"id": "skull-base",
+"deck": "head",
+"title": "Skull base from above",
+"w": 840,
+"h": 1100,
+"slug": "middle-cranial-fossa",
+"t": [
+{
+"n": 1,
+"en": "Frontal bone",
+"lv": 1,
+"px": 103644,
+"la": "Os frontale",
+"kind": "bone",
+"src": "Frontal bone"
+},
+{
+"n": 2,
+"en": "Sphenoid bone",
+"lv": 1,
+"px": 59595,
+"la": "Os sphenoideum",
+"kind": "bone",
+"src": "Sphenoid bone"
+},
+{
+"n": 3,
+"en": "Temporal bone",
+"lv": 1,
+"px": 101585,
+"la": "Os temporale",
+"kind": "bone",
+"src": "Temporal bone"
+},
+{
+"n": 4,
+"en": "Occipital bone",
+"lv": 1,
+"px": 183681,
+"la": "Os occipitale",
+"kind": "bone",
+"src": "Occipital bone"
+},
+{
+"n": 5,
+"en": "Ethmoid bone",
+"lv": 2,
+"px": 4767,
+"la": "Os ethmoideum",
+"kind": "bone",
+"src": "Ethmoid bone"
+}
+]
+},
+{
+"id": "foramina",
+"deck": "head",
+"title": "Holes of the skull base",
+"w": 840,
+"h": 1100,
+"slug": "middle-cranial-fossa",
+"t": [
+{
+"n": 1,
+"en": "Foramen magnum",
+"lv": 1,
+"la": "Foramen magnum",
+"kind": "hole",
+"px": 16921
+},
+{
+"n": 2,
+"en": "Foramen ovale",
+"lv": 1,
+"la": "Foramen ovale",
+"kind": "hole",
+"px": 814
+},
+{
+"n": 3,
+"en": "Foramen spinosum",
+"lv": 1,
+"la": "Foramen spinosum",
+"kind": "hole",
+"px": 426
+},
+{
+"n": 4,
+"en": "Foramen lacerum",
+"lv": 2,
+"la": "Foramen lacerum",
+"kind": "hole",
+"px": 432
+},
+{
+"n": 5,
+"en": "Optic canal",
+"lv": 1,
+"la": "Canalis opticus",
+"kind": "hole",
+"px": 598
+},
+{
+"n": 6,
+"en": "Internal acoustic meatus",
+"lv": 1,
+"la": "Meatus acusticus internus",
+"kind": "hole",
+"px": 814
+},
+{
+"n": 7,
+"en": "Jugular foramen",
+"lv": 1,
+"la": "Foramen jugulare",
+"kind": "hole",
+"px": 750
+},
+{
+"n": 8,
+"en": "Hypoglossal canal",
+"lv": 2,
+"la": "Canalis nervi hypoglossi",
+"kind": "hole",
+"px": 378
+},
+{
+"n": 9,
+"en": "Cribriform plate",
+"lv": 1,
+"la": "Lamina cribrosa",
+"kind": "hole",
+"px": 3590
+},
+{
+"n": 10,
+"en": "Sella turcica",
+"lv": 1,
+"la": "Sella turcica",
+"kind": "hole",
+"px": 3947
+}
+]
+},
+{
+"id": "neck-front",
+"deck": "neck",
+"title": "Neck muscles from the front",
+"w": 840,
+"h": 840,
+"slug": "superficial-neck-muscles",
+"t": [
+{
+"n": 1,
+"en": "Sternocleidomastoid muscle",
+"lv": 1,
+"px": 43443,
+"la": "Musculus sternocleidomastoideus",
+"kind": "muscle",
+"src": "Sternocleidomastoid muscle"
+},
+{
+"n": 2,
+"en": "Sternohyoid muscle",
+"lv": 1,
+"px": 11142,
+"la": "Musculus sternohyoideus",
+"kind": "muscle",
+"src": "Sternohyoid muscle"
+},
+{
+"n": 3,
+"en": "Omohyoid muscle",
+"lv": 1,
+"px": 6189,
+"la": "Musculus omohyoideus",
+"kind": "muscle",
+"src": "Omohyoid muscle"
+},
+{
+"n": 4,
+"en": "Digastric",
+"lv": 1,
+"px": 2381,
+"la": "Musculus digastricus",
+"kind": "muscle",
+"src": "Digastric"
+},
+{
+"n": 5,
+"en": "Mylohyoid muscle",
+"lv": 1,
+"px": 1023,
+"la": "Musculus mylohyoideus",
+"kind": "muscle",
+"src": "Mylohyoid muscle"
+},
+{
+"n": 6,
+"en": "Thyrohyoid muscle",
+"lv": 2,
+"px": 370,
+"la": "Musculus thyrohyoideus",
+"kind": "muscle",
+"src": "Thyrohyoid muscle"
+},
+{
+"n": 7,
+"en": "Sternothyroid muscle",
+"lv": 2,
+"px": 261,
+"la": "Musculus sternothyroideus",
+"kind": "muscle",
+"src": "Sternothyroid muscle"
+},
+{
+"n": 8,
+"en": "Stylohyoid muscle",
+"lv": 2,
+"px": 546,
+"la": "Musculus stylohyoideus",
+"kind": "muscle",
+"src": "Stylohyoid muscle"
+},
+{
+"n": 9,
+"en": "Trapezius",
+"lv": 1,
+"px": 55907,
+"la": "Musculus trapezius",
+"kind": "muscle",
+"src": "Trapezius"
+},
+{
+"n": 10,
+"en": "Scalene muscles",
+"lv": 1,
+"px": 4976,
+"la": "Musculus scalenus anterior",
+"kind": "muscle",
+"src": "Scalenus anterior muscle"
+}
+]
+},
+{
+"id": "larynx",
+"deck": "neck",
+"title": "Larynx",
+"w": 840,
+"h": 840,
+"slug": "larynx",
+"t": [
+{
+"n": 1,
+"en": "Hyoid bone",
+"lv": 1,
+"px": 65965,
+"la": "Os hyoideum",
+"kind": "bone",
+"src": "Hyoid bone"
+},
+{
+"n": 2,
+"en": "Thyroid cartilage",
+"lv": 1,
+"px": 97959,
+"la": "Cartilago thyroidea",
+"kind": "cartilage",
+"src": "Thyroid cartilage"
+},
+{
+"n": 3,
+"en": "Cricoid cartilage",
+"lv": 1,
+"px": 14198,
+"la": "Cartilago cricoidea",
+"kind": "cartilage",
+"src": "Cricoid cartilage"
+},
+{
+"n": 4,
+"en": "Trachea",
+"lv": 1,
+"px": 26502,
+"la": "Trachea",
+"kind": "airway",
+"src": "Trachea"
+},
+{
+"n": 5,
+"en": "Median thyrohyoid ligament",
+"lv": 2,
+"px": 23224,
+"la": "Ligamentum thyrohyoideum medianum",
+"kind": "ligament",
+"src": "Median thyrohyoid ligament"
+},
+{
+"n": 6,
+"en": "Median cricothyroid ligament",
+"lv": 2,
+"px": 839,
+"la": "Ligamentum cricothyroideum medianum",
+"kind": "ligament",
+"src": "Median cricothyroid ligament"
+},
+{
+"n": 7,
+"en": "Cricothyroid",
+"lv": 2,
+"px": 8021,
+"la": "Musculus cricothyroideus",
+"kind": "muscle",
+"src": "Cricothyroid"
+}
+]
+},
+{
+"id": "neck-vessels",
+"deck": "neck",
+"title": "Neck vessels and nerves",
+"w": 840,
+"h": 840,
+"slug": "arteries-of-the-neck",
+"t": [
+{
+"n": 1,
+"en": "Common carotid artery",
+"lv": 1,
+"px": 3535,
+"la": "Arteria carotis communis dextra",
+"kind": "artery",
+"src": "Right common carotid artery"
+},
+{
+"n": 2,
+"en": "Internal jugular vein",
+"lv": 1,
+"px": 15761,
+"la": "Vena jugularis interna",
+"kind": "vein",
+"src": "Internal jugular vein"
+},
+{
+"n": 3,
+"en": "Vagus nerve (X)",
+"lv": 1,
+"px": 974,
+"la": "Nervus vagus (X)",
+"kind": "nerve",
+"src": "Vagus nerve (X)"
+},
+{
+"n": 4,
+"en": "External jugular vein",
+"lv": 1,
+"px": 7988,
+"la": "Vena jugularis externa",
+"kind": "vein",
+"src": "External jugular vein"
+},
+{
+"n": 5,
+"en": "Subclavian artery",
+"lv": 1,
+"px": 2689,
+"la": "Arteria subclavia dextra",
+"kind": "artery",
+"src": "Right subclavian artery"
+},
+{
+"n": 6,
+"en": "Phrenic nerve",
+"lv": 2,
+"px": 4200,
+"la": "Nervus phrenicus",
+"kind": "nerve",
+"src": "Phrenic nerve"
+},
+{
+"n": 7,
+"en": "Scalenus anterior muscle",
+"lv": 2,
+"px": 5170,
+"la": "Musculus scalenus anterior",
+"kind": "muscle",
+"src": "Scalenus anterior muscle"
+}
+]
+},
+{
+"id": "thorax-bones",
+"deck": "thorax",
+"title": "Bones of the chest",
+"w": 840,
+"h": 840,
+"slug": "sternum-and-ribs",
+"t": [
+{
+"n": 1,
+"en": "Manubrium of sternum",
+"lv": 1,
+"px": 10848,
+"la": "Manubrium sterni",
+"kind": "bone",
+"src": "Manubrium of sternum"
+},
+{
+"n": 2,
+"en": "Body of sternum",
+"lv": 1,
+"px": 27208,
+"la": "Corpus sterni",
+"kind": "bone",
+"src": "Body of sternum"
+},
+{
+"n": 3,
+"en": "Xiphoid process",
+"lv": 1,
+"px": 1776,
+"la": "Processus xiphoideus",
+"kind": "bone",
+"src": "Xiphoid process"
+},
+{
+"n": 4,
+"en": "First rib",
+"lv": 1,
+"px": 6174,
+"la": "Costa I",
+"kind": "bone",
+"src": "First rib"
+},
+{
+"n": 5,
+"en": "Second rib",
+"lv": 2,
+"px": 12764,
+"la": "Costa II",
+"kind": "bone",
+"src": "Second rib"
+},
+{
+"n": 6,
+"en": "Clavicle",
+"lv": 1,
+"px": 19541,
+"la": "Clavicula",
+"kind": "bone",
+"src": "Clavicle"
+},
+{
+"n": 7,
+"en": "Costal cartilages",
+"lv": 1,
+"px": 117668,
+"la": "Cartilago costalis VIII",
+"kind": "cartilage",
+"src": "Costal cartilage of eighth rib"
+},
+{
+"n": 8,
+"en": "Twelfth rib",
+"lv": 2,
+"px": 10084,
+"la": "Costa XII",
+"kind": "bone",
+"src": "Twelfth rib"
+},
+{
+"n": 9,
+"en": "Eleventh rib",
+"lv": 2,
+"px": 6064,
+"la": "Costa XI",
+"kind": "bone",
+"src": "Eleventh rib"
+}
+]
+},
+{
+"id": "heart-front",
+"deck": "thorax",
+"title": "Heart from the front",
+"w": 840,
+"h": 840,
+"slug": "pericardium-and-surface-of-the-heart",
+"t": [
+{
+"n": 1,
+"en": "Right atrium",
+"lv": 1,
+"px": 43981,
+"la": "Atrium dextrum",
+"kind": "heart",
+"src": "Right atrium"
+},
+{
+"n": 2,
+"en": "Right ventricle",
+"lv": 1,
+"px": 137664,
+"la": "Ventriculus dexter",
+"kind": "heart",
+"src": "Right ventricle"
+},
+{
+"n": 3,
+"en": "Left ventricle",
+"lv": 1,
+"px": 36239,
+"la": "Ventriculus sinister",
+"kind": "heart",
+"src": "Left ventricle"
+},
+{
+"n": 4,
+"en": "Ascending aorta",
+"lv": 1,
+"px": 17991,
+"la": "Aorta ascendens",
+"kind": "artery",
+"src": "Ascending aorta"
+},
+{
+"n": 5,
+"en": "Aortic arch",
+"lv": 1,
+"px": 27184,
+"la": "Arcus aortae",
+"kind": "artery",
+"src": "Aortic arch"
+},
+{
+"n": 6,
+"en": "Pulmonary trunk",
+"lv": 1,
+"px": 22212,
+"la": "Bifurcatio trunci pulmonalis",
+"kind": "artery",
+"src": "Bifurcation of pulmonary trunk"
+},
+{
+"n": 7,
+"en": "Superior vena cava",
+"lv": 1,
+"px": 12348,
+"la": "Vena cava superior",
+"kind": "vein",
+"src": "Superior vena cava"
+},
+{
+"n": 8,
+"en": "Right coronary artery",
+"lv": 1,
+"px": 15711,
+"la": "Arteria coronaria dextra",
+"kind": "artery",
+"src": "Right coronary artery"
+},
+{
+"n": 9,
+"en": "Left anterior descending artery (LAD)",
+"lv": 1,
+"px": 7746,
+"la": "Ramus interventricularis anterior arteriae coronariae sinistrae (LAD)",
+"kind": "artery",
+"src": "Anterior interventricular artery"
+},
+{
+"n": 10,
+"en": "Left atrium",
+"lv": 2,
+"px": 12357,
+"la": "Atrium sinistrum",
+"kind": "heart",
+"src": "Left atrium"
+}
+]
+},
+{
+"id": "heart-back",
+"deck": "thorax",
+"title": "Heart from behind",
+"w": 840,
+"h": 840,
+"slug": "coronary-vessels-and-conducting-system",
+"t": [
+{
+"n": 1,
+"en": "Left atrium",
+"lv": 1,
+"px": 105906,
+"la": "Atrium sinistrum",
+"kind": "heart",
+"src": "Left atrium"
+},
+{
+"n": 2,
+"en": "Left ventricle",
+"lv": 1,
+"px": 50197,
+"la": "Ventriculus sinister",
+"kind": "heart",
+"src": "Left ventricle"
+},
+{
+"n": 3,
+"en": "Right atrium",
+"lv": 1,
+"px": 53616,
+"la": "Atrium dextrum",
+"kind": "heart",
+"src": "Right atrium"
+},
+{
+"n": 4,
+"en": "Coronary sinus",
+"lv": 1,
+"px": 4548,
+"la": "Sinus coronarius",
+"kind": "vein",
+"src": "Coronary sinus"
+},
+{
+"n": 5,
+"en": "Superior vena cava",
+"lv": 1,
+"px": 12843,
+"la": "Vena cava superior",
+"kind": "vein",
+"src": "Superior vena cava"
+},
+{
+"n": 6,
+"en": "Pulmonary veins",
+"lv": 1,
+"px": 8317,
+"la": "Vena pulmonalis sinistra inferior",
+"kind": "vein",
+"src": "Left inferior pulmonary vein"
+},
+{
+"n": 7,
+"en": "Circumflex artery",
+"lv": 2,
+"px": 1735,
+"la": "Ramus circumflexus arteriae coronariae sinistrae",
+"kind": "artery",
+"src": "Circumflex artery of heart"
+},
+{
+"n": 8,
+"en": "Middle cardiac vein",
+"lv": 2,
+"px": 1812,
+"la": "Vena cardiaca media (Vena interventricularis posterior)",
+"kind": "vein",
+"src": "Middle cardiac vein"
+}
+]
+},
+{
+"id": "great-vessels",
+"deck": "thorax",
+"title": "Branches of the aortic arch",
+"w": 840,
+"h": 840,
+"slug": "great-vessels-and-thoracic-aorta",
+"t": [
+{
+"n": 1,
+"en": "Aortic arch",
+"lv": 1,
+"px": 32265,
+"la": "Arcus aortae",
+"kind": "artery",
+"src": "Aortic arch"
+},
+{
+"n": 2,
+"en": "Brachiocephalic trunk",
+"lv": 1,
+"px": 10178,
+"la": "Truncus brachiocephalicus",
+"kind": "artery",
+"src": "Brachiocephalic trunk"
+},
+{
+"n": 3,
+"en": "Right common carotid artery",
+"lv": 1,
+"px": 13952,
+"la": "Arteria carotis communis dextra",
+"kind": "artery",
+"src": "Right common carotid artery"
+},
+{
+"n": 4,
+"en": "Right subclavian artery",
+"lv": 1,
+"px": 6316,
+"la": "Arteria subclavia dextra",
+"kind": "artery",
+"src": "Right subclavian artery"
+},
+{
+"n": 5,
+"en": "Left common carotid artery",
+"lv": 1,
+"px": 16515,
+"la": "Arteria carotis communis sinistra",
+"kind": "artery",
+"src": "Left common carotid artery"
+},
+{
+"n": 6,
+"en": "Left subclavian artery",
+"lv": 1,
+"px": 8907,
+"la": "Arteria subclavia sinistra",
+"kind": "artery",
+"src": "Left subclavian artery"
+},
+{
+"n": 7,
+"en": "Trachea",
+"lv": 1,
+"px": 42491,
+"la": "Trachea",
+"kind": "airway",
+"src": "Trachea"
+},
+{
+"n": 8,
+"en": "Oesophagus",
+"lv": 2,
+"px": 7884,
+"la": "Oesophagus",
+"kind": "gut",
+"src": "Oesophagus"
+}
+]
+},
+{
+"id": "lungs",
+"deck": "thorax",
+"title": "Lungs and lobes",
+"w": 840,
+"h": 840,
+"slug": "pleura-and-lungs",
+"t": [
+{
+"n": 1,
+"en": "Superior lobe of right lung",
+"lv": 1,
+"px": 77410,
+"la": "Lobus superior pulmonis dextri",
+"kind": "lung",
+"src": "Superior lobe of right lung"
+},
+{
+"n": 2,
+"en": "Middle lobe of right lung",
+"lv": 1,
+"px": 61733,
+"la": "Lobus medius pulmonis dextri",
+"kind": "lung",
+"src": "Middle lobe of right lung"
+},
+{
+"n": 3,
+"en": "Inferior lobe of right lung",
+"lv": 1,
+"px": 26927,
+"la": "Lobus inferior pulmonis dextri",
+"kind": "lung",
+"src": "Inferior lobe of right lung"
+},
+{
+"n": 4,
+"en": "Superior lobe of left lung",
+"lv": 1,
+"px": 114379,
+"la": "Lobus superior pulmonis sinistri",
+"kind": "lung",
+"src": "Superior lobe of left lung"
+},
+{
+"n": 5,
+"en": "Inferior lobe of left lung",
+"lv": 1,
+"px": 42890,
+"la": "Lobus inferior pulmonis sinistri",
+"kind": "lung",
+"src": "Inferior lobe of left lung"
+},
+{
+"n": 6,
+"en": "Trachea",
+"lv": 1,
+"px": 14827,
+"la": "Trachea",
+"kind": "airway",
+"src": "Trachea"
+}
+]
+},
+{
+"id": "bronchi",
+"deck": "thorax",
+"title": "Trachea and main bronchi",
+"w": 840,
+"h": 840,
+"slug": "trachea-bronchi-and-lung-roots",
+"t": [
+{
+"n": 1,
+"en": "Trachea",
+"lv": 1,
+"px": 48683,
+"la": "Trachea",
+"kind": "airway",
+"src": "Trachea"
+},
+{
+"n": 2,
+"en": "Right main bronchus",
+"lv": 1,
+"px": 5172,
+"la": "Bronchus principalis dexter",
+"kind": "airway",
+"src": "Right main bronchus"
+},
+{
+"n": 3,
+"en": "Left main bronchus",
+"lv": 1,
+"px": 19288,
+"la": "Bronchus principalis sinister",
+"kind": "airway",
+"src": "Left main bronchus"
+},
+{
+"n": 4,
+"en": "Right superior lobar bronchus",
+"lv": 2,
+"px": 2944,
+"la": "Bronchus lobaris superior dexter",
+"kind": "airway",
+"src": "Right superior lobar bronchus"
+},
+{
+"n": 5,
+"en": "Intermediate bronchus",
+"lv": 2,
+"px": 7617,
+"la": "Bronchus intermedius",
+"kind": "airway",
+"src": "Intermediate bronchus"
+},
+{
+"n": 6,
+"en": "Left superior lobar bronchus",
+"lv": 2,
+"px": 8616,
+"la": "Bronchus lobaris superior sinister",
+"kind": "airway",
+"src": "Left superior lobar bronchus"
+},
+{
+"n": 7,
+"en": "Left inferior lobar bronchus",
+"lv": 2,
+"px": 9702,
+"la": "Bronchus lobaris inferior sinister",
+"kind": "airway",
+"src": "Left inferior lobar bronchus"
+}
+]
+},
+{
+"id": "posterior-mediastinum",
+"deck": "thorax",
+"title": "Behind the heart",
+"w": 840,
+"h": 840,
+"slug": "mediastinum",
+"t": [
+{
+"n": 1,
+"en": "Oesophagus",
+"lv": 1,
+"px": 7418,
+"la": "Oesophagus",
+"kind": "gut",
+"src": "Oesophagus"
+},
+{
+"n": 2,
+"en": "Thoracic aorta",
+"lv": 1,
+"px": 8348,
+"la": "Aorta thoracica",
+"kind": "artery",
+"src": "Thoracic aorta"
+},
+{
+"n": 3,
+"en": "Azygos vein",
+"lv": 1,
+"px": 2034,
+"la": "Vena azygos",
+"kind": "vein",
+"src": "Azygos vein"
+},
+{
+"n": 4,
+"en": "Diaphragm",
+"lv": 1,
+"px": 157438,
+"la": "Diaphragma",
+"kind": "muscle",
+"src": "Diaphragm"
+},
+{
+"n": 5,
+"en": "Trachea",
+"lv": 1,
+"px": 8907,
+"la": "Trachea",
+"kind": "airway",
+"src": "Trachea"
+}
+]
+},
+{
+"id": "chest-muscles",
+"deck": "thorax",
+"title": "Chest wall muscles",
+"w": 840,
+"h": 840,
+"slug": "muscles-of-the-thoracic-wall-and-diaphragm",
+"t": [
+{
+"n": 1,
+"en": "Pectoralis major",
+"lv": 1,
+"px": 102606,
+"la": "Musculus pectoralis major",
+"kind": "muscle",
+"src": "Pectoralis major"
+},
+{
+"n": 2,
+"en": "Deltoid",
+"lv": 1,
+"px": 29815,
+"la": "Musculus deltoideus",
+"kind": "muscle",
+"src": "Deltoid"
+},
+{
+"n": 3,
+"en": "Serratus anterior muscle",
+"lv": 1,
+"px": 7430,
+"la": "Musculus serratus anterior",
+"kind": "muscle",
+"src": "Serratus anterior muscle"
+},
+{
+"n": 4,
+"en": "External abdominal oblique muscle",
+"lv": 1,
+"px": 190113,
+"la": "Musculus obliquus externus abdominis",
+"kind": "muscle",
+"src": "External abdominal oblique muscle"
+}
+]
+},
+{
+"id": "arm-bones",
+"deck": "upper",
+"title": "Bones of shoulder and arm",
+"w": 520,
+"h": 1040,
+"slug": "bones-of-shoulder-and-arm",
+"t": [
+{
+"n": 1,
+"en": "Clavicle",
+"lv": 1,
+"px": 6371,
+"la": "Clavicula",
+"kind": "bone",
+"src": "Clavicle"
+},
+{
+"n": 2,
+"en": "Scapula",
+"lv": 1,
+"px": 25198,
+"la": "Scapula",
+"kind": "bone",
+"src": "Scapula"
+},
+{
+"n": 3,
+"en": "Humerus",
+"lv": 1,
+"px": 26856,
+"la": "Humerus",
+"kind": "bone",
+"src": "Humerus"
+},
+{
+"n": 4,
+"en": "Radius",
+"lv": 1,
+"px": 12268,
+"la": "Radius",
+"kind": "bone",
+"src": "Radius"
+},
+{
+"n": 5,
+"en": "Ulna",
+"lv": 1,
+"px": 9285,
+"la": "Ulna",
+"kind": "bone",
+"src": "Ulna"
+}
+]
+},
+{
+"id": "hand-bones",
+"deck": "upper",
+"title": "Carpal bones – palm side",
+"w": 840,
+"h": 840,
+"slug": "bones-of-forearm-and-hand",
+"t": [
+{
+"n": 1,
+"en": "Scaphoid bone",
+"lv": 1,
+"px": 21964,
+"la": "Os scaphoideum",
+"kind": "bone",
+"src": "Scaphoid bone"
+},
+{
+"n": 2,
+"en": "Lunate bone",
+"lv": 1,
+"px": 18331,
+"la": "Os lunatum",
+"kind": "bone",
+"src": "Lunate bone"
+},
+{
+"n": 3,
+"en": "Triquetrum bone",
+"lv": 1,
+"px": 7633,
+"la": "Os triquetrum",
+"kind": "bone",
+"src": "Triquetrum bone"
+},
+{
+"n": 4,
+"en": "Pisiform bone",
+"lv": 1,
+"px": 12161,
+"la": "Os pisiforme",
+"kind": "bone",
+"src": "Pisiform bone"
+},
+{
+"n": 5,
+"en": "Trapezium bone",
+"lv": 1,
+"px": 28454,
+"la": "Os trapezium",
+"kind": "bone",
+"src": "Trapezium bone"
+},
+{
+"n": 6,
+"en": "Trapezoid bone",
+"lv": 1,
+"px": 10287,
+"la": "Os trapezoideum",
+"kind": "bone",
+"src": "Trapezoid bone"
+},
+{
+"n": 7,
+"en": "Capitate bone",
+"lv": 1,
+"px": 33435,
+"la": "Os capitatum",
+"kind": "bone",
+"src": "Capitate bone"
+},
+{
+"n": 8,
+"en": "Hamate bone",
+"lv": 1,
+"px": 21866,
+"la": "Os hamatum",
+"kind": "bone",
+"src": "Hamate bone"
+},
+{
+"n": 9,
+"en": "First metacarpal bone",
+"lv": 1,
+"px": 32600,
+"la": "Os metacarpi I",
+"kind": "bone",
+"src": "First metacarpal bone"
+}
+]
+},
+{
+"id": "shoulder-back",
+"deck": "upper",
+"title": "Shoulder from behind – rotator cuff",
+"w": 840,
+"h": 840,
+"slug": "shoulder-muscles-and-rotator-cuff",
+"t": [
+{
+"n": 1,
+"en": "Supraspinatus muscle",
+"lv": 1,
+"px": 18654,
+"la": "Musculus supraspinatus",
+"kind": "muscle",
+"src": "Supraspinatus muscle"
+},
+{
+"n": 2,
+"en": "Infraspinatus muscle",
+"lv": 1,
+"px": 156719,
+"la": "Musculus infraspinatus",
+"kind": "muscle",
+"src": "Infraspinatus muscle"
+},
+{
+"n": 3,
+"en": "Teres minor muscle",
+"lv": 1,
+"px": 39636,
+"la": "Musculus teres minor",
+"kind": "muscle",
+"src": "Teres minor muscle"
+},
+{
+"n": 4,
+"en": "Teres major muscle",
+"lv": 1,
+"px": 36006,
+"la": "Musculus teres major",
+"kind": "muscle",
+"src": "Teres major muscle"
+},
+{
+"n": 5,
+"en": "Triceps brachii",
+"lv": 2,
+"px": 122472,
+"la": "Musculus triceps brachii",
+"kind": "muscle",
+"src": "Triceps brachii"
+}
+]
+},
+{
+"id": "shoulder-front",
+"deck": "upper",
+"title": "Armpit wall – front view",
+"w": 840,
+"h": 840,
+"slug": "shoulder-muscles-and-rotator-cuff",
+"t": [
+{
+"n": 1,
+"en": "Subscapularis muscle",
+"lv": 1,
+"px": 13076,
+"la": "Musculus subscapularis",
+"kind": "muscle",
+"src": "Subscapularis muscle"
+},
+{
+"n": 2,
+"en": "Pectoralis minor muscle",
+"lv": 1,
+"px": 74869,
+"la": "Musculus pectoralis minor",
+"kind": "muscle",
+"src": "Pectoralis minor muscle"
+},
+{
+"n": 3,
+"en": "Coracobrachialis muscle",
+"lv": 1,
+"px": 18502,
+"la": "Musculus coracobrachialis",
+"kind": "muscle",
+"src": "Coracobrachialis muscle"
+},
+{
+"n": 4,
+"en": "Serratus anterior muscle",
+"lv": 1,
+"px": 50370,
+"la": "Musculus serratus anterior",
+"kind": "muscle",
+"src": "Serratus anterior muscle"
+},
+{
+"n": 5,
+"en": "Teres major muscle",
+"lv": 1,
+"px": 7260,
+"la": "Musculus teres major",
+"kind": "muscle",
+"src": "Teres major muscle"
+},
+{
+"n": 6,
+"en": "Subclavius muscle",
+"lv": 2,
+"px": 7981,
+"la": "Musculus subclavius",
+"kind": "muscle",
+"src": "Subclavius muscle"
+},
+{
+"n": 7,
+"en": "Biceps brachii",
+"lv": 1,
+"px": 107161,
+"la": "Musculus biceps brachii",
+"kind": "muscle",
+"src": "Biceps brachii"
+}
+]
+},
+{
+"id": "arm-front",
+"deck": "upper",
+"title": "Arm from the front",
+"w": 620,
+"h": 980,
+"slug": "muscles-of-the-arm",
+"t": [
+{
+"n": 1,
+"en": "Biceps brachii",
+"lv": 1,
+"px": 81030,
+"la": "Musculus biceps brachii",
+"kind": "muscle",
+"src": "Biceps brachii"
+},
+{
+"n": 2,
+"en": "Brachialis muscle",
+"lv": 1,
+"px": 15942,
+"la": "Musculus brachialis",
+"kind": "muscle",
+"src": "Brachialis muscle"
+},
+{
+"n": 3,
+"en": "Coracobrachialis muscle",
+"lv": 1,
+"px": 8712,
+"la": "Musculus coracobrachialis",
+"kind": "muscle",
+"src": "Coracobrachialis muscle"
+},
+{
+"n": 4,
+"en": "Triceps brachii",
+"lv": 1,
+"px": 13221,
+"la": "Musculus triceps brachii",
+"kind": "muscle",
+"src": "Triceps brachii"
+},
+{
+"n": 5,
+"en": "Brachioradialis muscle",
+"lv": 1,
+"px": 19852,
+"la": "Musculus brachioradialis",
+"kind": "muscle",
+"src": "Brachioradialis muscle"
+},
+{
+"n": 6,
+"en": "Pronator teres",
+"lv": 1,
+"px": 9243,
+"la": "Musculus pronator teres",
+"kind": "muscle",
+"src": "Pronator teres"
+}
+]
+},
+{
+"id": "forearm-front",
+"deck": "upper",
+"title": "Forearm from the front – superficial",
+"w": 600,
+"h": 980,
+"slug": "muscles-of-the-forearm",
+"t": [
+{
+"n": 1,
+"en": "Brachioradialis muscle",
+"lv": 1,
+"px": 68235,
+"la": "Musculus brachioradialis",
+"kind": "muscle",
+"src": "Brachioradialis muscle"
+},
+{
+"n": 2,
+"en": "Pronator teres",
+"lv": 1,
+"px": 18643,
+"la": "Musculus pronator teres",
+"kind": "muscle",
+"src": "Pronator teres"
+},
+{
+"n": 3,
+"en": "Flexor carpi radialis",
+"lv": 1,
+"px": 53515,
+"la": "Musculus flexor carpi radialis",
+"kind": "muscle",
+"src": "Flexor carpi radialis"
+},
+{
+"n": 4,
+"en": "Palmaris longus muscle",
+"lv": 1,
+"px": 31166,
+"la": "Musculus palmaris longus",
+"kind": "muscle",
+"src": "Palmaris longus muscle"
+},
+{
+"n": 5,
+"en": "Flexor carpi ulnaris",
+"lv": 1,
+"px": 26573,
+"la": "Musculus flexor carpi ulnaris",
+"kind": "muscle",
+"src": "Flexor carpi ulnaris"
+},
+{
+"n": 6,
+"en": "Flexor digitorum superficialis",
+"lv": 2,
+"px": 28219,
+"la": "Musculus flexor digitorum superficialis",
+"kind": "muscle",
+"src": "Flexor digitorum superficialis"
+}
+]
+},
+{
+"id": "forearm-deep",
+"deck": "upper",
+"title": "Forearm from the front – deep",
+"w": 600,
+"h": 980,
+"slug": "muscles-of-the-forearm",
+"t": [
+{
+"n": 1,
+"en": "Flexor digitorum profundus",
+"lv": 1,
+"px": 69272,
+"la": "Musculus flexor digitorum profundus",
+"kind": "muscle",
+"src": "Flexor digitorum profundus"
+},
+{
+"n": 2,
+"en": "Flexor pollicis longus",
+"lv": 1,
+"px": 20937,
+"la": "Musculus flexor pollicis longus",
+"kind": "muscle",
+"src": "Flexor pollicis longus"
+},
+{
+"n": 3,
+"en": "Pronator quadratus",
+"lv": 1,
+"px": 11351,
+"la": "Musculus pronator quadratus",
+"kind": "muscle",
+"src": "Pronator quadratus"
+},
+{
+"n": 4,
+"en": "Supinator",
+"lv": 2,
+"px": 8815,
+"la": "Musculus supinator",
+"kind": "muscle",
+"src": "Supinator"
+}
+]
+},
+{
+"id": "forearm-back",
+"deck": "upper",
+"title": "Forearm from behind",
+"w": 600,
+"h": 980,
+"slug": "muscles-of-the-forearm",
+"t": [
+{
+"n": 1,
+"en": "Extensor digitorum",
+"lv": 1,
+"px": 60475,
+"la": "Musculus extensor digitorum",
+"kind": "muscle",
+"src": "Extensor digitorum"
+},
+{
+"n": 2,
+"en": "Extensor carpi ulnaris",
+"lv": 1,
+"px": 31913,
+"la": "Musculus extensor carpi ulnaris",
+"kind": "muscle",
+"src": "Extensor carpi ulnaris"
+},
+{
+"n": 3,
+"en": "Extensor carpi radialis longus",
+"lv": 1,
+"px": 28674,
+"la": "Musculus extensor carpi radialis longus",
+"kind": "muscle",
+"src": "Extensor carpi radialis longus"
+},
+{
+"n": 4,
+"en": "Extensor carpi radialis brevis",
+"lv": 2,
+"px": 8293,
+"la": "Musculus extensor carpi radialis brevis",
+"kind": "muscle",
+"src": "Extensor carpi radialis brevis"
+},
+{
+"n": 5,
+"en": "Extensor digiti minimi",
+"lv": 2,
+"px": 10727,
+"la": "Musculus extensor digiti minimi",
+"kind": "muscle",
+"src": "Extensor digiti minimi"
+},
+{
+"n": 6,
+"en": "Anconeus muscle",
+"lv": 1,
+"px": 18763,
+"la": "Musculus anconeus",
+"kind": "muscle",
+"src": "Anconeus muscle"
+},
+{
+"n": 7,
+"en": "Abductor pollicis longus",
+"lv": 1,
+"px": 6107,
+"la": "Musculus abductor pollicis longus",
+"kind": "muscle",
+"src": "Abductor pollicis longus"
+},
+{
+"n": 8,
+"en": "Extensor pollicis brevis",
+"lv": 2,
+"px": 3982,
+"la": "Musculus extensor pollicis brevis",
+"kind": "muscle",
+"src": "Extensor pollicis brevis"
+},
+{
+"n": 9,
+"en": "Extensor pollicis longus",
+"lv": 2,
+"px": 2484,
+"la": "Musculus extensor pollicis longus",
+"kind": "muscle",
+"src": "Extensor pollicis longus"
+},
+{
+"n": 10,
+"en": "Flexor carpi ulnaris",
+"lv": 1,
+"px": 60472,
+"la": "Musculus flexor carpi ulnaris",
+"kind": "muscle",
+"src": "Flexor carpi ulnaris"
+}
+]
+},
+{
+"id": "hand-muscles",
+"deck": "upper",
+"title": "Muscles of the palm",
+"w": 840,
+"h": 840,
+"slug": "muscles-of-the-hand",
+"t": [
+{
+"n": 1,
+"en": "Abductor pollicis brevis",
+"lv": 1,
+"px": 16884,
+"la": "Musculus abductor pollicis brevis",
+"kind": "muscle",
+"src": "Abductor pollicis brevis"
+},
+{
+"n": 2,
+"en": "Flexor pollicis brevis",
+"lv": 2,
+"px": 15140,
+"la": "Musculus flexor pollicis brevis",
+"kind": "muscle",
+"src": "Flexor pollicis brevis"
+},
+{
+"n": 3,
+"en": "Adductor pollicis",
+"lv": 1,
+"px": 24914,
+"la": "Musculus adductor pollicis",
+"kind": "muscle",
+"src": "Adductor pollicis"
+},
+{
+"n": 4,
+"en": "Opponens pollicis muscle",
+"lv": 2,
+"px": 965,
+"la": "Musculus opponens pollicis",
+"kind": "muscle",
+"src": "Opponens pollicis muscle"
+},
+{
+"n": 5,
+"en": "Abductor digiti minimi of hand",
+"lv": 1,
+"px": 18831,
+"la": "Musculus abductor digiti minimi",
+"kind": "muscle",
+"src": "Abductor digiti minimi of hand"
+},
+{
+"n": 6,
+"en": "Flexor digiti minimi of hand",
+"lv": 2,
+"px": 5776,
+"la": "Musculus flexor digiti minimi brevis",
+"kind": "muscle",
+"src": "Flexor digiti minimi of hand"
+},
+{
+"n": 7,
+"en": "Lumbricals",
+"lv": 1,
+"px": 27187,
+"la": "Musculi lumbricales",
+"kind": "muscle",
+"src": "Lumbrical muscles of hand"
+}
+]
+},
+{
+"id": "arm-nerves",
+"deck": "upper",
+"title": "Nerves of the arm",
+"w": 560,
+"h": 1040,
+"slug": "nerves-of-the-upper-limb",
+"t": [
+{
+"n": 1,
+"en": "Median nerve",
+"lv": 1,
+"px": 5704,
+"la": "Nervus medianus",
+"kind": "nerve",
+"src": "Median nerve"
+},
+{
+"n": 2,
+"en": "Ulnar nerve",
+"lv": 1,
+"px": 5347,
+"la": "Nervus ulnaris",
+"kind": "nerve",
+"src": "Ulnar nerve"
+},
+{
+"n": 3,
+"en": "Radial nerve",
+"lv": 1,
+"px": 2078,
+"la": "Nervus radialis",
+"kind": "nerve",
+"src": "Radial nerve"
+},
+{
+"n": 4,
+"en": "Musculocutaneous nerve",
+"lv": 1,
+"px": 2361,
+"la": "Nervus musculocutaneus",
+"kind": "nerve",
+"src": "Musculocutaneous nerve"
+},
+{
+"n": 5,
+"en": "Axillary nerve",
+"lv": 1,
+"px": 833,
+"la": "Nervus axillaris",
+"kind": "nerve",
+"src": "Axillary nerve"
+}
+]
+},
+{
+"id": "arm-arteries",
+"deck": "upper",
+"title": "Arteries of the arm",
+"w": 560,
+"h": 1040,
+"slug": "vessels-of-the-upper-limb",
+"t": [
+{
+"n": 1,
+"en": "Axillary artery",
+"lv": 1,
+"px": 1998,
+"la": "Arteria axillaris",
+"kind": "artery",
+"src": "Axillary artery"
+},
+{
+"n": 2,
+"en": "Brachial artery",
+"lv": 1,
+"px": 8917,
+"la": "Arteria brachialis",
+"kind": "artery",
+"src": "Brachial artery"
+},
+{
+"n": 3,
+"en": "Radial artery",
+"lv": 1,
+"px": 6889,
+"la": "Arteria radialis",
+"kind": "artery",
+"src": "Radial artery"
+},
+{
+"n": 4,
+"en": "Ulnar artery",
+"lv": 1,
+"px": 6172,
+"la": "Arteria ulnaris",
+"kind": "artery",
+"src": "Ulnar artery"
+},
+{
+"n": 5,
+"en": "Deep brachial artery",
+"lv": 1,
+"px": 1489,
+"la": "Arteria profunda brachii",
+"kind": "artery",
+"src": "Deep brachial artery"
+},
+{
+"n": 6,
+"en": "Superficial palmar arch",
+"lv": 2,
+"px": 1491,
+"la": "Arcus palmaris superficialis",
+"kind": "artery",
+"src": "Superficial palmar arch"
+}
+]
+},
+{
+"id": "belly-front",
+"deck": "abdomen",
+"title": "Abdominal organs from the front",
+"w": 840,
+"h": 940,
+"slug": "abdomen-organs",
+"t": [
+{
+"n": 1,
+"en": "Liver",
+"lv": 1,
+"px": 89163,
+"la": "Segmentum anterius laterale dextrum [VI]",
+"kind": "liver",
+"src": "Anterior lateral segment of liver (VI)"
+},
+{
+"n": 2,
+"en": "Gallbladder",
+"lv": 1,
+"px": 682,
+"la": "Vesica biliaris",
+"kind": "bile",
+"src": "Gallbladder"
+},
+{
+"n": 3,
+"en": "Stomach",
+"lv": 1,
+"px": 29932,
+"la": "Gaster",
+"kind": "gut",
+"src": "Stomach"
+},
+{
+"n": 4,
+"en": "Transverse colon",
+"lv": 1,
+"px": 30476,
+"la": "Colon transversum",
+"kind": "gut",
+"src": "Transverse colon"
+},
+{
+"n": 5,
+"en": "Ascending colon",
+"lv": 1,
+"px": 23250,
+"la": "Colon ascendens",
+"kind": "gut",
+"src": "Ascending colon"
+},
+{
+"n": 6,
+"en": "Descending colon",
+"lv": 1,
+"px": 21385,
+"la": "Colon descendens",
+"kind": "gut",
+"src": "Descending colon"
+},
+{
+"n": 7,
+"en": "Sigmoid colon",
+"lv": 1,
+"px": 8586,
+"la": "Colon sigmoideum",
+"kind": "gut",
+"src": "Sigmoid colon"
+},
+{
+"n": 8,
+"en": "Small intestine",
+"lv": 1,
+"px": 96142,
+"la": "Intestinum tenue",
+"kind": "gut",
+"src": "Small intestine"
+},
+{
+"n": 9,
+"en": "Spleen",
+"lv": 1,
+"px": 2142,
+"la": "Splen",
+"kind": "spleen",
+"src": "Spleen"
+}
+]
+},
+{
+"id": "belly-deep",
+"deck": "abdomen",
+"title": "Behind the stomach",
+"w": 840,
+"h": 840,
+"slug": "kidneys-ureters-and-suprarenal-glands",
+"t": [
+{
+"n": 1,
+"en": "Duodenum",
+"lv": 1,
+"px": 73542,
+"la": "Duodenum",
+"kind": "gut",
+"src": "Duodenum"
+},
+{
+"n": 2,
+"en": "Pancreas",
+"lv": 1,
+"px": 63177,
+"la": "Pancreas",
+"kind": "pancreas",
+"src": "Pancreas"
+},
+{
+"n": 3,
+"en": "Spleen",
+"lv": 1,
+"px": 48242,
+"la": "Splen",
+"kind": "spleen",
+"src": "Spleen"
+},
+{
+"n": 4,
+"en": "Kidney",
+"lv": 1,
+"px": 75658,
+"la": "Ren",
+"kind": "kidney",
+"src": "Kidney"
+},
+{
+"n": 5,
+"en": "Abdominal aorta",
+"lv": 1,
+"px": 34077,
+"la": "Aorta abdominalis",
+"kind": "artery",
+"src": "Abdominal aorta"
+},
+{
+"n": 6,
+"en": "Inferior vena cava",
+"lv": 1,
+"px": 33488,
+"la": "Vena cava inferior (pars abdominis)",
+"kind": "vein",
+"src": "Inferior vena cava (abdominal part)"
+},
+{
+"n": 7,
+"en": "Ureter",
+"lv": 1,
+"px": 5179,
+"la": "Ureter",
+"kind": "urinary",
+"src": "Ureter"
+},
+{
+"n": 8,
+"en": "Suprarenal gland",
+"lv": 1,
+"px": 14613,
+"la": "Glandula suprarenalis",
+"kind": "endocrine",
+"src": "Suprarenal gland"
+}
+]
+},
+{
+"id": "aorta-branches",
+"deck": "abdomen",
+"title": "Branches of the abdominal aorta",
+"w": 840,
+"h": 840,
+"slug": "abdominal-aorta-and-its-branches",
+"t": [
+{
+"n": 1,
+"en": "Abdominal aorta",
+"lv": 1,
+"px": 31350,
+"la": "Aorta abdominalis",
+"kind": "artery",
+"src": "Abdominal aorta"
+},
+{
+"n": 2,
+"en": "Coeliac trunk",
+"lv": 1,
+"px": 877,
+"la": "Truncus coeliacus",
+"kind": "artery",
+"src": "Coeliac trunk"
+},
+{
+"n": 3,
+"en": "Superior mesenteric artery",
+"lv": 1,
+"px": 7825,
+"la": "Arteria mesenterica superior",
+"kind": "artery",
+"src": "Superior mesenteric artery"
+},
+{
+"n": 4,
+"en": "Inferior mesenteric artery",
+"lv": 1,
+"px": 1438,
+"la": "Arteria mesenterica inferior",
+"kind": "artery",
+"src": "Inferior mesenteric artery"
+},
+{
+"n": 5,
+"en": "Renal artery",
+"lv": 1,
+"px": 2663,
+"la": "Arteria renalis sinistra",
+"kind": "artery",
+"src": "Left renal artery"
+},
+{
+"n": 6,
+"en": "Common iliac artery",
+"lv": 1,
+"px": 14409,
+"la": "Arteria iliaca communis",
+"kind": "artery",
+"src": "Common iliac artery"
+},
+{
+"n": 7,
+"en": "Splenic artery",
+"lv": 1,
+"px": 2871,
+"la": "Arteria splenica",
+"kind": "artery",
+"src": "Splenic artery"
+},
+{
+"n": 8,
+"en": "Common hepatic artery",
+"lv": 1,
+"px": 1688,
+"la": "Arteria hepatica communis",
+"kind": "artery",
+"src": "Common hepatic artery"
+},
+{
+"n": 9,
+"en": "Gonadal artery",
+"lv": 2,
+"px": 3583,
+"la": "Arteria testicularis sinistra",
+"kind": "artery",
+"src": "Left testicular artery"
+}
+]
+},
+{
+"id": "portal",
+"deck": "abdomen",
+"title": "Portal vein and its roots",
+"w": 840,
+"h": 840,
+"slug": "portal-venous-system-and-ivc",
+"t": [
+{
+"n": 1,
+"en": "Hepatic portal vein",
+"lv": 1,
+"px": 2778,
+"la": "Vena portae hepatis",
+"kind": "vein",
+"src": "Hepatic portal vein"
+},
+{
+"n": 2,
+"en": "Splenic vein",
+"lv": 1,
+"px": 3037,
+"la": "Vena splenica",
+"kind": "vein",
+"src": "Splenic vein"
+},
+{
+"n": 3,
+"en": "Superior mesenteric vein",
+"lv": 1,
+"px": 7997,
+"la": "Vena mesenterica superior",
+"kind": "vein",
+"src": "Superior mesenteric vein"
+},
+{
+"n": 4,
+"en": "Inferior mesenteric vein",
+"lv": 1,
+"px": 4279,
+"la": "Vena mesenterica inferior",
+"kind": "vein",
+"src": "Inferior mesenteric vein"
+}
+]
+},
+{
+"id": "abdominal-wall",
+"deck": "abdomen",
+"title": "Layers of the abdominal wall",
+"w": 840,
+"h": 840,
+"slug": "anterolateral-abdominal-wall",
+"t": [
+{
+"n": 1,
+"en": "External abdominal oblique muscle",
+"lv": 1,
+"px": 178404,
+"la": "Musculus obliquus externus abdominis",
+"kind": "muscle",
+"src": "External abdominal oblique muscle"
+},
+{
+"n": 2,
+"en": "Rectus abdominis muscle",
+"lv": 1,
+"px": 18797,
+"la": "Musculus rectus abdominis",
+"kind": "muscle",
+"src": "Rectus abdominis muscle"
+},
+{
+"n": 3,
+"en": "Internal abdominal oblique muscle",
+"lv": 1,
+"px": 142627,
+"la": "Musculus obliquus internus abdominis",
+"kind": "muscle",
+"src": "Internal abdominal oblique muscle"
+},
+{
+"n": 4,
+"en": "Transversus abdominis muscle",
+"lv": 2,
+"px": 19378,
+"la": "Musculus transversus abdominis",
+"kind": "muscle",
+"src": "Transversus abdominis muscle"
+}
+]
+},
+{
+"id": "posterior-wall",
+"deck": "abdomen",
+"title": "Posterior abdominal wall",
+"w": 840,
+"h": 840,
+"slug": "posterior-abdominal-wall-and-lumbar-plexus",
+"t": [
+{
+"n": 1,
+"en": "Psoas major",
+"lv": 1,
+"px": 75320,
+"la": "Musculus psoas major",
+"kind": "muscle",
+"src": "Psoas major"
+},
+{
+"n": 2,
+"en": "Iliacus muscle",
+"lv": 1,
+"px": 71594,
+"la": "Musculus iliacus",
+"kind": "muscle",
+"src": "Iliacus muscle"
+},
+{
+"n": 3,
+"en": "Quadratus lumborum muscle",
+"lv": 1,
+"px": 9266,
+"la": "Musculus quadratus lumborum",
+"kind": "muscle",
+"src": "Quadratus lumborum muscle"
+},
+{
+"n": 4,
+"en": "Diaphragm",
+"lv": 1,
+"px": 82561,
+"la": "Diaphragma",
+"kind": "muscle",
+"src": "Diaphragm"
+},
+{
+"n": 5,
+"en": "Femoral nerve",
+"lv": 2,
+"px": 7046,
+"la": "Nervus femoralis",
+"kind": "nerve",
+"src": "Femoral nerve"
+},
+{
+"n": 6,
+"en": "Obturator nerve",
+"lv": 2,
+"px": 806,
+"la": "Nervus obturatorius",
+"kind": "nerve",
+"src": "Obturator nerve"
+},
+{
+"n": 7,
+"en": "Ilio-inguinal nerve",
+"lv": 2,
+"px": 3034,
+"la": "Nervus ilioinguinalis",
+"kind": "nerve",
+"src": "Ilio-inguinal nerve"
+}
+]
+},
+{
+"id": "pelvis-bones",
+"deck": "pelvis",
+"title": "Bony pelvis",
+"w": 840,
+"h": 840,
+"slug": "bony-pelvis",
+"t": [
+{
+"n": 1,
+"en": "Hip bone",
+"lv": 1,
+"px": 220741,
+"la": "Os coxae",
+"kind": "bone",
+"src": "Hip bone"
+},
+{
+"n": 2,
+"en": "Sacrum",
+"lv": 1,
+"px": 56652,
+"la": "Os sacrum",
+"kind": "bone",
+"src": "Sacrum"
+},
+{
+"n": 3,
+"en": "Coccyx",
+"lv": 1,
+"px": 4413,
+"la": "Os coccygis",
+"kind": "bone",
+"src": "Coccyx"
+},
+{
+"n": 4,
+"en": "Pubic symphysis",
+"lv": 1,
+"px": 4652,
+"la": "Symphysis pubica",
+"kind": "disc",
+"src": "Pubic symphysis"
+},
+{
+"n": 5,
+"en": "Femur",
+"lv": 1,
+"px": 83410,
+"la": "Os femoris",
+"kind": "bone",
+"src": "Femur"
+},
+{
+"n": 6,
+"en": "Sacrospinous ligament",
+"lv": 2,
+"px": 9837,
+"la": "Ligamentum sacrospinale",
+"kind": "ligament",
+"src": "Sacrospinous ligament"
+},
+{
+"n": 7,
+"en": "Sacrotuberous ligament",
+"lv": 2,
+"px": 6028,
+"la": "Ligamentum sacrotuberale",
+"kind": "ligament",
+"src": "Sacrotuberous ligament"
+},
+{
+"n": 8,
+"en": "Vertebra L5",
+"lv": 1,
+"px": 20196,
+"la": "Vertebra lumbalis V",
+"kind": "bone",
+"src": "Vertebra L5"
+}
+]
+},
+{
+"id": "male-pelvis",
+"deck": "pelvis",
+"title": "Male pelvic organs from the side",
+"w": 840,
+"h": 840,
+"slug": "male-reproductive-organs",
+"t": [
+{
+"n": 1,
+"en": "Urinary bladder",
+"lv": 1,
+"px": 40467,
+"la": "Vesica urinaria",
+"kind": "urinary",
+"src": "Urinary bladder"
+},
+{
+"n": 2,
+"en": "Prostate",
+"lv": 1,
+"px": 6762,
+"la": "Prostata",
+"kind": "genital",
+"src": "Prostate"
+},
+{
+"n": 3,
+"en": "Seminal gland",
+"lv": 1,
+"px": 1065,
+"la": "Glandula vesiculosa",
+"kind": "genital",
+"src": "Seminal gland"
+},
+{
+"n": 4,
+"en": "Ductus deferens",
+"lv": 1,
+"px": 16110,
+"la": "Ductus deferens",
+"kind": "genital",
+"src": "Ductus deferens"
+},
+{
+"n": 5,
+"en": "Testis",
+"lv": 1,
+"px": 9733,
+"la": "Testis",
+"kind": "genital",
+"src": "Testis"
+},
+{
+"n": 6,
+"en": "Epididymis",
+"lv": 2,
+"px": 3695,
+"la": "Epididymis",
+"kind": "genital",
+"src": "Epididymis"
+},
+{
+"n": 7,
+"en": "Ureter",
+"lv": 1,
+"px": 3113,
+"la": "Ureter",
+"kind": "urinary",
+"src": "Ureter"
+},
+{
+"n": 8,
+"en": "Penis",
+"lv": 1,
+"px": 51361,
+"la": "Penis",
+"kind": "genital",
+"src": "Penis"
+}
+]
+},
+{
+"id": "pelvic-arteries",
+"deck": "pelvis",
+"title": "Arteries of the pelvis",
+"w": 840,
+"h": 840,
+"slug": "vessels-of-the-pelvis",
+"t": [
+{
+"n": 1,
+"en": "Common iliac artery",
+"lv": 1,
+"px": 9017,
+"la": "Arteria iliaca communis",
+"kind": "artery",
+"src": "Common iliac artery"
+},
+{
+"n": 2,
+"en": "External iliac artery",
+"lv": 1,
+"px": 12264,
+"la": "Arteria iliaca externa",
+"kind": "artery",
+"src": "External iliac artery"
+},
+{
+"n": 3,
+"en": "Internal iliac artery",
+"lv": 1,
+"px": 2840,
+"la": "Arteria iliaca interna",
+"kind": "artery",
+"src": "Internal iliac artery"
+},
+{
+"n": 4,
+"en": "Superior gluteal artery",
+"lv": 2,
+"px": 1953,
+"la": "Arteria glutea superior",
+"kind": "artery",
+"src": "Superior gluteal artery"
+},
+{
+"n": 5,
+"en": "Inferior gluteal artery",
+"lv": 2,
+"px": 3963,
+"la": "Arteria glutea inferior",
+"kind": "artery",
+"src": "Inferior gluteal artery"
+},
+{
+"n": 6,
+"en": "Internal pudendal artery",
+"lv": 2,
+"px": 3388,
+"la": "Arteria pudendalis interna",
+"kind": "artery",
+"src": "Internal pudendal artery"
+},
+{
+"n": 7,
+"en": "Obturator artery",
+"lv": 1,
+"px": 1711,
+"la": "Arteria obturatoria",
+"kind": "artery",
+"src": "Obturator artery"
+}
+]
+},
+{
+"id": "pelvic-floor",
+"deck": "pelvis",
+"title": "Pelvic floor from above",
+"w": 840,
+"h": 840,
+"slug": "pelvic-floor-and-walls",
+"t": [
+{
+"n": 1,
+"en": "Pubococcygeus muscle",
+"lv": 1,
+"px": 27548,
+"la": "Musculus pubococcygeus",
+"kind": "muscle",
+"src": "Pubococcygeus muscle"
+},
+{
+"n": 2,
+"en": "Iliococcygeus muscle",
+"lv": 1,
+"px": 12548,
+"la": "Musculus iliococcygeus",
+"kind": "muscle",
+"src": "Iliococcygeus muscle"
+},
+{
+"n": 3,
+"en": "Obturator internus",
+"lv": 1,
+"px": 22396,
+"la": "Musculus obturatorius internus",
+"kind": "muscle",
+"src": "Obturator internus"
+}
+]
+},
+{
+"id": "spine",
+"deck": "back",
+"title": "Vertebral column from the side",
+"w": 520,
+"h": 1040,
+"slug": "vertebral-column",
+"t": [
+{
+"n": 1,
+"en": "Cervical spine",
+"lv": 1,
+"px": 8487,
+"la": "Atlas (Vertebra cervicalis I)",
+"kind": "bone",
+"src": "Atlas (C1)"
+},
+{
+"n": 2,
+"en": "Thoracic spine",
+"lv": 1,
+"px": 32345,
+"la": "Vertebra thoracica I",
+"kind": "bone",
+"src": "Vertebra T1"
+},
+{
+"n": 3,
+"en": "Lumbar spine",
+"lv": 1,
+"px": 18297,
+"la": "Vertebra lumbalis I",
+"kind": "bone",
+"src": "Vertebra L1"
+},
+{
+"n": 4,
+"en": "Sacrum",
+"lv": 1,
+"px": 8006,
+"la": "Os sacrum",
+"kind": "bone",
+"src": "Sacrum"
+},
+{
+"n": 5,
+"en": "Coccyx",
+"lv": 1,
+"px": 633,
+"la": "Os coccygis",
+"kind": "bone",
+"src": "Coccyx"
+}
+]
+},
+{
+"id": "upper-cervical",
+"deck": "back",
+"title": "Upper cervical spine from behind",
+"w": 840,
+"h": 840,
+"slug": "vertebral-column",
+"t": [
+{
+"n": 1,
+"en": "Atlas (C1)",
+"lv": 1,
+"px": 28095,
+"la": "Atlas (Vertebra cervicalis I)",
+"kind": "bone",
+"src": "Atlas (C1)"
+},
+{
+"n": 2,
+"en": "Axis (C2)",
+"lv": 1,
+"px": 30337,
+"la": "Axis (Vertebra cervicalis II)",
+"kind": "bone",
+"src": "Axis (C2)"
+},
+{
+"n": 3,
+"en": "Vertebra C7",
+"lv": 1,
+"px": 23424,
+"la": "Vertebra cervicalis VII",
+"kind": "bone",
+"src": "Vertebra C7"
+}
+]
+},
+{
+"id": "back-superficial",
+"deck": "back",
+"title": "Superficial back muscles",
+"w": 840,
+"h": 940,
+"slug": "superficial-back-muscles",
+"t": [
+{
+"n": 1,
+"en": "Trapezius",
+"lv": 1,
+"px": 143890,
+"la": "Musculus trapezius",
+"kind": "muscle",
+"src": "Trapezius"
+},
+{
+"n": 2,
+"en": "Latissimus dorsi muscle",
+"lv": 1,
+"px": 161962,
+"la": "Musculus latissimus dorsi",
+"kind": "muscle",
+"src": "Latissimus dorsi muscle"
+},
+{
+"n": 3,
+"en": "Deltoid",
+"lv": 1,
+"px": 43575,
+"la": "Musculus deltoideus",
+"kind": "muscle",
+"src": "Deltoid"
+},
+{
+"n": 4,
+"en": "Infraspinatus muscle",
+"lv": 1,
+"px": 10087,
+"la": "Musculus infraspinatus",
+"kind": "muscle",
+"src": "Infraspinatus muscle"
+},
+{
+"n": 5,
+"en": "Teres major muscle",
+"lv": 1,
+"px": 2810,
+"la": "Musculus teres major",
+"kind": "muscle",
+"src": "Teres major muscle"
+},
+{
+"n": 6,
+"en": "External abdominal oblique muscle",
+"lv": 2,
+"px": 8941,
+"la": "Musculus obliquus externus abdominis",
+"kind": "muscle",
+"src": "External abdominal oblique muscle"
+}
+]
+},
+{
+"id": "back-middle",
+"deck": "back",
+"title": "Under the trapezius",
+"w": 840,
+"h": 840,
+"slug": "superficial-back-muscles",
+"t": [
+{
+"n": 1,
+"en": "Levator scapulae",
+"lv": 1,
+"px": 12162,
+"la": "Musculus levator scapulae",
+"kind": "muscle",
+"src": "Levator scapulae"
+},
+{
+"n": 2,
+"en": "Rhomboid major muscle",
+"lv": 1,
+"px": 48869,
+"la": "Musculus rhomboideus major",
+"kind": "muscle",
+"src": "Rhomboid major muscle"
+},
+{
+"n": 3,
+"en": "Rhomboid minor muscle",
+"lv": 1,
+"px": 13596,
+"la": "Musculus rhomboideus minor",
+"kind": "muscle",
+"src": "Rhomboid minor muscle"
+},
+{
+"n": 4,
+"en": "Supraspinatus muscle",
+"lv": 1,
+"px": 9188,
+"la": "Musculus supraspinatus",
+"kind": "muscle",
+"src": "Supraspinatus muscle"
+},
+{
+"n": 5,
+"en": "Splenius capitis muscle",
+"lv": 2,
+"px": 23260,
+"la": "Musculus splenius capitis",
+"kind": "muscle",
+"src": "Splenius capitis muscle"
+},
+{
+"n": 6,
+"en": "Infraspinatus muscle",
+"lv": 1,
+"px": 58017,
+"la": "Musculus infraspinatus",
+"kind": "muscle",
+"src": "Infraspinatus muscle"
+}
+]
+},
+{
+"id": "back-deep",
+"deck": "back",
+"title": "Deep back muscles – erector spinae",
+"w": 640,
+"h": 1040,
+"slug": "deep-back-muscles",
+"t": [
+{
+"n": 1,
+"en": "Iliocostalis",
+"lv": 1,
+"px": 77802,
+"la": "Musculus iliocostalis cervicis",
+"kind": "muscle",
+"src": "Iliocostalis colli muscle"
+},
+{
+"n": 2,
+"en": "Longissimus",
+"lv": 1,
+"px": 72976,
+"la": "Musculus longissimus capitis",
+"kind": "muscle",
+"src": "Longissimus capitis muscle"
+},
+{
+"n": 3,
+"en": "Spinalis",
+"lv": 1,
+"px": 23729,
+"la": "Musculus spinalis capitis",
+"kind": "muscle",
+"src": "Spinalis capitis muscle"
+}
+]
+},
+{
+"id": "suboccipital",
+"deck": "back",
+"title": "Suboccipital muscles",
+"w": 840,
+"h": 840,
+"slug": "suboccipital-region",
+"t": [
+{
+"n": 1,
+"en": "Rectus capitis posterior major",
+"lv": 1,
+"px": 50411,
+"la": "Musculus rectus capitis posterior major",
+"kind": "muscle",
+"src": "Rectus posterior major capitis muscle"
+},
+{
+"n": 2,
+"en": "Rectus capitis posterior minor",
+"lv": 1,
+"px": 45559,
+"la": "Musculus rectus capitis posterior minor",
+"kind": "muscle",
+"src": "Rectus posterior minor capitis muscle"
+},
+{
+"n": 3,
+"en": "Obliquus capitis superior",
+"lv": 1,
+"px": 17604,
+"la": "Musculus obliquus capitis superior",
+"kind": "muscle",
+"src": "Obliquus superior capitis muscle"
+},
+{
+"n": 4,
+"en": "Obliquus capitis inferior",
+"lv": 1,
+"px": 33269,
+"la": "Musculus obliquus capitis inferior",
+"kind": "muscle",
+"src": "Obliquus inferior capitis muscle"
+},
+{
+"n": 5,
+"en": "Atlas (C1)",
+"lv": 1,
+"px": 15460,
+"la": "Atlas (Vertebra cervicalis I)",
+"kind": "bone",
+"src": "Atlas (C1)"
+},
+{
+"n": 6,
+"en": "Axis (C2)",
+"lv": 1,
+"px": 17117,
+"la": "Axis (Vertebra cervicalis II)",
+"kind": "bone",
+"src": "Axis (C2)"
+}
+]
+},
+{
+"id": "leg-bones",
+"deck": "lower",
+"title": "Bones of the lower limb",
+"w": 460,
+"h": 1080,
+"slug": "lower-limb-osteology",
+"t": [
+{
+"n": 1,
+"en": "Hip bone",
+"lv": 1,
+"px": 14784,
+"la": "Os coxae",
+"kind": "bone",
+"src": "Hip bone"
+},
+{
+"n": 2,
+"en": "Femur",
+"lv": 1,
+"px": 20952,
+"la": "Os femoris",
+"kind": "bone",
+"src": "Femur"
+},
+{
+"n": 3,
+"en": "Patella",
+"lv": 1,
+"px": 1505,
+"la": "Patella",
+"kind": "bone",
+"src": "Patella"
+},
+{
+"n": 4,
+"en": "Tibia",
+"lv": 1,
+"px": 12995,
+"la": "Tibia",
+"kind": "bone",
+"src": "Tibia"
+},
+{
+"n": 5,
+"en": "Fibula",
+"lv": 1,
+"px": 4883,
+"la": "Fibula",
+"kind": "bone",
+"src": "Fibula"
+}
+]
+},
+{
+"id": "foot-bones",
+"deck": "lower",
+"title": "Bones of the foot from outside and above",
+"w": 840,
+"h": 840,
+"slug": "tibia-fibula-and-foot-bones",
+"t": [
+{
+"n": 1,
+"en": "Calcaneus",
+"lv": 1,
+"px": 22627,
+"la": "Calcaneus",
+"kind": "bone",
+"src": "Calcaneus"
+},
+{
+"n": 2,
+"en": "Talus",
+"lv": 1,
+"px": 22554,
+"la": "Os tali",
+"kind": "bone",
+"src": "Talus"
+},
+{
+"n": 3,
+"en": "Navicular bone",
+"lv": 1,
+"px": 6325,
+"la": "Os naviculare",
+"kind": "bone",
+"src": "Navicular bone"
+},
+{
+"n": 4,
+"en": "Cuboid bone",
+"lv": 1,
+"px": 10380,
+"la": "Os cuboideum",
+"kind": "bone",
+"src": "Cuboid bone"
+},
+{
+"n": 5,
+"en": "Medial cuneiform bone",
+"lv": 1,
+"px": 3058,
+"la": "Os cuneiforme mediale",
+"kind": "bone",
+"src": "Medial cuneiform bone"
+},
+{
+"n": 6,
+"en": "Intermediate cuneiform bone",
+"lv": 2,
+"px": 3834,
+"la": "Os cuneiforme intermedium",
+"kind": "bone",
+"src": "Intermediate cuneiform bone"
+},
+{
+"n": 7,
+"en": "Lateral cuneiform bone",
+"lv": 2,
+"px": 5814,
+"la": "Os cuneiforme laterale",
+"kind": "bone",
+"src": "Lateral cuneiform bone"
+},
+{
+"n": 8,
+"en": "Fifth metatarsal bone",
+"lv": 1,
+"px": 14924,
+"la": "Os metatarsi V",
+"kind": "bone",
+"src": "Fifth metatarsal bone"
+},
+{
+"n": 9,
+"en": "First metatarsal bone",
+"lv": 1,
+"px": 15188,
+"la": "Os metatarsi I",
+"kind": "bone",
+"src": "First metatarsal bone"
+}
+]
+},
+{
+"id": "thigh-front",
+"deck": "lower",
+"title": "Thigh from the front",
+"w": 560,
+"h": 1040,
+"slug": "muscles-of-the-thigh",
+"t": [
+{
+"n": 1,
+"en": "Sartorius muscle",
+"lv": 1,
+"px": 46845,
+"la": "Musculus sartorius",
+"kind": "muscle",
+"src": "Sartorius muscle"
+},
+{
+"n": 2,
+"en": "Rectus femoris muscle",
+"lv": 1,
+"px": 80788,
+"la": "Musculus rectus femoris",
+"kind": "muscle",
+"src": "Rectus femoris muscle"
+},
+{
+"n": 3,
+"en": "Vastus lateralis muscle",
+"lv": 1,
+"px": 33505,
+"la": "Musculus vastus lateralis",
+"kind": "muscle",
+"src": "Vastus lateralis muscle"
+},
+{
+"n": 4,
+"en": "Vastus medialis muscle",
+"lv": 1,
+"px": 36876,
+"la": "Musculus vastus medialis",
+"kind": "muscle",
+"src": "Vastus medialis muscle"
+},
+{
+"n": 5,
+"en": "Tensor fasciae latae",
+"lv": 1,
+"px": 10380,
+"la": "Musculus tensor fasciae latae",
+"kind": "fascia",
+"src": "Tensor fasciae latae"
+},
+{
+"n": 6,
+"en": "Adductor longus",
+"lv": 1,
+"px": 17105,
+"la": "Musculus adductor longus",
+"kind": "muscle",
+"src": "Adductor longus"
+},
+{
+"n": 7,
+"en": "Gracilis muscle",
+"lv": 1,
+"px": 14039,
+"la": "Musculus gracilis",
+"kind": "muscle",
+"src": "Gracilis muscle"
+},
+{
+"n": 8,
+"en": "Pectineus muscle",
+"lv": 1,
+"px": 16739,
+"la": "Musculus pectineus",
+"kind": "muscle",
+"src": "Pectineus muscle"
+},
+{
+"n": 9,
+"en": "Iliopsoas",
+"lv": 1,
+"px": 7660,
+"la": "Musculus iliacus",
+"kind": "muscle",
+"src": "Iliacus muscle"
+}
+]
+},
+{
+"id": "thigh-deep",
+"deck": "lower",
+"title": "Deep thigh – adductors",
+"w": 560,
+"h": 1040,
+"slug": "muscles-of-the-thigh",
+"t": [
+{
+"n": 1,
+"en": "Adductor magnus",
+"lv": 1,
+"px": 50639,
+"la": "Musculus adductor magnus",
+"kind": "muscle",
+"src": "Adductor magnus"
+},
+{
+"n": 2,
+"en": "Adductor brevis",
+"lv": 1,
+"px": 27501,
+"la": "Musculus adductor brevis",
+"kind": "muscle",
+"src": "Adductor brevis"
+},
+{
+"n": 3,
+"en": "Vastus intermedius muscle",
+"lv": 1,
+"px": 64620,
+"la": "Musculus vastus intermedius",
+"kind": "muscle",
+"src": "Vastus intermedius muscle"
+},
+{
+"n": 4,
+"en": "Obturator externus",
+"lv": 2,
+"px": 6020,
+"la": "Musculus obturatorius externus",
+"kind": "muscle",
+"src": "Obturator externus"
+},
+{
+"n": 5,
+"en": "Gracilis muscle",
+"lv": 1,
+"px": 30640,
+"la": "Musculus gracilis",
+"kind": "muscle",
+"src": "Gracilis muscle"
+}
+]
+},
+{
+"id": "gluteal",
+"deck": "lower",
+"title": "Deep gluteal region",
+"w": 840,
+"h": 840,
+"slug": "gluteal-region",
+"t": [
+{
+"n": 1,
+"en": "Piriformis muscle",
+"lv": 1,
+"px": 47530,
+"la": "Musculus piriformis",
+"kind": "muscle",
+"src": "Piriformis muscle"
+},
+{
+"n": 2,
+"en": "Gluteus minimus muscle",
+"lv": 1,
+"px": 91800,
+"la": "Musculus gluteus minimus",
+"kind": "muscle",
+"src": "Gluteus minimus muscle"
+},
+{
+"n": 3,
+"en": "Obturator internus",
+"lv": 1,
+"px": 4950,
+"la": "Musculus obturatorius internus",
+"kind": "muscle",
+"src": "Obturator internus"
+},
+{
+"n": 4,
+"en": "Quadratus femoris muscle",
+"lv": 1,
+"px": 31125,
+"la": "Musculus quadratus femoris",
+"kind": "muscle",
+"src": "Quadratus femoris muscle"
+},
+{
+"n": 5,
+"en": "Sciatic nerve",
+"lv": 1,
+"px": 19280,
+"la": "Nervus ischiadicus",
+"kind": "nerve",
+"src": "Sciatic nerve"
+},
+{
+"n": 6,
+"en": "Superior gemellus muscle",
+"lv": 2,
+"px": 9775,
+"la": "Musculus gemellus superior",
+"kind": "muscle",
+"src": "Superior gemellus muscle"
+},
+{
+"n": 7,
+"en": "Inferior gemellus muscle",
+"lv": 2,
+"px": 14056,
+"la": "Musculus gemellus inferior",
+"kind": "muscle",
+"src": "Inferior gemellus muscle"
+},
+{
+"n": 8,
+"en": "Pudendal nerve",
+"lv": 2,
+"px": 1399,
+"la": "Nervus pudendalis",
+"kind": "nerve",
+"src": "Pudendal nerve"
+}
+]
+},
+{
+"id": "thigh-back",
+"deck": "lower",
+"title": "Buttock and back of the thigh",
+"w": 560,
+"h": 1040,
+"slug": "muscles-of-the-thigh",
+"t": [
+{
+"n": 1,
+"en": "Gluteus maximus muscle",
+"lv": 1,
+"px": 68560,
+"la": "Musculus gluteus maximus",
+"kind": "muscle",
+"src": "Gluteus maximus muscle"
+},
+{
+"n": 2,
+"en": "Gluteus medius muscle",
+"lv": 1,
+"px": 8453,
+"la": "Musculus gluteus medius",
+"kind": "muscle",
+"src": "Gluteus medius muscle"
+},
+{
+"n": 3,
+"en": "Biceps femoris",
+"lv": 1,
+"px": 40255,
+"la": "Musculus biceps femoris",
+"kind": "muscle",
+"src": "Biceps femoris"
+},
+{
+"n": 4,
+"en": "Semitendinosus muscle",
+"lv": 1,
+"px": 27621,
+"la": "Musculus semitendinosus",
+"kind": "muscle",
+"src": "Semitendinosus muscle"
+},
+{
+"n": 5,
+"en": "Semimembranosus muscle",
+"lv": 1,
+"px": 19868,
+"la": "Musculus semimembranosus",
+"kind": "muscle",
+"src": "Semimembranosus muscle"
+},
+{
+"n": 6,
+"en": "Adductor magnus",
+"lv": 2,
+"px": 2323,
+"la": "Musculus adductor magnus",
+"kind": "muscle",
+"src": "Adductor magnus"
+},
+{
+"n": 7,
+"en": "Gastrocnemius",
+"lv": 1,
+"px": 15041,
+"la": "Musculus gastrocnemius",
+"kind": "muscle",
+"src": "Gastrocnemius"
+}
+]
+},
+{
+"id": "leg-front",
+"deck": "lower",
+"title": "Lower leg from the front",
+"w": 560,
+"h": 1040,
+"slug": "muscles-of-the-leg",
+"t": [
+{
+"n": 1,
+"en": "Tibialis anterior muscle",
+"lv": 1,
+"px": 60562,
+"la": "Musculus tibialis anterior",
+"kind": "muscle",
+"src": "Tibialis anterior muscle"
+},
+{
+"n": 2,
+"en": "Extensor digitorum longus",
+"lv": 1,
+"px": 19210,
+"la": "Musculus extensor digitorum longus",
+"kind": "muscle",
+"src": "Extensor digitorum longus"
+},
+{
+"n": 3,
+"en": "Extensor hallucis longus",
+"lv": 1,
+"px": 5528,
+"la": "Musculus extensor hallucis longus",
+"kind": "muscle",
+"src": "Extensor hallucis longus"
+},
+{
+"n": 4,
+"en": "Fibularis longus muscle",
+"lv": 1,
+"px": 27711,
+"la": "Musculus fibularis longus",
+"kind": "muscle",
+"src": "Fibularis longus muscle"
+},
+{
+"n": 5,
+"en": "Fibularis brevis muscle",
+"lv": 2,
+"px": 6792,
+"la": "Musculus fibularis brevis",
+"kind": "muscle",
+"src": "Fibularis brevis muscle"
+},
+{
+"n": 6,
+"en": "Gastrocnemius",
+"lv": 1,
+"px": 19805,
+"la": "Musculus gastrocnemius",
+"kind": "muscle",
+"src": "Gastrocnemius"
+},
+{
+"n": 7,
+"en": "Soleus muscle",
+"lv": 1,
+"px": 5419,
+"la": "Musculus soleus",
+"kind": "muscle",
+"src": "Soleus muscle"
+},
+{
+"n": 8,
+"en": "Tibia",
+"lv": 1,
+"px": 36957,
+"la": "Tibia",
+"kind": "bone",
+"src": "Tibia"
+}
+]
+},
+{
+"id": "leg-back",
+"deck": "lower",
+"title": "Calf – superficial",
+"w": 560,
+"h": 1040,
+"slug": "muscles-of-the-leg",
+"t": [
+{
+"n": 1,
+"en": "Gastrocnemius",
+"lv": 1,
+"px": 109236,
+"la": "Musculus gastrocnemius",
+"kind": "muscle",
+"src": "Gastrocnemius"
+},
+{
+"n": 2,
+"en": "Soleus muscle",
+"lv": 1,
+"px": 6144,
+"la": "Musculus soleus",
+"kind": "muscle",
+"src": "Soleus muscle"
+},
+{
+"n": 3,
+"en": "Calcaneal tendon",
+"lv": 1,
+"px": 31317,
+"la": "Tendo calcaneus",
+"kind": "tendon",
+"src": "Calcaneal tendon"
+},
+{
+"n": 4,
+"en": "Plantaris muscle",
+"lv": 2,
+"px": 3805,
+"la": "Musculus plantaris",
+"kind": "muscle",
+"src": "Plantaris muscle"
+},
+{
+"n": 5,
+"en": "Fibularis longus muscle",
+"lv": 1,
+"px": 8437,
+"la": "Musculus fibularis longus",
+"kind": "muscle",
+"src": "Fibularis longus muscle"
+}
+]
+},
+{
+"id": "leg-back-deep",
+"deck": "lower",
+"title": "Calf – deep",
+"w": 560,
+"h": 1040,
+"slug": "muscles-of-the-leg",
+"t": [
+{
+"n": 1,
+"en": "Tibialis posterior muscle",
+"lv": 1,
+"px": 15009,
+"la": "Musculus tibialis posterior",
+"kind": "muscle",
+"src": "Tibialis posterior muscle"
+},
+{
+"n": 2,
+"en": "Flexor digitorum longus",
+"lv": 1,
+"px": 27972,
+"la": "Musculus flexor digitorum longus",
+"kind": "muscle",
+"src": "Flexor digitorum longus"
+},
+{
+"n": 3,
+"en": "Flexor hallucis longus",
+"lv": 1,
+"px": 28199,
+"la": "Musculus flexor hallucis longus",
+"kind": "muscle",
+"src": "Flexor hallucis longus"
+},
+{
+"n": 4,
+"en": "Popliteus muscle",
+"lv": 1,
+"px": 12863,
+"la": "Musculus popliteus",
+"kind": "muscle",
+"src": "Popliteus muscle"
+}
+]
+},
+{
+"id": "knee",
+"deck": "lower",
+"title": "Knee joint opened – from behind",
+"w": 840,
+"h": 840,
+"slug": "knee-joint",
+"t": [
+{
+"n": 1,
+"en": "Anterior cruciate ligament",
+"lv": 1,
+"px": 6943,
+"la": "Ligamentum cruciatum anterius",
+"kind": "ligament",
+"src": "Anterior cruciate ligament"
+},
+{
+"n": 2,
+"en": "Posterior cruciate ligament",
+"lv": 1,
+"px": 13430,
+"la": "Ligamentum cruciatum posterius",
+"kind": "ligament",
+"src": "Posterior cruciate ligament"
+},
+{
+"n": 3,
+"en": "Medial meniscus",
+"lv": 1,
+"px": 15594,
+"la": "Meniscus medialis",
+"kind": "disc",
+"src": "Medial meniscus"
+},
+{
+"n": 4,
+"en": "Lateral meniscus",
+"lv": 1,
+"px": 20251,
+"la": "Meniscus lateralis",
+"kind": "disc",
+"src": "Lateral meniscus"
+},
+{
+"n": 5,
+"en": "Fibular collateral ligament",
+"lv": 1,
+"px": 2689,
+"la": "Ligamentum collaterale fibulare",
+"kind": "ligament",
+"src": "Fibular collateral ligament"
+}
+]
+},
+{
+"id": "hip-joint",
+"deck": "lower",
+"title": "Hip joint ligaments",
+"w": 840,
+"h": 840,
+"slug": "hip-joint",
+"t": [
+{
+"n": 1,
+"en": "Iliofemoral ligament",
+"lv": 1,
+"px": 45430,
+"la": "Ligamentum iliofemorale",
+"kind": "ligament",
+"src": "Iliofemoral ligament"
+},
+{
+"n": 2,
+"en": "Pubofemoral ligament",
+"lv": 1,
+"px": 4525,
+"la": "Ligamentum pubofemorale",
+"kind": "ligament",
+"src": "Pubofemoral ligament"
+},
+{
+"n": 3,
+"en": "Femur",
+"lv": 1,
+"px": 171803,
+"la": "Os femoris",
+"kind": "bone",
+"src": "Femur"
+},
+{
+"n": 4,
+"en": "Hip bone",
+"lv": 1,
+"px": 162229,
+"la": "Os coxae",
+"kind": "bone",
+"src": "Hip bone"
+}
+]
+},
+{
+"id": "ankle",
+"deck": "lower",
+"title": "Ankle ligaments from outside",
+"w": 840,
+"h": 840,
+"slug": "ankle-and-foot-joints",
+"t": [
+{
+"n": 1,
+"en": "Anterior talofibular ligament",
+"lv": 1,
+"px": 3987,
+"la": "Ligamentum talofibulare anterius",
+"kind": "ligament",
+"src": "Anterior talofibular ligament"
+},
+{
+"n": 2,
+"en": "Calcaneofibular ligament",
+"lv": 1,
+"px": 339,
+"la": "Ligamentum calcaneofibulare",
+"kind": "ligament",
+"src": "Calcaneofibular ligament"
+},
+{
+"n": 3,
+"en": "Talus",
+"lv": 1,
+"px": 61817,
+"la": "Os tali",
+"kind": "bone",
+"src": "Talus"
+},
+{
+"n": 4,
+"en": "Calcaneus",
+"lv": 1,
+"px": 151880,
+"la": "Calcaneus",
+"kind": "bone",
+"src": "Calcaneus"
+},
+{
+"n": 5,
+"en": "Fibula",
+"lv": 1,
+"px": 120488,
+"la": "Fibula",
+"kind": "bone",
+"src": "Fibula"
+}
+]
+},
+{
+"id": "leg-nerves-back",
+"deck": "lower",
+"title": "Nerves of the leg – from behind",
+"w": 480,
+"h": 1080,
+"slug": "nerves-of-the-lower-limb",
+"t": [
+{
+"n": 1,
+"en": "Sciatic nerve",
+"lv": 1,
+"px": 1399,
+"la": "Nervus ischiadicus",
+"kind": "nerve",
+"src": "Sciatic nerve"
+},
+{
+"n": 2,
+"en": "Tibial nerve",
+"lv": 1,
+"px": 2021,
+"la": "Nervus tibialis",
+"kind": "nerve",
+"src": "Tibial nerve"
+},
+{
+"n": 3,
+"en": "Common fibular nerve",
+"lv": 1,
+"px": 905,
+"la": "Nervus fibularis communis",
+"kind": "nerve",
+"src": "Common fibular nerve"
+},
+{
+"n": 4,
+"en": "Sural nerve",
+"lv": 2,
+"px": 2252,
+"la": "Nervus suralis",
+"kind": "nerve",
+"src": "Sural nerve"
+}
+]
+},
+{
+"id": "leg-nerves-front",
+"deck": "lower",
+"title": "Nerves of the leg – from the front",
+"w": 480,
+"h": 1080,
+"slug": "nerves-of-the-lower-limb",
+"t": [
+{
+"n": 1,
+"en": "Femoral nerve",
+"lv": 1,
+"px": 1913,
+"la": "Nervus femoralis",
+"kind": "nerve",
+"src": "Femoral nerve"
+},
+{
+"n": 2,
+"en": "Obturator nerve",
+"lv": 1,
+"px": 1209,
+"la": "Nervus obturatorius",
+"kind": "nerve",
+"src": "Obturator nerve"
+},
+{
+"n": 3,
+"en": "Saphenous nerve",
+"lv": 1,
+"px": 4153,
+"la": "Nervus saphenus",
+"kind": "nerve",
+"src": "Saphenous nerve"
+},
+{
+"n": 4,
+"en": "Deep fibular nerve",
+"lv": 1,
+"px": 1464,
+"la": "Nervus fibularis profundus",
+"kind": "nerve",
+"src": "Deep fibular nerve"
+},
+{
+"n": 5,
+"en": "Superficial fibular nerve",
+"lv": 1,
+"px": 1185,
+"la": "Nervus fibularis superficialis",
+"kind": "nerve",
+"src": "Superficial fibular nerve"
+},
+{
+"n": 6,
+"en": "Lateral femoral cutaneous nerve",
+"lv": 2,
+"px": 3499,
+"la": "Nervus cutaneus lateralis femoris",
+"kind": "nerve",
+"src": "Lateral femoral cutaneous nerve"
+}
+]
+},
+{
+"id": "leg-arteries",
+"deck": "lower",
+"title": "Arteries of the leg",
+"w": 480,
+"h": 1080,
+"slug": "arteries-of-the-lower-limb",
+"t": [
+{
+"n": 1,
+"en": "External iliac artery",
+"lv": 1,
+"px": 1517,
+"la": "Arteria iliaca externa",
+"kind": "artery",
+"src": "External iliac artery"
+},
+{
+"n": 2,
+"en": "Femoral artery",
+"lv": 1,
+"px": 5228,
+"la": "Arteria femoralis",
+"kind": "artery",
+"src": "Femoral artery"
+},
+{
+"n": 3,
+"en": "Deep femoral artery",
+"lv": 1,
+"px": 2719,
+"la": "Arteria profunda femoris",
+"kind": "artery",
+"src": "Deep femoral artery"
+},
+{
+"n": 4,
+"en": "Popliteal artery",
+"lv": 1,
+"px": 2242,
+"la": "Arteria poplitea",
+"kind": "artery",
+"src": "Popliteal artery"
+},
+{
+"n": 5,
+"en": "Anterior tibial artery",
+"lv": 1,
+"px": 2605,
+"la": "Arteria tibialis anterior",
+"kind": "artery",
+"src": "Anterior tibial artery"
+},
+{
+"n": 6,
+"en": "Posterior tibial artery",
+"lv": 1,
+"px": 3036,
+"la": "Arteria tibialis posterior",
+"kind": "artery",
+"src": "Posterior tibial artery"
+},
+{
+"n": 7,
+"en": "Fibular artery",
+"lv": 2,
+"px": 2232,
+"la": "Arteria fibularis",
+"kind": "artery",
+"src": "Fibular artery"
+},
+{
+"n": 8,
+"en": "Dorsalis pedis artery",
+"lv": 1,
+"px": 408,
+"la": "Arteria dorsalis pedis",
+"kind": "artery",
+"src": "Dorsalis pedis artery"
+}
+]
+},
+{
+"id": "leg-veins",
+"deck": "lower",
+"title": "Veins of the leg",
+"w": 480,
+"h": 1080,
+"slug": "veins-and-lymphatics-of-the-lower-limb",
+"t": [
+{
+"n": 1,
+"en": "Great saphenous vein",
+"lv": 1,
+"px": 8315,
+"la": "Vena saphena magna",
+"kind": "vein",
+"src": "Great saphenous vein"
+},
+{
+"n": 2,
+"en": "Femoral vein",
+"lv": 1,
+"px": 5312,
+"la": "Vena femoralis",
+"kind": "vein",
+"src": "Femoral vein"
+},
+{
+"n": 3,
+"en": "Deep femoral vein",
+"lv": 2,
+"px": 2373,
+"la": "Vena profunda femoris",
+"kind": "vein",
+"src": "Deep femoral vein"
+},
+{
+"n": 4,
+"en": "Popliteal vein",
+"lv": 1,
+"px": 1974,
+"la": "Vena poplitea",
+"kind": "vein",
+"src": "Popliteal vein"
+}
+]
+},
+{
+"id": "knee-side",
+"deck": "lower",
+"title": "Knee from the inside",
+"w": 840,
+"h": 840,
+"slug": "knee-joint",
+"t": [
+{
+"n": 1,
+"en": "Tibial collateral ligament",
+"lv": 1,
+"px": 53669,
+"la": "Ligamentum collaterale tibiale",
+"kind": "ligament",
+"src": "Tibial collateral ligament"
+},
+{
+"n": 2,
+"en": "Medial meniscus",
+"lv": 1,
+"px": 12845,
+"la": "Meniscus medialis",
+"kind": "disc",
+"src": "Medial meniscus"
+},
+{
+"n": 3,
+"en": "Patella",
+"lv": 1,
+"px": 48314,
+"la": "Patella",
+"kind": "bone",
+"src": "Patella"
+},
+{
+"n": 4,
+"en": "Femur",
+"lv": 1,
+"px": 181730,
+"la": "Os femoris",
+"kind": "bone",
+"src": "Femur"
+},
+{
+"n": 5,
+"en": "Tibia",
+"lv": 1,
+"px": 183889,
+"la": "Tibia",
+"kind": "bone",
+"src": "Tibia"
+}
+]
+},
+{
+"id": "elbow",
+"deck": "upper",
+"title": "Elbow and forearm ligaments",
+"w": 840,
+"h": 840,
+"slug": "elbow-wrist-and-hand-joints",
+"t": [
+{
+"n": 1,
+"en": "Annular ligament of radius",
+"lv": 2,
+"px": 13121,
+"la": "Ligamentum anulare radii",
+"kind": "ligament",
+"src": "Annular ligament of radius"
+},
+{
+"n": 2,
+"en": "Ulnar collateral ligament",
+"lv": 2,
+"px": 26783,
+"la": "Ligamentum collaterale ulnare cubiti",
+"kind": "ligament",
+"src": "Ulnar collateral ligament"
+},
+{
+"n": 3,
+"en": "Radial collateral ligament",
+"lv": 2,
+"px": 3849,
+"la": "Ligamentum collaterale radiale cubiti",
+"kind": "ligament",
+"src": "Radial collateral ligament"
+}
+]
+},
+{
+"id": "shoulder-ligaments",
+"deck": "upper",
+"title": "Ligaments of the shoulder",
+"w": 840,
+"h": 840,
+"slug": "shoulder-joint",
+"t": [
+{
+"n": 1,
+"en": "Coraco-acromial ligament",
+"lv": 1,
+"px": 9384,
+"la": "Ligamentum coracoacromiale",
+"kind": "ligament",
+"src": "Coraco-acromial ligament"
+},
+{
+"n": 2,
+"en": "Conoid ligament",
+"lv": 2,
+"px": 6272,
+"la": "Ligamentum conoideum",
+"kind": "ligament",
+"src": "Conoid ligament"
+},
+{
+"n": 3,
+"en": "Trapezoid ligament",
+"lv": 2,
+"px": 15273,
+"la": "Ligamentum trapezoideum",
+"kind": "ligament",
+"src": "Trapezoid ligament"
+},
+{
+"n": 4,
+"en": "Coracohumeral ligament",
+"lv": 2,
+"px": 23411,
+"la": "Ligamentum coracohumerale",
+"kind": "ligament",
+"src": "Coracohumeral ligament"
+},
+{
+"n": 5,
+"en": "Glenohumeral ligaments",
+"lv": 2,
+"px": 24515,
+"la": "Ligamentum glenohumerale superius",
+"kind": "ligament",
+"src": "Superior glenohumeral ligament"
+},
+{
+"n": 6,
+"en": "Transverse humeral ligament",
+"lv": 2,
+"px": 9507,
+"la": "Ligamentum transversum humeri",
+"kind": "ligament",
+"src": "Transverse humeral ligament"
+}
+]
+},
+{
+"id": "body-front",
+"deck": "_body",
+"title": "front",
+"w": 420,
+"h": 1000,
+"slug": "",
+"t": [
+{
+"n": 1,
+"en": "lower",
+"lv": 1,
+"px": 57874,
+"la": "Musculus adductor minimus",
+"kind": "muscle",
+"src": "Adductor minimus"
+},
+{
+"n": 2,
+"en": "upper",
+"lv": 1,
+"px": 31267,
+"la": "Musculus abductor digiti minimi",
+"kind": "muscle",
+"src": "Abductor digiti minimi of hand"
+},
+{
+"n": 3,
+"en": "head",
+"lv": 1,
+"px": 7565,
+"la": "Musculus buccinator",
+"kind": "muscle",
+"src": "Bucinator"
+},
+{
+"n": 4,
+"en": "neck",
+"lv": 1,
+"px": 2954,
+"la": "Venter anterior musculi digastrici",
+"kind": "muscle",
+"src": "Anterior belly of digastric muscle"
+},
+{
+"n": 5,
+"en": "abdomen",
+"lv": 1,
+"px": 27341,
+"la": "Musculus obliquus externus abdominis",
+"kind": "muscle",
+"src": "External abdominal oblique muscle"
+},
+{
+"n": 6,
+"en": "thorax",
+"lv": 1,
+"px": 16375,
+"la": "Pars abdominalis musculi pectoralis majoris",
+"kind": "muscle",
+"src": "Abdominal part of pectoralis major muscle"
+},
+{
+"n": 7,
+"en": "pelvis",
+"lv": 1,
+"px": 1022,
+"la": "Os coxae",
+"kind": "bone",
+"src": "Hip bone"
+},
+{
+"n": 8,
+"en": "back",
+"lv": 1,
+"px": 627,
+"la": "Pars ascendens musculi trapezii",
+"kind": "muscle",
+"src": "Ascending part of trapezius muscle"
+}
+]
+},
+{
+"id": "body-back",
+"deck": "_body",
+"title": "back",
+"w": 420,
+"h": 1000,
+"slug": "",
+"t": [
+{
+"n": 1,
+"en": "lower",
+"lv": 1,
+"px": 61649,
+"la": "Musculus adductor minimus",
+"kind": "muscle",
+"src": "Adductor minimus"
+},
+{
+"n": 2,
+"en": "upper",
+"lv": 1,
+"px": 31080,
+"la": "Musculus abductor digiti minimi",
+"kind": "muscle",
+"src": "Abductor digiti minimi of hand"
+},
+{
+"n": 3,
+"en": "head",
+"lv": 1,
+"px": 5590,
+"la": "Musculus buccinator",
+"kind": "muscle",
+"src": "Bucinator"
+},
+{
+"n": 4,
+"en": "neck",
+"lv": 1,
+"px": 620,
+"la": "Venter anterior musculi digastrici",
+"kind": "muscle",
+"src": "Anterior belly of digastric muscle"
+},
+{
+"n": 5,
+"en": "abdomen",
+"lv": 1,
+"px": 1523,
+"la": "Musculus obliquus externus abdominis",
+"kind": "muscle",
+"src": "External abdominal oblique muscle"
+},
+{
+"n": 6,
+"en": "thorax",
+"lv": 1,
+"px": 476,
+"la": "Pars abdominalis musculi pectoralis majoris",
+"kind": "muscle",
+"src": "Abdominal part of pectoralis major muscle"
+},
+{
+"n": 7,
+"en": "pelvis",
+"lv": 1,
+"px": 1400,
+"la": "Os coxae",
+"kind": "bone",
+"src": "Hip bone"
+},
+{
+"n": 8,
+"en": "back",
+"lv": 1,
+"px": 40986,
+"la": "Pars ascendens musculi trapezii",
+"kind": "muscle",
+"src": "Ascending part of trapezius muscle"
+}
+]
+},
+{
+"id": "brachial-plexus",
+"deck": "upper",
+"title": "Brachial plexus",
+"w": 900,
+"h": 900,
+"slug": "nerves-of-the-upper-limb",
+"t": [
+{
+"n": 1,
+"en": "Superior trunk",
+"lv": 1,
+"la": "Truncus superior",
+"kind": "drawing",
+"src": "Superior trunk",
+"px": 3647
+},
+{
+"n": 2,
+"en": "Middle trunk",
+"lv": 1,
+"la": "Truncus medius",
+"kind": "drawing",
+"src": "Middle trunk",
+"px": 3734
+},
+{
+"n": 3,
+"en": "Inferior trunk",
+"lv": 1,
+"la": "Truncus inferior",
+"kind": "drawing",
+"src": "Inferior trunk",
+"px": 3734
+},
+{
+"n": 4,
+"en": "Lateral cord",
+"lv": 1,
+"la": "Fasciculus lateralis",
+"kind": "drawing",
+"src": "Lateral cord",
+"px": 2854
+},
+{
+"n": 5,
+"en": "Posterior cord",
+"lv": 1,
+"la": "Fasciculus posterior",
+"kind": "drawing",
+"src": "Posterior cord",
+"px": 2775
+},
+{
+"n": 6,
+"en": "Medial cord",
+"lv": 1,
+"la": "Fasciculus medialis",
+"kind": "drawing",
+"src": "Medial cord",
+"px": 2715
+},
+{
+"n": 7,
+"en": "Musculocutaneous nerve",
+"lv": 1,
+"la": "Nervus musculocutaneus",
+"kind": "drawing",
+"src": "Musculocutaneous nerve",
+"px": 4117
+},
+{
+"n": 8,
+"en": "Axillary nerve",
+"lv": 1,
+"la": "Nervus axillaris",
+"kind": "drawing",
+"src": "Axillary nerve",
+"px": 3809
+},
+{
+"n": 9,
+"en": "Radial nerve",
+"lv": 1,
+"la": "Nervus radialis",
+"kind": "drawing",
+"src": "Radial nerve",
+"px": 3913
+},
+{
+"n": 10,
+"en": "Median nerve",
+"lv": 1,
+"la": "Nervus medianus",
+"kind": "drawing",
+"src": "Median nerve",
+"px": 11698
+},
+{
+"n": 11,
+"en": "Ulnar nerve",
+"lv": 1,
+"la": "Nervus ulnaris",
+"kind": "drawing",
+"src": "Ulnar nerve",
+"px": 4417
+},
+{
+"n": 12,
+"en": "Suprascapular nerve",
+"lv": 2,
+"la": "Nervus suprascapularis",
+"kind": "drawing",
+"src": "Suprascapular nerve",
+"px": 1390
+},
+{
+"n": 13,
+"en": "Dorsal scapular nerve",
+"lv": 2,
+"la": "Nervus dorsalis scapulae",
+"kind": "drawing",
+"src": "Dorsal scapular nerve",
+"px": 1111
+},
+{
+"n": 14,
+"en": "Long thoracic nerve",
+"lv": 2,
+"la": "Nervus thoracicus longus",
+"kind": "drawing",
+"src": "Long thoracic nerve",
+"px": 9757
+},
+{
+"n": 15,
+"en": "Thoracodorsal nerve",
+"lv": 2,
+"la": "Nervus thoracodorsalis",
+"kind": "drawing",
+"src": "Thoracodorsal nerve",
+"px": 1937
+},
+{
+"n": 16,
+"en": "Medial cutaneous nerves of arm and forearm",
+"lv": 2,
+"la": "Nervus cutaneus brachii et antebrachii medialis",
+"kind": "drawing",
+"src": "Medial cutaneous nerves of arm and forearm",
+"px": 7284
+}
+]
+},
+{
+"id": "cranial-nerves",
+"deck": "brain",
+"title": "Cranial nerves leaving the brain (seen from below)",
+"w": 840,
+"h": 1040,
+"slug": "head-cranial-nerves",
+"t": [
+{
+"n": 1,
+"en": "Olfactory nerve (I)",
+"lv": 1,
+"la": "Nervus olfactorius (I)",
+"kind": "drawing",
+"src": "Olfactory nerve (I)",
+"px": 7076
+},
+{
+"n": 2,
+"en": "Optic nerve (II)",
+"lv": 1,
+"la": "Nervus opticus (II)",
+"kind": "drawing",
+"src": "Optic nerve (II)",
+"px": 6146
+},
+{
+"n": 3,
+"en": "Oculomotor nerve (III)",
+"lv": 1,
+"la": "Nervus oculomotorius (III)",
+"kind": "drawing",
+"src": "Oculomotor nerve (III)",
+"px": 7393
+},
+{
+"n": 4,
+"en": "Trochlear nerve (IV)",
+"lv": 1,
+"la": "Nervus trochlearis (IV)",
+"kind": "drawing",
+"src": "Trochlear nerve (IV)",
+"px": 3470
+},
+{
+"n": 5,
+"en": "Trigeminal nerve (V)",
+"lv": 1,
+"la": "Nervus trigeminus (V)",
+"kind": "drawing",
+"src": "Trigeminal nerve (V)",
+"px": 17143
+},
+{
+"n": 6,
+"en": "Abducens nerve (VI)",
+"lv": 1,
+"la": "Nervus abducens (VI)",
+"kind": "drawing",
+"src": "Abducens nerve (VI)",
+"px": 6444
+},
+{
+"n": 7,
+"en": "Facial nerve (VII)",
+"lv": 1,
+"la": "Nervus facialis (VII)",
+"kind": "drawing",
+"src": "Facial nerve (VII)",
+"px": 4930
+},
+{
+"n": 8,
+"en": "Vestibulocochlear nerve (VIII)",
+"lv": 1,
+"la": "Nervus vestibulocochlearis (VIII)",
+"kind": "drawing",
+"src": "Vestibulocochlear nerve (VIII)",
+"px": 6365
+},
+{
+"n": 9,
+"en": "Glossopharyngeal nerve (IX)",
+"lv": 1,
+"la": "Nervus glossopharyngeus (IX)",
+"kind": "drawing",
+"src": "Glossopharyngeal nerve (IX)",
+"px": 3831
+},
+{
+"n": 10,
+"en": "Vagus nerve (X)",
+"lv": 1,
+"la": "Nervus vagus (X)",
+"kind": "drawing",
+"src": "Vagus nerve (X)",
+"px": 5573
+},
+{
+"n": 11,
+"en": "Accessory nerve (XI)",
+"lv": 1,
+"la": "Nervus accessorius (XI)",
+"kind": "drawing",
+"src": "Accessory nerve (XI)",
+"px": 8816
+},
+{
+"n": 12,
+"en": "Hypoglossal nerve (XII)",
+"lv": 1,
+"la": "Nervus hypoglossus (XII)",
+"kind": "drawing",
+"src": "Hypoglossal nerve (XII)",
+"px": 11102
+}
+]
+},
+{
+"id": "heart-open",
+"deck": "thorax",
+"title": "Heart cut open – valves and conduction",
+"w": 840,
+"h": 900,
+"slug": "coronary-vessels-and-conducting-system",
+"t": [
+{
+"n": 1,
+"en": "Right atrium",
+"lv": 1,
+"la": "Atrium dextrum",
+"kind": "drawing",
+"src": "Right atrium",
+"px": 41906
+},
+{
+"n": 2,
+"en": "Left atrium",
+"lv": 1,
+"la": "Atrium sinistrum",
+"kind": "drawing",
+"src": "Left atrium",
+"px": 43219
+},
+{
+"n": 3,
+"en": "Right ventricle",
+"lv": 1,
+"la": "Ventriculus dexter",
+"kind": "drawing",
+"src": "Right ventricle",
+"px": 31753
+},
+{
+"n": 4,
+"en": "Left ventricle",
+"lv": 1,
+"la": "Ventriculus sinister",
+"kind": "drawing",
+"src": "Left ventricle",
+"px": 27809
+},
+{
+"n": 5,
+"en": "Interventricular septum",
+"lv": 1,
+"la": "Septum interventriculare",
+"kind": "drawing",
+"src": "Interventricular septum",
+"px": 16519
+},
+{
+"n": 6,
+"en": "Tricuspid valve",
+"lv": 1,
+"la": "Valva atrioventricularis dextra (tricuspidalis)",
+"kind": "drawing",
+"src": "Tricuspid valve",
+"px": 4253
+},
+{
+"n": 7,
+"en": "Mitral valve",
+"lv": 1,
+"la": "Valva atrioventricularis sinistra (mitralis)",
+"kind": "drawing",
+"src": "Mitral valve",
+"px": 4685
+},
+{
+"n": 8,
+"en": "Right bundle branch",
+"lv": 1,
+"la": "Crus dextrum",
+"kind": "drawing",
+"src": "Right bundle branch",
+"px": 3394
+},
+{
+"n": 9,
+"en": "Left bundle branch",
+"lv": 1,
+"la": "Crus sinistrum",
+"kind": "drawing",
+"src": "Left bundle branch",
+"px": 3589
+},
+{
+"n": 10,
+"en": "Purkinje fibres",
+"lv": 1,
+"la": "Rami subendocardiales (Purkinje)",
+"kind": "drawing",
+"src": "Purkinje fibres",
+"px": 7573
+},
+{
+"n": 11,
+"en": "Bundle of His (AV bundle)",
+"lv": 1,
+"la": "Fasciculus atrioventricularis",
+"kind": "drawing",
+"src": "Bundle of His (AV bundle)",
+"px": 1032
+},
+{
+"n": 12,
+"en": "AV node",
+"lv": 1,
+"la": "Nodus atrioventricularis",
+"kind": "drawing",
+"src": "AV node",
+"px": 1244
+},
+{
+"n": 13,
+"en": "SA node",
+"lv": 1,
+"la": "Nodus sinuatrialis",
+"kind": "drawing",
+"src": "SA node",
+"px": 1486
+}
+]
+}
+]

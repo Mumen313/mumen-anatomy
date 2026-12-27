@@ -424,6 +424,7 @@ export function progressPage({ site, allTopics, reading = {}, quick = [] }) {
       { id: 'physics', name: 'Medical physics', icon: '⚛️', w: 5, years: [1], href: 'physics/' },
     ],
     games: [
+      { id: 'anatomy-anki', name: 'Anatomy Anki', href: 'games/anatomy-anki/', subject: 'anatomy', year: 2 },
       { id: 'cliptest', name: 'Clip Test Coach', href: 'games/clip-test-coach/', subject: 'anatomy', year: 2 },
       { id: 'clip-words', name: 'Clip Words', href: 'games/clip-words/', subject: 'anatomy', year: 2 },
       { id: 'plexus', name: 'Learn the Plexus', href: 'games/learn-the-plexus/', subject: 'anatomy', year: 2 },
@@ -628,7 +629,7 @@ function gameShellTop(title, eyebrow, lede) {
   return `<div class="g-head"><a class="g-back" href="__BASE__games/">‹ All games</a><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="lede">${lede}</p></div>`;
 }
 
-export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null, arteries = null, veins = null, nervemaster = null, clipwords = null, heart = false }) {
+export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plexus = [], cranial = null, clipcoach = null, arteries = null, veins = null, nervemaster = null, clipwords = null, heart = false, anki = null }) {
   const terms = decks.reduce((n, d) => n + d.items.length, 0);
   const pins = plates.reduce((n, p) => n + p.pins.length, 0);
   const LOCK = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="28" width="32" height="24" rx="4" class="ln"/><path d="M22 28v-7a10 10 0 0 1 20 0v7" class="ln"/><circle cx="32" cy="40" r="3" class="hl"/></svg>`;
@@ -658,6 +659,7 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
     card({ id: 'name-it', title: 'Name it!', text: 'Read the clue and spell the term letter by letter. Keep your hearts, build a streak.', meta: `${decks.length} decks · ${terms} terms`, ids: decks.map((d) => d.id) }),
   ];
   const systems = [
+    anki && card({ id: 'anatomy-anki', badge: 'New', icon: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="18" width="34" height="40" rx="5" class="ln"/><rect x="20" y="8" width="34" height="40" rx="5" class="hl"/><circle cx="37" cy="18" r="4" class="ln"/><path d="M37 22v13M29 26l8 2 8-2M37 35l-5 9M37 35l5 9" class="ln"/></svg>`, title: 'Anatomy Anki', text: 'The whole body in small daily portions, also for beginners. See a 3D picture, answer, learn why. It comes back just before you forget it, with statistics and a mock exam.', meta: `${anki.cards} cards · ${anki.structures} structures in ${anki.pictures} pictures`, ids: [] }),
     arteries && card({ id: 'arterial-tree', title: 'Arterial Tree', text: 'Draw the arteries from the heart to the last branch, always in the same order – then from memory.', meta: `${arteries.chapters.length} trees`, ids: ['arteries'] }),
     veins && card({ id: 'venous-tree', title: 'Venous Tree', text: 'Every vein as a drainage tree back to the right atrium – learn it, then draw it from memory.', meta: `${veins.chapters.length} trees`, ids: ['veins'] }),
     plexus.length && card({ id: 'learn-the-plexus', title: 'Learn the Plexus', text: 'Tap a nerve in the big plexus schematics, find the hidden label, or build the plexus from scratch.', meta: `${plexus.length} plexuses · ${plexus.reduce((n, p) => n + p.structures.length, 0)} structures`, ids: plexus.flatMap((p) => [1, 2, 3, 0].map((l) => `plexus-${p.slug}-${l}`)) }),
@@ -1245,6 +1247,18 @@ ${gameShellTop('Cyto Exam Arena', 'Games · Cytology, general histology &amp; em
 <div class="cy" id="cy" data-base="__BASE__"><p class="mute">Loading the exam arena…</p></div>
 <script src="__BASE__assets/game-sound.js" defer></script>
 <script src="__BASE__assets/cyto.js" defer></script>`;
+}
+
+export function anatomyAnkiPage({ v, topics = [] }) {
+  const json = JSON.stringify(topics).replace(/</g, '\\u003c').replace(/'/g, '&#39;');
+  return `
+<div class="ak-wrap aa-wrap">
+<div class="aa-head"><a class="g-back" href="__BASE__games/">‹ All games</a><h1>Anatomy Anki</h1></div>
+<div class="ak aa" id="aa" data-base="__BASE__" data-v="${v}" data-topics='${json}'><p class="ak-loading">Loading Anatomy Anki…</p></div>
+<noscript><p>This game needs JavaScript.</p></noscript>
+</div>
+<script src="__BASE__assets/game-sound.js" defer></script>
+<script src="__BASE__assets/anatomy-anki.js?v=${v}" defer></script>`;
 }
 
 export function physioAnkiPage({ site, lecs = [] }) {
