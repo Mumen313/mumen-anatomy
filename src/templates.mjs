@@ -1132,14 +1132,15 @@ ${gameShellTop('Clip Test Coach', 'Games · practical test', 'How ready are you 
 <script src="__BASE__assets/cliptest.js" defer></script>`;
 }
 
-export function prayerPage() {
+export function prayerPage(quran = '') {
   return `
 <section class="g-head">
   <p class="eyebrow">Prayer times · أوقات الصلاة</p>
   <h1>Prayer times</h1>
-  <p class="lede">The five daily prayers for your city – calculated for today, with the next prayer, tomorrow's times and the Qibla direction.</p>
+  <p class="lede">The five daily prayers for your city – calculated for today, with the next prayer, tomorrow's times and the Qibla direction.${quran ? ' Below them: a verse of the Quran explained every day, and the whole Quran to read.' : ''}</p>
+  ${quran ? '<nav class="pr-jump" aria-label="On this page"><a href="#prayer">Prayer times</a><a href="#qrDay">Verse of the day</a><a href="#qrBody">Read the Quran</a></nav>' : ''}
 </section>
-<div id="prayer" class="prayer"><p class="muted">Loading the prayer times …</p></div>`;
+<div id="prayer" class="prayer"><p class="muted">Loading the prayer times …</p></div>${quran}`;
 }
 
 // ---------- 3D Body Explorer ----------

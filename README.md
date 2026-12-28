@@ -70,3 +70,8 @@ Tell Claude "add the new media" and it places each file in the right section of 
 ## Later: membership
 
 Members' login can be added without monthly fees (e.g. a free Supabase account for logins, and Stripe for payments, which only takes a fee per payment). The *Membership* page already explains the plan.
+
+## Quran on the prayer page
+- One explained verse a day since 28 December 2026: Al-Fatihah, then surah 114, 113, 112 … downwards.
+- Explanations: `quran/explanations.txt` (one line per verse). A surah joins the plan when all its verses are written; the build warns 30 days before the last one.
+- Quran text and translation: `assets/quran/<surah>.json` (Arabic: King Fahd Complex, Hafs; English: Pickthall 1930). Do not edit these by hand.

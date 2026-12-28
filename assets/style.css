@@ -2708,3 +2708,71 @@ nav.main .nav-menu a:hover,nav.main .nav-menu a[aria-current="page"]{background:
 .lec-video-link b{display:block}
 .lec-video-link em{font-style:normal;font-size:.9rem;color:var(--muted,#6b6b6b)}
 .lec-video-link:hover{border-color:#e0b100;background:rgba(224,177,0,.15)}
+
+/* ---- Quran on the prayer page ---- */
+.pr-jump{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0}
+.pr-jump a{font-weight:700;padding:6px 0}
+.qr{margin:8px 0 30px;scroll-margin-top:16px}
+.qr [hidden]{display:none!important}
+.qr-ar{font-family:"Amiri Quran","Traditional Arabic",serif;font-size:1.85rem;line-height:2.3;margin:0;text-align:right;overflow-wrap:break-word}
+.qr-en{margin:6px 0 0;max-width:68ch}
+.qr-day{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--nerve);border-radius:18px;padding:22px 26px 24px;scroll-margin-top:16px}
+.qr-day-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.qr-day-top p{margin:0;color:var(--muted)}
+.qr-day .qr-ar{font-size:clamp(2rem,5vw,2.9rem);text-align:center;margin:14px 0 6px}
+.qr-day .qr-en{font-family:var(--display);font-size:1.5rem;line-height:1.35;text-align:center;margin:0 auto;max-width:36ch}
+.qr-ref{text-align:center;margin:10px 0 0;color:var(--muted)}
+.qr-ex{background:var(--nerve-soft);border-radius:12px;padding:14px 18px;margin:12px 0 0}
+.qr-ex h3,.qr-ex h4{margin:0 0 4px;font-family:var(--body);font-size:.95rem;font-weight:700;color:var(--nerve-ink)}
+.qr-ex p{margin:0;max-width:68ch}
+.qr-day .qr-ex{max-width:760px;margin:20px auto 0;font-size:1.08rem}
+.qr-day .qr-ex p{max-width:none}
+.qr-day-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:18px;color:var(--muted)}
+.qr .btn:disabled{opacity:.4;cursor:default}
+.qr-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:36px 0 16px}
+.qr-tabs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.qr-tabs button{font:inherit;font-weight:600;min-height:44px;padding:6px 16px;border:0;background:none;color:var(--ink);cursor:pointer}
+.qr-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.qr-tabs button:focus-visible{outline-offset:-3px}
+.qr-body{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
+.qr-side{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.qr-side summary{padding:12px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.qr-side input{font:inherit;width:calc(100% - 24px);margin:0 12px 10px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.qr-list{max-height:calc(100vh - 160px);overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+.qr-list h3{position:sticky;top:0;z-index:1;margin:0;padding:6px 16px;background:var(--paper);font-family:var(--body);font-size:.85rem;font-weight:700;color:var(--muted)}
+.qr-list ol,.qr-verses,.qr-archive ol{list-style:none;margin:0;padding:0}
+.qr-list a{display:flex;align-items:center;gap:10px;padding:8px 16px;text-decoration:none;min-height:48px}
+.qr-list a:hover{background:var(--paper)}
+.qr-list a:focus-visible{outline-offset:-3px}
+.qr-list a[aria-current]{background:var(--nerve-soft);color:var(--ink)}
+.qr-no{flex:none;width:1.9em;color:var(--muted);font-variant-numeric:tabular-nums}
+.qr-nm{flex:1;min-width:0;line-height:1.25}
+.qr-nm b,.qr-nm small{display:block}.qr-nm small{color:var(--muted)}.qr-nm i{font-style:normal;color:var(--nerve-ink)}
+.qr-nar{font-size:1.15rem;white-space:nowrap}
+.qr-none{padding:12px 16px;margin:0;color:var(--muted)}
+.qr-main{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;min-height:60vh;scroll-margin-top:12px}
+.qr-main:focus{outline:none}
+.qr-sh{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.qr-sh h3{margin:0;font-size:1.7rem}.qr-sh p{margin:2px 0 0;color:var(--muted)}
+.qr-sh .qr-sh-ar{font-family:"Amiri Quran",serif;font-size:1.8rem;line-height:2;color:var(--ink);margin:0}
+.qr-bas{text-align:center;margin-top:10px}
+.qr-v{padding:16px 0 20px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.qr-v.hit{box-shadow:-14px 0 0 -10px var(--nerve)}
+.qr-v .qr-en b{color:var(--muted);margin-right:4px;font-variant-numeric:tabular-nums}
+.qr-end{color:var(--nerve-ink);white-space:nowrap}
+.qr-soon{margin:8px 0 0;font-size:.9rem;color:var(--muted)}
+.qr-next{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
+.qr-archive{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 26px 22px}
+.qr-archive li{border-bottom:1px solid var(--line)}
+.qr-archive summary{display:flex;gap:14px;align-items:baseline;padding:12px 0;cursor:pointer}
+.qr-archive summary b{flex:none;min-width:3.4em;font-variant-numeric:tabular-nums}
+.qr-archive summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qr-archive details[open] summary span{visibility:hidden}
+.qr-archive time{flex:none;color:var(--muted);font-size:.9rem}
+.qr-archive details p{margin:0 0 6px;max-width:68ch}
+.qr-archive details>a{display:inline-block;margin-bottom:14px}
+@media (max-width:860px){
+  .qr-body{grid-template-columns:minmax(0,1fr)}.qr-side{position:static}.qr-list{max-height:55vh}
+  .qr-day,.qr-main,.qr-archive{padding-left:16px;padding-right:16px}
+  .qr-tabs{width:100%}.qr-tabs button{flex:1;padding:6px 8px}
+}

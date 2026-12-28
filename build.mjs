@@ -9,6 +9,7 @@ import { buildMuscle3d } from './src/m3d.mjs';
 import { buildExplorer } from './src/explorer.mjs';
 import { createNotionClient, loadBlocks, prop } from './src/notion.mjs';
 import { renderBlocks, splitSections, contains, plain, isPrivateCallout, slugify, formatDate } from './src/render.mjs';
+import { buildQuran, quranSection } from './src/quran.mjs';
 import './assets/embryo-scenes.js'; // sets globalThis.EMBRYO (pictures, shared with the game)
 import './assets/embryo-data.js';
 import { CHAPTERS as EMBRYO_CHAPTERS } from './embryology/chapters.mjs';
@@ -598,7 +599,9 @@ ${qs}
     } catch (e) { stats.warnings.push('physio anki skipped: ' + e.message); }
     await write('games/cyto-anki/index.html', layout({ site, title: 'Cyto Anki – spaced-repetition flashcards for the cytology exam', active: 'games', description: 'Anki-style flashcards for cytology, general histology and embryology with a plan built from your exam date.', body: cytoAnkiPage({ site }) }).replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">'));
     await write('games/cyto-exam/index.html', layout({ site, title: 'Cyto Exam Arena – cytology, general histology and embryology exam trainer', active: 'games', description: 'Train the cytology exam: multiple-choice questions with explanations, real exam pictures, written definitions with keyword check and an oral ticket simulator for every syllabus topic.', body: cytoPage({ site }) }).replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">'));
-    await write('prayer-times/index.html', layout({ site, title: 'Prayer times for your city', active: '', description: 'Islamic prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) for your city, with Qibla direction – calculated in your browser.', body: prayerPage() }));
+    let quran = '';
+    try { quran = quranSection(await buildQuran(ROOT, outDir, (w) => stats.warnings.push(w))); } catch (e) { stats.warnings.push('quran skipped: ' + e.message); }
+    await write('prayer-times/index.html', layout({ site, title: 'Prayer times and the Quran verse of the day', active: '', description: 'Islamic prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) for your city with Qibla direction, one Quran verse explained in simple English every day, and the whole Quran in Arabic and English.', body: prayerPage(quran) }));
     // ---- Clip Test Coach: every clippable structure from pins, cadaver photos, plexus schematics and spaces ----
     let clipcoach = null;
     try {
