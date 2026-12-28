@@ -866,7 +866,7 @@ div.ct-big{cursor:default}
 
 /* ---- Prayer times ---- */
 .prayer-top{background:var(--ink);color:var(--paper)}
-header.site .prayer-top .wrap{min-height:0;justify-content:flex-end;padding-top:5px;padding-bottom:5px}
+header.site .prayer-top .wrap{min-height:0;justify-content:space-between;gap:2px 20px;padding-top:5px;padding-bottom:5px}
 .prayer-bar a{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;color:var(--paper);text-decoration:none;font-size:.88rem;line-height:1.4}
 .prayer-bar a b{color:var(--nerve)}
 .prayer-bar a span{opacity:.75}
@@ -2776,3 +2776,12 @@ nav.main .nav-menu a:hover,nav.main .nav-menu a[aria-current="page"]{background:
   .qr-day,.qr-main,.qr-archive{padding-left:16px;padding-right:16px}
   .qr-tabs{width:100%}.qr-tabs button{flex:1;padding:6px 8px}
 }
+
+/* gentle line to the Quran and prayer page, in the top bar of every page */
+.quran-hint{color:var(--paper);font-size:.88rem;line-height:1.4;padding:3px 0;text-decoration:none}
+.quran-hint span{display:inline-block;color:var(--nerve);transition:transform .2s}
+.quran-hint:hover{color:var(--paper);text-decoration:underline;text-decoration-color:var(--nerve)}
+.quran-hint:hover span{transform:translateX(4px)}
+@media (max-width:760px){.prayer-bar a{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.quran-hint span{transition:none}}
+@media (prefers-color-scheme:dark){.quran-hint span,.prayer-bar a b{color:#7a5d00}}

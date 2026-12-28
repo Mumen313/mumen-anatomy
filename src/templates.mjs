@@ -115,7 +115,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <div class="prayer-top"><div class="wrap"><div class="prayer-bar" id="prayerBar" data-href="${u('prayer-times/')}"><a href="${u('prayer-times/')}">🕌 Don't forget your prayer – prayer times ›</a></div></div></div>
+  <div class="prayer-top"><div class="wrap"><a class="quran-hint" href="${u('prayer-times/')}#qrDay">Take a quiet minute: read the Quran, simply explained, and see your prayer times <span aria-hidden="true">→</span></a><div class="prayer-bar" id="prayerBar" data-href="${u('prayer-times/')}"><a href="${u('prayer-times/')}">🕌 Don't forget your prayer – prayer times ›</a></div></div></div>
   <div class="wrap">
     <a class="brand" href="${u()}">${brandMark}${esc(site.name)}</a>
     ${site.members ? `<a class="ma-acct" id="maAcct" href="${u('account/')}">Log in</a>` : ''}
