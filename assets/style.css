@@ -2785,3 +2785,11 @@ nav.main .nav-menu a:hover,nav.main .nav-menu a[aria-current="page"]{background:
 @media (max-width:760px){.prayer-bar a{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){.quran-hint span{transition:none}}
 @media (prefers-color-scheme:dark){.quran-hint span,.prayer-bar a b{color:#7a5d00}}
+
+/* ===== Psychological support ===== */
+.su-promo{border-left-color:#2e9b57}
+.su-box{max-width:820px;margin:28px 0}
+.su-box h2{font-size:1.6rem}
+.su-now{padding:20px 24px;background:var(--surface);border:1px solid var(--line);border-left:5px solid #c0392b;border-radius:14px}
+.su-now ul{padding-left:20px;margin-bottom:0}
+.su-now li{margin:6px 0}

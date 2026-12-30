@@ -80,6 +80,7 @@ export function layout({ site, title, description, body, active = '', depthBase,
     ['games/', 'Games', 'games'],
     ['progress/', 'My progress', 'progress'],
     ...(site.members ? [['study-partner/', 'Study partner 🤝', 'partner'], ['membership/', 'Membership ⭐', 'membership']] : []),
+    ['support/', 'Support 💚', 'support'],
     ['lessons/', 'Book a lesson', 'lessons'],
     ['about/', 'About me', 'about'],
     ['donate/', 'Donate ☕', 'donate'],
@@ -201,6 +202,7 @@ ${explorer ? explorePromo(site, explorer) : ''}
 </section>
 
 ${partnerPromo(site)}
+${supportPromo(site)}
 ${lessonsPromo(site)}
 
 <section class="community" aria-labelledby="h-community">
@@ -1444,6 +1446,53 @@ export function partnerPromo(site) {
   return `<section class="lx-promo sp-promo" aria-labelledby="h-sp"><div class="community-ico" aria-hidden="true">🤝</div><div class="community-text"><h2 id="h-sp">Find a study partner</h2><p>Get matched 1:1 with another medical student and revise together online. Included in every pass.</p></div><a class="btn primary community-btn" href="${site.base}study-partner/">Find my partner</a></section>`;
 }
 
+// ---- Psychological support and motivation (support/): free for everyone, contact by email ----
+const SUPPORT_MAIL = 'Mumen.Uthman@uni-duesseldorf.de';
+export function supportPage({ site }) {
+  const u = (p = '') => site.base + p;
+  const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  return `
+<div class="eyebrow">Psychological support and motivation</div>
+<h1>You don't have to carry it alone.</h1>
+<p class="lede">Medical school can be heavy: exams, pressure, being far from home. If you need someone to talk to, or a push to keep going, write to us.</p>
+<section class="ma-account su-box" aria-labelledby="h-su-mail">
+  <h2 id="h-su-mail">Ask for support by email</h2>
+  <p>Support is offered by students and a psychological team from Germany and other universities.</p>
+  <div class="btns"><a class="btn primary" href="mailto:${SUPPORT_MAIL}?subject=${encodeURIComponent('Support')}">Write an email</a></div>
+  <p>Or copy the address: <a href="mailto:${SUPPORT_MAIL}">${SUPPORT_MAIL}</a></p>
+  <p class="lx-small">One sentence is enough, for example “I would like to talk to someone”. You don't need to explain everything in the email. Your message reaches Mumen Uthman first and is only passed on if you agree. <a href="${u('privacy/')}#support">Privacy policy</a></p>
+</section>
+<section class="su-box su-now" aria-labelledby="h-su-now">
+  <h2 id="h-su-now">If you need help now</h2>
+  <p>Please don't wait for an email reply. If you are in danger or thinking about ending your life, call <a href="tel:112"><b>112</b></a> (Germany, Bulgaria and the whole EU).</p>
+  <ul>
+    <li><b>Germany:</b> TelefonSeelsorge, free, day and night: <a href="tel:116123">116 123</a> or <a href="tel:08001110111">0800 111 0 111</a>. ${ext('https://www.telefonseelsorge.de', 'Chat and email')}</li>
+    <li><b>Other countries:</b> find a helpline near you on ${ext('https://findahelpline.com', 'findahelpline.com')}</li>
+  </ul>
+</section>
+<section class="ma-how">
+  <h2>Support at universities</h2>
+  <ul>
+    <li><b>Medical University of Varna:</b> ${ext('https://www.mu-varna.bg/EN/Students/Pages/konsultirane-psihologicheska-podkrepa-en.aspx', 'counselling for students')}, free and confidential.</li>
+    <li><b>Germany and Europe:</b> ${ext('https://nightlines.eu/?p=34', 'Nightline')}, where trained students listen to students in the evening.</li>
+    <li><b>Your own university:</b> most have a counselling service. Search for your university's name and “psychological counselling”.</li>
+  </ul>
+</section>
+<section class="ma-how">
+  <h2>When you can't get started today</h2>
+  <ol>
+    <li><b>Make it small.</b> Open one topic and read only the first part. You may stop after that.</li>
+    <li><b>Take a real break.</b> Eat, sleep, go outside. Rest is part of studying.</li>
+    <li><b>Tell one person.</b> A friend, your family or ${site.members ? `your <a href="${u('study-partner/')}">study partner</a>` : 'a classmate'}.</li>
+    <li><b>Remember:</b> a failed exam is one day. It does not decide what kind of doctor you will be.</li>
+  </ol>
+</section>`;
+}
+
+export function supportPromo(site) {
+  return `<section class="lx-promo su-promo" aria-labelledby="h-su"><div class="community-ico" aria-hidden="true">💚</div><div class="community-text"><h2 id="h-su">Psychological support and motivation</h2><p>Stressed, alone or out of energy? Write to us. Support is offered by students and a psychological team from Germany and other universities.</p></div><a class="btn primary community-btn" href="${site.base}support/">Get support</a></section>`;
+}
+
 // ---- legal pages: Impressum (§ 5 DDG) and privacy policy (GDPR) ----
 export function impressumPage({ site, legal = {} }) {
   const addr = (legal.address || []).filter(Boolean);
@@ -1477,7 +1526,7 @@ export function privacyPage({ site, legal = {} }) {
   return `
 <div class="eyebrow">Datenschutzerklärung</div>
 <h1>Privacy policy</h1>
-<p class="lede">Short and honest: this website has no ads, no analytics, no tracking and no cookies. I only get personal data when you book a lesson, buy a pass or look for a study partner – and then only what is needed for that.</p>
+<p class="lede">Short and honest: this website has no ads, no analytics, no tracking and no cookies. I only get personal data when you book a lesson, buy a pass, look for a study partner or write to me for support – and then only what is needed for that.</p>
 <div class="legal">
 <h2>1. Who is responsible</h2>
 <p>${esc(OWNER.name)}${addr.map((l) => `, ${esc(l)}`).join('')} · <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a> (see the <a href="${u('impressum/')}">Impressum</a>).</p>
@@ -1506,10 +1555,13 @@ export function privacyPage({ site, legal = {} }) {
 <p>If you ask for a study partner, I process your <b>first name, login email address, subject, year of study, languages and best time</b>, and – if you add them – your university and the topics you can explain or want help with. The matching is done automatically with these details. <b>When you are matched, your partner receives them, including your email address, and you receive your partner's.</b> Nobody else sees them. Game scores are not sent; if you have practised, your browser suggests topics that you can change or delete before sending.</p>
 <p>Legal basis: Art. 6(1)(a) GDPR (your consent). You can stop at any time on the <a href="${u('study-partner/')}">study partner page</a>; an email address your partner already has cannot be taken back. If you report a problem, I receive your message to look into it (Art. 6(1)(f) GDPR). The data is handled by Google and Notion as described in section 5. If you stop while waiting, your request is deleted; if you had a partner before, or a partnership ends, your entry is kept for up to 90 days so that you are not matched with the same person again. A match is deleted after 6 months at the latest.</p>
 
-<h2>7. Videos and links</h2>
+<h2 id="support">7. Asking for support by email</h2>
+<p>If you write to me for psychological support, I process your <b>email address and what you tell me</b>. This can include information about your health, so please write only what you want to share. I use it only to answer you. I pass it on to a member of the support team only if you agree first. Legal basis: Art. 6(1)(a) and Art. 9(2)(a) GDPR (your consent), which you can withdraw at any time. The email arrives in my university mailbox. I delete the messages when they are no longer needed, or earlier if you ask me to.</p>
+
+<h2>8. Videos and links</h2>
 <p>Some topics show embedded videos from YouTube (in privacy-enhanced mode, youtube-nocookie.com) or Vimeo. They only load when the page with the video is open, and then the video provider receives your IP address. Links to WhatsApp, Discord, Instagram, PayPal, Revolut and other sites only send data to them when you click them.</p>
 
-<h2>8. Your rights</h2>
+<h2>9. Your rights</h2>
 <p>You can ask me at any time what data I have about you, and have it corrected, deleted, restricted or sent to you (Art. 15–20 GDPR). You can object to processing based on my legitimate interest (Art. 21 GDPR) and withdraw a consent at any time. Just write to <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a>. You also have the right to complain to a data protection supervisory authority.</p>
 <p>There is no automated decision-making with legal or similarly significant effects.</p>
 <p class="ma-small">Last updated: December 2026</p>
