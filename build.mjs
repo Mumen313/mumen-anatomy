@@ -157,6 +157,7 @@ ${qs}
   site.members = !!(process.env.MEMBERS_ON || config.members?.enabled);   // switch in site.config.json → members.enabled
   site.freeTries = Number(config.members?.freeTries ?? 3);                 // free tries per game (0 = games only for pass holders)
   site.trialMinutes = Number(config.members?.trialMinutes ?? 0);           // free trial for all games together, in minutes of play
+  site.lectureTrialMinutes = Number(config.members?.lectureTrialMinutes ?? 0); // free trial for all lectures together; then the pass is needed (0 = no limit)
   const locker = makeLocker(site.members ? await loadMembersKey({ client, config, warn: (w) => stats.warnings.push(w) }) : '', base);
   const FREE_TOPIC_SECTIONS = 2;   // anatomy topics: the first sections are free, the rest is for members
   log(locker.on ? '  🔒 Members-only parts are locked (content key found)' : site.members ? '  ! Members-only parts are NOT locked (no content key)' : '  · Membership is switched off (site.config.json → members.enabled)');
@@ -655,7 +656,7 @@ ${qs}
   if (site.members) await write('account/index.html', layout({ site, title: 'Log in – my pass', active: 'membership', description: 'Log in to Mumen Anatomy with your email and a 6-digit code.', body: accountPage({ site, endpoint: membersEndpoint }) }));
   if (site.members) await write('study-partner/index.html', layout({ site, title: 'Study partner – revise together, 1:1', active: 'partner', description: 'Find a study partner on Mumen Anatomy: get matched 1:1 with another medical student and revise anatomy, histology, physiology or biochemistry together online.', body: partnerPage({ site, endpoint: membersEndpoint, discord: config.community?.discord || '' }) }));
   await write('support/index.html', layout({ site, title: 'Psychological support and motivation', active: 'support', description: 'Psychological support and motivation for medical students: write an email to ask for support, or find a helpline and university counselling.', body: supportPage({ site }) }));
-  await write('index.html', layout({ site, active: 'home', description: `${site.tagline} Made by Mumen Uthman, medical student – free anatomy and physiology summaries, a 3D body explorer and clip-test games.`, body: homePage({ site, regions, topics, phys, bioc, explorer }) }));
+  await write('index.html', layout({ site, active: 'home', description: `${site.tagline} Made by Mumen Uthman, medical student – anatomy and physiology summaries, a 3D body explorer and clip-test games.`, body: homePage({ site, regions, topics, phys, bioc, explorer }) }));
   if (!(config.legal?.address || []).filter(Boolean).length) stats.warnings.push('Impressum: no postal address yet (site.config.json → legal.address) – required by German law');
   await write('impressum/index.html', layout({ site, title: 'Impressum', description: 'Impressum (legal notice) of Mumen Anatomy – Mumen Uthman.', body: impressumPage({ site, legal: config.legal }) }));
   await write('privacy/index.html', layout({ site, title: 'Privacy policy', description: 'Privacy policy (Datenschutzerklärung) of Mumen Anatomy: no tracking, no cookies – what happens with your data when you book a lesson or buy a pass.', body: privacyPage({ site, legal: config.legal }) }));

@@ -11,7 +11,8 @@
     "enabled": true,
     "keyPageId": "43bd43edb34f81e6b461e07c5f0d3cd1",
     "freeTries": 0,
-    "trialMinutes": 20
+    "trialMinutes": 20,
+    "lectureTrialMinutes": 10
   },
   "legal": {
     "address": []

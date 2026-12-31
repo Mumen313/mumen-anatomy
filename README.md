@@ -67,6 +67,10 @@ Tell Claude "add the new media" and it places each file in the right section of 
 - **Add a picture:** add a scene in `games/tools/anatomy_anki_scenes.py`, run `python3 games/tools/render_anatomy_anki.py <scene>`, then the build script above. Own drawings are SVG files in `games/anatomy-anki/drawings/`.
 - Game code: `assets/anatomy-anki.js`. Progress is stored in the visitor's browser (`ma-aanki`).
 
+## Free trial
+
+`site.config.json` → `members`: `lectureTrialMinutes` (all lectures together, 0 = no limit) and `trialMinutes` (all games together). The clock is kept in the visitor's browser; code: `gate()` in `assets/members.js`.
+
 ## Later: membership
 
 Members' login can be added without monthly fees (e.g. a free Supabase account for logins, and Stripe for payments, which only takes a fee per payment). The *Membership* page already explains the plan.

@@ -131,7 +131,7 @@ ${body.replace(/__BASE__/g, site.base)}
 <footer>
   <div class="wrap"><span>${esc(site.footer)} · Made by <a href="${u('about/')}" rel="author">${OWNER.name}</a></span><span><a href="${COMMUNITY}" target="_blank" rel="noopener">💬 WhatsApp community</a> · Contact: <a href="mailto:Mumen.Uthman@uni-duesseldorf.de">Mumen.Uthman@uni-duesseldorf.de</a> · <a href="${u('impressum/')}">Impressum</a> · <a href="${u('privacy/')}">Privacy</a></span></div>
 </footer>
-${site.members ? `<script src="${u('assets/members.js')}?v=${site.v || ''}" defer data-base="${site.base}" data-free="${site.freeTries || 0}" data-trial="${site.trialMinutes || 0}"></script>` : ''}
+${site.members ? `<script src="${u('assets/members.js')}?v=${site.v || ''}" defer data-base="${site.base}" data-free="${site.freeTries || 0}" data-trial="${site.trialMinutes || 0}" data-lecture-trial="${site.lectureTrialMinutes || 0}"></script>` : ''}
 <script src="${u('assets/site.js')}?v=${site.v || ''}" defer></script>
 <script src="${u('assets/prayer.js')}?v=${site.v || ''}" defer></script>
 </body>
@@ -493,7 +493,7 @@ export function donatePage({ site }) {
   return `
 <div class="eyebrow">Donate</div>
 <h1>A small thank-you – only if you want.</h1>
-<p class="lede">The summaries on Mumen Anatomy stay free for everyone. If they helped you, you can give a small amount of your choice. Nothing here is required – every option is voluntary.${site.members ? ` (Looking for the games and full material? See the <a href="${site.base}membership/">membership passes</a>.)` : ''}</p>
+<p class="lede">${site.members && site.lectureTrialMinutes ? 'If Mumen Anatomy helped you,' : 'The summaries on Mumen Anatomy stay free for everyone. If they helped you,'} you can give a small amount of your choice. Nothing here is required – every option is voluntary.${site.members ? ` (Looking for the games and full material? See the <a href="${site.base}membership/">membership passes</a>.)` : ''}</p>
 <div class="donate-grid">
   <section class="donate-card">
     <div class="donate-ico" aria-hidden="true">☕</div>
@@ -517,7 +517,7 @@ export function membershipPage({ site, endpoint = '' }) {
   return `
 <div class="eyebrow">Membership</div>
 <h1>Learn more with a pass – pay once, no subscription.</h1>
-<p class="lede">The short summaries of every lecture and topic stay free. A pass opens the games and the full material. You pay once by PayPal or Revolut; nothing renews automatically – the pass simply ends, and I remind you a week before.</p>
+<p class="lede">${site.lectureTrialMinutes ? `Try the lectures free for ${site.lectureTrialMinutes} minutes and the games for ${site.trialMinutes || 20} minutes. After that you need a pass.` : 'The short summaries of every lecture and topic stay free. A pass opens the games and the full material.'} You pay once by PayPal or Revolut; nothing renews automatically – the pass simply ends, and I remind you a week before.</p>
 <div class="ma-plans">
   <section class="ma-plan" data-plan="games">
     <div class="ma-plan-ico" aria-hidden="true">🎮</div>
@@ -548,8 +548,9 @@ export function membershipPage({ site, endpoint = '' }) {
   </section>
 </div>
 <section class="ma-free">
-  <h2>Free for everyone</h2>
-  <p>The summary page of every lecture and topic, the first “Read more” page of each lecture, the first two sections of every cytology, embryology and physics chapter, and the first questions and flashcards – and <b>${site.trialMinutes || 20} minutes to try all games</b>, so you can feel how much they help before you pay.</p>
+  <h2>${site.lectureTrialMinutes ? 'Try it first' : 'Free for everyone'}</h2>
+  ${site.lectureTrialMinutes ? `<p><b>${site.lectureTrialMinutes} minutes for all lectures together</b> (physiology, biochemistry, cytology, embryology, physics, splanchnohistology and the anatomy topics): the summary pages, the first “Read more” page of each lecture and the first two sections of every chapter and topic. The clock runs only while a lecture is open. And <b>${site.trialMinutes || 20} minutes to try all games</b>.</p>
+  <p>With any running pass the clock is gone. The parts marked 🔒 need the Full pass.</p>` : `<p>The summary page of every lecture and topic, the first “Read more” page of each lecture, the first two sections of every cytology, embryology and physics chapter, and the first questions and flashcards – and <b>${site.trialMinutes || 20} minutes to try all games</b>, so you can feel how much they help before you pay.</p>`}
 </section>
 <section class="ma-join" id="maJoin" data-endpoint="${esc(endpoint)}">
   <form id="maForm" class="lx-form" novalidate>
@@ -1536,7 +1537,7 @@ export function privacyPage({ site, legal = {} }) {
 <p>Fonts, images, 3D models and scripts are stored on the website itself – your browser does not load them from Google or other companies.</p>
 
 <h2>3. What stays only in your browser</h2>
-<p>Your progress (“How well do you know this?”, “Mark as read”, game scores and review dates), your prayer-time city and settings, the free game tries and – if you have a pass – your login are saved in your browser's local storage on your own device. I cannot see this data. You can delete it at any time by clearing the site data in your browser.</p>
+<p>Your progress (“How well do you know this?”, “Mark as read”, game scores and review dates), your prayer-time city and settings, the time used of your free trials (games and lectures) and – if you have a pass – your login are saved in your browser's local storage on your own device. I cannot see this data. You can delete it at any time by clearing the site data in your browser.</p>
 
 <h2>4. Prayer times</h2>
 <p>Prayer times are calculated in your browser. If you search for a city, the name you type is sent to <b>Open-Meteo</b> (Switzerland) to find its coordinates. If you press “My location”, your browser asks for permission and the location is used only on your device, not sent to me. Legal basis: Art. 6(1)(a) GDPR (your choice to use it).</p>
@@ -1587,7 +1588,7 @@ export function cytologyIndexPage({ site, chapters, locked = false }) {
 ${introVideo(site, 'cytology', 'How to study cytology', 'In two minutes you see how to read a chapter, how to prepare for the test, the written part and the oral, and which games to play.', `<p class="lede">The cell and the basic tissues in the order of <i>Junqueira’s Basic Histology</i>, covering every cytology and general-histology question of the MU Varna syllabus (questions 1–92). Each chapter takes about 5–10 minutes: easy sentences, a scheme that shows the idea, the must-know points and two questions to answer out loud.</p>`)}
 ${checklistPanel(site, { title: 'My cytology and histology checklist', chapters, range: [1, 92] })}
 <div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at its scheme → 2 say the must-know points out loud → 3 answer the two exam questions before opening them → 4 mark each part as read (the chapter turns green here when you mark its last part, “Must know”) and rate how well you know it → 5 train the topic in the <a href="${u('games/cyto-exam/')}">Cyto Exam Arena</a> 🔒. The reference book is Junqueira (13th ed.); page numbers are given on every chapter so you can look at the real micrographs there.</div>
-${chapterFreeNote(locked, site.base)}
+${chapterFreeNote(locked, site)}
 <div id="chapters"></div>
 ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="section-head"><h2>${esc(p)}</h2><span class="eyebrow">${chapters.filter((c) => c.part === p).length} chapter(s)</span></div>
@@ -1600,7 +1601,7 @@ ${tickScript(site)}`;
 // Cytology + Embryology chapters: the first sections are free, the rest is encrypted for Full-pass members
 export const FREE_CHAPTER_SECTIONS = 2;
 const lockChapter = (sections, locker) => locker && locker.on ? sections.map((s, i) => i < FREE_CHAPTER_SECTIONS ? s : { ...s, html: locker.block(s.html, 'This section') }) : sections;
-const chapterFreeNote = (locked, base) => locked ? `<p class="ma-free-note">🔓 The first ${FREE_CHAPTER_SECTIONS} sections of every chapter are free. The rest is part of the <a href="${base}membership/">Full pass</a>.</p>` : '';
+const chapterFreeNote = (locked, site) => locked ? `<p class="ma-free-note">🔓 The first ${FREE_CHAPTER_SECTIONS} sections of every chapter are ${site.lectureTrialMinutes ? `open during your ${site.lectureTrialMinutes}-minute free trial` : 'free'}. The rest is part of the <a href="${site.base}membership/">Full pass</a>.</p>` : '';
 function cyPhoto(file, cap) {
   const n = file.replace(/ /g, '_');
   const enc = encodeURIComponent(n).replace(/'/g, '%27');
@@ -1652,7 +1653,7 @@ ${checklistPanel(site, { title: 'My embryology checklist', chapters, range: [93,
 <div class="bc-how"><b>How to use it:</b> 1 start with chapter 1, it is the whole film in ten pictures → 2 in every chapter, go through the pictures first → 3 hide the names and say them yourself → 4 read the short text → 5 play <a href="${u('games/embryo-journey/')}">Embryo Journey</a> until you can tell the film from memory.</div>
 <a class="em-promo" href="${u('games/embryo-journey/')}"><span class="em-strip" aria-hidden="true">${['pronuclei', 'morula', 'blastocyst', 'day13', 'groove', 'wk4', 'wk8'].map((id) => emSvg(id, { labels: false })).join('')}</span><span class="em-ptxt"><b>🎮 Play Embryo Journey</b><small>Grow an embryo yourself: what happens next?</small></span></a>
 ${emLegend}
-${chapterFreeNote(locked, site.base)}
+${chapterFreeNote(locked, site)}
 <div id="chapters"></div>
 ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="section-head"><h2>${esc(p)}</h2></div>
@@ -1731,7 +1732,7 @@ export function physicsIndexPage({ site, chapters, locked = false }) {
   <a href="${u('games/physics-anki/')}"><b>🗣️ Oral part</b><span>${chapters.reduce((n, c) => n + c.oral.length, 0)} questions with model answers and an oral draw</span></a>
 </div>
 <div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at the drawing → 2 write the formulas from memory → 3 say the oral answers out loud before you open them → 4 train the chapter in <a href="${u('games/physics-anki/')}">Physics Anki</a> → 5 one week before the exam, take the mock test every day.</div>
-${chapterFreeNote(locked, site.base)}
+${chapterFreeNote(locked, site)}
 ${readProgress(chapters.map((c) => `physics/${c.slug}/#must-know`))}
 ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="section-head"><h2>${esc(p)}</h2><span class="eyebrow">${chapters.filter((c) => c.part === p).length} chapters</span></div>
