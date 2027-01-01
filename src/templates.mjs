@@ -1579,6 +1579,8 @@ function cyFigure(kind, id, cap, FIGS, SCH) {
 export function cytologyChapterHtml(html, FIGS, SCH) {
   return html.replace(/\{\{(fig|sch):([\w-]+)\|([^}]*)\}\}/g, (_, k, id, cap) => cyFigure(k, id, cap, FIGS, SCH));
 }
+// guide to the "See the real micrographs" box (work/micrographs/video.py)
+const micrographVideo = (site) => `<figure class="em-video"><video controls preload="none" playsinline width="1080" height="1920" poster="${site.base}assets/promo/micrographs-how-to.jpg" src="${site.base}assets/promo/micrographs-how-to.mp4" aria-label="How to read real micrographs – video with voice and subtitles"></video></figure>`;
 export function cytologyIndexPage({ site, chapters, locked = false }) {
   const u = (p = '') => site.base + p;
   const parts = [...new Set(chapters.map((c) => c.part))];
@@ -1589,6 +1591,7 @@ ${introVideo(site, 'cytology', 'How to study cytology', 'In two minutes you see 
 ${checklistPanel(site, { title: 'My cytology and histology checklist', chapters, range: [1, 92] })}
 <div class="bc-how"><b>How to use it:</b> 1 read one chapter and look at its scheme → 2 say the must-know points out loud → 3 answer the two exam questions before opening them → 4 mark each part as read (the chapter turns green here when you mark its last part, “Must know”) and rate how well you know it → 5 train the topic in the <a href="${u('games/cyto-exam/')}">Cyto Exam Arena</a> 🔒. The reference book is Junqueira (13th ed.); page numbers are given on every chapter so you can look at the real micrographs there.</div>
 ${chapterFreeNote(locked, site)}
+<details class="cyr-leeds cyr-leeds-how" id="micrographs"><summary>🔬 New: how to train with real micrographs (3-minute video)</summary><p>Most chapters have a box “See the real micrographs”. The video shows where to find it, what to click and what to look for, with epithelium, connective tissue and blood as examples.</p>${micrographVideo(site)}</details>
 <div id="chapters"></div>
 ${parts.map((p) => `<section class="block" id="${slugify(p)}">
   <div class="section-head"><h2>${esc(p)}</h2><span class="eyebrow">${chapters.filter((c) => c.part === p).length} chapter(s)</span></div>
@@ -1619,7 +1622,7 @@ export function cytologyChapterPage({ site, ch, prev, next, FIGS, SCH, leeds = [
     site, topic: { name: ch.title, slug: ch.slug }, hrefOverride: href, feelKey: `cytology/${ch.slug}`,
     crumbs: [{ href: 'cytology/', label: 'Cytology' }, { href: `cytology/#${slugify(ch.part)}`, label: ch.part }],
     chips: [`Chapter ${ch.no} of 25`, `Syllabus Q${ch.syl.join(', ')}`, `📖 ${ch.book.split(' · ')[0]}`],
-    intro: `<p class="cyr-lead">${esc(ch.lead)}</p>${video ? `<div class="cyr-video"><h2>🎬 The chapter in 2 minutes</h2>${video}</div>` : ''}<p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Junqueira /, 'Junqueira’s Basic Histology, 13th ed., '))}</p>${leeds.length ? `<div class="cyr-leeds"><b>🔬 See the real micrographs</b> – The Histology Guide, University of Leeds (opens in a new tab):<div class="cyr-leeds-links">${leeds.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>` : ''}`,
+    intro: `<p class="cyr-lead">${esc(ch.lead)}</p>${video ? `<div class="cyr-video"><h2>🎬 The chapter in 2 minutes</h2>${video}</div>` : ''}<p class="cyr-book">📖 <b>In the book:</b> ${esc(ch.book.replace(/^Junqueira /, 'Junqueira’s Basic Histology, 13th ed., '))}</p>${leeds.length ? `<div class="cyr-leeds"><b>🔬 See the real micrographs</b> – The Histology Guide, University of Leeds (opens in a new tab):<div class="cyr-leeds-links">${leeds.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div><details class="cyr-leeds-how"><summary>🎬 How does it work? Watch the 3-minute guide</summary>${micrographVideo(site)}</details></div>` : ''}`,
     sections: lockChapter(sections, locker),
   });
   const link = (c, dir) => c ? `<a class="btn" href="${u(`cytology/${c.slug}/`)}">${dir === 'prev' ? '‹ ' : ''}${esc(c.title)}${dir === 'next' ? ' ›' : ''}</a>` : '';
