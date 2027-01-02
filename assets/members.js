@@ -143,6 +143,7 @@
   // free trial: TRIAL minutes of play for ALL games together (counted only while a game tab is visible)
   const TRIAL = Math.max(0, Number((me && me.dataset.trial) || 0)) * 60e3, TRIAL_KEY = 'ma-trial';
   const LECTURE_TRIAL = Math.max(0, Number((me && me.dataset.lectureTrial) || 0)) * 60e3, LECTURE_KEY = 'ma-trial-lectures';
+  const KIDS = 'games/little-doctors', KIDS_KEY = 'ma-trial-kids';   // children's games: their own trial clock, and every offer speaks to the parents
   const mmss = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
   function wall(kind) {
     if (document.querySelector('.ma-wall')) return;
@@ -150,7 +151,7 @@
     w.className = 'ma-wall';
     w.setAttribute('role', 'dialog');
     w.setAttribute('aria-modal', 'true');
-    const lec = kind === 'lectures';
+    const lec = kind === 'lectures', kids = gameKey() === KIDS;
     const head = lec
       ? `<h2>Your ${Math.round(LECTURE_TRIAL / 60e3)} free minutes for the lectures are over</h2><p>To keep reading, log in with your pass – or get one:</p>`
       : kind === 'trial'
@@ -163,8 +164,14 @@
       <div class="btns">${lec ? `<a class="btn primary" href="${BASE}account/">I have a pass – log in</a><a class="btn" href="${BASE}membership/">Get the Full pass – €30 / year</a>${/\/histology\//.test(location.pathname) ? `<a class="btn" href="${BASE}membership/?plan=games">Games pass (opens this page too) – €10 / 3 months</a>` : ''}` : `<a class="btn primary" href="${BASE}membership/">Get the Full pass – €30 / year</a><a class="btn" href="${BASE}membership/?plan=games">Only the games – €10 / 3 months</a><a class="btn" href="${BASE}account/">I have a pass – log in</a>`}</div>
       ${/\/histology\//.test(location.pathname) ? `<p class="ma-small">📄 Still free: <a href="${BASE}assets/guides/histology-guide.pdf" target="_blank" rel="noopener">the Histology guide (PDF)</a></p>` : ''}
       <p class="ma-small"><a href="${BASE}games/">‹ All games</a> · <a href="${BASE}">Home</a></p></div>`;
+    if (kids) w.innerHTML = `<div class="ma-wall-card" tabindex="-1"><div class="ma-lock-ico" aria-hidden="true">🦉</div><h2>Time for a break!</h2>
+      <p lang="en">Great playing, little doctor. Please call a grown-up.</p><p lang="de">Toll gespielt! Bitte hol einen Erwachsenen.</p><p lang="ar" dir="rtl">أَحْسَنْت! نَادِ شَخْصًا كَبِيرًا مِنْ فَضْلِك.</p>
+      <div class="ma-wall-best"><b>For parents</b><span>${kind === 'trial' ? `The ${Math.round(TRIAL / 60e3)} free minutes of Little Doctors are over.` : 'Little Doctors is part of the passes.'} All five games are in the <b>Games pass: €10 once for 3 months</b>. It ends by itself. Stars and learned words are kept.</span></div>
+      <div class="btns"><a class="btn primary" href="${BASE}membership/?plan=games">Parents: see the Games pass</a><a class="btn" href="${BASE}account/">I have a pass – log in</a></div>
+      <p class="ma-small"><a href="${BASE}games/">‹ All games</a> · <a href="${BASE}">Home</a></p></div>`;
     document.body.appendChild(w);
     document.body.classList.add('ma-walled');
+    if (kids) { const main = document.getElementById('main'); if (main) main.inert = true; w.firstElementChild.focus({ preventScroll: true }); window.dispatchEvent(new Event('ma-wall')); }
     if (lec) {   // close the lecture completely: nothing readable or playing behind the box
       document.body.classList.add('ma-closed');
       const main = document.getElementById('main');
@@ -176,7 +183,8 @@
     const lec = lectureKey(), k = lec || gameKey();
     if (!k || has('games') || has('full')) return;   // any running pass: no clock (the encrypted parts still need the Full pass)
     const main = document.getElementById('main');
-    const LIMIT = lec ? LECTURE_TRIAL : TRIAL, KEY = lec ? LECTURE_KEY : TRIAL_KEY, KIND = lec ? 'lectures' : 'trial';
+    const kids = k === KIDS;
+    const LIMIT = lec ? LECTURE_TRIAL : TRIAL, KEY = lec ? LECTURE_KEY : kids ? KIDS_KEY : TRIAL_KEY, KIND = lec ? 'lectures' : 'trial';
     if (LIMIT) {
       if (document.querySelector('.ma-trial')) return;
       const T = ls.get(KEY) || { used: 0, start: Date.now() };
@@ -187,7 +195,9 @@
       const list = { 'games/cyto-exam': 'cytology', 'games/cyto-anki': 'cytology', 'games/embryo-journey': 'embryology' }[k];
       const paint = () => {
         const left = LIMIT - T.used;
-        bar.innerHTML = lec
+        bar.innerHTML = kids
+          ? `<span>⏳ Free trial: <b class="ma-clock">${mmss(left)}</b></span><a href="${BASE}membership/?plan=games">For parents ›</a>`
+          : lec
           ? `<span>⏳ <b>Free trial:</b> <b class="ma-clock">${mmss(left)}</b> left for <b>all lectures</b> together. Then you need a pass.</span><a href="${BASE}account/">Log in ›</a><a href="${BASE}membership/">Get the Full pass ›</a>`
           : `<span>⏳ <b>Free trial:</b> <b class="ma-clock">${mmss(left)}</b> left to try <b>all games</b>${T.used < 5e3 ? ' – play as much as you like, the clock only runs while a game is open' : ''}.</span>${list ? `<a href="${BASE}${list}/#checklist">✓ My free ${list} checklist</a>` : ''}<a href="${BASE}membership/">Full pass: everything for €30 a year ›</a>`;
         bar.classList.toggle('ma-trial-low', left < (lec ? 2 : 3) * 60e3);
@@ -198,7 +208,7 @@
       const tick = () => {
         const now = Date.now(), dt = Math.min(now - lastTick, 5e3);   // ignore sleep / long pauses
         lastTick = now;
-        if (document.visibilityState !== 'visible') return;
+        if (document.visibilityState !== 'visible' || window.MA_TRIAL_PAUSE) return;   // the kids' start page does not use up the trial
         const fresh = ls.get(KEY) || T;                         // other tabs count too
         T.used = Math.max(T.used, fresh.used || 0) + dt;
         if (++unsaved >= 5 || T.used >= LIMIT) { persist(); unsaved = 0; }

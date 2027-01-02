@@ -15,6 +15,7 @@ import './assets/embryo-data.js';
 import { CHAPTERS as EMBRYO_CHAPTERS } from './embryology/chapters.mjs';
 import { FILES as EMBRYO_FILES } from './embryology/real.mjs';
 import { cytoPlanPage } from './cytology/plan-page.mjs';
+import { kidsPage } from './src/templates.mjs';
 import { embryologyIndexPage, embryologyChapterPage, embryoGamePage } from './src/templates.mjs';
 import { layout, homePage, regionPage, topicPage, aboutPage, membershipPage, partnerPage, supportPage, donatePage, notFoundPage, physiologyIndexPage, physLecturePage, physSectionPage, progressPage, gamesHubPage, anatomyAnkiPage, nameItPage, pinTestPage, muscle3dPage, topic3dBlock, topicExplorerBlock, explorePage, plexusPage, cranialPage, clipCoachPage, arteriesPage, veinsPage, nerveMasterPage, clipWordsPage, prayerPage, heartGamesPage, cvCoachPage, histologyPage, parasitologyPage, cytoPage, biochemIndexPage, biochemCyclesPage, lessonsPage, accountPage, impressumPage, privacyPage, cytologyIndexPage, cytologyChapterPage, cytoAnkiPage, physioAnkiPage, physicsIndexPage, physicsChapterPage, physicsAnkiPage } from './src/templates.mjs';
 import { CHAPTERS as CYTO_CHAPTERS } from './cytology/index.mjs';
@@ -482,6 +483,14 @@ ${qs}
     log(`  ✓ Embryology: ${N} chapters + Embryo Journey`);
   }
 
+  // ---- Little Doctors: games for children ----
+  {
+    const h = createHash('md5'), dir = path.join(ROOT, 'assets', 'kids');
+    for (const f of (await readdir(dir, { recursive: true })).filter((f) => /\.\w+$/.test(f)).sort()) h.update(await readFile(path.join(dir, f)));
+    await write('games/little-doctors/index.html', layout({ site, title: 'Little Doctors – human body games for children', active: 'games', description: 'Five spoken anatomy games for children from 5 years: tap and listen, bone puzzle, my clinic, body trip and a language game in English, German and Arabic. With Latin names, no reading needed, no ads.', body: kidsPage({ site, v: h.digest('hex').slice(0, 8) }) }));
+    log('  ✓ Little Doctors (kids)');
+  }
+
   // ---- Physics: exam chapters (own text + own drawings) + the game Physics Anki (cards come from the same chapters) ----
   {
     const N = PHYSICS_CHAPTERS.length;
@@ -675,7 +684,7 @@ ${qs}
   // ---- sitemap + robots (helps Google find every page) ----
   const origin = (process.env.SITE_ORIGIN || config.siteOrigin || '').replace(/\/$/, '');
   if (origin) {
-    const urls = ['', ...(site.members ? ['membership/', 'study-partner/'] : []), 'support/', 'explore/', 'games/', 'games/anatomy-anki/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'impressum/', 'privacy/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', 'cytology/', 'cytology/exam-plan/', ...CYTO_CHAPTERS.map((c) => `cytology/${c.slug}/`), 'games/embryo-journey/', 'embryology/', ...EMBRYO_CHAPTERS.map((c) => `embryology/${c.slug}/`), 'games/physics-anki/', 'physics/', ...PHYSICS_CHAPTERS.map((c) => `physics/${c.slug}/`), ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
+    const urls = ['', ...(site.members ? ['membership/', 'study-partner/'] : []), 'support/', 'explore/', 'games/', 'games/anatomy-anki/', 'games/learn-the-plexus/', 'games/arterial-tree/', 'games/venous-tree/', 'games/nerve-master/', 'games/clip-words/', 'games/cranial-nerves/', 'games/clip-test-coach/', 'games/heart-games/', 'games/parasite-hunter/', 'games/cv-midterm/', 'histology/', 'prayer-times/', 'games/name-it/', 'games/pin-test/', 'games/cadaver-clip-test/', 'games/muscle-3d/', 'about/', 'lessons/', 'donate/', 'impressum/', 'privacy/', 'physiology/', ...regions.map((r) => `regions/${r.slug}/`), ...topics.map((t) => `topics/${t.slug}/`), ...phys.flatMap((l) => [`physiology/${l.slug}/`, ...(l.sub || []).map((x) => `physiology/${l.slug}/${x}/`)]), 'biochemistry/', 'games/biochem-cycles/', 'cytology/', 'cytology/exam-plan/', ...CYTO_CHAPTERS.map((c) => `cytology/${c.slug}/`), 'games/embryo-journey/', 'games/little-doctors/', 'embryology/', ...EMBRYO_CHAPTERS.map((c) => `embryology/${c.slug}/`), 'games/physics-anki/', 'physics/', ...PHYSICS_CHAPTERS.map((c) => `physics/${c.slug}/`), ...bioc.flatMap((l) => [`biochemistry/${l.slug}/`, ...(l.sub || []).map((x) => `biochemistry/${l.slug}/${x}/`)])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((p) => `  <url><loc>${origin}${base}${p}</loc><lastmod>${today}</lastmod></url>`)

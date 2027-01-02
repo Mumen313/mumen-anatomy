@@ -525,6 +525,7 @@ export function membershipPage({ site, endpoint = '' }) {
     <p class="ma-price"><b>€10</b> <span>for 3 months</span></p>
     <ul>
       <li>Every game without limits: Clip Test Coach, 3D muscles, Learn the Plexus, Cranial Nerve Metro, Arterial &amp; Venous Tree, Nerve Master, heart and biochemistry games, Cyto Exam Arena …</li>
+      <li><a href="${u('games/little-doctors/')}">Little Doctors</a>: five spoken body games for children from 5, in English, German and Arabic</li>
       <li>The 3D Body Explorer and the Splanchnohistology</li>
       <li>A <a href="${u('study-partner/')}">study partner</a>, matched 1:1 with you</li>
       <li>All new games I add during your 3 months</li>
@@ -693,6 +694,16 @@ export function gamesHubPage({ site, decks, plates, cadaver = [], m3d = [], plex
     card({ href: '__BASE__games/cadaver-atlas/', lock: true, icon: LOCK, title: 'Cadaver Atlas', text: 'My own study area.', meta: 'Owner only' }),
   ];
 
+  const kidIcon = (d) => `<svg viewBox="0 0 64 64" aria-hidden="true">${d}</svg>`;
+  const kid = (hash, title, text, meta, icon) => card({ href: `__BASE__games/little-doctors/#${hash}`, title, text, meta, icon: kidIcon(icon), badge: 'New' });
+  const kids = [
+    kid('listen', 'Tap &amp; Listen', 'Touch the body, the bones or the organs and hear the Latin name. Then find them yourself.', '36 structures · spoken', '<path d="M20 10v14a12 12 0 0 0 24 0V10M32 36v6a10 10 0 0 0 20 0v-4" class="ln"/><circle cx="52" cy="34" r="5" class="hl"/>'),
+    kid('bones', 'Bone Puzzle', 'The skeleton fell apart. Pull every bone back to its place, and it starts to dance.', '14 bones · 3 levels', '<circle cx="32" cy="22" r="14" class="ln"/><circle cx="27" cy="22" r="3"/><circle cx="37" cy="22" r="3"/><path d="M26 36v8h12v-8M32 44v4M27 44v3M37 44v3" class="ln"/><path d="M16 56h32" class="ln"/><circle cx="16" cy="56" r="4" class="hl"/><circle cx="48" cy="56" r="4" class="hl"/>'),
+    kid('clinic', 'My Clinic', 'Ten little patients need a doctor. Listen, find the right organ or bone, and help.', '10 patients', '<rect x="10" y="20" width="44" height="32" rx="6" class="ln"/><path d="M24 20v-6h16v6" class="ln"/><path d="M28 28h8v6h6v8h-6v6h-8v-6h-6v-8h6z" class="hl"/>'),
+    kid('trip', 'Body Trip', 'Travel with an apple, a breath of air or a drop of water through the body. Very funny at the end.', '3 trips', '<path d="M32 20c-12-8-20 2-18 14s10 20 18 16c8 4 16-4 18-16s-6-22-18-14z" class="ln"/><path d="M32 20c0-6 4-10 8-10" class="ln"/><circle cx="26" cy="32" r="4" class="hl"/>'),
+    kid('words', 'Three Languages', 'The child chooses English, German or Arabic and learns every structure in that language and in Latin.', 'English · Deutsch · العربية', '<path d="M8 12h30v20H22l-8 8v-8H8z" class="ln"/><path d="M44 26h12v20h-6v8l-8-8H28v-8" class="ln"/><circle cx="23" cy="22" r="4" class="hl"/>'),
+  ];
+
   const goals = [
     ['#clip', '⏱️', 'I have a clip test', clipcoach ? 'Start with <b>Clip Test Coach</b>, then practise spelling in <b>Clip Words</b>.' : 'Start with the <b>Pin test</b>.'],
     ['#exams', '📝', 'I have a colloquium or midterm', 'Play the <b>simulation</b> in Parasite Hunter, the Midterm Coach or Arthrology – it shows how ready you are.'],
@@ -711,7 +722,7 @@ ${site.members ? `<div class="ma-trybar"><span>🎮 <b>Games pass</b>: every gam
 </div>
 
 <nav class="gh-jump" aria-label="Game sections">
-  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a><a href="#physio">💓 Physiology &amp; biochemistry</a><a href="#micro">🔬 Histology, embryology &amp; parasites</a><a href="#physics">⚛️ Physics</a><a href="#locked">🔒 Private</a>
+  <a href="#clip">⏱️ Clip test</a><a href="#systems">🫀 Vessels &amp; nerves</a><a href="#physio">💓 Physiology &amp; biochemistry</a><a href="#micro">🔬 Histology, embryology &amp; parasites</a><a href="#physics">⚛️ Physics</a><a href="#kids">🧸 For kids</a><a href="#locked">🔒 Private</a>
 </nav>
 
 ${section('clip', '⏱️', 'Anatomy · Clip test practice', 'Name structures in Latin – the way the practical exam asks.', clipTest)}
@@ -720,6 +731,7 @@ ${section('systems', '🫀', 'Anatomy · Vessels &amp; nerves', 'Build each syst
 ${section('physio', '💓', 'Physiology & biochemistry', 'The heart lectures as games, a coach for the midterm, and every biochemistry cycle to learn by heart.', physio)}
 ${section('micro', '🔬', 'Histology, Embryology &amp; Parasitology', 'Slides, embryo, parasites and colloquium training.', micro)}
 ${section('physics', '⚛️', 'Medical physics', 'For the first-year exam: the MCQ part and the oral part.', physics)}
+${section('kids', '🧸', 'Little Doctors · for children from 5', `Five spoken games about the human body with Latin names. Nothing to read, no time pressure, no losing. ${site.members && site.trialMinutes ? `They have their own ${site.trialMinutes} free minutes and are part of the Games pass (€10 for 3 months).` : ''}`, kids)}
 ${section('locked', '🔒', 'Private · password needed', 'Class material that I cannot share publicly. Without the password these stay locked.', locked)}
 
 <p class="empty game-note">More games are coming with every region.</p>
@@ -1537,7 +1549,8 @@ export function privacyPage({ site, legal = {} }) {
 <p>Fonts, images, 3D models and scripts are stored on the website itself – your browser does not load them from Google or other companies.</p>
 
 <h2>3. What stays only in your browser</h2>
-<p>Your progress (“How well do you know this?”, “Mark as read”, game scores and review dates), your prayer-time city and settings, the time used of your free trials (games and lectures) and – if you have a pass – your login are saved in your browser's local storage on your own device. I cannot see this data. You can delete it at any time by clearing the site data in your browser.</p>
+<p>Children's games (“Little Doctors”): the game does not ask for any personal data and sends nothing to me or to others. Stars, learned words and the first name a child may write on the certificate stay in the browser on your device.</p>
+<p>Your progress (“How well do you know this?”, “Mark as read”, game scores and review dates), your prayer-time city and settings, the time used of your free trials (games, children's games and lectures) and – if you have a pass – your login are saved in your browser's local storage on your own device. I cannot see this data. You can delete it at any time by clearing the site data in your browser.</p>
 
 <h2>4. Prayer times</h2>
 <p>Prayer times are calculated in your browser. If you search for a city, the name you type is sent to <b>Open-Meteo</b> (Switzerland) to find its coordinates. If you press “My location”, your browser asks for permission and the location is used only on your device, not sent to me. Legal basis: Art. 6(1)(a) GDPR (your choice to use it).</p>
@@ -1719,6 +1732,29 @@ ${emLegend}
 <script src="${site.base}assets/embryo-scenes.js?v=${v}" defer></script>
 <script src="${site.base}assets/embryo-data.js?v=${v}" defer></script>
 <script src="${site.base}assets/embryo.js?v=${v}" defer></script>`;
+}
+
+// ---- Little Doctors: five spoken games for children (assets/kids/: data.js words + sentences, art.js pictures, kids.js engine, a/ voices) ----
+export function kidsPage({ site, v }) {
+  const k = (f) => `${site.base}assets/kids/${f}?v=${v}`;
+  return `
+<link rel="stylesheet" href="${k('kids.css')}">
+<div class="kd-page-only"><div class="g-head"><a class="g-back" href="${site.base}games/">‹ All games</a><h1>Little Doctors</h1><p class="lede">Five body games for children from 5 years. Everything is spoken, so nobody needs to read.</p></div></div>
+<div class="kd" id="kd" data-base="${site.base}" data-v="${v}"></div>
+<section class="kd-adults kd-page-only">
+  <h2>For parents and teachers</h2>
+  <ul>
+    <li><b>What children learn:</b> 37 structures of the human body with their Latin names, where they sit and what they do. Plus small habits: drink water, sleep, wash your hands.</li>
+    <li><b>How it motivates:</b> the child is the doctor. Mistakes cost nothing, a hint shines after the second try, and words the child knows least come back first. Each game puts one tool into the doctor's bag; with all five there is a certificate.</li>
+    <li><b>Languages:</b> Doctor Luna speaks English, German or Arabic. Latin is always spoken too. It is a computer voice, so some words may sound a little unusual.</li>
+    <li><b>Safe:</b> no ads, no chat, no account for the child, no data collected.</li>
+    ${site.members ? `<li><b>Price:</b> ${site.trialMinutes ? `${site.trialMinutes} minutes of playing are free. After that the games` : 'The games'} are part of the <a href="${site.base}membership/?plan=games">Games pass</a>: €10 once for 3 months, no automatic renewal.</li>` : ''}
+    <li><b>Only a game:</b> the pictures are simplified and the clinic is play. If your child is ill or hurt, please ask a real doctor.</li>
+  </ul>
+</section>
+<script src="${k('data.js')}" defer></script>
+<script src="${k('art.js')}" defer></script>
+<script src="${k('kids.js')}" defer></script>`;
 }
 
 // ---- Physics: exam chapters (own text + own drawings) + the game "Physics Anki" ----
